@@ -1,36 +1,38 @@
+﻿import org.connectbot.buildlogic.MoshArtifactsExtension
+import org.connectbot.buildlogic.PrepareMoshArtifacts
+import org.gradle.api.tasks.compile.JavaCompile
+import org.gradle.api.tasks.testing.Test
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
+import java.util.UUID
+
 
 plugins {
+    id("org.connectbot.mosh-artifacts")
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ksp)
+    alias(libs.plugins.easylauncher)
     alias(libs.plugins.spotless)
     alias(libs.plugins.hilt.android)
     alias(libs.plugins.kover)
     alias(libs.plugins.sonarqube)
 }
 
+val moshReleaseTag = extensions.getByType<MoshArtifactsExtension>().releaseTag.get()
+val prepareOssMoshArtifacts = tasks.named<PrepareMoshArtifacts>("prepareOssMoshArtifacts")
+
+
 
 android {
     namespace = "org.connectbot"
-    compileSdk =
-        libs.versions.compileSdk
-            .get()
-            .toInt()
+
+    dynamicFeatures += setOf(":mosh")
 
     defaultConfig {
         applicationId = "org.qrbridge.powershell"
-        versionCode = 20002
-        versionName = "2.0.2"
-
-        minSdk =
-            libs.versions.minSdk
-                .get()
-                .toInt()
-        targetSdk =
-            libs.versions.targetSdk
-                .get()
-                .toInt()
+        versionCode = 20011
+        versionName = "2.0.11"
 
         vectorDrawables.useSupportLibrary = true
 
@@ -47,8 +49,6 @@ android {
         // that the app's state is completely cleared between tests.
         testInstrumentationRunnerArguments["clearPackageData"] = "true"
         testInstrumentationRunnerArguments["useTestStorageService"] = "true"
-
-        multiDexEnabled = true
     }
 
     androidResources {
@@ -67,7 +67,7 @@ android {
     }
 
     signingConfigs {
-        if (providers.gradleProperty("keystorePassword").orNull?.isNotBlank() == true) {
+        if (project.hasProperty("keystorePassword")) {
             create("release") {
                 storeFile = file(property("keystoreFile") as String)
                 storePassword = property("keystorePassword") as String
@@ -86,7 +86,7 @@ android {
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard.cfg")
             testProguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard.cfg", "proguard-tests.cfg")
 
-            if (providers.gradleProperty("keystorePassword").orNull?.isNotBlank() == true) {
+            if (project.hasProperty("keystorePassword")) {
                 signingConfig = signingConfigs.getByName("release")
             }
         }
@@ -111,6 +111,7 @@ android {
             versionNameSuffix = "-oss"
             // No Google Play Services available for downloadable fonts
             buildConfigField("Boolean", "HAS_DOWNLOADABLE_FONTS", "false")
+            buildConfigField("String", "MOSH_RELEASE_TAG", "\"$moshReleaseTag\"")
         }
 
         // This product flavor uses the Google Play Services library for
@@ -121,6 +122,7 @@ android {
             versionNameSuffix = ""
             // Google Play Services available for downloadable fonts
             buildConfigField("Boolean", "HAS_DOWNLOADABLE_FONTS", "true")
+            buildConfigField("String", "MOSH_RELEASE_TAG", "\"$moshReleaseTag\"")
         }
     }
 
@@ -145,6 +147,7 @@ android {
         }
         getByName("androidTest") {
             kotlin.directories.add("src/sharedTest/kotlin")
+            assets.directories.add("schemas")
         }
     }
 
@@ -167,6 +170,7 @@ android {
     }
 
     compileOptions {
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
@@ -176,11 +180,72 @@ ksp {
     arg("room.schemaLocation", "$projectDir/schemas")
 }
 
+// Use compiler outputs rather than AGP's optional instrumentation intermediates.
+tasks.register<Sync>("stageSonarClasses") {
+    group = "verification"
+    description = "Stages compiled classes for isolated SonarCloud analysis"
+    into(layout.buildDirectory.dir("sonar-classes"))
+    for (variant in listOf("OssDebug", "GoogleDebug")) {
+        for ((kind, suffix) in listOf("main" to "", "test" to "UnitTest")) {
+            val variantPath = variant.replaceFirstChar { it.lowercaseChar() }
+            from(tasks.named<KotlinCompile>("compile${variant}${suffix}Kotlin").flatMap { it.destinationDirectory }) {
+                include("**/*.class")
+                into("$kind/$variantPath/kotlin")
+            }
+            from(tasks.named<JavaCompile>("compile${variant}${suffix}JavaWithJavac").flatMap { it.destinationDirectory }) {
+                include("**/*.class")
+                into("$kind/$variantPath/java")
+            }
+        }
+    }
+}
+
+// Export dependency data without sharing Gradle caches with the authenticated scanner.
+tasks.register<Sync>("stageSonarLibraries") {
+    group = "verification"
+    description = "Stages dependency JARs for isolated SonarCloud analysis"
+    into(layout.buildDirectory.dir("sonar-libraries"))
+    for (variant in listOf("OssDebug", "GoogleDebug")) {
+        from(tasks.named<JavaCompile>("compile${variant}JavaWithJavac").map { it.classpath }) {
+            include("*.jar")
+            // Android dependencies can share the filename classes.jar.
+            eachFile {
+                name = "${UUID.nameUUIDFromBytes(file.absolutePath.toByteArray())}-$name"
+            }
+            into(variant)
+        }
+    }
+    from(androidComponents.sdkComponents.bootClasspath) {
+        into("android")
+    }
+}
+
 val sonarJavaBinaries = mutableListOf<Provider<String>>()
 val sonarJavaTestBinaries = mutableListOf<Provider<String>>()
 val sonarAndroidLintReportPaths = mutableListOf<Provider<String>>()
 
+// AGP's bundle-to-APK cache does not track the signing keystore contents.
+// Reusing APKs from another CI runner can give the app a different certificate
+// from the freshly signed test APK, making Orchestrator discover zero tests.
+tasks.matching { it.name.startsWith("makeApkFromBundleFor") }.configureEach {
+    outputs.cacheIf("APK signatures must use this build's signing key") { false }
+    outputs.upToDateWhen { false }
+}
+
 androidComponents {
+    onVariants(selector().withFlavor("license" to "oss")) { variant ->
+        variant.sources.jniLibs?.addGeneratedSourceDirectory(prepareOssMoshArtifacts) { it.jniLibsDirectory }
+        variant.sources.assets?.addGeneratedSourceDirectory(prepareOssMoshArtifacts) { it.assetsDirectory }
+        variant.packaging.jniLibs.useLegacyPackaging.set(true)
+        variant.packaging.jniLibs.useLegacyPackagingFromBundle.set(true)
+    }
+
+    onVariants(selector().withFlavor("license" to "google")) { variant ->
+        // The Play-delivered mosh-client needs an executable path in nativeLibraryDir.
+        variant.packaging.jniLibs.useLegacyPackaging.set(true)
+        variant.packaging.jniLibs.useLegacyPackagingFromBundle.set(true)
+    }
+
     onVariants(selector().withBuildType("debug")) { variant ->
         val variantName = variant.name
         val variantTaskName = variantName.replaceFirstChar { it.uppercaseChar() }
@@ -209,6 +274,8 @@ androidComponents {
 }
 
 kover {
+    // Filter compiler-generated Compose branches while retaining application logic coverage.
+    useJacoco(libs.versions.jacoco.get())
     reports {
         filters {
             excludes {
@@ -288,18 +355,37 @@ afterEvaluate {
 kotlin {
     compilerOptions {
         jvmTarget.set(JvmTarget.JVM_17)
-        freeCompilerArgs.add("-Xannotation-default-target=param-property")
     }
 }
 
+// Resolve each SDK separately so Gradle retains every required version of android-all-instrumented.
+val robolectricSdks = libs.bundles.robolectric.sdks.get().map { sdk ->
+    configurations.detachedConfiguration(dependencies.create(sdk)).apply {
+        isTransitive = false
+    }
+}
+val robolectricSdkDirectory = layout.buildDirectory.dir("robolectric-sdks")
+val stageRobolectricSdks = tasks.register<Sync>("stageRobolectricSdks") {
+    from(robolectricSdks)
+    into(robolectricSdkDirectory)
+}
+
 tasks.withType<Test>().configureEach {
-    jvmArgs("--add-opens", "java.base/java.lang=ALL-UNNAMED")
+    dependsOn(stageRobolectricSdks)
+    inputs.dir(robolectricSdkDirectory).withPropertyName("robolectricSdks").withPathSensitivity(PathSensitivity.RELATIVE)
+    // Load the SDKs staged from Gradle's dependency cache.
+    systemProperty("robolectric.dependency.dir", robolectricSdkDirectory.get().asFile.absolutePath)
+    // Mockito's inline mock maker appends to the bootstrap classpath.
+    jvmArgs("--add-opens", "java.base/java.lang=ALL-UNNAMED", "-Xshare:off")
+    // Robolectric's cached Android resources use a heap separate from the Gradle daemon.
+    maxHeapSize = "2g"
+    maxParallelForks = 1
 }
 
 // Generate filtered export schema from Room schema
-// Only includes tables needed for export/import (profiles, hosts, port_forwards)
-val generateExportSchema by tasks.registering {
-    val exportTables = setOf("profiles", "hosts", "port_forwards")
+// Includes keyboard configuration and host/profile tables in the export schema
+val generateExportSchema = tasks.register("generateExportSchema") {
+    val exportTables = setOf("profiles", "hosts", "port_forwards", "automation_actions", "keyboard_layouts", "keyboard_macros", "keyboard_items")
     val excludedFields = setOf("last_connect", "host_key_algo")
 
     // Read schema version from Room's @Database annotation.
@@ -370,13 +456,42 @@ tasks
         dependsOn(generateExportSchema)
     }
 
+// Keep KSP's generated Hilt test application on javac's source path even when
+// the generated directory does not exist yet in a clean build.
+tasks.withType<JavaCompile>().matching {
+    it.name.startsWith("compile") && it.name.endsWith("UnitTestJavaWithJavac")
+}.configureEach {
+    val componentName = name.removePrefix("compile").removeSuffix("JavaWithJavac")
+    val componentDirectory = componentName.replaceFirstChar { it.lowercaseChar() }
+    val generatedJava = layout.buildDirectory.dir("generated/ksp/$componentDirectory/java")
+    source(files(generatedJava).builtBy("ksp${componentName}Kotlin"))
+}
+
+// Lint analyzes Hilt-generated test sources, but AGP does not automatically make its
+// test-analysis tasks depend on the corresponding KSP tasks.
+tasks
+    .matching {
+        it.name.startsWith("lintAnalyze") &&
+            (it.name.endsWith("UnitTest") || it.name.endsWith("AndroidTest"))
+    }.configureEach {
+        val componentName = name.removePrefix("lintAnalyze")
+        dependsOn("ksp${componentName}Kotlin")
+    }
+
 dependencies {
-    implementation(libs.zxing.embedded)
+    implementation(libs.zmodemlib)
+    coreLibraryDesugaring(libs.desugar)
+    implementation(libs.json5)
     implementation(libs.sshlib)
+    implementation(libs.yubikit.android)
+    implementation(libs.yubikit.piv)
     implementation(libs.termlib)
+    implementation(libs.telnetlib)
+    implementation(libs.telnetlib.ktor)
     implementation(libs.androidx.media3.common.ktx)
     implementation(libs.androidx.navigation.testing)
     implementation(libs.androidx.ui)
+    implementation(libs.reorderable)
     "googleImplementation"(libs.play.services.basement)
     "googleImplementation"(libs.play.feature.delivery)
     testImplementation(libs.play.feature.delivery)
@@ -388,6 +503,9 @@ dependencies {
     implementation(libs.androidx.preference)
     implementation(libs.material)
     implementation(libs.timber)
+    implementation(libs.slf4j.api)
+    implementation(libs.re2j)
+    implementation(libs.reorderable)
 
     val composeBom = platform(libs.androidx.compose.bom)
     implementation(composeBom)
@@ -399,6 +517,8 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.process)
     implementation(libs.androidx.navigation.compose)
+    implementation(libs.androidx.navigationevent.core)
+    implementation(libs.androidx.navigationevent.compose)
     implementation(libs.androidx.activity.compose)
 
     implementation(libs.androidx.room.runtime)
@@ -410,6 +530,7 @@ dependencies {
     ksp(libs.hilt.android.compiler)
 
     androidTestImplementation(libs.hilt.android.testing)
+    androidTestImplementation(libs.kotlinx.coroutines.test)
     kspAndroidTest(libs.hilt.android.compiler)
 
     testImplementation(libs.hilt.android.testing)
@@ -419,6 +540,11 @@ dependencies {
 
     implementation(libs.androidx.biometric)
     implementation(libs.androidx.core)
+
+    implementation(project(":ctap2-android"))
+    implementation(project(":ctap2"))
+    kover(project(":ctap2"))
+    kover(project(":ctap2-android"))
 
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
@@ -439,10 +565,19 @@ dependencies {
     androidTestUtil(libs.androidx.test.orchestrator)
 
     testImplementation(libs.junit)
+    testImplementation(libs.asm)
     testImplementation(libs.androidx.test.core)
     testImplementation(libs.androidx.test.ext.junit)
+    testImplementation(libs.androidx.test.runner)
+    testImplementation(libs.yubikit.android)
+    testImplementation(libs.yubikit.fido) {
+        // YubiKit 3.0.0 declares Moshi but does not reference it; Okio is transitive.
+        exclude(group = "com.squareup.moshi", module = "moshi")
+    }
     testImplementation(libs.mockito.core)
     testImplementation(libs.mockito.kotlin)
+    // Older Objenesis JARs have an index that becomes invalid when AGP splits Java resources.
+    testRuntimeOnly(libs.objenesis)
     testImplementation(libs.assertj.core)
     testImplementation(libs.robolectric)
     testImplementation(libs.kotlinx.coroutines.test)

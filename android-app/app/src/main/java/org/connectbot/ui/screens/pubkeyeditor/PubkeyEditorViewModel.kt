@@ -28,11 +28,15 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.connectbot.data.EntityIds
 import org.connectbot.data.PubkeyRepository
+import org.connectbot.data.entity.Fido2Transport
 import org.connectbot.data.entity.Pubkey
 import org.connectbot.di.CoroutineDispatchers
+import org.connectbot.piv.YubiKeyPiv
 import org.connectbot.util.PubkeyUtils
 import timber.log.Timber
+import java.util.UUID
 import javax.inject.Inject
 
 data class PubkeyEditorUiState(
@@ -44,11 +48,18 @@ data class PubkeyEditorUiState(
     val newPassword2: String = "",
     val unlockAtStartup: Boolean = false,
     val confirmUse: Boolean = false,
+    val isFido2: Boolean = false,
+    val fido2Transport: Fido2Transport = Fido2Transport.USB,
     val isLoading: Boolean = true,
     val error: String? = null,
     val saveSuccess: Boolean = false,
+    val isSaving: Boolean = false,
+    val hasUnsavedChanges: Boolean = false,
     val wrongPassword: Boolean = false,
     val nicknameExists: Boolean = false,
+    val isPiv: Boolean = false,
+    val pivSlot: Int? = null,
+    val canChangePassword: Boolean = true,
 ) {
     val passwordMismatch: Boolean
         get() = newPassword1 != newPassword2 && newPassword2.isNotEmpty()
@@ -68,7 +79,7 @@ class PubkeyEditorViewModel @Inject constructor(
     private val dispatchers: CoroutineDispatchers,
 ) : ViewModel() {
 
-    private val pubkeyId: Long = savedStateHandle.get<Long>("pubkeyId") ?: -1L
+    private val pubkeyId: UUID = EntityIds.parse(savedStateHandle.get<String>("pubkeyId"))
 
     private val _uiState = MutableStateFlow(PubkeyEditorUiState())
     val uiState: StateFlow<PubkeyEditorUiState> = _uiState.asStateFlow()
@@ -91,11 +102,17 @@ class PubkeyEditorViewModel @Inject constructor(
                     _uiState.update {
                         it.copy(
                             nickname = pubkey.nickname,
-                            keyType = pubkey.type,
+                            keyType = if (pubkey.isPiv) YubiKeyPiv.algorithmLabel(pubkey.type, pubkey.publicKey).orEmpty() else pubkey.type,
                             isEncrypted = pubkey.encrypted,
+                            isPiv = pubkey.isPiv,
+                            pivSlot = pubkey.pivSlot,
+                            canChangePassword = pubkey.canExportPrivateKey,
                             unlockAtStartup = pubkey.startup,
                             confirmUse = pubkey.confirmation,
+                            isFido2 = pubkey.isFido2,
+                            fido2Transport = pubkey.fido2Transport ?: Fido2Transport.USB,
                             isLoading = false,
+                            hasUnsavedChanges = false,
                         )
                     }
                 } else {
@@ -119,7 +136,7 @@ class PubkeyEditorViewModel @Inject constructor(
     }
 
     fun updateNickname(nickname: String) {
-        _uiState.update { it.copy(nickname = nickname) }
+        _uiState.update { it.copy(nickname = nickname, hasUnsavedChanges = true) }
         checkNicknameExists(nickname)
     }
 
@@ -145,38 +162,55 @@ class PubkeyEditorViewModel @Inject constructor(
     }
 
     fun updateOldPassword(password: String) {
-        _uiState.update { it.copy(oldPassword = password, wrongPassword = false) }
+        if (!_uiState.value.canChangePassword) return
+        _uiState.update { it.copy(oldPassword = password, wrongPassword = false, hasUnsavedChanges = true) }
     }
 
     fun updateNewPassword1(password: String) {
-        _uiState.update { it.copy(newPassword1 = password) }
+        if (!_uiState.value.canChangePassword) return
+        _uiState.update { it.copy(newPassword1 = password, hasUnsavedChanges = true) }
     }
 
     fun updateNewPassword2(password: String) {
-        _uiState.update { it.copy(newPassword2 = password) }
+        if (!_uiState.value.canChangePassword) return
+        _uiState.update { it.copy(newPassword2 = password, hasUnsavedChanges = true) }
     }
 
     fun updateUnlockAtStartup(checked: Boolean) {
-        _uiState.update { it.copy(unlockAtStartup = checked) }
+        _uiState.update { it.copy(unlockAtStartup = checked, hasUnsavedChanges = true) }
     }
 
     fun updateConfirmUse(checked: Boolean) {
-        _uiState.update { it.copy(confirmUse = checked) }
+        _uiState.update { it.copy(confirmUse = checked, hasUnsavedChanges = true) }
+    }
+
+    fun updateFido2Transport(transport: Fido2Transport) {
+        _uiState.update { it.copy(fido2Transport = transport) }
     }
 
     fun save() {
         val pubkey = originalPubkey ?: return
         val state = _uiState.value
+        if (state.isSaving || !state.hasUnsavedChanges || !state.canSave) return
 
+        _uiState.update { it.copy(isSaving = true, error = null) }
         viewModelScope.launch {
             try {
-                withContext(dispatchers.io) {
+                val saved = withContext(dispatchers.io) {
+                    if (pubkey.isPiv) {
+                        repository.save(pubkey.copy(nickname = state.nickname))
+                        return@withContext true
+                    }
+
                     // Handle password change if needed
                     // Password needs to be changed if:
                     // 1. Key is encrypted and user provided old password (removing or changing password)
                     // 2. Key is not encrypted but user provided new password (adding password)
-                    val needsPasswordChange = (state.isEncrypted && state.oldPassword.isNotEmpty()) ||
-                        (!state.isEncrypted && state.newPassword1.isNotEmpty())
+                    val needsPasswordChange = pubkey.canExportPrivateKey &&
+                        (
+                            (state.isEncrypted && state.oldPassword.isNotEmpty()) ||
+                                (!state.isEncrypted && state.newPassword1.isNotEmpty())
+                            )
 
                     var newPrivateKey = pubkey.privateKey
                     var newEncrypted = pubkey.encrypted
@@ -190,7 +224,7 @@ class PubkeyEditorViewModel @Inject constructor(
                             withContext(dispatchers.main) {
                                 _uiState.update { it.copy(wrongPassword = true) }
                             }
-                            return@withContext
+                            return@withContext false
                         }
 
                         try {
@@ -205,7 +239,7 @@ class PubkeyEditorViewModel @Inject constructor(
                                 withContext(dispatchers.main) {
                                     _uiState.update { it.copy(wrongPassword = true) }
                                 }
-                                return@withContext
+                                return@withContext false
                             }
 
                             // Re-encode with new password
@@ -215,7 +249,7 @@ class PubkeyEditorViewModel @Inject constructor(
                             withContext(dispatchers.main) {
                                 _uiState.update { it.copy(wrongPassword = true) }
                             }
-                            return@withContext
+                            return@withContext false
                         }
                     }
 
@@ -226,20 +260,26 @@ class PubkeyEditorViewModel @Inject constructor(
                         encrypted = newEncrypted,
                         startup = state.unlockAtStartup,
                         confirmation = state.confirmUse,
+                        fido2Transport = if (state.isFido2) state.fido2Transport else pubkey.fido2Transport,
                     )
 
                     // Save to database
                     repository.save(updatedPubkey)
 
                     Timber.d("Public key saved successfully")
+                    true
                 }
 
-                _uiState.update { it.copy(saveSuccess = true) }
+                if (saved) {
+                    _uiState.update { it.copy(saveSuccess = true, hasUnsavedChanges = false) }
+                }
             } catch (e: Exception) {
                 Timber.e(e, "Failed to save pubkey")
                 _uiState.update {
                     it.copy(error = "Failed to save: ${e.message}")
                 }
+            } finally {
+                _uiState.update { it.copy(isSaving = false) }
             }
         }
     }

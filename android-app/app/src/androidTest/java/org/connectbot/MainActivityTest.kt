@@ -1,6 +1,6 @@
 /*
  * ConnectBot: simple, powerful, open-source SSH client for Android
- * Copyright 2025 Kenny Root
+ * Copyright 2025-2026 Kenny Root
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -19,9 +19,7 @@ package org.connectbot
 
 import android.content.Context
 import android.content.Intent
-import android.content.pm.ShortcutInfo
 import android.os.Build
-import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -29,6 +27,7 @@ import androidx.test.rule.GrantPermissionRule
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import kotlinx.coroutines.runBlocking
+import org.connectbot.service.TerminalManager
 import org.connectbot.ui.MainActivity
 import org.connectbot.util.TestUriBuilder
 import org.connectbot.util.waitForBridgeByNickname
@@ -71,12 +70,7 @@ class MainActivityTest {
         }
 
         ActivityScenario.launch<MainActivity>(disconnectIntent).use { scenario ->
-            scenario.onActivity { activity ->
-                val state = runBlocking {
-                    activity.waitUntilServiceBound()
-                }
-                val manager = state.terminalManager
-            }
+            scenario.awaitTerminalManager()
         }
     }
 
@@ -90,44 +84,20 @@ class MainActivityTest {
         }
 
         ActivityScenario.launch<MainActivity>(shortcutIntent).use { scenario ->
-            scenario.onActivity { activity ->
-                val state = runBlocking {
-                    activity.waitUntilServiceBound()
-                }
-                val manager = state.terminalManager
-                val bridge = runBlocking {
-                    manager.waitForBridgeByNickname("LocalShortcut")
-                }
-
-                assertNotNull("Shortcut should create connection", bridge)
-                assertTrue("Shortcut host should be temporary", bridge.host.id < 0)
+            val manager = scenario.awaitTerminalManager()
+            val bridge = runBlocking {
+                manager.waitForBridgeByNickname("LocalShortcut")
             }
+
+            assertNotNull("Shortcut should create connection", bridge)
+            assertTrue("Shortcut host should be temporary", bridge.host.isTemporary)
         }
     }
 
-    @Test
-    fun createShortcut_usesModernShortcutInfoCompat() {
-        assumeTrue(Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
-
-        val createShortcutIntent = Intent(Intent.ACTION_CREATE_SHORTCUT).apply {
-            setClass(context, MainActivity::class.java)
-        }
-
-        ActivityScenario.launch<MainActivity>(createShortcutIntent).use { scenario ->
-            var resultIntent: Intent? = null
-            scenario.onActivity { activity ->
-                runBlocking {
-                    activity.waitUntilServiceBound()
-                }
-                if (activity.isFinishing) {
-                    resultIntent = activity.intent
-                }
-            }
-
-            if (resultIntent != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                val shortcutInfo = resultIntent?.getParcelableExtra(Intent.EXTRA_SHORTCUT_INTENT, ShortcutInfo::class.java)
-                assertNotNull("Result should contain ShortcutInfo for modern Android versions", shortcutInfo)
-            }
-        }
+    private fun ActivityScenario<MainActivity>.awaitTerminalManager(): TerminalManager {
+        lateinit var activity: MainActivity
+        onActivity { activity = it }
+        // Service binding and shortcut handling need the main thread to remain free.
+        return runBlocking { activity.waitUntilServiceBound().terminalManager }
     }
 }

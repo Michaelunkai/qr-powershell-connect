@@ -5,7 +5,6 @@
   <string name="title_pubkey_list">Chei publice</string>
   <string name="title_port_forwards_list">Redirectări trafic</string>
   <string name="title_help">Ajutor</string>
-  <string name="title_colors">Culori</string>
   <string name="pubkey_generate">Generează</string>
   <string name="pubkey_delete">Șterge cheia</string>
   <string name="pubkey_gather_entropy">Genereaza sursa entropie</string>
@@ -64,13 +63,10 @@
   <string name="pubkey_import_reuse_password" tools:machine_translated="true">Utilizați aceeași parolă pentru criptare.</string>
   <string name="pubkey_import_new_password" tools:machine_translated="true">Parolă nouă</string>
   <string name="pubkey_import_confirm_password" tools:machine_translated="true">Confirmă parola</string>
-  <string name="pubkey_list_empty" tools:machine_translated="true">Atingeți „Meniu” pentru a crea sau a importa perechi de chei.</string>
-  <string name="pubkey_unknown_format" tools:machine_translated="true">Format necunoscut.</string>
   <string name="pubkey_unlock_message" tools:machine_translated="true">Introduceți parola pentru a debloca cheia „%1$s”.</string>
   <string name="pubkey_nickname_exists" tools:machine_translated="true">Există deja o cheie cu acest nume de utilizator.</string>
   <string name="prompt_username" tools:machine_translated="true">Nume de utilizator:</string>
   <string name="host_verification_failure_warning" tools:machine_translated="true">ESTE POSIBIL CA CINEVA SĂ FACĂ CEVA NEPLĂCUT!\nEste posibil ca cineva să vă spioneze în acest moment (atac de tip „om în mijloc”)!\nDe asemenea, este posibil ca cheia serverului să fi fost modificată recent.</string>
-  <string name="prompt_host_disconnected" tools:machine_translated="true">Conexiunea cu serverul a fost întreruptă.\nÎnchide sesiunea?</string>
   <string name="prompt_continue_connecting" tools:machine_translated="true">Ești sigur că vrei să continui conectarea?</string>
   <string name="host_authenticity_warning" tools:machine_translated="true">Nu se poate verifica autenticitatea serverului \'%1$s\'.</string>
   <string name="host_fingerprint" tools:machine_translated="true">Amprenta digitală a cheii pentru gazda %1$s este %2$s.</string>
@@ -117,7 +113,6 @@
   <string name="pref_theme_system" tools:machine_translated="true">Setările implicite ale sistemului</string>
   <string name="pref_theme_light" tools:machine_translated="true">Temă deschisă</string>
   <string name="pref_theme_dark" tools:machine_translated="true">Întunecat</string>
-  <string name="pref_rotation_title" tools:machine_translated="true">Mod de rotire</string>
   <string name="pref_titlebarhide_title" tools:machine_translated="true">Ascunde automat bara de titlu</string>
   <string name="pref_titlebarhide_summary" tools:machine_translated="true">Atingeți consola pentru a afișa bara de titlu și pentru a accesa meniul.</string>
   <string name="pref_alwaysvisible_title" tools:machine_translated="true">Afișează întotdeauna tastele speciale</string>
@@ -132,10 +127,8 @@
   <string name="pref_ctrlfkeys_summary" tools:machine_translated="true">Pe tastaturile virtuale, apăsarea tastelor numerice trimite comenzile F1-F10, împreună cu tasta Ctrl.</string>
   <string name="pref_volumefont_title" tools:machine_translated="true">Butoanele de volum modifică dimensiunea fontului.</string>
   <string name="pref_volumefont_summary" tools:machine_translated="true">Dimensiunea fontului poate fi modificată și în setările profilului.</string>
-  <string name="pref_memkeys_title" tools:machine_translated="true">Salvează tastele în memorie</string>
+  <string name="pref_memkeys_title" tools:machine_translated="true">Păstrează cheile în memorie</string>
   <string name="pref_memkeys_summary" tools:machine_translated="true">Păstrați cheile deblocate în memorie până la închiderea serviciului de bază.</string>
-  <string name="pref_conn_persist_title" tools:machine_translated="true">Menține conexiunea în fundal.</string>
-  <string name="pref_conn_persist_summary" tools:machine_translated="true">Menține sesiunile active chiar și atunci când treci la alte aplicații.</string>
   <string name="pref_keymode_title" tools:machine_translated="true">Comenzi rapide pentru directoare</string>
   <string name="pref_stickymodifiers_title" tools:machine_translated="true">Modificatori permanenți</string>
   <string name="only_alt" tools:machine_translated="true">Doar Alt</string>
@@ -144,7 +137,7 @@
   <string name="pref_keepalive_summary" tools:machine_translated="true">Împiedicați ecranul să se oprească atunci când lucrați într-o consolă.</string>
   <string name="pref_wifilock_title" tools:machine_translated="true">Menține Wi-Fi-ul activ</string>
   <string name="pref_wifilock_summary" tools:machine_translated="true">Împiedicați dezactivarea Wi-Fi-ului în timpul unei sesiuni active.</string>
-  <string name="pref_bumpyarrows_title" tools:machine_translated="true">Săgeți cu textură</string>
+  <string name="pref_bumpyarrows_title" tools:machine_translated="true">Vibrații la apăsarea săgeților</string>
   <string name="pref_bumpyarrows_summary" tools:machine_translated="true">Activează vibrația la apăsarea tastelor săgeată; util în cazul conexiunilor instabile.</string>
   <string name="pref_bell_category" tools:machine_translated="true">Semnal sonor al terminalului</string>
   <string name="pref_bell_title" tools:machine_translated="true">Semnal sonor</string>
@@ -153,7 +146,7 @@
   <string name="pref_bell_vibrate_title" tools:machine_translated="true">Activează vibrația la sunetul de alertă.</string>
   <string name="pref_bell_vibrate_summary" tools:machine_translated="true">Vibrație la primirea unei alerte de la terminal.</string>
   <string name="pref_bell_notification_title" tools:machine_translated="true">Notificări în fundal</string>
-  <string name="pref_bell_notification_summary" tools:machine_translated="true">Trimite o notificare când un terminal care rulează în fundal emite un semnal sonor.</string>
+  <string name="pref_bell_notification_summary" tools:machine_translated="true">Afișează o notificare pop-up fără sunet când se aude un semnal într-o sesiune pe care nu o vizualizezi</string>
   <string name="list_keymode_right" tools:machine_translated="true">Utilizați tastele din partea dreaptă.</string>
   <string name="list_keymode_left" tools:machine_translated="true">Utilizați tastele din partea stângă.</string>
   <string name="list_keymode_none" tools:machine_translated="true">Dezactivează</string>
@@ -183,7 +176,6 @@
   <string name="hostpref_pubkeyid_title" tools:machine_translated="true">Utilizați autentificarea cu cheie publică.</string>
   <string name="hostpref_authagent_title" tools:machine_translated="true">Utilizați agentul de autentificare SSH</string>
   <string name="hostpref_postlogin_title" tools:machine_translated="true">Automatizare după autentificare</string>
-  <string name="hostpref_postlogin_summary" tools:machine_translated="true">Comenzi care se vor executa pe serverul de la distanță după autentificare.</string>
   <string name="hostpref_compression_title" tools:machine_translated="true">Compresie</string>
   <string name="hostpref_compression_summary" tools:machine_translated="true">Acest lucru poate îmbunătăți performanța pe rețelele mai lente.</string>
   <string name="hostpref_wantsession_title" tools:machine_translated="true">Pornește sesiunea în terminal.</string>
@@ -219,7 +211,7 @@
   <string name="profile_editor_section_terminal" tools:machine_translated="true">Terminal</string>
   <string name="profile_editor_font_family_title" tools:machine_translated="true">Familie de fonturi</string>
   <string name="profile_editor_font_size_title" tools:machine_translated="true">Dimensiunea fontului: %d</string>
-  <string name="profile_editor_force_size_title" tools:machine_translated="true">Dimensiunea forței</string>
+  <string name="profile_editor_force_size_title" tools:machine_translated="true">Dimensiune fixă</string>
   <string name="profile_editor_force_size_summary" tools:machine_translated="true">Forțează terminalul să aibă o dimensiune specifică (număr de coloane x număr de rânduri) în loc să se adapteze automat la dimensiunea ecranului.</string>
   <string name="profile_editor_force_size_enable" tools:machine_translated="true">Activează opțiunea de forțare a dimensiunii.</string>
   <string name="profile_editor_force_size_columns" tools:machine_translated="true">Coloane</string>
@@ -270,10 +262,6 @@
   <string name="list_host_delete" tools:machine_translated="true">Șterge gazda</string>
   <string name="list_host_duplicate" tools:machine_translated="true">Duplică gazda</string>
   <string name="list_host_forget_keys" tools:machine_translated="true">Șterge cheile de host salvate.</string>
-  <string name="list_rotation_default" tools:machine_translated="true">Implicit/Standard</string>
-  <string name="list_rotation_land" tools:machine_translated="true">Forțează orientarea pe orizontală.</string>
-  <string name="list_rotation_port" tools:machine_translated="true">Forțează orientarea pe verticală</string>
-  <string name="list_rotation_auto" tools:machine_translated="true">Automat</string>
   <string name="list_camera_ctrlaspace" tools:machine_translated="true">Ctrl+A, apoi tasta Spațiu.</string>
   <string name="list_camera_ctrla" tools:machine_translated="true">Ctrl+A</string>
   <string name="list_camera_esc" tools:machine_translated="true">Esc</string>
@@ -313,16 +301,11 @@
   <string name="notification_text" tools:machine_translated="true">%1$s vrea să vă atragă atenția.</string>
   <string name="no" tools:machine_translated="true">Nu</string>
   <string name="yes" tools:machine_translated="true">Da</string>
-  <string name="list_color_schemes" tools:machine_translated="true">Scheme de culori</string>
-  <string name="menu_colors_reset" tools:machine_translated="true">Restabilește valorile implicite</string>
-  <string name="button_manage_schemes" tools:machine_translated="true">Gestionează schemele de culori</string>
   <string name="title_scheme_manager" tools:machine_translated="true">Gestionați schemele de culori</string>
   <string name="button_new_scheme" tools:machine_translated="true">Schemă nouă</string>
   <string name="button_duplicate_scheme" tools:machine_translated="true">Duplică</string>
-  <string name="button_rename_scheme" tools:machine_translated="true">Redenumiți</string>
   <string name="button_delete_scheme" tools:machine_translated="true">Șterge</string>
   <string name="dialog_title_new_scheme" tools:machine_translated="true">Schemă de culori nouă</string>
-  <string name="dialog_title_rename_scheme" tools:machine_translated="true">Redenumiți schema de culori</string>
   <string name="label_scheme_name" tools:machine_translated="true">Numele schemei</string>
   <string name="label_scheme_description" tools:machine_translated="true">Descriere (opțional)</string>
   <string name="dialog_title_delete_scheme" tools:machine_translated="true">Șterge schema?</string>
@@ -332,7 +315,6 @@
   <string name="label_built_in_scheme" tools:machine_translated="true">Încorporat</string>
   <string name="label_custom_scheme" tools:machine_translated="true">Personalizat</string>
   <string name="empty_custom_schemes" tools:machine_translated="true">Nu există scheme personalizate. Atingeți „Schemă nouă” pentru a crea una.</string>
-  <string name="button_edit_palette" tools:machine_translated="true">Editează paleta de culori</string>
   <string name="button_export_scheme" tools:machine_translated="true">Exportă schema de culori</string>
   <string name="button_import_scheme" tools:machine_translated="true">Importă schema de culori</string>
   <string name="message_export_success" tools:machine_translated="true">%1$s a fost exportat cu succes</string>
@@ -351,14 +333,11 @@
   <string name="label_green" tools:machine_translated="true">Verde</string>
   <string name="label_blue" tools:machine_translated="true">Albastru</string>
   <string name="label_hex_color" tools:machine_translated="true">Culoare hexazecimală</string>
-  <string name="colors_fg_label" tools:machine_translated="true">C: %1$d</string>
-  <string name="color_bg_label" tools:machine_translated="true">BG: %1$d</string>
   <string name="section_fg_bg_colors" tools:machine_translated="true">Culoare de prim-plan și culoare de fundal</string>
   <string name="label_foreground_color" tools:machine_translated="true">Prim-plan</string>
   <string name="label_background_color" tools:machine_translated="true">Fundal</string>
   <string name="label_base_scheme" tools:machine_translated="true">Schema de bază:</string>
   <string name="menu_manage_colors" tools:machine_translated="true">Gestionează schemele de culori</string>
-  <string name="palette_editor_builtin_note" tools:machine_translated="true">Schemele predefinite sunt doar pentru vizualizare. Pentru a le personaliza, creați o copie.</string>
   <string name="section_color_preview" tools:machine_translated="true">Previzualizare</string>
   <string name="image_description_connected" tools:machine_translated="true">Conectat.</string>
   <string name="image_description_disconnected" tools:machine_translated="true">Deconectat.</string>
@@ -373,9 +352,9 @@
   <string name="image_description_right" tools:machine_translated="true">Săgeată spre dreapta</string>
   <string name="button_key_esc" tools:machine_translated="true">Esc</string>
   <string name="button_key_ctrl" tools:machine_translated="true">Ctrl</string>
-  <string name="button_key_home" tools:machine_translated="true">Acasă</string>
-  <string name="button_key_end" tools:machine_translated="true">Terminare</string>
-  <string name="button_key_pgup" tools:machine_translated="true">Pag. următoare</string>
+  <string name="button_key_home" tools:machine_translated="true">Home</string>
+  <string name="button_key_end" tools:machine_translated="true">End</string>
+  <string name="button_key_pgup" tools:machine_translated="true">PgUp</string>
   <string name="button_key_pgdn" tools:machine_translated="true">Pagina următoare</string>
   <string name="button_key_f1" tools:machine_translated="true">F1</string>
   <string name="button_key_f2" tools:machine_translated="true">F2</string>
@@ -413,9 +392,6 @@
   <string name="empty_port_forwards_message" tools:machine_translated="true">Nu au fost configurate redirecționări de port.</string>
   <string name="empty_urls_message" tools:machine_translated="true">Nu au fost găsite adrese URL în memoria tampon a terminalului.</string>
   <string name="console_default_title" tools:machine_translated="true">Consolă</string>
-  <string name="host_editor_quick_connect_label" tools:machine_translated="true">Conectare rapidă</string>
-  <string name="host_editor_quick_connect_placeholder" tools:machine_translated="true">utilizator\@numehost:port</string>
-  <string name="host_editor_quick_connect_example" tools:machine_translated="true">Exemplu: root\@192.168.1.1:22</string>
   <string name="host_editor_show_advanced" tools:machine_translated="true">Afișează opțiunile avansate</string>
   <string name="host_editor_hide_advanced" tools:machine_translated="true">Ascunde opțiunile avansate</string>
   <string name="resize_width_label" tools:machine_translated="true">Lățime (coloane)</string>
@@ -463,15 +439,9 @@
   <string name="pubkey_import_from_clipboard" tools:machine_translated="true">Importă din clipboard</string>
   <string name="pubkey_import_clipboard_key_label" tools:machine_translated="true">Conținutul cheii private</string>
   <string name="pubkey_paste_from_clipboard" tools:machine_translated="true">Copiază din zona de lucru</string>
-  <string name="notification_permission_title" tools:machine_translated="true">Menține conexiunea activă în fundal.</string>
-  <string name="notification_permission_message" tools:machine_translated="true">ConnectBot are nevoie de permisiunea de a trimite notificări pentru a menține conexiunile active atunci când schimbați aplicațiile. În caz contrar, sistemul poate întrerupe conexiunile pentru a economisi bateria.</string>
   <string name="grant_permission" tools:machine_translated="true">Permite</string>
   <string name="connect_anyway" tools:machine_translated="true">Conectează-te oricum</string>
-  <string name="notification_permission_denied_title" tools:machine_translated="true">Este necesar să acordați permisiunea pentru notificări.</string>
-  <string name="notification_permission_denied_message" tools:machine_translated="true">Pentru a menține conexiunile active în fundal, vă rugăm să activați notificările pentru ConnectBot în setările sistemului.</string>
   <string name="open_settings" tools:machine_translated="true">Deschide setările</string>
-  <string name="notification_permission_denied_snackbar" tools:machine_translated="true">Conexiunile pot fi întrerupte dacă nu se acordă permisiunea pentru notificări.</string>
-  <string name="notification_permission_console_warning" tools:machine_translated="true">Conexiunea se poate întrerupe în fundal.</string>
   <string name="terminal_no_route" tools:machine_translated="true">Încercați să accesați un host din rețeaua locală? Acordați permisiunile necesare pentru rețeaua locală.</string>
   <string name="loading_message" tools:machine_translated="true">Se încarcă…</string>
   <string name="migration_checking" tools:machine_translated="true">Se verifică baza de date…</string>
@@ -494,7 +464,6 @@
   <string name="forget_host_keys_confirm" tools:machine_translated="true">Ești sigur că vrei să ștergi cheile de host stocate pentru „%1$s”? Vei fi solicitat să verifici cheia de host la următoarea conexiune.</string>
   <string name="list_pubkey_edit" tools:machine_translated="true">Editează cheia publică</string>
   <string name="hostpref_ipversion_title" tools:machine_translated="true">Versiunea IP</string>
-  <string name="hostpref_ipversion_summary" tools:machine_translated="true">Selectați versiunea de adresă IP care va fi utilizată la conectare.</string>
   <string name="ipversion_auto" tools:machine_translated="true">Automat</string>
   <string name="ipversion_ipv4" tools:machine_translated="true">Doar IPv4</string>
   <string name="ipversion_ipv6" tools:machine_translated="true">Doar IPv6</string>
@@ -539,9 +508,6 @@
   <string name="pref_customterminal_summary" tools:machine_translated="true">Adăugați valori personalizate pentru variabila TERM pentru serverele la distanță.</string>
   <string name="dialog_customterminal_title" tools:machine_translated="true">Adăugați un tip de terminal personalizat.</string>
   <string name="dialog_customterminal_hint" tools:machine_translated="true">Tipul terminalului (de exemplu, rxvt-unicode)</string>
-  <string name="dialog_manage_customterminal_title" tools:machine_translated="true">Gestionați tipurile de terminal personalizate.</string>
-  <string name="button_add_custom" tools:machine_translated="true">Adaugă element personalizat…</string>
-  <string name="button_manage_custom" tools:machine_translated="true">Gestionează elementele personalizate…</string>
   <string name="dialog_custom_value_label" tools:machine_translated="true">Introduceți valoarea personalizată.</string>
   <string name="list_camera_ctrlaspace_description" tools:machine_translated="true">Ctrl+A, apoi tasta Spațiu.</string>
   <string name="list_camera_ctrla_description" tools:machine_translated="true">Ctrl+A</string>
@@ -555,7 +521,6 @@
   <string name="import_hosts_success" tools:machine_translated="true">Au fost importate %1$d gazde (s-au omis %2$d gazde) și %3$d profiluri (s-au omis %4$d profiluri).</string>
   <string name="export_hosts_failed" tools:machine_translated="true">Exportul gazdelor a eșuat: %s</string>
   <string name="import_hosts_failed" tools:machine_translated="true">Importarea gazdelor a eșuat: %s</string>
-  <string name="export_hosts_title" tools:machine_translated="true">Exportă gazdele.</string>
   <string name="shortcut_customize_title" tools:machine_translated="true">Personalizați comanda rapidă</string>
   <string name="shortcut_icon_color" tools:machine_translated="true">Culoarea pictogramei</string>
   <string name="shortcut_icon_style" tools:machine_translated="true">Stilul iconiței</string>
@@ -574,4 +539,562 @@
   <string name="auth_prompt_subtitle" tools:machine_translated="true">Verificați-vă identitatea pentru a continua.</string>
   <string name="auth_banner_title" tools:machine_translated="true">Mesaj de autentificare de la %1$s.</string>
   <string name="terminal_auth_banner_header" tools:machine_translated="true">[%1$s] Mesaj de autentificare:</string>
+  <string name="pref_imetogglekey_title" tools:machine_translated="true">Afișează tasta de comutare IME.</string>
+  <string name="pref_imetogglekey_summary" tools:machine_translated="true">Adăugați un buton IME în rândul cu taste speciale, care să permită activarea/dezactivarea modului de compunere pentru limbile care necesită un buffer de compunere (japoneză, chineză, coreeană etc.).</string>
+  <string name="pref_ime_shortcut_mode_title" tools:machine_translated="true">Comenzi rapide Ctrl/Alt pentru IME (metoda de introducere a textului)</string>
+  <string name="pref_ime_shortcut_mode_disabled" tools:machine_translated="true">Fără soluție alternativă</string>
+  <string name="pref_ime_shortcut_mode_type_null" tools:machine_translated="true">Evenimente brute ale tastelor</string>
+  <string name="pref_ime_shortcut_mode_force_ascii" tools:machine_translated="true">Activează tastatura ASCII (recomandat)</string>
+  <string name="pref_swipe_sessions_title" tools:machine_translated="true">Glisați pentru a comuta între sesiuni.</string>
+  <string name="pref_swipe_sessions_summary" tools:machine_translated="true">Activează gestul de glisare orizontală pentru a comuta între sesiunile terminalului. Opțiunea este dezactivată implicit pentru a facilita accesibilitatea.</string>
+  <string name="console_switch_session" tools:machine_translated="true">Comută sesiunea</string>
+  <string name="console_previous_session" tools:machine_translated="true">Sesiunea anterioară</string>
+  <string name="console_next_session" tools:machine_translated="true">Sesiunea următoare</string>
+  <string name="button_key_alt" tools:machine_translated="true">Alt</string>
+  <string name="image_description_toggle_alt_key" tools:machine_translated="true">Activează/dezactivează tasta Alt.</string>
+  <string name="button_key_ime" tools:machine_translated="true">IME</string>
+  <string name="image_description_toggle_compose_mode" tools:machine_translated="true">Activați/dezactivați modul de compunere pentru introducerea textului prin intermediul IME.</string>
+  <string name="console_menu_compose_mode" tools:machine_translated="true">Modul de compunere (IME)</string>
+  <string name="hostpref_profile_edit" tools:machine_translated="true">Editează profilul selectat.</string>
+  <string name="terminal_mosh_installing" tools:machine_translated="true">Se pregătește suportul pentru Mosh…</string>
+  <string name="terminal_mosh_starting" tools:machine_translated="true">Se inițializează conexiunea Mosh…</string>
+  <string name="terminal_mosh_install_timeout" tools:machine_translated="true">Atenție: Instalarea Mosh a depășit timpul limită.</string>
+  <string name="terminal_mosh_launching_server" tools:machine_translated="true">Se lansează serverul Mosh pe gazda de la distanță…</string>
+  <string name="terminal_mosh_server_failed" tools:machine_translated="true">Nu s-a putut porni serverul Mosh pe gazda de la distanță.</string>
+  <string name="terminal_mosh_client_failed" tools:machine_translated="true">Nu s-a putut porni clientul Mosh.</string>
+  <string name="terminal_mosh_connected" tools:machine_translated="true">Conexiunea Mosh a fost stabilită.</string>
+  <string name="terminal_mosh_error" tools:machine_translated="true">Eroare Mosh: %1$s</string>
+  <string name="hostpref_mosh_server_title" tools:machine_translated="true">Comanda pentru serverul Mosh.</string>
+  <string name="hostpref_mosh_server_summary" tools:machine_translated="true">Cale personalizată sau comandă pentru serverul Mosh (lăsați câmpul gol pentru a utiliza valoarea implicită).</string>
+  <string name="hostpref_mosh_port_title" tools:machine_translated="true">Portul UDP pentru Mosh</string>
+  <string name="hostpref_mosh_port_summary" tools:machine_translated="true">Port UDP fix pentru Mosh (0 pentru intervalul automat 60000–61000).</string>
+  <string name="hostpref_locale_title" tools:machine_translated="true">Setări regionale</string>
+  <string name="hostpref_locale_summary" tools:machine_translated="true">Setarea locală pentru sesiunea Mosh (de exemplu, en_US.UTF-8).</string>
+  <string name="mosh_feature_title" tools:machine_translated="true">Mosh</string>
+  <string name="pref_mosh_release_title" tools:machine_translated="true">Versiunea și codul sursă ale programului Mosh.</string>
+  <string name="pref_mosh_installing" tools:machine_translated="true">Se pregătește suportul pentru Mosh…</string>
+  <string name="editor_discard_changes_title" tools:machine_translated="true">Anulați modificările?</string>
+  <string name="editor_discard_changes_message" tools:machine_translated="true">Modificările efectuate vor fi pierdute dacă închideți fereastra fără a salva.</string>
+  <string name="editor_discard" tools:machine_translated="true">Anulează</string>
+  <string name="editor_save" tools:machine_translated="true">Salvează</string>
+  <string name="import_json_file_too_large" tools:machine_translated="true">Fișierul JSON este prea mare pentru a fi importat (dimensiunea maximă admisă este de 8 MB).</string>
+  <string name="import_file_unavailable" tools:machine_translated="true">Nu se poate deschide fișierul selectat.</string>
+  <string name="profile_inline_images" tools:machine_translated="true">Imagini în linie</string>
+  <string name="inline_images_off" tools:machine_translated="true">Dezactivat</string>
+  <string name="inline_images_ask" tools:machine_translated="true">Întreabă</string>
+  <string name="inline_images_on" tools:machine_translated="true">Activat</string>
+  <string name="inline_images_prompt_title" tools:machine_translated="true">Afișați imaginile în linie?</string>
+  <string name="inline_images_prompt_message" tools:machine_translated="true">Permiteți ca acest server să afișeze imagini direct în fluxul de date pentru durata acestei sesiuni?</string>
+  <string name="automation_load_failed" tools:machine_translated="true">Nu s-a putut încărca automatizarea.</string>
+  <string name="automation_save_failed" tools:machine_translated="true">Nu s-a putut salva automatizarea.</string>
+  <string name="automation_invalid_action" tools:machine_translated="true">Verificați textul, șablonul, durata sau redirecționarea de port selectată.</string>
+  <string name="automation_action_failed" tools:machine_translated="true">Acțiunea a eșuat.</string>
+  <string name="automation_timed_out" tools:machine_translated="true">A expirat timpul de așteptare pentru afișarea textului.</string>
+  <string name="automation_buffer_overflow" tools:machine_translated="true">S-a generat o cantitate prea mare de date înainte ca sistemul automatizat să poată procesa totul.</string>
+  <string name="automation_no_session" tools:machine_translated="true">Această acțiune necesită o sesiune de terminal activă.</string>
+  <string name="automation_forward_missing" tools:machine_translated="true">Redirecționarea portului lipsește.</string>
+  <string name="automation_forward_unsupported" tools:machine_translated="true">Această conexiune nu acceptă redirecționarea de porturi.</string>
+  <string name="automation_wait_text" tools:machine_translated="true">Așteaptă un șir de caractere</string>
+  <string name="automation_send_text" tools:machine_translated="true">Trimite șirul de caractere.</string>
+  <string name="automation_send_key" tools:machine_translated="true">Trimite o comandă specifică.</string>
+  <string name="automation_delay" tools:machine_translated="true">Așteaptă</string>
+  <string name="automation_disconnect" tools:machine_translated="true">Deconectare</string>
+  <string name="automation_enable_forward" tools:machine_translated="true">Activează redirecționarea de porturi.</string>
+  <string name="automation_disable_forward" tools:machine_translated="true">Dezactivează redirecționarea de porturi.</string>
+  <string name="automation_add" tools:machine_translated="true">Adaugă acțiune.</string>
+  <string name="automation_save" tools:machine_translated="true">Salvează</string>
+  <string name="automation_edit" tools:machine_translated="true">Editează</string>
+  <string name="automation_delete" tools:machine_translated="true">Șterge</string>
+  <string name="automation_move_up" tools:machine_translated="true">Mută în sus.</string>
+  <string name="automation_move_down" tools:machine_translated="true">Mută în jos.</string>
+  <string name="automation_drag" tools:machine_translated="true">Trageți pentru a schimba ordinea.</string>
+  <string name="automation_cancel" tools:machine_translated="true">Anulează</string>
+  <string name="automation_text" tools:machine_translated="true">Text</string>
+  <string name="automation_regex" tools:machine_translated="true">Expresie regulată</string>
+  <string name="automation_regex_help" tools:machine_translated="true">Potrivește textul primit fără formatare ANSI. Expresiile regulate acceptă sintaxa RE2; lookaround și referințele inverse nu sunt acceptate.</string>
+  <string name="automation_duration" tools:machine_translated="true">Durată (în secunde)</string>
+  <string name="automation_timeout" tools:machine_translated="true">Timp maxim de așteptare (în secunde).</string>
+  <string name="automation_key" tools:machine_translated="true">Tastă</string>
+  <string name="automation_forward" tools:machine_translated="true">Redirecționare port</string>
+  <string name="automation_failure" tools:machine_translated="true">În caz de eșec.</string>
+  <string name="automation_stop" tools:machine_translated="true">Oprește automatizarea.</string>
+  <string name="automation_continue" tools:machine_translated="true">Continuă</string>
+  <string name="automation_save_host" tools:machine_translated="true">Salvează gazda pentru a configura automatizarea.</string>
+  <string name="automation_progress" tools:machine_translated="true">Automatizare: pasul curent %1$d din totalul de %2$d.</string>
+  <string name="automation_failure_step" tools:machine_translated="true">Acțiune nr. %1$d: %2$s</string>
+  <string name="automation_cancel_run" tools:machine_translated="true">Anulează automatizarea.</string>
+  <string name="automation_key_enter" tools:machine_translated="true">Introducere</string>
+  <string name="automation_key_tab" tools:machine_translated="true">Tab</string>
+  <string name="automation_key_escape" tools:machine_translated="true">Esc</string>
+  <string name="automation_key_backspace" tools:machine_translated="true">Ștergere (caracter)</string>
+  <string name="automation_key_delete" tools:machine_translated="true">Șterge</string>
+  <string name="automation_key_up" tools:machine_translated="true">Săgeată în sus.</string>
+  <string name="automation_key_down" tools:machine_translated="true">Săgeată în jos</string>
+  <string name="automation_key_left" tools:machine_translated="true">Săgeată spre stânga</string>
+  <string name="automation_key_right" tools:machine_translated="true">Săgeată spre dreapta.</string>
+  <string name="automation_key_home" tools:machine_translated="true">Home</string>
+  <string name="automation_key_end" tools:machine_translated="true">Sfârșit</string>
+  <string name="automation_key_insert" tools:machine_translated="true">Inserare</string>
+  <string name="automation_key_page_up" tools:machine_translated="true">Page Up</string>
+  <string name="automation_key_page_down" tools:machine_translated="true">Pagina următoare</string>
+  <string name="automation_key_function" tools:machine_translated="true">F%1$s</string>
+  <string name="automation_key_shift" tools:machine_translated="true">Modificator Shift</string>
+  <string name="automation_seconds" tools:machine_translated="true">%1$.3f secunde</string>
+  <plurals name="automation_count" tools:machine_translated="true">
+    <item quantity="one">%1$d acțiune</item>
+    <item quantity="few">%1$d acțiuni</item>
+    <item quantity="other">%1$d de acțiuni</item>
+  </plurals>
+  <string name="host_status_unread_output" tools:machine_translated="true">Date de ieșire necitite.</string>
+  <string name="host_status_user_disconnected" tools:machine_translated="true">V-ați deconectat de la acest server.</string>
+  <string name="host_status_session_exit" tools:machine_translated="true">Sesiunea de la distanță s-a încheiat.</string>
+  <string name="host_status_remote_closed" tools:machine_translated="true">Serverul a închis conexiunea. Puteți să vă reconectați.</string>
+  <string name="host_status_connection_lost" tools:machine_translated="true">Conexiunea a fost întreruptă. Puteți să vă reconectați.</string>
+  <string name="host_status_network_lost" tools:machine_translated="true">Conexiunea la rețea a fost întreruptă. Reconectați-vă când rețeaua va fi disponibilă.</string>
+  <string name="host_status_auth_failed" tools:machine_translated="true">Autentificarea a eșuat. Verificați numele de utilizator, parola sau cheia înainte de a vă reconecta.</string>
+  <string name="host_status_connection_ended" tools:machine_translated="true">Conexiunea a fost întreruptă.</string>
+  <string name="host_status_action_required" tools:machine_translated="true">Conexiunea necesită atenție.</string>
+  <string name="host_status_unread_explanation" tools:machine_translated="true">%1$s Deschideți consola pentru a vizualiza restul informațiilor.</string>
+  <string name="hostpref_mosh_network_timeout_title" tools:machine_translated="true">Timpul maxim de așteptare pentru conexiunea Mosh (în secunde)</string>
+  <string name="hostpref_mosh_network_timeout_summary" tools:machine_translated="true">Perioada de timp în care nu se primesc actualizări de la client înainte ca serverul să se închidă. Lăsați câmpul gol pentru a utiliza setarea serverului sau o săptămână; utilizați 0 pentru a dezactiva expirarea.</string>
+  <string name="hostpref_mosh_network_timeout_error" tools:machine_translated="true">Introduceți un număr întreg cuprins între 0 și 2147483647 sau lăsați câmpul necompletat.</string>
+  <string name="notification_channel_sessions" tools:machine_translated="true">Sesiuni active</string>
+  <string name="notification_channel_attention" tools:machine_translated="true">Sesiuni care necesită atenție.</string>
+  <string name="notification_channel_bells" tools:machine_translated="true">Sunete de alertă ale terminalului</string>
+  <string name="notification_channel_connections" tools:machine_translated="true">Conexiuni întrerupte.</string>
+  <string name="pref_notification_channels_title" tools:machine_translated="true">Gestionează canalele de notificări în setări.</string>
+  <string name="notification_summary" tools:machine_translated="true">%1$s · %2$s</string>
+  <string name="notification_connected" tools:machine_translated="true">Conectat</string>
+  <string name="notification_connecting" tools:machine_translated="true">Se realizează conexiunea…</string>
+  <string name="notification_disconnected" tools:machine_translated="true">Sesiune deconectată.</string>
+  <string name="notification_bell" tools:machine_translated="true">Semnal sonor al terminalului</string>
+  <string name="notification_session_detail" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="notification_event_time" tools:machine_translated="true">%1$s · %2$s</string>
+  <string name="notification_mark_seen" tools:machine_translated="true">Marchează ca văzut</string>
+  <string name="notification_mute_bells" tools:machine_translated="true">Dezactivează sunetele de alertă.</string>
+  <string name="pref_connection_lost_notification_title" tools:machine_translated="true">Notificări privind pierderea conexiunii</string>
+  <string name="pref_connection_lost_notification_summary" tools:machine_translated="true">Afișează o notificare temporară fără sunet atunci când o sesiune pe care nu o urmărești se deconectează neașteptat.</string>
+  <plurals name="notification_connected_sessions" tools:machine_translated="true">
+    <item quantity="one">%d sesiune conectată</item>
+    <item quantity="few">%d sesiuni conectate</item>
+    <item quantity="other">%d de sesiuni conectate</item>
+  </plurals>
+  <plurals name="notification_attention_sessions" tools:machine_translated="true">
+    <item quantity="one">%d necesită atenție</item>
+    <item quantity="few">%d necesită atenție</item>
+    <item quantity="other">%d necesită atenție</item>
+  </plurals>
+  <plurals name="notification_more_sessions" tools:machine_translated="true">
+    <item quantity="one">+%d sesiune suplimentară</item>
+    <item quantity="few">+%d sesiuni suplimentare</item>
+    <item quantity="other">+%d de sesiuni suplimentare</item>
+  </plurals>
+  <string name="pref_connection_alerts_title" tools:machine_translated="true">Alerte privind conexiunea</string>
+  <string name="pref_connection_alerts_summary" tools:machine_translated="true">Afișează semnalele sonore și alertele privind pierderea conexiunii.</string>
+  <string name="pref_connection_alerts_disabled_summary" tools:machine_translated="true">Alertele privind conexiunea sunt dezactivate. Suportul pentru conexiunea în fundal rămâne activat.</string>
+  <string name="pref_service_notification_visibility" tools:machine_translated="true">Android controlează vizibilitatea notificării privind conexiunea activă, independent de alertele de conexiune.</string>
+  <string name="pref_notifications_blocked" tools:machine_translated="true">Android a blocat notificările pentru ConnectBot. Suportul pentru conexiunile în fundal rămâne activat.</string>
+  <string name="connection_alert_permission_title" tools:machine_translated="true">Notificări privind conexiunea</string>
+  <string name="connection_alert_permission_message" tools:machine_translated="true">Permiteți notificările pentru a vedea dispozitivele conectate și pentru a primi alerte privind sunetul de semnal și pierderea conexiunii. Conexiunile pot continua să funcționeze în fundal chiar și fără această permisiune.</string>
+  <string name="connection_alert_permission_denied_title" tools:machine_translated="true">Activează notificările.</string>
+  <string name="connection_alert_permission_denied_message" tools:machine_translated="true">Activați notificările pentru ConnectBot în setările Android pentru a vedea dispozitivele conectate și pentru a primi alerte privind sunetul terminalului și pierderea conexiunii. Suportul pentru conexiunile în fundal rămâne activat.</string>
+  <string name="profile_bold_as_bright" tools:machine_translated="true">Culori luminoase pentru textul îngroșat</string>
+  <string name="profile_bold_as_bright_summary" tools:machine_translated="true">Utilizați culori ANSI vii pentru textul îngroșat. Se aplică noilor sesiuni de terminal.</string>
+  <string name="known_hosts_title" tools:machine_translated="true">Gazde cunoscute</string>
+  <string name="hostpref_known_hosts_title" tools:machine_translated="true">Chei de gazdă cunoscute.</string>
+  <string name="hostpref_known_hosts_summary" tools:machine_translated="true">Vizualizați, importați sau eliminați cheile de încredere pentru acest server.</string>
+  <string name="known_hosts_empty" tools:machine_translated="true">Nu au fost găsite host-uri cunoscute.</string>
+  <string name="known_host_algorithm" tools:machine_translated="true">Algoritm: %1$s</string>
+  <string name="known_host_delete" tools:machine_translated="true">Șterge gazda cunoscută.</string>
+  <string name="known_host_delete_confirm" tools:machine_translated="true">Șterge</string>
+  <string name="known_host_delete_title" tools:machine_translated="true">Ștergeți gazda cunoscută?</string>
+  <string name="known_host_delete_message" tools:machine_translated="true">Cheia pentru %1$s va trebui verificată din nou la următoarea conectare.</string>
+  <string name="known_hosts_error" tools:machine_translated="true">Nu s-a putut actualiza lista de host-uri cunoscute.</string>
+  <string name="known_host_import" tools:machine_translated="true">Importă cheia gazdei.</string>
+  <string name="known_host_import_title" tools:machine_translated="true">Importă cheia gazdei.</string>
+  <string name="known_host_import_key_label" tools:machine_translated="true">Cheia publică OpenSSH</string>
+  <string name="known_host_import_help" tools:machine_translated="true">Introduceți cheia publică completă, de exemplu „ssh-ed25519 AAAA…”. Nu se poate importa doar amprenta.</string>
+  <string name="known_host_import_invalid" tools:machine_translated="true">Introduceți o cheie publică OpenSSH validă. Algoritmul și cheia codificată trebuie să corespundă.</string>
+  <string name="known_host_import_confirm" tools:machine_translated="true">Importă</string>
+  <string name="logs_exit_history" tools:machine_translated="true">Cele mai recente înregistrări ale proceselor finalizate.</string>
+  <string name="logs_exit_history_empty" tools:machine_translated="true">Nu sunt disponibile înregistrări privind închiderea proceselor.</string>
+  <string name="logs_exit_history_unavailable" tools:machine_translated="true">Nu sunt disponibile informații despre istoricul închiderii procesului.</string>
+  <string name="logs_exit_description_unavailable" tools:machine_translated="true">Nu este disponibilă nicio descriere.</string>
+  <string name="logs_exit_details" tools:machine_translated="true">Oră: %1$s\nProces: %2$s (PID %3$d)\nMotiv: %4$s (%5$d)\nStare/semnal: %6$d\nDescriere: %7$s\nUltima memorie înregistrată: PSS %8$d kB, RSS %9$d kB</string>
+  <string name="save_tombstone" tools:machine_translated="true">Salvează raportul de eroare.</string>
+  <string name="tombstone_save_info" tools:machine_translated="true">Salvează cel mai recent raport disponibil despre erorile native într-o locație pe care o alegi.</string>
+  <string name="tombstone_saved" tools:machine_translated="true">Fișierul cu informații despre eroare a fost salvat.</string>
+  <string name="tombstone_unavailable" tools:machine_translated="true">Nu este disponibil niciun raport nativ despre erori. Este posibil ca Android să-l fi șters deja.</string>
+  <string name="tombstone_save_failed" tools:machine_translated="true">Nu s-a putut salva fișierul cu informații despre eroare.</string>
+  <string name="pubkey_import_save_failed" tools:machine_translated="true">Nu s-a putut salva cheia. Încercați un alt nume sau încercați din nou.</string>
+  <string name="shortcut_create_failed" tools:machine_translated="true">Nu s-a putut crea scurtătura. Vă rugăm să încercați din nou.</string>
+  <string name="terminal_jump_cycle" tools:machine_translated="true">Lanțul de servere intermediare conține un ciclu. Verificați setările serverelor intermediare.</string>
+  <string name="terminal_jump_too_deep" tools:machine_translated="true">Lanțul de servere intermediare depășește limita de 32 de servere.</string>
+  <string name="telnet_echo_title" tools:machine_translated="true">Afișare locală a textului introdus.</string>
+  <string name="telnet_echo_summary" tools:machine_translated="true">Alegeți dacă textul introdus trebuie afișat local. Dacă opțiunea este întotdeauna activă, este posibil ca textul să fie duplicat atunci când serverul îl retransmite.</string>
+  <string name="telnet_echo_auto" tools:machine_translated="true">Automat</string>
+  <string name="telnet_echo_on" tools:machine_translated="true">Întotdeauna activat.</string>
+  <string name="telnet_echo_off" tools:machine_translated="true">Întotdeauna dezactivat.</string>
+  <string name="telnet_negotiation_title" tools:machine_translated="true">Inițierea negocierii</string>
+  <string name="telnet_negotiation_summary" tools:machine_translated="true">Negociază capabilitățile terminalului la conectare sau așteaptă ca serverul să le solicite.</string>
+  <string name="telnet_negotiation_interactive" tools:machine_translated="true">Negociază la conectare.</string>
+  <string name="telnet_negotiation_passive" tools:machine_translated="true">Așteptați răspunsul de la server.</string>
+  <string name="telnet_nonbinary_title" tools:machine_translated="true">Date non-binare</string>
+  <string name="telnet_nonbinary_summary" tools:machine_translated="true">Dacă serverul refuză modul binar, permiteți utilizarea formatului vechi de opt biți sau solicitați utilizarea formatului ASCII. Ambele părți trebuie să utilizeze aceeași codificare.</string>
+  <string name="telnet_nonbinary_legacy" tools:machine_translated="true">Permite utilizarea octeților de 8 biți din versiunile anterioare.</string>
+  <string name="telnet_nonbinary_ascii" tools:machine_translated="true">Solicită utilizarea codului ASCII.</string>
+  <string name="telnet_newline_title" tools:machine_translated="true">Linii copiate cu caractere de sfârșit de linie.</string>
+  <string name="telnet_newline_summary" tools:machine_translated="true">În afara modului binar, convertiți caracterele LF copiate în caractere CRLF sau păstrați caracterele LF. Această regulă se aplică și textului utilizat în automatizări.</string>
+  <string name="telnet_newline_crlf" tools:machine_translated="true">Convertește LF în CRLF.</string>
+  <string name="telnet_newline_lf" tools:machine_translated="true">Păstrează LF.</string>
+  <string name="telnet_ascii_input_rejected" tools:machine_translated="true">Datele introduse nu au fost trimise. Această conexiune necesită utilizarea codificării ASCII până când serverul activează modul binar.</string>
+  <string name="telnet_input_rejected" tools:machine_translated="true">Nu s-a putut trimite datele de intrare către acest server Telnet.</string>
+  <string name="terminal_connection_failed" tools:machine_translated="true">Conexiunea a eșuat.</string>
+  <string name="terminal_connected" tools:machine_translated="true">Conectat.</string>
+  <string name="terminal_auth_success" tools:machine_translated="true">Autentificarea a avut succes.</string>
+  <string name="terminal_session_failed" tools:machine_translated="true">Nu se poate deschide o sesiune SSH.</string>
+  <string name="terminal_pty_rejected" tools:machine_translated="true">Serverul SSH a refuzat cererea de conectare la terminal.</string>
+  <string name="terminal_shell_rejected" tools:machine_translated="true">Serverul SSH a refuzat cererea de lansare a interfeței.</string>
+  <string name="console_menu_connection_info" tools:machine_translated="true">Informații despre conexiune</string>
+  <string name="connection_info_protocol" tools:machine_translated="true">Protocol</string>
+  <string name="connection_info_host" tools:machine_translated="true">Nume de host</string>
+  <string name="connection_info_port" tools:machine_translated="true">Port</string>
+  <string name="connection_info_ssh_port" tools:machine_translated="true">Portul SSH</string>
+  <string name="connection_info_username" tools:machine_translated="true">Nume de utilizator</string>
+  <string name="connection_info_status" tools:machine_translated="true">Stare</string>
+  <string name="connection_info_connecting" tools:machine_translated="true">Se realizează conexiunea.</string>
+  <string name="connection_info_connected" tools:machine_translated="true">Conectat</string>
+  <string name="connection_info_disconnected" tools:machine_translated="true">Conexiunea a fost întreruptă.</string>
+  <string name="connection_info_local_address" tools:machine_translated="true">Adresă locală</string>
+  <string name="connection_info_ssh_bootstrap" tools:machine_translated="true">Detalii despre inițializarea SSH.</string>
+  <string name="connection_info_ssh_negotiation" tools:machine_translated="true">Detalii despre negocierile algoritmilor prin conexiunea SSH.</string>
+  <string name="connection_info_unavailable" tools:machine_translated="true">Nu sunt disponibile detalii despre negocierea conexiunii SSH.</string>
+  <string name="connection_info_key_exchange" tools:machine_translated="true">Schimb de chei</string>
+  <string name="connection_info_host_key" tools:machine_translated="true">Cheia gazdă a serverului</string>
+  <string name="connection_info_cipher_outbound" tools:machine_translated="true">Criptare: de la client la server.</string>
+  <string name="connection_info_cipher_inbound" tools:machine_translated="true">Criptare: de la server la client.</string>
+  <string name="connection_info_mac_outbound" tools:machine_translated="true">Integritate: de la client la server.</string>
+  <string name="connection_info_mac_inbound" tools:machine_translated="true">Integritate: de la server la client.</string>
+  <string name="connection_info_integrated_mac" tools:machine_translated="true">Integrat cu funcția de criptare.</string>
+  <string name="connection_info_post_quantum" tools:machine_translated="true">Schimb de chei post-cuantic</string>
+  <string name="connection_info_yes" tools:machine_translated="true">Da.</string>
+  <string name="connection_info_no" tools:machine_translated="true">Nu.</string>
+  <string name="connection_info_port_forwards" tools:machine_translated="true">Redirecționări de porturi</string>
+  <string name="connection_info_configured_source" tools:machine_translated="true">Sursă configurată.</string>
+  <string name="connection_info_bound_port" tools:machine_translated="true">Portul alocat</string>
+  <string name="connection_info_not_bound" tools:machine_translated="true">Nu este activ.</string>
+  <string name="connection_info_forward_status" tools:machine_translated="true">Starea redirecționării</string>
+  <string name="connection_info_forward_active" tools:machine_translated="true">Activ</string>
+  <string name="connection_info_forward_inactive" tools:machine_translated="true">Inactiv</string>
+  <string name="connection_info_forward_destination" tools:machine_translated="true">Adresă de destinație</string>
+  <string name="crypto_policy_title" tools:machine_translated="true">Politica de criptare.</string>
+  <string name="crypto_policy_default" tools:machine_translated="true">Implicit</string>
+  <string name="crypto_policy_future" tools:machine_translated="true">Viitor</string>
+  <string name="crypto_policy_legacy" tools:machine_translated="true">Vechi</string>
+  <string name="crypto_policy_fips" tools:machine_translated="true">Algoritmi FIPS</string>
+  <string name="crypto_policy_custom" tools:machine_translated="true">Personalizat</string>
+  <string name="crypto_policy_default_subtitle" tools:machine_translated="true">Algoritmi și dimensiuni de chei recomandate.</string>
+  <string name="crypto_policy_future_subtitle" tools:machine_translated="true">Solicită schimbul de chei post-cuantice.</string>
+  <string name="crypto_policy_fips_subtitle" tools:machine_translated="true">Restricționează algoritmii; nu sunt validați conform standardului FIPS.</string>
+  <string name="crypto_policy_legacy_subtitle" tools:machine_translated="true">Permite utilizarea algoritmilor mai vechi pentru compatibilitate.</string>
+  <string name="crypto_policy_custom_subtitle" tools:machine_translated="true">Alegeți algoritmi și dimensiuni minime pentru chei.</string>
+  <string name="crypto_policy_default_summary" tools:machine_translated="true">Algoritmi moderni și cerințe privind dimensiunea cheilor, menținute de biblioteca SSH.</string>
+  <string name="crypto_policy_future_summary" tools:machine_translated="true">Necesită schimb de chei hibrid post-cuantic, chei de criptare de 256 de biți și chei RSA mai puternice.</string>
+  <string name="crypto_policy_fips_summary" tools:machine_translated="true">Restricționează opțiunile de algoritmi; nu stabilește validarea FIPS.</string>
+  <string name="crypto_policy_legacy_summary" tools:machine_translated="true">Permite utilizarea algoritmilor mai vechi și a unor chei RSA și DH mai mici, pentru a asigura compatibilitatea. Algoritmii moderni rămân preferați.</string>
+  <string name="crypto_policy_custom_summary" tools:machine_translated="true">Personalizați setările implicite. Selecțiile de algoritmi și valorile minime pentru dimensiunea cheii sunt independente.</string>
+  <string name="crypto_minimum_rsa" tools:machine_translated="true">Numărul minim de biți RSA.</string>
+  <string name="crypto_minimum_dh" tools:machine_translated="true">Numărul minim de biți DH.</string>
+  <string name="crypto_inherit_bits" tools:machine_translated="true">Utilizează setările implicite (%1$d biți)</string>
+  <string name="crypto_minimum_summary" tools:machine_translated="true">Lăsați câmpul gol pentru a utiliza setările implicite. Se aplică chiar și algoritmilor activați în mod explicit.</string>
+  <string name="crypto_minimum_invalid" tools:machine_translated="true">Introduceți cel puțin 1024 de biți. Valoarea DH nu trebuie să depășească 8192 de biți.</string>
+  <string name="crypto_category_kex" tools:machine_translated="true">Algoritmi de schimb de chei</string>
+  <string name="crypto_category_cipher" tools:machine_translated="true">Algoritmi de criptare</string>
+  <string name="crypto_category_mac" tools:machine_translated="true">Algoritmi de autentificare a mesajelor</string>
+  <string name="crypto_category_hostkey" tools:machine_translated="true">Algoritmi pentru cheia gazdă.</string>
+  <string name="crypto_category_pubkey" tools:machine_translated="true">Algoritmi de autentificare cu cheie publică.</string>
+  <string name="crypto_mode_title" tools:machine_translated="true">Mod de selecție</string>
+  <string name="crypto_mode_default" tools:machine_translated="true">Utilizează setările implicite.</string>
+  <string name="crypto_mode_delta" tools:machine_translated="true">Modifică setările implicite.</string>
+  <string name="crypto_mode_exact" tools:machine_translated="true">Utilizați doar acestea.</string>
+  <string name="crypto_apply" tools:machine_translated="true">Aplică</string>
+  <string name="crypto_expression" tools:machine_translated="true">Expresia algoritmului</string>
+  <string name="crypto_expression_help" tools:machine_translated="true">Nume separate prin virgulă. În secțiunea Modificare setări implicite, adăugați prefixul ^ (la început), + (la sfârșit) sau - (pentru a exclude) înaintea fiecărui nume.</string>
+  <string name="crypto_expression_invalid" tools:machine_translated="true">Utilizați nume SSH unice și un singur mod de selecție. Listele exacte nu trebuie să fie goale.</string>
+  <string name="crypto_effective_order" tools:machine_translated="true">Ordinea preferințelor aplicată.</string>
+  <string name="crypto_algorithm_unavailable" tools:machine_translated="true">Nu este disponibil pe acest dispozitiv; a fost păstrat în configurația dumneavoastră.</string>
+  <string name="crypto_algorithm_filtered" tools:machine_translated="true">Exclus din cauza dimensiunii minime a cheii.</string>
+  <string name="crypto_algorithm_default" tools:machine_translated="true">Activat în setările implicite.</string>
+  <string name="crypto_algorithm_optional" tools:machine_translated="true">Disponibil; nu este activat în setările implicite.</string>
+  <string name="crypto_prepend" tools:machine_translated="true">Preferă prima opțiune.</string>
+  <string name="crypto_append" tools:machine_translated="true">Adaugă</string>
+  <string name="crypto_exclude" tools:machine_translated="true">Excludeți</string>
+  <string name="crypto_inherit" tools:machine_translated="true">Urmează setările implicite.</string>
+  <string name="crypto_reason_unsupported" tools:machine_translated="true">nu este implementat de această bibliotecă.</string>
+  <string name="crypto_reason_unavailable" tools:machine_translated="true">indisponibil cu furnizorii criptografici instalați.</string>
+  <string name="crypto_reason_dh_small" tools:machine_translated="true">Grupul DH este mai mic decât valoarea minimă configurată.</string>
+  <string name="crypto_reason_rsa_small" tools:machine_translated="true">cheia sau certificatul nu respectă politica RSA sau politica de certificate.</string>
+  <string name="crypto_connection_warning" tools:machine_translated="true">Avertisment — %1$s: %2$s: %3$s a fost omis (%4$s).</string>
+  <string name="crypto_no_algorithms" tools:machine_translated="true">Politica de criptare nu permite utilizarea niciunui %1$s.</string>
+  <string name="crypto_policy_failed" tools:machine_translated="true">Politica de criptare a eșuat pentru %1$s: %2$s.</string>
+  <string name="crypto_policy_host" tools:machine_translated="true">Politica de criptare — %1$s</string>
+  <string name="crypto_minimums" tools:machine_translated="true">Dimensiunile minime ale cheilor.</string>
+  <string name="crypto_minimum_values" tools:machine_translated="true">RSA: %1$d biți; DH cu câmp finit: %2$d biți</string>
+  <string name="crypto_show_effective_order" tools:machine_translated="true">Afișează ordinea preferințelor aplicată.</string>
+  <string name="crypto_hide_effective_order" tools:machine_translated="true">Ascunde ordinea preferințelor aplicate.</string>
+  <string name="crypto_change_algorithm_state" tools:machine_translated="true">Modifică starea pentru %1$s.</string>
+  <string name="crypto_states_help" tools:machine_translated="true">^ Prioritizează primul · + Adaugă · ✓ Respectă setările implicite · − Exclude</string>
+  <string name="keyboard_key_ctrl" tools:machine_translated="true">Ctrl</string>
+  <string name="keyboard_key_alt" tools:machine_translated="true">Alt</string>
+  <string name="keyboard_key_shift" tools:machine_translated="true">Shift</string>
+  <string name="keyboard_key_escape" tools:machine_translated="true">Esc</string>
+  <string name="keyboard_key_tab" tools:machine_translated="true">Tab</string>
+  <string name="keyboard_key_enter" tools:machine_translated="true">Apăsați Enter.</string>
+  <string name="keyboard_key_backspace" tools:machine_translated="true">Ștergere (tasta)</string>
+  <string name="keyboard_key_delete" tools:machine_translated="true">Șterge</string>
+  <string name="keyboard_key_insert" tools:machine_translated="true">Inserare</string>
+  <string name="keyboard_key_arrow_up" tools:machine_translated="true">Săgeată în sus.</string>
+  <string name="keyboard_key_arrow_down" tools:machine_translated="true">↓</string>
+  <string name="keyboard_key_arrow_left" tools:machine_translated="true">←</string>
+  <string name="keyboard_key_arrow_right" tools:machine_translated="true">→</string>
+  <string name="keyboard_key_home" tools:machine_translated="true">Acasă</string>
+  <string name="keyboard_key_end" tools:machine_translated="true">Sfârșit</string>
+  <string name="keyboard_key_page_up" tools:machine_translated="true">Pagina următoare</string>
+  <string name="keyboard_key_page_down" tools:machine_translated="true">Pagina următoare</string>
+  <string name="keyboard_key_text_input" tools:machine_translated="true">Introducerea textului</string>
+  <string name="keyboard_key_toggle_compose" tools:machine_translated="true">Compoziție</string>
+  <string name="keyboard_key_toggle_ime" tools:machine_translated="true">Tastatură</string>
+  <string name="keyboard_key_f1" tools:machine_translated="true">F1</string>
+  <string name="keyboard_key_f2" tools:machine_translated="true">F2</string>
+  <string name="keyboard_key_f3" tools:machine_translated="true">F3</string>
+  <string name="keyboard_key_f4" tools:machine_translated="true">F4</string>
+  <string name="keyboard_key_f5" tools:machine_translated="true">F5</string>
+  <string name="keyboard_key_f6" tools:machine_translated="true">F6</string>
+  <string name="keyboard_key_f7" tools:machine_translated="true">F7</string>
+  <string name="keyboard_key_f8" tools:machine_translated="true">F8</string>
+  <string name="keyboard_key_f9" tools:machine_translated="true">F9</string>
+  <string name="keyboard_key_f10" tools:machine_translated="true">F10</string>
+  <string name="keyboard_key_f11" tools:machine_translated="true">F11</string>
+  <string name="keyboard_key_f12" tools:machine_translated="true">F12</string>
+  <string name="keyboard_settings_title" tools:machine_translated="true">Configurare tastatură terminal</string>
+  <string name="keyboard_layouts" tools:machine_translated="true">Configurații de tastatură</string>
+  <string name="keyboard_macros" tools:machine_translated="true">Macro-uri partajate</string>
+  <string name="keyboard_missing_macro" tools:machine_translated="true">Macro lipsă.</string>
+  <string name="keyboard_unsupported" tools:machine_translated="true">Configurație neacceptată.</string>
+  <string name="keyboard_action_failed" tools:machine_translated="true">Operațiunea cu tastatura a eșuat.</string>
+  <string name="keyboard_move_up" tools:machine_translated="true">Deplasează în sus.</string>
+  <string name="keyboard_move_down" tools:machine_translated="true">Deplasează în jos.</string>
+  <string name="keyboard_move_left" tools:machine_translated="true">Deplasează-te la stânga.</string>
+  <string name="keyboard_move_right" tools:machine_translated="true">Deplasează-te la dreapta.</string>
+  <string name="keyboard_off" tools:machine_translated="true">Dezactivat.</string>
+  <string name="keyboard_once" tools:machine_translated="true">Următoarea tastă</string>
+  <string name="keyboard_locked" tools:machine_translated="true">Blocat.</string>
+  <string name="keyboard_new_layout" tools:machine_translated="true">Aspect nou.</string>
+  <string name="keyboard_new_macro" tools:machine_translated="true">Macro nouă.</string>
+  <string name="keyboard_copy_suffix" tools:machine_translated="true">(copiază)</string>
+  <string name="keyboard_back" tools:machine_translated="true">Înapoi</string>
+  <string name="keyboard_error" tools:machine_translated="true">Nu s-a putut aplica modificarea: %1$s</string>
+  <string name="keyboard_add_layout" tools:machine_translated="true">Adăugați aspectul tastaturii.</string>
+  <string name="keyboard_add_macro" tools:machine_translated="true">Adăugați macro.</string>
+  <string name="keyboard_edit" tools:machine_translated="true">Editează</string>
+  <string name="keyboard_duplicate" tools:machine_translated="true">Dublu / Duplicat</string>
+  <string name="keyboard_delete" tools:machine_translated="true">Șterge</string>
+  <string name="keyboard_default" tools:machine_translated="true">Utilizați ca setare implicită pentru aplicație.</string>
+  <string name="keyboard_used_by" tools:machine_translated="true">Utilizat în: %1$s</string>
+  <string name="keyboard_confirm" tools:machine_translated="true">Confirmă.</string>
+  <string name="keyboard_confirm_message" tools:machine_translated="true">Aplicați această modificare ireversibilă? Este posibil să pierdeți modificările salvate ale aspectului. Macro-urile partajate sunt păstrate la resetarea aspectului.</string>
+  <string name="keyboard_cancel" tools:machine_translated="true">Anulează</string>
+  <string name="keyboard_name" tools:machine_translated="true">Nume</string>
+  <string name="keyboard_width" tools:machine_translated="true">Lățimea butonului (în dp, pentru toate butoanele)</string>
+  <string name="keyboard_height" tools:machine_translated="true">Înălțimea butonului (dp, pentru toate butoanele)</string>
+  <string name="keyboard_grid_help" tools:machine_translated="true">Atingeți o tastă pentru a o edita. Atingeți și mențineți apăsată, apoi glisați pentru a o muta. Glisați între secțiuni pentru a o fixa sau a o debloca. Dimensiunea butonului se aplică la fiecare tastă.</string>
+  <string name="keyboard_drag_button" tools:machine_translated="true">Trageți pentru a rearanja butonul.</string>
+  <string name="keyboard_add_button" tools:machine_translated="true">Adaugă tastă</string>
+  <string name="keyboard_visible" tools:machine_translated="true">Vizibil</string>
+  <string name="keyboard_row" tools:machine_translated="true">Rând (începând cu 0)</string>
+  <string name="keyboard_column" tools:machine_translated="true">Coloană (începând cu 0)</string>
+  <string name="keyboard_row_span" tools:machine_translated="true">Numărul de rânduri acoperite</string>
+  <string name="keyboard_column_span" tools:machine_translated="true">Numărul de coloane</string>
+  <string name="keyboard_remove_button" tools:machine_translated="true">Șterge tasta</string>
+  <string name="keyboard_save" tools:machine_translated="true">Salvează</string>
+  <string name="keyboard_reset" tools:machine_translated="true">Restabilește setările implicite.</string>
+  <string name="keyboard_use_default" tools:machine_translated="true">Utilizați setările implicite ale aplicației.</string>
+  <string name="keyboard_visual_editor" tools:machine_translated="true">Editor vizual</string>
+  <string name="keyboard_text_editor" tools:machine_translated="true">Editor de text</string>
+  <string name="keyboard_macro_help" tools:machine_translated="true">O acțiune per linie: key ctrl+b, text \"hello\", key enter, bytes 1b 5b 41. Textul utilizează caractere speciale pentru a evita interpretarea greșită a șirului JSON.</string>
+  <string name="keyboard_steps" tools:machine_translated="true">Pașii macro.</string>
+  <string name="keyboard_add_text" tools:machine_translated="true">Adăugați text.</string>
+  <string name="keyboard_add_key" tools:machine_translated="true">Adăugați o tastă.</string>
+  <string name="keyboard_add_bytes" tools:machine_translated="true">Adăugați octeți.</string>
+  <string name="keyboard_text" tools:machine_translated="true">Textul de trimis.</string>
+  <string name="keyboard_bytes" tools:machine_translated="true">Valorile exacte ale octeților (hexazecimal)</string>
+  <string name="keyboard_character" tools:machine_translated="true">Caracter</string>
+  <string name="terminal_key_space" tools:machine_translated="true">Spațiu</string>
+  <string name="terminal_key_keypad" tools:machine_translated="true">Tasta %1$s de pe tastatura numerică.</string>
+  <string name="keyboard_button_label" tools:machine_translated="true">Eticheta butonului</string>
+  <string name="keyboard_preset_citrus" tools:machine_translated="true">Citrus</string>
+  <string name="keyboard_preset_citrus_subtitle" tools:machine_translated="true">Comenzi compacte pentru terminal.</string>
+  <string name="keyboard_preset_last_stop" tools:machine_translated="true">Ultima stație.</string>
+  <string name="keyboard_preset_last_stop_subtitle" tools:machine_translated="true">Comenzi intuitive și ușor de utilizat.</string>
+  <string name="keyboard_preset_claw" tools:machine_translated="true">Gheară</string>
+  <string name="keyboard_preset_claw_subtitle" tools:machine_translated="true">Optimizat pentru Claude Code.</string>
+  <string name="keyboard_preset_scribe" tools:machine_translated="true">Scribe</string>
+  <string name="keyboard_preset_scribe_subtitle" tools:machine_translated="true">Optimizat pentru interfața în linie de comandă Codex.</string>
+  <string name="keyboard_choose_preset" tools:machine_translated="true">Alegeți un model prestabilit pentru tastatură.</string>
+  <string name="keyboard_original_layout" tools:machine_translated="true">Aspectul clasic al tastaturii ConnectBot.</string>
+  <string name="keyboard_fit_to_width" tools:machine_translated="true">Adaptează la lățime.</string>
+  <string name="keyboard_layer" tools:machine_translated="true">Stratul %1$d</string>
+  <string name="keyboard_layer_short" tools:machine_translated="true">Stratul %1$d</string>
+  <string name="keyboard_add_layer_switch" tools:machine_translated="true">Comutare strat</string>
+  <string name="keyboard_layer_destination" tools:machine_translated="true">Destinația stratului</string>
+  <string name="keyboard_layer_next" tools:machine_translated="true">Următorul nivel care conține elemente</string>
+  <string name="keyboard_fn" tools:machine_translated="true">FN</string>
+  <string name="keyboard_layer_empty" tools:machine_translated="true">Stratul destinație este gol.</string>
+  <string name="keyboard_action_stop" tools:machine_translated="true">Oprește</string>
+  <string name="keyboard_action_history" tools:machine_translated="true">Istoric (scurtat)</string>
+  <string name="keyboard_action_mode" tools:machine_translated="true">Mod</string>
+  <string name="keyboard_action_newline" tools:machine_translated="true">NewLine (abreviat)</string>
+  <string name="keyboard_action_log" tools:machine_translated="true">Jurnal</string>
+  <string name="keyboard_action_edit" tools:machine_translated="true">Editează</string>
+  <string name="keyboard_action_copy" tools:machine_translated="true">Copiază</string>
+  <string name="keyboard_key_paste" tools:machine_translated="true">Copiere</string>
+  <string name="keyboard_shortcut_description" tools:machine_translated="true">%1$s (%2$s)</string>
+  <string name="keyboard_action_stop_full" tools:machine_translated="true">Întrerupe</string>
+  <string name="keyboard_action_history_full" tools:machine_translated="true">Caută în istoricul comenzilor</string>
+  <string name="keyboard_action_mode_full" tools:machine_translated="true">Comutați între modurile de permisiune.</string>
+  <string name="keyboard_action_newline_full" tools:machine_translated="true">Inserează un rând nou.</string>
+  <string name="keyboard_action_log_full" tools:machine_translated="true">Activează/dezactivează transcrierea.</string>
+  <string name="keyboard_action_edit_full" tools:machine_translated="true">Deschide editorul extern.</string>
+  <string name="keyboard_action_copy_full" tools:machine_translated="true">Copiază răspunsul</string>
+  <string name="macro_assign" tools:machine_translated="true">Atribuie macro.</string>
+  <string name="macro_import" tools:machine_translated="true">Importă macro</string>
+  <string name="macro_export" tools:machine_translated="true">Exportă macro-ul</string>
+  <string name="macro_none" tools:machine_translated="true">Nu există macro-uri salvate.</string>
+  <string name="automation_run_macro" tools:machine_translated="true">Execută macro-ul.</string>
+  <string name="macro_choose" tools:machine_translated="true">Alegeți macrocomanda.</string>
+  <string name="macro_manage" tools:machine_translated="true">Gestionează macro-urile.</string>
+  <string name="keyboard_selected" tools:machine_translated="true">Selectat</string>
+  <string name="keyboard_app_default" tools:machine_translated="true">Setările implicite ale aplicației</string>
+  <string name="keyboard_select" tools:machine_translated="true">Utilizați această opțiune.</string>
+  <string name="keyboard_change" tools:machine_translated="true">Modifică aspectul.</string>
+  <string name="keyboard_customize" tools:machine_translated="true">Personalizați</string>
+  <string name="keyboard_edit_shared" tools:machine_translated="true">Editează aspectul partajat.</string>
+  <string name="keyboard_make_default" tools:machine_translated="true">Utilizați ca setare implicită pentru aplicație.</string>
+  <string name="keyboard_saving" tools:machine_translated="true">Se salvează…</string>
+  <string name="keyboard_context_name" tools:machine_translated="true">%1$s — %2$s</string>
+  <string name="keyboard_copy_name" tools:machine_translated="true">Personalizat</string>
+  <string name="keyboard_reset_inherited" tools:machine_translated="true">Utilizați tastatura implicită.</string>
+  <string name="keyboard_inherit_named" tools:machine_translated="true">%1$s — %2$s</string>
+  <string name="keyboard_from_profile" tools:machine_translated="true">Din profilul „%1$s”</string>
+  <string name="keyboard_advanced" tools:machine_translated="true">Avansat</string>
+  <string name="keyboard_usage_layout" tools:machine_translated="true">Tastatură: %1$s</string>
+  <string name="keyboard_usage_automation" tools:machine_translated="true">Automatizare după autentificare: %1$s</string>
+  <string name="keyboard_usage_profile" tools:machine_translated="true">Profil: %1$s</string>
+  <string name="keyboard_usage_host" tools:machine_translated="true">Gazdă: %1$s</string>
+  <string name="keyboard_delete_layout_title" tools:machine_translated="true">Ștergeți aspectul „%1$s”?</string>
+  <string name="keyboard_delete_macro_title" tools:machine_translated="true">Ștergeți macrocomanda „%1$s”?</string>
+  <string name="keyboard_delete_layout_message" tools:machine_translated="true">Gazdele și profilurile care utilizează această configurație vor folosi tastatura implicită. Dacă aceasta este configurația implicită a aplicației, o altă configurație va deveni configurația implicită.</string>
+  <string name="keyboard_delete_macro_message" tools:machine_translated="true">Aceasta elimină macro-ul din biblioteca partajată.</string>
+  <string name="keyboard_reset_message" tools:machine_translated="true">Restabiliți aspectul inițial al tastaturii și dimensiunile acesteia? Modificările vor fi aplicate la salvare. Macro-urile partajate vor fi păstrate.</string>
+  <string name="macro_shared_title" tools:machine_translated="true">Editați o macrocomandă partajată?</string>
+  <string name="macro_shared_message" tools:machine_translated="true">Această macrocomandă este utilizată și în alte contexte. Creați o copie separată sau editați versiunea partajată pentru toți utilizatorii.</string>
+  <string name="macro_make_copy" tools:machine_translated="true">Creează o copie.</string>
+  <string name="macro_edit_shared" tools:machine_translated="true">Editează macro-ul partajat.</string>
+  <string name="macro_global_save_notice" tools:machine_translated="true">Salvarea actualizărilor va aplica modificările la această macro în toate locurile în care este utilizată, chiar dacă ulterior renunțați la editorul în care ați făcut modificările.</string>
+  <string name="macro_remove_uses_first" tools:machine_translated="true">Eliminați sau reatribuiți aceste utilizări înainte de a șterge această macrocomandă.</string>
+  <string name="keyboard_session_only" tools:machine_translated="true">Această sesiune.</string>
+  <string name="keyboard_read_only" tools:machine_translated="true">Acest server este în modul „doar pentru citire”. Tastatura acestuia nu poate fi modificată.</string>
+  <string name="keyboard_manage_layouts" tools:machine_translated="true">Gestionează aspectele.</string>
+  <string name="keyboard_done" tools:machine_translated="true">Gata.</string>
+  <string name="automation_draft_host" tools:machine_translated="true">Acești pași vor fi salvați împreună cu noul server.</string>
+  <string name="automation_no_forwards_new_host" tools:machine_translated="true">Salvați acest server și adăugați redirecționările de port înainte de a utiliza acțiunile de redirecționare.</string>
+  <string name="keyboard_action_type" tools:machine_translated="true">Acțiune</string>
+  <string name="keyboard_action_key" tools:machine_translated="true">Tastă</string>
+  <string name="keyboard_action_macro" tools:machine_translated="true">Macrocomandă</string>
+  <string name="keyboard_action_modifier" tools:machine_translated="true">Modificator</string>
+  <string name="keyboard_action_app" tools:machine_translated="true">Acțiune în aplicație</string>
+  <string name="keyboard_action_layer" tools:machine_translated="true">Comută stratul.</string>
+  <string name="keyboard_usage_shared_layout" tools:machine_translated="true">Aspect comun: actualizările sunt salvate și aplicate tuturor utilizatorilor.</string>
+  <string name="keyboard_layout_unavailable" tools:machine_translated="true">Această configurație de tastatură nu este disponibilă.</string>
+  <string name="keyboard_grid_advanced_help" tools:machine_translated="true">Rândurile și coloanele încep de la 0 în fiecare secțiune. Fiecare tastă ocupă un rând. Numărul de coloane specifică câte celule ocupă o tastă.</string>
+  <string name="keyboard_appearance" tools:machine_translated="true">Aspect</string>
+  <string name="keyboard_background_color" tools:machine_translated="true">Culoarea de fundal</string>
+  <string name="keyboard_text_color" tools:machine_translated="true">Culoarea textului</string>
+  <string name="keyboard_outline_color" tools:machine_translated="true">Culoarea conturului</string>
+  <string name="keyboard_color_value" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="keyboard_theme_color" tools:machine_translated="true">Tema implicită</string>
+  <string name="keyboard_background_opacity" tools:machine_translated="true">Opacitatea fundalului: %1$d%%</string>
+  <string name="keyboard_outlined" tools:machine_translated="true">Cu contur</string>
+  <string name="keyboard_outline_thickness" tools:machine_translated="true">Grosimea conturului: %1$.1f dp</string>
+  <string name="keyboard_reset_appearance" tools:machine_translated="true">Resetează aspectul.</string>
+  <string name="keyboard_appearance_state_help" tools:machine_translated="true">Modificatorii activi și comutatoarele de straturi folosesc evidențierea tematică.</string>
+  <string name="keyboard_behavior" tools:machine_translated="true">Comportament</string>
+  <string name="keyboard_repeat_on_hold" tools:machine_translated="true">Repetă cât timp este apăsat.</string>
+  <string name="keyboard_repeat_default" tools:machine_translated="true">Utilizați comportamentul implicit pentru repetarea acțiunilor.</string>
+  <string name="keyboard_haptics_app_setting" tools:machine_translated="true">Setări aplicație</string>
+  <string name="keyboard_haptics_on" tools:machine_translated="true">Activat</string>
+  <string name="keyboard_haptics_off" tools:machine_translated="true">Dezactivat</string>
+  <string name="keyboard_haptics_value" tools:machine_translated="true">Feedback haptic: %1$s</string>
+  <string name="keyboard_pinned_section" tools:machine_translated="true">Tastele fixate</string>
+  <string name="keyboard_scrolling_section" tools:machine_translated="true">Taste care pot fi derulate.</string>
+  <string name="keyboard_drop_section" tools:machine_translated="true">Glisați tastele aici.</string>
+  <string name="keyboard_pin_to_right" tools:machine_translated="true">Fixează în partea dreaptă.</string>
+  <string name="keyboard_navigation_summary" tools:machine_translated="true">Alegeți aspecte, personalizați tastele și gestionați macrocomenzile.</string>
+  <string name="keyboard_edit_layout_title" tools:machine_translated="true">Editează aspectul</string>
+  <string name="keyboard_edit_key_title" tools:machine_translated="true">Editează eticheta tastei.</string>
+  <string name="keyboard_layout_settings" tools:machine_translated="true">Setări pentru aspectul tastaturii</string>
+  <string name="keyboard_mode_scrollable" tools:machine_translated="true">Cu posibilitatea de derulare.</string>
+  <string name="keyboard_mode_fit" tools:machine_translated="true">Adaptează la lățime.</string>
+  <string name="keyboard_dimensions_summary" tools:machine_translated="true">%1$s · %2$s × %3$s dp</string>
+  <string name="keyboard_canvas_title" tools:machine_translated="true">Tastatură</string>
+  <string name="keyboard_canvas_hint" tools:machine_translated="true">Atingeți pentru a edita · Țineți apăsat și glisați pentru a muta.</string>
+  <string name="keyboard_pinned_hint" tools:machine_translated="true">Tastele fixate rămân la capătul tastaturii (în partea stângă, în interfețele de la dreapta la stânga).</string>
+  <string name="keyboard_scrolling_hint" tools:machine_translated="true">Glisați o tastă în secțiunea „Taste fixate” pentru a o menține la sfârșitul tastaturii. Glisați-o înapoi în secțiunea „Taste cu defilare” pentru a o elimina din lista de taste fixate.</string>
+  <string name="keyboard_group_expanded" tools:machine_translated="true">Extins</string>
+  <string name="keyboard_group_collapsed" tools:machine_translated="true">Redus/pliat/strâns</string>
+  <string name="keyboard_edit_copy" tools:machine_translated="true">Editează o copie.</string>
+  <string name="keyboard_continue_editing" tools:machine_translated="true">Continuă să editezi.</string>
+  <string name="keyboard_copy_help" tools:machine_translated="true">Creează o schemă de aspect pentru %1$s. Ceilalți utilizatori își păstrează schema de aspect actuală.</string>
+  <string name="keyboard_parent_save_hint" tools:machine_translated="true">Modificările vor fi aplicate atunci când salvați acest dispozitiv sau profil.</string>
+  <string name="keyboard_key_save_hint" tools:machine_translated="true">Salvarea acestei setări actualizează schița aspectului. Salvați aspectul pentru a păstra modificările.</string>
+  <string name="keyboard_placement" tools:machine_translated="true">Amplasare</string>
+  <string name="keyboard_show_key" tools:machine_translated="true">Afișează tasta.</string>
+  <string name="keyboard_pin_choice" tools:machine_translated="true">Fixat la final.</string>
+  <string name="keyboard_change_shortcut" tools:machine_translated="true">Modifică comanda rapidă.</string>
+  <string name="keyboard_action_help" tools:machine_translated="true">Alegeți ce acțiune va fi efectuată atunci când această tastă este apăsată.</string>
+  <string name="keyboard_appearance_summary" tools:machine_translated="true">Fundal, text și contur.</string>
+  <string name="keyboard_behavior_summary" tools:machine_translated="true">%1$s · Feedback haptic: %2$s</string>
+  <string name="keyboard_repeat_off" tools:machine_translated="true">Apăsați o singură dată.</string>
+  <string name="keyboard_repeat_on" tools:machine_translated="true">Se repetă cât timp este apăsată.</string>
+  <string name="keyboard_advanced_summary" tools:machine_translated="true">Rând, coloană și lățimea tastei.</string>
+  <string name="keyboard_usage_count" tools:machine_translated="true">Utilizat de %1$d</string>
+  <string name="keyboard_remove_key_message" tools:machine_translated="true">Eliminați această tastă din schița aspectului?</string>
+  <string name="keyboard_key_discard_title" tools:machine_translated="true">Aplicați modificările tastelor?</string>
+  <string name="keyboard_key_discard_message" tools:machine_translated="true">Aplică aceste modificări la aspectul general sau anulează-le.</string>
+  <string name="keyboard_apply_key" tools:machine_translated="true">Aplică modificările.</string>
+  <string name="keyboard_library_edit" tools:machine_translated="true">Editează aspectul.</string>
+  <string name="keyboard_key_type" tools:machine_translated="true">Tastă sau comandă rapidă</string>
+  <string name="keyboard_preview_label" tools:machine_translated="true">Previzualizare</string>
+  <string name="keyboard_own_layout" tools:machine_translated="true">Selecție personalizată</string>
+  <string name="keyboard_inherited_selection" tools:machine_translated="true">Utilizați aspectul implicit.</string>
+  <string name="keyboard_more_layout_actions" tools:machine_translated="true">Acțiuni de configurare a aspectului</string>
+  <string name="keyboard_outline_preview" tools:machine_translated="true">Previzualizare culoare</string>
+  <string name="keyboard_empty_layer" tools:machine_translated="true">Adăugați o tastă pentru a activa această funcție.</string>
+  <string name="keyboard_immediate_hint" tools:machine_translated="true">Modificările se aplică acestei sesiuni de lucru atunci când salvați configurația.</string>
+  <string name="keyboard_shared_confirm" tools:machine_translated="true">Salvarea acestei configurații actualizează configurația pentru toți utilizatorii. Puteți edita o copie în schimb.</string>
+  <string name="keyboard_shared_title" tools:machine_translated="true">Modificați configurația partajată?</string>
+  <string name="keyboard_this_configuration" tools:machine_translated="true">această configurație</string>
+  <string name="keyboard_builtin_presets" tools:machine_translated="true">Șabloane predefinite.</string>
+  <string name="keyboard_builtin_presets_help" tools:machine_translated="true">Șabloanele predefinite rămân neschimbate. Modificarea acestora creează o copie personală.</string>
+  <string name="keyboard_builtin_preset" tools:machine_translated="true">Setare prestabilită integrată.</string>
+  <string name="pref_zmodem_title" tools:machine_translated="true">Activează transferurile Z-Modem.</string>
+  <string name="pref_zmodem_summary" tools:machine_translated="true">Detectează cererile de încărcare și descărcare a fișierelor de la distanță prin SSH și Telnet.</string>
+  <string name="zmodem_title" tools:machine_translated="true">Transfer de fișiere prin Z-Modem.</string>
+  <string name="zmodem_progress" tools:machine_translated="true">%1$s: %2$d octeți</string>
+  <string name="zmodem_cancel" tools:machine_translated="true">Anulează transferul</string>
+  <string name="zmodem_select" tools:machine_translated="true">Selectați fișierele sau un folder pentru descărcare.</string>
+  <string name="zmodem_failed" tools:machine_translated="true">Transferul fișierului a eșuat.</string>
+  <string name="zmodem_dismiss" tools:machine_translated="true">Închide</string>
+  <string name="zmodem_progress_total" tools:machine_translated="true">%1$s: %2$d / %3$d octeți</string>
+  <string name="zmodem_cancelling" tools:machine_translated="true">Anularea transferului…</string>
 </resources>

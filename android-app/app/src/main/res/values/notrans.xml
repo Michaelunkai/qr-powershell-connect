@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <!--
 /*
  * ConnectBot: simple, powerful, open-source SSH client for Android
@@ -48,3 +48,4 @@
 	<!-- Default filename for exported hosts JSON file -->
 	<string name="export_hosts_filename">connectbot_hosts.json</string>
 </resources>
+

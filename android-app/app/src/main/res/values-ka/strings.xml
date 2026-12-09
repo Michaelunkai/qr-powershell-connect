@@ -4,7 +4,6 @@
   <string name="title_pubkey_list">საჯგასაღებები</string>
   <string name="title_port_forwards_list">პორტის გადამისამართებები</string>
   <string name="title_help">დახმარება</string>
-  <string name="title_colors">ფერები</string>
   <string name="title_color_picker">აირჩიეთ ფერი</string>
   <string name="title_settings">მორგება</string>
   <string name="title_pubkey_generate">გენერაცია</string>
@@ -68,8 +67,6 @@
   <string name="list_host_disconnect">გათიშვა</string>
   <string name="list_host_edit">ჰოსტის ჩასწორება</string>
   <string name="list_host_delete">ჰოსტის წაშლა</string>
-  <string name="list_rotation_default">ნაგულისხმევი</string>
-  <string name="list_rotation_auto">ავტომატური</string>
   <string name="list_camera_ctrlaspace">Ctrl+A შემდეგ ჰარე</string>
   <string name="list_camera_ctrla">Ctrl+A</string>
   <string name="list_camera_esc">Esc</string>
@@ -82,7 +79,6 @@
   <string name="terminal_auth">ავთენტიკაციის მცდელობა</string>
   <string name="no">არა</string>
   <string name="yes">დიახ</string>
-  <string name="menu_colors_reset">ჩამოყრა</string>
   <string name="image_description_connected">დაკავშირებულია.</string>
   <string name="image_description_disconnected">კავშირი გაწყვეტილია.</string>
   <string name="image_description_hide_keyboard">კლავიატურის დამალვა.</string>
@@ -143,8 +139,6 @@
   <string name="pubkey_import_reuse_password" tools:machine_translated="true">გამოიყენეთ იგივე პაროლი დაშიფრვისთვის.</string>
   <string name="pubkey_import_new_password" tools:machine_translated="true">ახალი პაროლი</string>
   <string name="pubkey_import_confirm_password" tools:machine_translated="true">დადასტურებული პაროლი</string>
-  <string name="pubkey_list_empty" tools:machine_translated="true">დააწკაპეთ „მენიუ“-ზე, რათა შექმნათ\nან იმპორტირეთ გასაღები წყვილები.</string>
-  <string name="pubkey_unknown_format" tools:machine_translated="true">უცნობი ფორმატი</string>
   <string name="pubkey_unlock" tools:machine_translated="true">კოდის გახსნა</string>
   <string name="pubkey_unlock_message" tools:machine_translated="true">შეიყვანეთ პაროლი, რათა გახსნათ დაშიფრული გასაღები „%1$s“</string>
   <string name="pubkey_nickname_exists" tools:machine_translated="true">ასეთი სახელით კლავიში უკვე არსებობს.</string>
@@ -157,8 +151,7 @@
   <string name="prompt_pubkey_password" tools:machine_translated="true">პაროლი გასაღებისათვის \'%1$s\'</string>
   <string name="prompt_allow_agent_to_use_key" tools:machine_translated="true">დაუშვით, რომ დისტანციურმა სერვერმა გამოიყენოს გასაღები „%1$s“?</string>
   <string name="host_verification_failure_warning_header" tools:machine_translated="true">გაფრთხილება: დისტანციური სერვერის იდენტიფიკაცია შეიცვალა!</string>
-  <string name="host_verification_failure_warning" tools:machine_translated="true">სავარაუდოდ, ვინმე ცუდი რამ აკეთებს!\nშესაძლოა, ამჟამად თქვენს შესახებ ინფორმაციას იკ gatheringებს (მესამე მხარის შეტევა)!\nასევე შესაძლებელია, რომ მასპინძელი კლუჩი ახლახან შეიცვალა.</string>
-  <string name="prompt_host_disconnected" tools:machine_translated="true">სერვერი გაითიშა.\n\nდახუროთ სესიա?</string>
+  <string name="host_verification_failure_warning" tools:machine_translated="true">შესაძლოა, ვინმე მავნე ქმედებას ახორციელებს!\nვინმე შეიძლება ახლა თქვენს კავშირს უსმენდეს (შუამავლის შეტევა)!\nასევე შესაძლებელია, რომ ჰოსტის გასაღები ახლახან შეიცვალა.</string>
   <string name="prompt_continue_connecting" tools:machine_translated="true">დარწმუნებული ხართ, რომ კავშირს განაგრძობთ?</string>
   <string name="host_authenticity_warning" tools:machine_translated="true">ვერ შეგვიძლია დავწმუნდოთ, რომ \'%1$s\'-ის ავთენტურობა დადასტურებულია.</string>
   <string name="host_fingerprint" tools:machine_translated="true">ჰოსტის %1$s-ის გასაღების ციფრული თითბეჭდა არის %2$s.</string>
@@ -187,7 +180,7 @@
   <string name="pref_localfont_summary" tools:machine_translated="true">შექმნით შრიფტის ფაილი (TTF, OTF) და დატვირთეთ იგი.</string>
   <string name="dialog_localfont_title" tools:machine_translated="true">შრიფტის იმპორტირება</string>
   <string name="dialog_localfont_hint" tools:machine_translated="true">შრიფტის ჩვენების სახელი</string>
-  <string name="button_import" tools:machine_translated="true">შემომტანა</string>
+  <string name="button_import" tools:machine_translated="true">იმპორტირება</string>
   <string name="font_importing" tools:machine_translated="true">შრიფტის იმპორტირება…</string>
   <string name="pref_backupkeys_title" tools:machine_translated="true">საჯარო გასაღების სარეზერვო ასლის შექმნა</string>
   <string name="pref_backupkeys_summary" tools:machine_translated="true">შეინახეთ პირადი გასაღებების ასლები Android-ის სარეზერვო სისტემის გამოყენებით.</string>
@@ -197,9 +190,8 @@
   <string name="pref_language_download_failed" tools:machine_translated="true">ჩამოტვირთვა ვერ მოხერხდა, ხელახლა გასაკეთებლად დააწკაპეთ.</string>
   <string name="pref_theme_title" tools:machine_translated="true">თემა</string>
   <string name="pref_theme_system" tools:machine_translated="true">სისტემის სტანდარტული პარამეტრი</string>
-  <string name="pref_theme_light" tools:machine_translated="true">მსუბუქი</string>
+  <string name="pref_theme_light" tools:machine_translated="true">ღია</string>
   <string name="pref_theme_dark" tools:machine_translated="true">მუქი</string>
-  <string name="pref_rotation_title" tools:machine_translated="true">როტაციის რეჟიმი</string>
   <string name="pref_titlebarhide_title" tools:machine_translated="true">ტიტულის ზოლის ავტომატური დამალვა</string>
   <string name="pref_titlebarhide_summary" tools:machine_translated="true">დააკლიკეთ კონსოლზე, რათა გამოჩენილიყო ტიტულის ზოლი და გახსნილიყო მენიუ.</string>
   <string name="pref_alwaysvisible_title" tools:machine_translated="true">სპეციალური კლავიშები ყოველთვის ხილადია.</string>
@@ -210,10 +202,8 @@
   <string name="pref_ctrlfkeys_summary" tools:machine_translated="true">სოფტმობილურ კლავიატურებზე, ციფრული კლავიშები Ctrl-თან ერთად F1-F10 ფუნქციებს ააქტივებს.</string>
   <string name="pref_volumefont_title" tools:machine_translated="true">ხმის დაგაზრდის/დაკლების ღილაკები ფონტის ზომას ცვლის</string>
   <string name="pref_volumefont_summary" tools:machine_translated="true">შრიფტის ზომას ასევე შეგიძლიათ შეცვალოთ პროფილის პარამეტრებში.</string>
-  <string name="pref_memkeys_title" tools:machine_translated="true">შენახული კლავიშები</string>
+  <string name="pref_memkeys_title" tools:machine_translated="true">გასაღებების მეხსიერებაში შენახვა</string>
   <string name="pref_memkeys_summary" tools:machine_translated="true">შენახული გასაღებები შეინახეთ მეხსიერებაში, სანამ ბექენდ-სერვისი არ დაიხურება.</string>
-  <string name="pref_conn_persist_title" tools:machine_translated="true">დარჩით კავშირზე ფონურ რეჟიმში</string>
-  <string name="pref_conn_persist_summary" tools:machine_translated="true">დარჩით შეერთებულს, მაშინაც კი, როდესაც სხვა პროგრამებზე გადაერთვებით.</string>
   <string name="pref_keymode_title" tools:machine_translated="true">დირექტორიის მალსახელები</string>
   <string name="pref_stickymodifiers_title" tools:machine_translated="true">მუდმივი მოდიფიკატორები</string>
   <string name="only_alt" tools:machine_translated="true">მხოლოდ Alt</string>
@@ -221,13 +211,13 @@
   <string name="pref_keepalive_summary" tools:machine_translated="true">დარგული რეჟიმში მუშაობის დროს, ეკრანის გამორთვა აეცილეთ.</string>
   <string name="pref_wifilock_title" tools:machine_translated="true">დატოვეთ Wi-Fi ჩართული</string>
   <string name="pref_wifilock_summary" tools:machine_translated="true">დარწმუნდით, რომ Wi-Fi არ ითიშება აქტიური სესიის დროს.</string>
-  <string name="pref_bumpyarrows_title" tools:machine_translated="true">ხაზგარეული ისრები</string>
+  <string name="pref_bumpyarrows_title" tools:machine_translated="true">ვიბრაცია ისრის ღილაკებზე</string>
   <string name="pref_bumpyarrows_summary" tools:machine_translated="true">გამოიყენეთ ვიბრაცია, როდესაც მიმღებს მიგზავნით; ეს სასარგებლოა, თუ კავშირი არასტაბილურია.</string>
   <string name="pref_bell_summary" tools:machine_translated="true">გამოიყვითე ხმა, როდესაც ტერმინალში გააქტიურდება სიგნალი</string>
   <string name="pref_bell_vibrate_title" tools:machine_translated="true">ხმის სიგნალზე ვიბრაცია</string>
   <string name="pref_bell_vibrate_summary" tools:machine_translated="true">გააქტიურდეს ვიბრაცია, როდესაც ტერმინალში გაჩნდება სიგნალი.</string>
   <string name="pref_bell_notification_title" tools:machine_translated="true">ფონის შეტყობინებები</string>
-  <string name="pref_bell_notification_summary" tools:machine_translated="true">გამოიგზავნეთ შეტყობინება, როდესაც ფონზე მუშავებ ტერმინალს და ის სიგნალს გამოსცემს.</string>
+  <string name="pref_bell_notification_summary" tools:machine_translated="true">უხმო ამომხტარი შეტყობინების ჩვენება, როცა სიგნალი ისმის სესიაში, რომელსაც არ უყურებთ</string>
   <string name="list_keymode_right" tools:machine_translated="true">გამოიყენეთ კლავიატურის მარჯვენა მხარეს მდებარე ღილაკები.</string>
   <string name="list_keymode_left" tools:machine_translated="true">გამოიყენეთ კლავიატურის მარცხენა მხარის ღილაკები.</string>
   <string name="list_pubkeyids_none" tools:machine_translated="true">არ გამოიყენოთ გასაღებები</string>
@@ -240,12 +230,12 @@
   <string name="color_blue" tools:machine_translated="true">ლურჯი</string>
   <string name="color_light_blue" tools:machine_translated="true">სветლად ლურჯი</string>
   <string name="color_cyan" tools:machine_translated="true">ციანისფერი</string>
-  <string name="color_teal" tools:machine_translated="true">ზურმუხტისფერი</string>
+  <string name="color_teal" tools:machine_translated="true">მომწვანო-ლურჯი</string>
   <string name="color_green" tools:machine_translated="true">მწვანე</string>
   <string name="color_light_green" tools:machine_translated="true">მუქი მწვანე</string>
   <string name="color_lime" tools:machine_translated="true">მწვანე (ლაიმი)</string>
   <string name="color_yellow" tools:machine_translated="true">ყვითელი</string>
-  <string name="color_amber" tools:machine_translated="true">ყვითელი (ფერი)</string>
+  <string name="color_amber" tools:machine_translated="true">ქარვისფერი</string>
   <string name="color_orange" tools:machine_translated="true">ფორთოხლისფერი</string>
   <string name="color_gray" tools:machine_translated="true">ნაცრისფერი</string>
   <string name="hostpref_fontfamily_title" tools:machine_translated="true">შრიფტი</string>
@@ -253,7 +243,6 @@
   <string name="hostpref_pubkeyid_title" tools:machine_translated="true">გამოიყენეთ საჯარო გასაღების ავთენტიფიკაცია</string>
   <string name="hostpref_authagent_title" tools:machine_translated="true">გამოიყენეთ SSH ავტორიზაციის აგენტი</string>
   <string name="hostpref_postlogin_title" tools:machine_translated="true">ავტომატიზაცია სისტემაში შესვლის შემდეგ</string>
-  <string name="hostpref_postlogin_summary" tools:machine_translated="true">ავტორიზაციის შემდეგ, დისტანციურ სერვერზე შესასრულებელი ბრძანებები.</string>
   <string name="hostpref_compression_summary" tools:machine_translated="true">ეს შესაძლოა დაგეხმაროთ უფრო ნელი კავშირის შემთხვევაში.</string>
   <string name="hostpref_wantsession_title" tools:machine_translated="true">გაიხსნას ტერმინალის სესია</string>
   <string name="hostpref_wantsession_summary" tools:machine_translated="true">გაითიშეთ ეს პარამეტრი, რათა გამოიყენოთ მხოლოდ პორტის გადაგზავნა.</string>
@@ -283,9 +272,9 @@
   <string name="profile_editor_section_terminal" tools:machine_translated="true">ტერმინალი</string>
   <string name="profile_editor_font_family_title" tools:machine_translated="true">შრიფტის ოჯახი</string>
   <string name="profile_editor_font_size_title" tools:machine_translated="true">შრიფტის ზომა: %d</string>
-  <string name="profile_editor_force_size_title" tools:machine_translated="true">ძალის ზომა</string>
+  <string name="profile_editor_force_size_title" tools:machine_translated="true">ფიქსირებული ზომა</string>
   <string name="profile_editor_force_size_summary" tools:machine_translated="true">ტერმინალის ზომა ავტომატურად არ უნდა იცვლებოდეს ეკრანთან ადაპტაციის მიზნით, არამედ უნდა დაინიშნოს კონკრეტული ზომა (სვეტების რაოდენობა x რიგების რაოდენობა).</string>
-  <string name="profile_editor_force_size_enable" tools:machine_translated="true">აქტივირებულია ზომის ავტომატური რეგულირება</string>
+  <string name="profile_editor_force_size_enable" tools:machine_translated="true">ფიქსირებული ზომის ჩართვა</string>
   <string name="profile_editor_force_size_columns" tools:machine_translated="true">სვეტები</string>
   <string name="profile_editor_force_size_rows" tools:machine_translated="true">რიგები</string>
   <string name="profile_icon_color_none" tools:machine_translated="true">არცერთი (გამოიყენეთ მასპინძლის ფერი)</string>
@@ -317,8 +306,6 @@
   <string name="list_host_portforwards" tools:machine_translated="true">პორტის გადაგზავნის რედაქტირება</string>
   <string name="list_host_duplicate" tools:machine_translated="true">შერჩეული მასპინძელის დუბლირება</string>
   <string name="list_host_forget_keys" tools:machine_translated="true">შენახული მასპინძელი კომპიუტერის გასაღებიების მოხსნა</string>
-  <string name="list_rotation_land" tools:machine_translated="true">დააყენეთ ჰორიზონტალური ორიენტაცია</string>
-  <string name="list_rotation_port" tools:machine_translated="true">გადააყენეთ პორტრეტულ რეჟიმში</string>
   <string name="list_camera_text_input" tools:machine_translated="true">ტექსტის შეყვანა</string>
   <string name="delete_message" tools:machine_translated="true">დარწმუნებული ხართ, რომ \'%1$s\'-ს წაშლით?</string>
   <string name="disconnect_all_message" tools:machine_translated="true">დარწმუნებული ხართ, რომ ყველა დამაკავშირებელ სერვერთან კავშირს გაწყვეტთ?</string>
@@ -346,15 +333,11 @@
   <string name="terminal_enable_portfoward" tools:machine_translated="true">აქტივირებულია პორტის გადაგზავნა: %1$s</string>
   <string name="local_shell_unavailable" tools:machine_translated="true">შეცდომა! ამ ტელეფონზე ადგილობრივი ინტერფეისი არ არის ხელმისაწვდომი.</string>
   <string name="notification_text" tools:machine_translated="true">%1$s-ს თქვენი ყურადღება სჭირდება.</string>
-  <string name="list_color_schemes" tools:machine_translated="true">ფერების სქემები</string>
-  <string name="button_manage_schemes" tools:machine_translated="true">შემების მართვა</string>
   <string name="title_scheme_manager" tools:machine_translated="true">ფერების სქემების მართვა</string>
   <string name="button_new_scheme" tools:machine_translated="true">ახალი სქემა</string>
   <string name="button_duplicate_scheme" tools:machine_translated="true">კოპირება</string>
-  <string name="button_rename_scheme" tools:machine_translated="true">გადარქმევა</string>
   <string name="button_delete_scheme" tools:machine_translated="true">წაშლა</string>
   <string name="dialog_title_new_scheme" tools:machine_translated="true">ახალი ფერების სქემა</string>
-  <string name="dialog_title_rename_scheme" tools:machine_translated="true">ფერების სქემის სახელი შეცვალეთ</string>
   <string name="label_scheme_name" tools:machine_translated="true">სქემის სახელი</string>
   <string name="label_scheme_description" tools:machine_translated="true">აღწერა (სურვილისამებრ)</string>
   <string name="dialog_title_delete_scheme" tools:machine_translated="true">სქემის წაშლა?</string>
@@ -364,7 +347,6 @@
   <string name="label_built_in_scheme" tools:machine_translated="true">ჩაშენებული</string>
   <string name="label_custom_scheme" tools:machine_translated="true">მომხმარებლის მიერ შექმნილი/ინდივიდუალური</string>
   <string name="empty_custom_schemes" tools:machine_translated="true">სამომხმარებლო სქემები არ არის. ახალი სქემის შესასაჩრელად, შეეხეთ „ახალი სქემა“-ს.</string>
-  <string name="button_edit_palette" tools:machine_translated="true">პალიტრის რედაქტირება</string>
   <string name="button_export_scheme" tools:machine_translated="true">სქემის ექსპორტი</string>
   <string name="button_import_scheme" tools:machine_translated="true">სქემის იმპორტი</string>
   <string name="message_export_success" tools:machine_translated="true">%1$s-ის ექსპორტი წარმატებით დასრულდა.</string>
@@ -383,17 +365,14 @@
   <string name="label_green" tools:machine_translated="true">მწვანე</string>
   <string name="label_blue" tools:machine_translated="true">ლურჯი</string>
   <string name="label_hex_color" tools:machine_translated="true">ჰექსადეციმალური ფერი</string>
-  <string name="colors_fg_label" tools:machine_translated="true">ფონი: %1$d</string>
-  <string name="color_bg_label" tools:machine_translated="true">ფონი: %1$d</string>
   <string name="section_fg_bg_colors" tools:machine_translated="true">წინა პლანი და ფონი</string>
   <string name="label_foreground_color" tools:machine_translated="true">წინა პლანი</string>
   <string name="label_background_color" tools:machine_translated="true">ფონი</string>
   <string name="label_base_scheme" tools:machine_translated="true">ძირითადი სქემა:</string>
   <string name="menu_manage_colors" tools:machine_translated="true">ფერთა სქემების მართვა</string>
-  <string name="palette_editor_builtin_note" tools:machine_translated="true">წინასწარ დაყენებული სქემები რედაქტირებას არ ექვემდებარება. მათი პერსონალიზებისთვის, შექმენით დუბლიკატი.</string>
   <string name="section_color_preview" tools:machine_translated="true">წინასწარი ჩვენება</string>
   <string name="image_description_toggle_control_character" tools:machine_translated="true">მართვის სიმბოლოს ჩართვა/გამორთვა.</string>
-  <string name="image_description_send_escape_character" tools:machine_translated="true">გადასვით სპეციალური სიმბოლო.</string>
+  <string name="image_description_send_escape_character" tools:machine_translated="true">ESC სიმბოლოს გაგზავნა.</string>
   <string name="image_description_send_tab_character" tools:machine_translated="true">გაგზავნეთ TAB სიმბოლო.</string>
   <string name="terminal_keyboard_text_input_button" tools:machine_translated="true">ტექსტის შეყვანა</string>
   <string name="terminal_text_input_dialog_title" tools:machine_translated="true">ტექსტის შეყვანა</string>
@@ -419,14 +398,11 @@
   <string name="empty_port_forwards_message" tools:machine_translated="true">პორტის გადაგზავნის პარამეტრები არ არის დაყენებული.</string>
   <string name="empty_urls_message" tools:machine_translated="true">ტერმინალის ბუფერში URL-ები არ აღმოჩნდა.</string>
   <string name="console_default_title" tools:machine_translated="true">კონსოლი</string>
-  <string name="host_editor_quick_connect_label" tools:machine_translated="true">სწრაფი კავშირი</string>
-  <string name="host_editor_quick_connect_placeholder" tools:machine_translated="true">მომხმარებელი\@სერვერის_სახელი:პორტი</string>
-  <string name="host_editor_quick_connect_example" tools:machine_translated="true">მაგალითი: root\@192.168.1.1:22</string>
   <string name="host_editor_show_advanced" tools:machine_translated="true">გამოაჩინეთ დამატებითი პარამეტრები</string>
   <string name="host_editor_hide_advanced" tools:machine_translated="true">დამალეთ დამატებითი პარამეტრები</string>
   <string name="resize_width_label" tools:machine_translated="true">სიგანე (სვეტები)</string>
   <string name="resize_height_label" tools:machine_translated="true">სიმაღლე (ხაზები)</string>
-  <string name="resize_disable_force_size" tools:machine_translated="true">გაუქმეთ ზომის ავტომატურად რეგულირების ფუნქცია</string>
+  <string name="resize_disable_force_size" tools:machine_translated="true">ფიქსირებული ზომის გამორთვა</string>
   <string name="pubkey_editor_key_type_label" tools:machine_translated="true">კლუჩის ტიპი</string>
   <string name="pubkey_editor_options_label" tools:machine_translated="true">პარამეტრები</string>
   <string name="pubkey_editor_encrypted_startup_warning" tools:machine_translated="true">დაშიფრული გასაღებები ვერ გაიხსნება სისტემის ჩატვირთვის დროს.</string>
@@ -463,15 +439,9 @@
   <string name="pubkey_import_from_clipboard" tools:machine_translated="true">კოპირებული ტექსტიდან იმპორტირება</string>
   <string name="pubkey_import_clipboard_key_label" tools:machine_translated="true">პირადი გასაღების შინაარსი</string>
   <string name="pubkey_paste_from_clipboard" tools:machine_translated="true">გააკეთეთ ჩასწორება კლიპბორდიდან</string>
-  <string name="notification_permission_title" tools:machine_translated="true">დარჩით კავშირზე ფონურ რეჟიმში</string>
-  <string name="notification_permission_message" tools:machine_translated="true">ConnectBot-ს აუცილებელი აქვს შეტყობინებების ნებართვა, რათა თქვენი კავშირები აქტიური იყოს, როდესაც სხვა აპლიკაციებზე გადაერთვებით. სხვაგვარად, სისტემას შეიძლება მოუწიოს თქვენი კავშირების გაუქმება, რათა ენერგია დაზოგოს.</string>
   <string name="grant_permission" tools:machine_translated="true">ნება დართეთ</string>
   <string name="connect_anyway" tools:machine_translated="true">დაკავშირდით, მიუხედავად იმისა, რომ არ დართეთ შეტყობინებების გაგზავნის უფლება.</string>
-  <string name="notification_permission_denied_title" tools:machine_translated="true">გაუქმებული შეტყობინებების ნებართვის აღდგენა აუცილებელია</string>
-  <string name="notification_permission_denied_message" tools:machine_translated="true">იმისათვის, რომ თქვენი კავშირები ფონზე აქტიური იყოს, გთხოვთ, სისტემის პარამეტრებში ჩართოთ ConnectBot-ის შეტყობინებების მიღება.</string>
   <string name="open_settings" tools:machine_translated="true">პარამეტრების გახსნა</string>
-  <string name="notification_permission_denied_snackbar" tools:machine_translated="true">შეიძლება კავშირები გაწყდეს, თუ არ იქნება ნებართვა შეტყობინებების მისაღებად.</string>
-  <string name="notification_permission_console_warning" tools:machine_translated="true">კავშირი შეიძლება ფონზე გაწყდეს.</string>
   <string name="terminal_no_route" tools:machine_translated="true">სურავთ, ადგილობრივ სერვერთან დაკავშირება? მოგვცეთ უფლება ადგილობრივი ქსელის გამოყენებისთვის.</string>
   <string name="loading_message" tools:machine_translated="true">ტვირთვა…</string>
   <string name="migration_checking" tools:machine_translated="true">ვამოწმებთ ბაზას…</string>
@@ -494,7 +464,6 @@
   <string name="forget_host_keys_confirm" tools:machine_translated="true">დარწმუნებული ხართ, რომ გსურთ, შენახული მასპინძელი კლუჩების დავიწყება \'%1$s\'-ისთვის? მომავალ შეერთებისას, თქვენ მოგეწოდებათ მოთხოვნა, დაადასტუროთ მასპინძელი კლუჩი.</string>
   <string name="list_pubkey_edit" tools:machine_translated="true">პუბლიკური გასაღების რედაქტირება</string>
   <string name="hostpref_ipversion_title" tools:machine_translated="true">IP ვერსია</string>
-  <string name="hostpref_ipversion_summary" tools:machine_translated="true">აირჩიეთ, რომელი IP-მისამართის ვერსია გამოიყენოთ კავშირისას.</string>
   <string name="ipversion_auto" tools:machine_translated="true">ავტომატური</string>
   <string name="ipversion_ipv4" tools:machine_translated="true">მხოლოდ IPv4</string>
   <string name="ipversion_ipv6" tools:machine_translated="true">მხოლოდ IPv6</string>
@@ -539,9 +508,6 @@
   <string name="pref_customterminal_summary" tools:machine_translated="true">დამატეთ მორგებული TERM მნიშვნელობები დისტანციური სერვერებისთვის.</string>
   <string name="dialog_customterminal_title" tools:machine_translated="true">დაამატეთ მორგებული ტიპის ტერმინალი.</string>
   <string name="dialog_customterminal_hint" tools:machine_translated="true">ტერმინალის ტიპი (მაგ., rxvt-unicode)</string>
-  <string name="dialog_manage_customterminal_title" tools:machine_translated="true">მორგებული ტერმინალის ტიპების მართვა</string>
-  <string name="button_add_custom" tools:machine_translated="true">დამატება…</string>
-  <string name="button_manage_custom" tools:machine_translated="true">მორგებული ელემენტების მართვა…</string>
   <string name="dialog_custom_value_label" tools:machine_translated="true">შეიყვანეთ სასურველი მნიშვნელობა</string>
   <string name="list_camera_ctrlaspace_description" tools:machine_translated="true">Ctrl+A, შემდეგ – კოსმოსური ღილაკი.</string>
   <string name="list_camera_ctrla_description" tools:machine_translated="true">Ctrl+A</string>
@@ -555,7 +521,6 @@
   <string name="import_hosts_success" tools:machine_translated="true">მონაცემთა ბაზაში დამატებულია %1$d მასპინძელი (გატოვებულია %2$d), ასევე %3$d პროფილი (გატოვებულია %4$d).</string>
   <string name="export_hosts_failed" tools:machine_translated="true">ჰოსტების ექსპორტი ვერ მოხერხდა: %s</string>
   <string name="import_hosts_failed" tools:machine_translated="true">უძრაობის ჩატვირთვა წარუმატებელი აღმოჩნდა: %s</string>
-  <string name="export_hosts_title" tools:machine_translated="true">ექსპორტისთვის განკუთვნილი ჰოსტების არჩევის ფანჯარა</string>
   <string name="shortcut_customize_title" tools:machine_translated="true">მალსახელის რედაქტირება</string>
   <string name="shortcut_icon_color" tools:machine_translated="true">პიქტოგრამის ფერი</string>
   <string name="shortcut_icon_style" tools:machine_translated="true">მინიშნების სტილი</string>
@@ -574,4 +539,558 @@
   <string name="auth_prompt_subtitle" tools:machine_translated="true">გადასასვლელად გადაამოწმეთ თქვენი იდენტობა.</string>
   <string name="auth_banner_title" tools:machine_translated="true">ავტორიზაციის შეტყობინება %1$s-დან.</string>
   <string name="terminal_auth_banner_header" tools:machine_translated="true">[%1$s] ავტორიზაციის შეტყობინება:</string>
+  <string name="pref_imetogglekey_title" tools:machine_translated="true">აჩვენე IME-ის გადამრთველის კლავიში.</string>
+  <string name="pref_imetogglekey_summary" tools:machine_translated="true">დამატეთ IME ღილაკი სპეციალურ ღილაკების რიგში, რომელიც ჩართავს/გამორთავს კომპოზიციის რეჟიმს ენებისთვის, რომლებსაც კომპოზიციის ბუფერი ესაჭიროებათ (იაპონური, ჩინური, კორეული და ა.შ.).</string>
+  <string name="pref_ime_shortcut_mode_title" tools:machine_translated="true">IME-ის სრული ვერსიის Ctrl/Alt კომბინაციები.</string>
+  <string name="pref_ime_shortcut_mode_disabled" tools:machine_translated="true">შემოვლითი გზის გარეშე</string>
+  <string name="pref_ime_shortcut_mode_type_null" tools:machine_translated="true">ხელური კლავიატურის პირდაპირი სიგნალები</string>
+  <string name="pref_ime_shortcut_mode_force_ascii" tools:machine_translated="true">ASCII-ის რეჟიმის იძულებითი ჩართვა (რეკომენდებულია)</string>
+  <string name="pref_swipe_sessions_title" tools:machine_translated="true">გაუსვი თითი და გადართეთ სესიებს შორის</string>
+  <string name="pref_swipe_sessions_summary" tools:machine_translated="true">აქტივირებულია ჰორიზონტალური გადატენვით სესიების შეცვლის ფუნქცია. ნაგულისხმევად, ეს ფუნქცია გამორთულია ხელმისაწვდომობის მიზნით.</string>
+  <string name="console_switch_session" tools:machine_translated="true">სესიის გადართვა</string>
+  <string name="console_previous_session" tools:machine_translated="true">წინა სესია</string>
+  <string name="console_next_session" tools:machine_translated="true">შემდეგი სესიա</string>
+  <string name="button_key_alt" tools:machine_translated="true">Alt</string>
+  <string name="image_description_toggle_alt_key" tools:machine_translated="true">Alt კლავიშის ჩართვა/გამორთვა.</string>
+  <string name="button_key_ime" tools:machine_translated="true">IME</string>
+  <string name="image_description_toggle_compose_mode" tools:machine_translated="true">გააქტივეთ/გაუქმეთ IME-ის შეყვანის რეჟიმი.</string>
+  <string name="console_menu_compose_mode" tools:machine_translated="true">შემადგენლობის რეჟიმი (IME)</string>
+  <string name="hostpref_profile_edit" tools:machine_translated="true">შერჩეული პროფილის რედაქტირება</string>
+  <string name="terminal_mosh_installing" tools:machine_translated="true">Mosh-ის მხარდაჭერის მომზადება მიმდინარეობს…</string>
+  <string name="terminal_mosh_starting" tools:machine_translated="true">Mosh-თან კავშირის დაწყება…</string>
+  <string name="terminal_mosh_install_timeout" tools:machine_translated="true">გაფრთხილება: Mosh-ის ინსტალაციის დრო ამოწურულია.</string>
+  <string name="terminal_mosh_launching_server" tools:machine_translated="true">mosh-სერვერის გაშვება დისტანციურ ჰოსტზე…</string>
+  <string name="terminal_mosh_server_failed" tools:machine_translated="true">მშორს მდებარე კომპიუტერზე mosh-server-ის გაშვება ვერ მოხერხდა.</string>
+  <string name="terminal_mosh_client_failed" tools:machine_translated="true">mosh-კლიენტის გაშვება ვერ მოხერხდა.</string>
+  <string name="terminal_mosh_connected" tools:machine_translated="true">Mosh-თან კავშირი დაწესდა.</string>
+  <string name="terminal_mosh_error" tools:machine_translated="true">Mosh-ის შეცდომა: %1$s</string>
+  <string name="hostpref_mosh_server_title" tools:machine_translated="true">Mosh სერვერის ბრძანება</string>
+  <string name="hostpref_mosh_server_summary" tools:machine_translated="true">mosh-server-ის მორგებული გზა ან ბრძანება (ნაგულისხმევისთვის დატოვეთ ცარიელი)</string>
+  <string name="hostpref_mosh_port_title" tools:machine_translated="true">Mosh-ის UDP პორტი</string>
+  <string name="hostpref_mosh_port_summary" tools:machine_translated="true">მუდმივი UDP პორტი პროგრამა Mosh-ისთვის (0 ავტომატური დიაპაზონის მისამართად, 60000–61000).</string>
+  <string name="hostpref_locale_title" tools:machine_translated="true">ადგილმდებარეობა</string>
+  <string name="hostpref_locale_summary" tools:machine_translated="true">Mosh სესიისთვის დაყენებული ლოკალი (მაგ., en_US.UTF-8).</string>
+  <string name="mosh_feature_title" tools:machine_translated="true">Mosh</string>
+  <string name="pref_mosh_release_title" tools:machine_translated="true">Mosh-ის ვერსია და პროგრამული კოდი</string>
+  <string name="pref_mosh_installing" tools:machine_translated="true">მზადდება Mosh-ის მხარდაჭერა…</string>
+  <string name="editor_discard_changes_title" tools:machine_translated="true">შეინახოთ ცვლილებები?</string>
+  <string name="editor_discard_changes_message" tools:machine_translated="true">თქვენი ცვლილებები დაკარგვა, თუ შენახვის გარეშე დახურავთ.</string>
+  <string name="editor_discard" tools:machine_translated="true">უარყოფა</string>
+  <string name="editor_save" tools:machine_translated="true">შენახვა</string>
+  <string name="import_json_file_too_large" tools:machine_translated="true">იმპორტირებული JSON ფაილი ძალიან დიდია (მაქსიმალური ზომა – 8 მბ).</string>
+  <string name="import_file_unavailable" tools:machine_translated="true">არ ხერხდება არჩეული ფაილის გახსნა.</string>
+  <string name="profile_inline_images" tools:machine_translated="true">ინლაინ გამოსახულებები</string>
+  <string name="inline_images_off" tools:machine_translated="true">გამორთვა</string>
+  <string name="inline_images_ask" tools:machine_translated="true">მოითხოვე</string>
+  <string name="inline_images_on" tools:machine_translated="true">ჩართულია</string>
+  <string name="inline_images_prompt_title" tools:machine_translated="true">ჩვენება ტექსტში ჩასმული გამოსახულებები?</string>
+  <string name="inline_images_prompt_message" tools:machine_translated="true">დავუშვათ, ამ სესიის განმავლობაში, ეს ჰოსტი იყენებს ინლაინ გამოსახულებებს?</string>
+  <string name="automation_load_failed" tools:machine_translated="true">ავტომატიზაციის მოდულის ჩატვირთვა ვერ მოხერხდა.</string>
+  <string name="automation_save_failed" tools:machine_translated="true">ავტომატიზაციის შენახვა ვერ მოხერხდა.</string>
+  <string name="automation_invalid_action" tools:machine_translated="true">შეამოწმეთ ტექსტი, შაბლონი, ხანგრძლივობა ან არჩეული პორტის გადამისამართება</string>
+  <string name="automation_action_failed" tools:machine_translated="true">მოქმედება წარუმატებლად დასრულდა.</string>
+  <string name="automation_timed_out" tools:machine_translated="true">ტექსტის ჩატვირთვამდე დანიშნული დრო ამოწურულია.</string>
+  <string name="automation_buffer_overflow" tools:machine_translated="true">ავტომატიზაციის სისტემამ საჭირო მოცულობაზე მეტი ინფორმაცია მიიღო, სანამ მას შეძლებოდა ამ მონაცემების დამუშავება.</string>
+  <string name="automation_no_session" tools:machine_translated="true">ეს მოქმედებისთვის საჭიროა ღია ტერმინალის სესიա.</string>
+  <string name="automation_forward_missing" tools:machine_translated="true">პორტის გადაგზავნის პარამეტრი არ არის მითითებული.</string>
+  <string name="automation_forward_unsupported" tools:machine_translated="true">ეს კავშირი პორტის გადაგზავნას არ მხარს უჭერს.</string>
+  <string name="automation_wait_text" tools:machine_translated="true">დაელოდეთ სტრინგს.</string>
+  <string name="automation_send_text" tools:machine_translated="true">გამოიგზავნეთ ტექსტი.</string>
+  <string name="automation_send_key" tools:machine_translated="true">გამოიყენეთ სპეციალური კლავიშა</string>
+  <string name="automation_delay" tools:machine_translated="true">დაელოდეთ</string>
+  <string name="automation_disconnect" tools:machine_translated="true">გამორთვა</string>
+  <string name="automation_enable_forward" tools:machine_translated="true">აქტივირებულია პორტის გადაგზავნა.</string>
+  <string name="automation_disable_forward" tools:machine_translated="true">პორტის გადაგზავნის ფუნქცია გაუქმდეს.</string>
+  <string name="automation_add" tools:machine_translated="true">მოქმედების დამატება</string>
+  <string name="automation_save" tools:machine_translated="true">შენახვა</string>
+  <string name="automation_edit" tools:machine_translated="true">რედაქტირება</string>
+  <string name="automation_delete" tools:machine_translated="true">წაშალეთ</string>
+  <string name="automation_move_up" tools:machine_translated="true">გადაიტანეთ ზემოთ</string>
+  <string name="automation_move_down" tools:machine_translated="true">შემოიწიეთ ქვევით</string>
+  <string name="automation_drag" tools:machine_translated="true">გადაიტანეთ, რათა შეცვალოთ თანმიმდევრობა.</string>
+  <string name="automation_cancel" tools:machine_translated="true">გაუქმება</string>
+  <string name="automation_text" tools:machine_translated="true">ტექსტი</string>
+  <string name="automation_regex" tools:machine_translated="true">რეგულარული გამოსახულება</string>
+  <string name="automation_regex_help" tools:machine_translated="true">ადარებს შემომავალ ტექსტს ANSI ფორმატირების გარეშე. რეგულარული გამოსახულებები მხარს უჭერს RE2 სინტაქსს; lookaround და უკუმითითებები მხარდაჭერილი არ არის.</string>
+  <string name="automation_duration" tools:machine_translated="true">ხანგრძლივობა (წამი)</string>
+  <string name="automation_timeout" tools:machine_translated="true">მაქსიმალური დრო (წამებში).</string>
+  <string name="automation_key" tools:machine_translated="true">კლავიში</string>
+  <string name="automation_forward" tools:machine_translated="true">პორტის გადაგზავნა</string>
+  <string name="automation_failure" tools:machine_translated="true">შეცდომის შემთხვევაში</string>
+  <string name="automation_stop" tools:machine_translated="true">ავტომატიზაციის შეწყვეტა</string>
+  <string name="automation_continue" tools:machine_translated="true">გაგრძელება</string>
+  <string name="automation_save_host" tools:machine_translated="true">შენახეთ მასპინძელი, რათა დააკონფიგურიროთ ავტომატიზაცია.</string>
+  <string name="automation_progress" tools:machine_translated="true">ავტომატიზაცია: %1$d / %2$d</string>
+  <string name="automation_failure_step" tools:machine_translated="true">ქმედება %1$d: %2$s</string>
+  <string name="automation_cancel_run" tools:machine_translated="true">ავტომატიზაციის გაუქმება</string>
+  <string name="automation_key_enter" tools:machine_translated="true">Enter</string>
+  <string name="automation_key_tab" tools:machine_translated="true">Tab</string>
+  <string name="automation_key_escape" tools:machine_translated="true">Esc</string>
+  <string name="automation_key_backspace" tools:machine_translated="true">Backspace</string>
+  <string name="automation_key_delete" tools:machine_translated="true">წაშლა</string>
+  <string name="automation_key_up" tools:machine_translated="true">ზემო მიმართულების ისარი</string>
+  <string name="automation_key_down" tools:machine_translated="true">ქვემოთ მიმავალი ისარი</string>
+  <string name="automation_key_left" tools:machine_translated="true">მარცხნივ მიმავალი ისარი</string>
+  <string name="automation_key_right" tools:machine_translated="true">მარჯვენა ისარი</string>
+  <string name="automation_key_home" tools:machine_translated="true">Home</string>
+  <string name="automation_key_end" tools:machine_translated="true">დასასრული</string>
+  <string name="automation_key_insert" tools:machine_translated="true">ჩასმა</string>
+  <string name="automation_key_page_up" tools:machine_translated="true">Page Up</string>
+  <string name="automation_key_page_down" tools:machine_translated="true">გვერდის გადახვევა ქვემოთ</string>
+  <string name="automation_key_function" tools:machine_translated="true">F%1$s</string>
+  <string name="automation_key_shift" tools:machine_translated="true">შეფტი</string>
+  <string name="automation_seconds" tools:machine_translated="true">%1$.3f წმ.</string>
+  <plurals name="automation_count" tools:machine_translated="true">
+    <item quantity="one">%1$d მოქმედება</item>
+    <item quantity="other">%1$d მოქმედება</item>
+  </plurals>
+  <string name="host_status_unread_output" tools:machine_translated="true">წაუქითხავი შედეგი</string>
+  <string name="host_status_user_disconnected" tools:machine_translated="true">თქვენ გათიშეთ კავშირი ამ ჰოსტთან.</string>
+  <string name="host_status_session_exit" tools:machine_translated="true">დალაგებული სესიის მუშაობა დასრულდა.</string>
+  <string name="host_status_remote_closed" tools:machine_translated="true">სერვერმა დახურა კავშირი. შეგიძლიათ კვლავ დაუკავშირდეთ.</string>
+  <string name="host_status_connection_lost" tools:machine_translated="true">კავშირი გაწყდა. შეგიძლიათ კვლავ დაუკავშირდეთ.</string>
+  <string name="host_status_network_lost" tools:machine_translated="true">ქსელთან კავშირი დაიკარგა. კავშირი აღადგინეთ, როდესაც ქსელი ხელმისაწვდომი გახდება.</string>
+  <string name="host_status_auth_failed" tools:machine_translated="true">ავთენტიფიკაცია ვერ მოხერხდა. ხელახლა დაკავშირებამდე შეამოწმეთ მომხმარებლის სახელი, პაროლი ან გასაღები.</string>
+  <string name="host_status_connection_ended" tools:machine_translated="true">დაკავშირება გაწყვეტილია.</string>
+  <string name="host_status_action_required" tools:machine_translated="true">დაკავშირებაზე ყურადღება უნდა გამახვილდეს.</string>
+  <string name="host_status_unread_explanation" tools:machine_translated="true">%1$s გახსენით კონსოლი, რათა ნახოთ დანარჩენი ინფორმაცია.</string>
+  <string name="hostpref_mosh_network_timeout_title" tools:machine_translated="true">Mosh-ის ქსელის დროის ლიმიტი (წამი)</string>
+  <string name="hostpref_mosh_network_timeout_summary" tools:machine_translated="true">პერიოდი, რომლის განმავლობაშიც სერვერი კლიენტისგან განახლებების გარეშე იმუშავებს, სანამ სერვერი გაითიშება. დატოვეთ ცარიელი, რათა გამოიყენოთ სერვერის პარამეტრი ან ერთი კვირა; გამოიყენეთ 0, რათა გაუქმათ ვადა.</string>
+  <string name="hostpref_mosh_network_timeout_error" tools:machine_translated="true">შეიყვანეთ მთელი რიცხვი 0-დან 2147483647-მდე, ან დატოვეთ ცარიელი.</string>
+  <string name="notification_channel_sessions" tools:machine_translated="true">აქტიური სესიები</string>
+  <string name="notification_channel_attention" tools:machine_translated="true">სესიები, რომლებსაც ყურადღება სჭირდება.</string>
+  <string name="notification_channel_bells" tools:machine_translated="true">ტერმინალის სიგნალები</string>
+  <string name="notification_channel_connections" tools:machine_translated="true">მოხსნილი კავშირები</string>
+  <string name="pref_notification_channels_title" tools:machine_translated="true">მართეთ შეტყობინებების არხები პარამეტრებში.</string>
+  <string name="notification_summary" tools:machine_translated="true">%1$s · %2$s</string>
+  <string name="notification_connected" tools:machine_translated="true">დაკავშირებულია</string>
+  <string name="notification_connecting" tools:machine_translated="true">მოხდება კავშირის დამყარება…</string>
+  <string name="notification_disconnected" tools:machine_translated="true">გათიშულია</string>
+  <string name="notification_bell" tools:machine_translated="true">ტერმინალის სიგნალი</string>
+  <string name="notification_session_detail" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="notification_event_time" tools:machine_translated="true">%1$s · %2$s</string>
+  <string name="notification_mark_seen" tools:machine_translated="true">ნანახად მონიშვნა</string>
+  <string name="notification_mute_bells" tools:machine_translated="true">ხმების გამორთვა</string>
+  <string name="pref_connection_lost_notification_title" tools:machine_translated="true">მომხმარებელს ატყობინებს, რომ კავშირი გაწყვეტილია.</string>
+  <string name="pref_connection_lost_notification_summary" tools:machine_translated="true">გამოიჩინეთ ხმამახვილობითი გამოტყუპული შეტყობინება, როდესაც თქვენ მიერ არხედ ყურებადი სესიონია მოულოდელად გაწყვეტილი.</string>
+  <plurals name="notification_connected_sessions" tools:machine_translated="true">
+		<item quantity="one">%d სესიის დამატება</item>
+		<item quantity="other">%d სესიის დამაკავშირებელი პროცესი მიმდინარეობს</item>
+	</plurals>
+  <plurals name="notification_attention_sessions" tools:machine_translated="true">
+		<item quantity="one">%d-ს ყურადღება სჭირდება.</item>
+		<item quantity="other">%d-ს ყურადღება სჭირდება.</item>
+	</plurals>
+  <plurals name="notification_more_sessions" tools:machine_translated="true">
+		<item quantity="one">+%d დამატებითი სესია</item>
+		<item quantity="other">+%d დამატებითი სესია</item>
+	</plurals>
+  <string name="pref_connection_alerts_title" tools:machine_translated="true">დაკავშირების შესახებ შეტყობინებები</string>
+  <string name="pref_connection_alerts_summary" tools:machine_translated="true">ჩვენიხეთ ტერმინალის სიგნალი და კავშირის გაწყვეტის შესახებ შეტყობინებები.</string>
+  <string name="pref_connection_alerts_disabled_summary" tools:machine_translated="true">კავშირის შესახებ შეტყობინებები გამორთულია. ფონის კავშირის მხარდაჭერა აქტიური რჩება.</string>
+  <string name="pref_service_notification_visibility" tools:machine_translated="true">Android აკონტროლებს მიმდინარე კავშირის შესახებ შეტყობინების ჩვენებას, დამოუკიდებლად კავშირის შესახებ გაფრთხილებებისგან.</string>
+  <string name="pref_notifications_blocked" tools:machine_translated="true">Android-მა ConnectBot-ისთვის შეტყობინებების მიღება დაბლოკა. ფონის რეჟიმში კავშირის მხარდაჭერა აქტიური რჩება.</string>
+  <string name="connection_alert_permission_title" tools:machine_translated="true">დაკავშირების შესახებ შეტყობინებები</string>
+  <string name="connection_alert_permission_message" tools:machine_translated="true">დაუშვით შეტყობინებების მიღება, რათა ნახოთ დატვირთული მოწყობილობები და მიიღოთ სიგნალი და შეტყობინებები კავშირის გაწყვეტის შესახებ. ამ ნებართვის გარეშეც შესაძლებელია კავშირის გაგრძელება ფონურ რეჟიმში.</string>
+  <string name="connection_alert_permission_denied_title" tools:machine_translated="true">ჩართეთ შეტყობინებები</string>
+  <string name="connection_alert_permission_denied_message" tools:machine_translated="true">აირჩიეთ ConnectBot-ისთვის შეტყობინებების ჩართვა Android-ის პარამეტრებში, რათა ნახოთ დატანებული მოწყობილობები და მიიღოთ შეტყობინებები ტერმინალის სიგნალისა და კავშირის გაწყვეტის შესახებ. ფონის კავშირის მხარდაჭერა რჩება ჩართულ მდგომარეობაში.</string>
+  <string name="profile_bold_as_bright" tools:machine_translated="true">ნათელი ფერები მუქი ტექსტისთვის</string>
+  <string name="profile_bold_as_bright_summary" tools:machine_translated="true">გამოიყენეთ ნათელი ANSI ფერები მუქი ტექსტისთვის. ვრცელდება ახალ ტერმინალურ სესიებზე.</string>
+  <string name="known_hosts_title" tools:machine_translated="true">ცნობილი ჰოსტები</string>
+  <string name="hostpref_known_hosts_title" tools:machine_translated="true">ჰოსტის ცნობილი გასაღებები</string>
+  <string name="hostpref_known_hosts_summary" tools:machine_translated="true">გაიხილეთ, დაამატეთ ან წაშალეთ ამ ჰოსტისთვის სანდო გასაღებები.</string>
+  <string name="known_hosts_empty" tools:machine_translated="true">ჯერჯერობით არცერთი მასპინძელი არ არის დამატებული.</string>
+  <string name="known_host_algorithm" tools:machine_translated="true">ალგორითმი: %1$s</string>
+  <string name="known_host_delete" tools:machine_translated="true">ცნობილი მასპინძლის წაშლა</string>
+  <string name="known_host_delete_confirm" tools:machine_translated="true">წაშლა</string>
+  <string name="known_host_delete_title" tools:machine_translated="true">გსურთ, წაშალოთ ცნობილი მასპინძელი?</string>
+  <string name="known_host_delete_message" tools:machine_translated="true">%1$s-ის გასაღები მომავალ შეერთების დროს ხელახლა უნდა გადამოწმებული იყოს.</string>
+  <string name="known_hosts_error" tools:machine_translated="true">ცნობილი ჰოსტების სიის განახლება ვერ მოხერხდა.</string>
+  <string name="known_host_import" tools:machine_translated="true">ჰოსტის გასაღების იმპორტირება</string>
+  <string name="known_host_import_title" tools:machine_translated="true">ჰოსტის გასაღების იმპორტირება</string>
+  <string name="known_host_import_key_label" tools:machine_translated="true">OpenSSH-ის საჯარო გასაღები</string>
+  <string name="known_host_import_help" tools:machine_translated="true">ჩასვით სრული საჯარო გასაღები, მაგალითად, „ssh-ed25519 AAAA…“. მხოლოდ ანაბეჭდის იმპორტირება შეუძლებელია.</string>
+  <string name="known_host_import_invalid" tools:machine_translated="true">შეიყვანეთ ვალიდური OpenSSH-ის საჯარო გასაღები. ალგორითმი და კოდირებული გასაღები უნდა შეესაბამებოდეს ერთმანეთს.</string>
+  <string name="known_host_import_confirm" tools:machine_translated="true">იმპორტირება</string>
+  <string name="logs_exit_history" tools:machine_translated="true">ბოლო პროცესების დახურვის ჩანაწერები</string>
+  <string name="logs_exit_history_empty" tools:machine_translated="true">პროცესის შეწყვეტის შესახებ ინფორმაცია არ არის ხელმისაწვდომი.</string>
+  <string name="logs_exit_history_unavailable" tools:machine_translated="true">პროცესის დახურვის ისტორია არ არის ხელმისაწვდომი.</string>
+  <string name="logs_exit_description_unavailable" tools:machine_translated="true">აღწერა არ არის ხელმისაწვდომი.</string>
+  <string name="logs_exit_details" tools:machine_translated="true">დრო: %1$s\nპროცესი: %2$s (PID %3$d)\nმიზეზი: %4$s (%5$d)\nსტატუსი/სიგნალი: %6$d\nაღწერა: %7$s\nბოლო გაზომვადი მეხსიერება: PSS %8$d კბ, RSS %9$d კბ</string>
+  <string name="save_tombstone" tools:machine_translated="true">ავარიული მოხსენების შენახვა</string>
+  <string name="tombstone_save_info" tools:machine_translated="true">შენახეთ ყველაზე ახლანდელი ხელმისაწვდომი სისტემური შეცდომის შესახებ მოხსენება თქვენთვის სასურველ ადგილას.</string>
+  <string name="tombstone_saved" tools:machine_translated="true">ავარიული მოხსენება შენახულია.</string>
+  <string name="tombstone_unavailable" tools:machine_translated="true">ნატიური კოდის ავარიული მოხსენება ხელმისაწვდომი არ არის. შესაძლოა, Android-მა უკვე წაშალა იგი.</string>
+  <string name="tombstone_save_failed" tools:machine_translated="true">ავარიული მოხსენების შენახვა ვერ მოხერხდა.</string>
+  <string name="pubkey_import_save_failed" tools:machine_translated="true">გასაღების შენახვა ვერ მოხერხდა. სცადეთ სხვა მეტსახელი ან სცადეთ ხელახლა.</string>
+  <string name="shortcut_create_failed" tools:machine_translated="true">მალსახმობის შექმნა ვერ მოხერხდა. გთხოვთ, სცადეთ ხელახლა.</string>
+  <string name="terminal_jump_cycle" tools:machine_translated="true">ჯამპ-ჰოსტის სერიაში არის ციკლი. გადაამოწმეთ ჯამპ-ჰოსტის პარამეტრები.</string>
+  <string name="terminal_jump_too_deep" tools:machine_translated="true">შუალედური ჰოსტების ჯაჭვი აჭარბებს 32 ჰოსტის ლიმიტს.</string>
+  <string name="telnet_echo_title" tools:machine_translated="true">ლოკალური გამოსახვა.</string>
+  <string name="telnet_echo_summary" tools:machine_translated="true">აირჩიეთ, უნდა თუ არა, რომ ადგილობრივად იხილოთ შეტყუებული ტექსტი. თუ ეს პარამეტრი ყოველთვის ჩართულია, შესაძლოა ტექსტი ორმაგად გამოჩნდეს, როდესაც სერვერი ტექსტს იმეორებს.</string>
+  <string name="telnet_echo_auto" tools:machine_translated="true">ავტომატური</string>
+  <string name="telnet_echo_on" tools:machine_translated="true">ყოველთვის ჩართული</string>
+  <string name="telnet_echo_off" tools:machine_translated="true">ყოველთვის გამორთული.</string>
+  <string name="telnet_negotiation_title" tools:machine_translated="true">მოლაპარაკების დაწყება</string>
+  <string name="telnet_negotiation_summary" tools:machine_translated="true">დაიწყეთ კავშირის დამყარებისას ტერმინალის შესაძლებლობების შესახებ მოლაპარاقات, ან დაელოდეთ, სანამ სერვერი მათ მოითხოვს.</string>
+  <string name="telnet_negotiation_interactive" tools:machine_translated="true">დაკავშირებისას მოლაპარაკება დაიწყე.</string>
+  <string name="telnet_negotiation_passive" tools:machine_translated="true">დაელოდეთ სერვერს.</string>
+  <string name="telnet_nonbinary_title" tools:machine_translated="true">არაბინარული მონაცემები</string>
+  <string name="telnet_nonbinary_summary" tools:machine_translated="true">თუ სერვერი არ იღებს ბინარულ რეჟიმს, დაუშვით ძველი, რვაბიტიანი ბაიტების გამოყენება ან მოითხოვეთ ASCII-ის გამოყენება. ორივე მხარემ უნდა გამოიყენოს ერთი და იგივე კოდირება.</string>
+  <string name="telnet_nonbinary_legacy" tools:machine_translated="true">ნება დართეთ ძველი, რვა ბიტიანი ბაიტების გამოყენებას.</string>
+  <string name="telnet_nonbinary_ascii" tools:machine_translated="true">აუცილებელია ASCII-ის გამოყენება.</string>
+  <string name="telnet_newline_title" tools:machine_translated="true">გადაკოპირებული ტექსტის სტრიქონის ბოლოები</string>
+  <string name="telnet_newline_summary" tools:machine_translated="true">ბინარული რეჟიმის გარეთ, ჩასმული ტექსტის LF (line feed) CRLF-ად (carriage return + line feed) გადაიყვანეთ ან შეინარჩუნეთ LF. ასევე, ეს პოლიტიკა ავტომატიზაციის ტექსტზეც ვრცელდება.</string>
+  <string name="telnet_newline_crlf" tools:machine_translated="true">შეცვალეთ LF, CRLF-ად.</string>
+  <string name="telnet_newline_lf" tools:machine_translated="true">შეინარჩუნე LF.</string>
+  <string name="telnet_ascii_input_rejected" tools:machine_translated="true">მომხმარებლის შეყვანილობა არ გადაიგზავნა. ამ კავშირს ASCII კოდირება სჭირდება, სანამ სერვერი ბინარულ რეჟიმს არ ჩართავს.</string>
+  <string name="telnet_input_rejected" tools:machine_translated="true">შესაძლებელი არ არის ამ Telnet სერვერზე მონაცემების გადაგზავნა.</string>
+  <string name="terminal_connection_failed" tools:machine_translated="true">დაკავშირება ვერ მოხერხდა.</string>
+  <string name="terminal_connected" tools:machine_translated="true">დაკავშირება დაწ establishmentდა.</string>
+  <string name="terminal_auth_success" tools:machine_translated="true">ავტორიზაცია წარმატებით განხორციელდა.</string>
+  <string name="terminal_session_failed" tools:machine_translated="true">SSH სესიის გახსნა ვერ მოხერხდა.</string>
+  <string name="terminal_pty_rejected" tools:machine_translated="true">SSH სერვერმა ტერმინალის მოთხოვნა უარყო.</string>
+  <string name="terminal_shell_rejected" tools:machine_translated="true">SSH სერვერმა უარყო შეკვეთა ინტერაქტიული ინტერფეისის გასახსნელად.</string>
+  <string name="console_menu_connection_info" tools:machine_translated="true">დაკავშირების ინფორმაცია</string>
+  <string name="connection_info_protocol" tools:machine_translated="true">პროტოკოლი</string>
+  <string name="connection_info_host" tools:machine_translated="true">სერვერი</string>
+  <string name="connection_info_port" tools:machine_translated="true">პორტი</string>
+  <string name="connection_info_ssh_port" tools:machine_translated="true">SSH პორტი</string>
+  <string name="connection_info_username" tools:machine_translated="true">მომხმარებლის სახელი</string>
+  <string name="connection_info_status" tools:machine_translated="true">სტატუსი</string>
+  <string name="connection_info_connecting" tools:machine_translated="true">დაკავშირება ხორციელდება.</string>
+  <string name="connection_info_connected" tools:machine_translated="true">დაკავშირებულია</string>
+  <string name="connection_info_disconnected" tools:machine_translated="true">წყვეტილია.</string>
+  <string name="connection_info_local_address" tools:machine_translated="true">ლოკალური მისამართი</string>
+  <string name="connection_info_ssh_bootstrap" tools:machine_translated="true">SSH-ის პირველადი დაყენების დეტალები.</string>
+  <string name="connection_info_ssh_negotiation" tools:machine_translated="true">SSH კავშირის საშუალებით შეთანხმებული ალგორითმების დეტალური ინფორმაცია</string>
+  <string name="connection_info_unavailable" tools:machine_translated="true">SSH კავშირის დადების შესახებ ინფორმაცია არ არის ხელმისაწვდომი.</string>
+  <string name="connection_info_key_exchange" tools:machine_translated="true">კლუჩების გაცვლა</string>
+  <string name="connection_info_host_key" tools:machine_translated="true">სერვერის მასპინძელი კლუჩი</string>
+  <string name="connection_info_cipher_outbound" tools:machine_translated="true">შიფრაცია: კლიენტიდან სერვერამდე</string>
+  <string name="connection_info_cipher_inbound" tools:machine_translated="true">შიფრაცია: სერვერიდან კლიენტამდე</string>
+  <string name="connection_info_mac_outbound" tools:machine_translated="true">ინტეგრიტეტი: კლიენტიდან სერვერამდე</string>
+  <string name="connection_info_mac_inbound" tools:machine_translated="true">ინტეგრიტეტი: სერვერიდან კლიენტამდე</string>
+  <string name="connection_info_integrated_mac" tools:machine_translated="true">შიფრთან ინტეგრირებული</string>
+  <string name="connection_info_post_quantum" tools:machine_translated="true">პოსტ-კვანტური გასაღების გაცვლა</string>
+  <string name="connection_info_yes" tools:machine_translated="true">დიახ</string>
+  <string name="connection_info_no" tools:machine_translated="true">არა</string>
+  <string name="connection_info_port_forwards" tools:machine_translated="true">პორტის გადაგზავნა</string>
+  <string name="connection_info_configured_source" tools:machine_translated="true">დაყენებულია წყარო.</string>
+  <string name="connection_info_bound_port" tools:machine_translated="true">დანიშნული პორტი</string>
+  <string name="connection_info_not_bound" tools:machine_translated="true">დაკავშირებული არ არის.</string>
+  <string name="connection_info_forward_status" tools:machine_translated="true">ფორვარდინგის სტატუსი</string>
+  <string name="connection_info_forward_active" tools:machine_translated="true">აქტიური</string>
+  <string name="connection_info_forward_inactive" tools:machine_translated="true">არაქტიური.</string>
+  <string name="connection_info_forward_destination" tools:machine_translated="true">დანიშნულების ადგილი.</string>
+  <string name="crypto_policy_title" tools:machine_translated="true">კრიპტოგრაფიული პოლიტიკა</string>
+  <string name="crypto_policy_default" tools:machine_translated="true">ნაგულისხმევი</string>
+  <string name="crypto_policy_future" tools:machine_translated="true">მომავალი</string>
+  <string name="crypto_policy_legacy" tools:machine_translated="true">წინასწარი ვერსია/ძველი ვერსია</string>
+  <string name="crypto_policy_fips" tools:machine_translated="true">FIPS ალგორითმები</string>
+  <string name="crypto_policy_custom" tools:machine_translated="true">ინდივიდუალური/მომხმარებლის მიერ განსაზღვრული</string>
+  <string name="crypto_policy_default_subtitle" tools:machine_translated="true">რეკომენდებული ალგორითმები და გასაღების ზომები</string>
+  <string name="crypto_policy_future_subtitle" tools:machine_translated="true">მოითხოვს პოსტ-კვანტურ კლუჩების გაცვლას.</string>
+  <string name="crypto_policy_fips_subtitle" tools:machine_translated="true">ალგორითმების გამოყენება შეზღუდულია; FIPS-ის სერტიფიკატი არ გააჩნია.</string>
+  <string name="crypto_policy_legacy_subtitle" tools:machine_translated="true">მოგვცეთ საშუალება, გამოვიყენოთ ძველი ალგორითმები, რათა უზრუნველყოფილი იყოს თავსებადობა.</string>
+  <string name="crypto_policy_custom_subtitle" tools:machine_translated="true">აირჩიეთ ალგორითმები და მინიმალური გასაღების ზომები.</string>
+  <string name="crypto_policy_default_summary" tools:machine_translated="true">თანამედროვე ალგორითმები და SSH ბიბლიოთეკის მიერ მხარდაჭერილი გასაღების ზომის მოთხოვნები.</string>
+  <string name="crypto_policy_future_summary" tools:machine_translated="true">აუცილებელია პოსტ-კვანტური ჰიბრიდული გასაღების გაცვლა, 256-ბიტიანი დაშიფრვის გასაღები და უფრო ძლიერი RSA გასაღები.</string>
+  <string name="crypto_policy_fips_summary" tools:machine_translated="true">ალგორითმების არჩევას ზღრუჭავს; FIPS-ის ვალდებულებას არ ადგენს.</string>
+  <string name="crypto_policy_legacy_summary" tools:machine_translated="true">აძლევს ძველი ალგორითმების და უფრო მცირე ზომის RSA და DH გასაღებების გამოყენებას, რაც თავსებადობისთვის არის საჭირო. თანამედროვე ალგორითმები კვლავ სასურველად რჩება.</string>
+  <string name="crypto_policy_custom_summary" tools:machine_translated="true">დააყენეთ სასურველი პარამეტრები. ალგორითმების არჩევა და მინიმალური გასაღების ზომა ერთმანეთից დამოუკიდებელია.</string>
+  <string name="crypto_minimum_rsa" tools:machine_translated="true">მინიმალური RSA ბიტი.</string>
+  <string name="crypto_minimum_dh" tools:machine_translated="true">მინიმალური DH ბიტი.</string>
+  <string name="crypto_inherit_bits" tools:machine_translated="true">სტანდარტული პარამეტრების გამოყენება (%1$d ბიტი).</string>
+  <string name="crypto_minimum_summary" tools:machine_translated="true">დატოვეთ ცარიელი, რათა გამოიყენოთ ნაგულისხმევი პარამეტრები. ვრცელდება ყველა აქტიურ ალგორითმზე, მათ შორის, რომლებიც ცალსახად არის ჩართული.</string>
+  <string name="crypto_minimum_invalid" tools:machine_translated="true">შეიყვანეთ მინიმუმ 1024 ბიტი. DH-ის ზომა არ უნდა აღემატებოდეს 8192 ბიტს.</string>
+  <string name="crypto_category_kex" tools:machine_translated="true">კლუჩების გაცვლის ალგორითმები</string>
+  <string name="crypto_category_cipher" tools:machine_translated="true">შიფრაციის ალგორითმები</string>
+  <string name="crypto_category_mac" tools:machine_translated="true">მესიჯის ავთენტიკაციის ალგორითმები</string>
+  <string name="crypto_category_hostkey" tools:machine_translated="true">მასპინძელი კომპიუტერის გასაღების ალგორითმები</string>
+  <string name="crypto_category_pubkey" tools:machine_translated="true">პუბლიკური გასაღების ავთენტიკაციის ალგორითმები</string>
+  <string name="crypto_mode_title" tools:machine_translated="true">არჩევის რეჟიმი</string>
+  <string name="crypto_mode_default" tools:machine_translated="true">გამოიყენეთ ნაგულისხმევი პარამეტრები.</string>
+  <string name="crypto_mode_delta" tools:machine_translated="true">სტანდარტული პარამეტრების შეცვლა</string>
+  <string name="crypto_mode_exact" tools:machine_translated="true">გამოიყენეთ მხოლოდ ეს.</string>
+  <string name="crypto_apply" tools:machine_translated="true">გამოიყენეთ</string>
+  <string name="crypto_expression" tools:machine_translated="true">ალგორითმის გამოსახულება</string>
+  <string name="crypto_expression_help" tools:machine_translated="true">მძინვრებით გამოყოფილი სახელები. განყოფაში „სტანდარტული პარამეტრების რედაქტირება“ თითოეული სახელის წინ დაამატეთ სიმბოლო: ^ (პირველი), + (დამატება) ან - (გამორიცხვა).</string>
+  <string name="crypto_expression_invalid" tools:machine_translated="true">გამოიყენეთ უნიკალური SSH სახელები და ერთი არჩევის რეჟიმი. სიების სია არ უნდა იყოს ცარიელი.</string>
+  <string name="crypto_effective_order" tools:machine_translated="true">ეფექტური პრიორიტეტების თანმიმდევრობა</string>
+  <string name="crypto_algorithm_unavailable" tools:machine_translated="true">ამ მოწყობილობაზე ხელმისაწვდომი არ არის; თქვენს კონფიგურაციაში შეინახულია.</string>
+  <string name="crypto_algorithm_filtered" tools:machine_translated="true">გამორიცხულია მინიმალური გასაღების ზომის გამო.</string>
+  <string name="crypto_algorithm_default" tools:machine_translated="true">აქტივირებულია, ნაგულისხმევი პარამეტრი.</string>
+  <string name="crypto_algorithm_optional" tools:machine_translated="true">ხმისმომცემია; არ არის ჩართული პარამეტრებში „ნაგულისხმევი“.</string>
+  <string name="crypto_prepend" tools:machine_translated="true">პირველ რიგში გამოიყენეთ.</string>
+  <string name="crypto_append" tools:machine_translated="true">დამატება</string>
+  <string name="crypto_exclude" tools:machine_translated="true">ამოიღეთ</string>
+  <string name="crypto_inherit" tools:machine_translated="true">ნაგულისხმევი პარამეტრების გამოყენება</string>
+  <string name="crypto_reason_unsupported" tools:machine_translated="true">ეს ბიბლიოთეკა არ მხარს უჭერს ამ ფუნქციას.</string>
+  <string name="crypto_reason_unavailable" tools:machine_translated="true">მიუწვდომელია დაინსტალირებული კრიპტოპროვაიდერების გამო.</string>
+  <string name="crypto_reason_dh_small" tools:machine_translated="true">DH ჯგუფი ნაკლებია, ვიდრე დაწესებული მინიმალური ზომა.</string>
+  <string name="crypto_reason_rsa_small" tools:machine_translated="true">კლუჩი ან სერტიფიკატი არ შეესაბამება RSA-ს ან სერტიფიკატების პოლიტიკას.</string>
+  <string name="crypto_connection_warning" tools:machine_translated="true">გაფრთხილება — %1$s: %2$s: %3$s — გამოტოვებულია (%4$s).</string>
+  <string name="crypto_no_algorithms" tools:machine_translated="true">კრიპტოგრაფიული პოლიტიკა არ იძლევა %1$s-ის გამოყენების შესაძლებლობას.</string>
+  <string name="crypto_policy_failed" tools:machine_translated="true">კრიპტოგრაფიული პოლიტიკის დაცვა %1$s-ისთვის ვერ მოხერხდა: %2$s</string>
+  <string name="crypto_policy_host" tools:machine_translated="true">კრიპტოგრაფიული პოლიტიკა — %1$s</string>
+  <string name="crypto_minimums" tools:machine_translated="true">მინიმალური გასაღების ზომები</string>
+  <string name="crypto_minimum_values" tools:machine_translated="true">RSA: %1$d ბიტი; შეზღუდული ველის DH: %2$d ბიტი</string>
+  <string name="crypto_show_effective_order" tools:machine_translated="true">ჩვენიხეთ ალგორითმების მიერ არჩეული, ოპტიმალური თანმიმდევრობა.</string>
+  <string name="crypto_hide_effective_order" tools:machine_translated="true">ეფექტური პრეფერენსების სია დაფარული სახით.</string>
+  <string name="crypto_change_algorithm_state" tools:machine_translated="true">%1$s-ისთვის სტატუსის შეცვლა</string>
+  <string name="crypto_states_help" tools:machine_translated="true">^ პირველობა მიანიჭეთ · + დაამატეთ · ✓ გამოიყენეთ ნაგულისხმევი პარამეტრები · − გამორიცხეთ</string>
+  <string name="keyboard_key_ctrl" tools:machine_translated="true">Ctrl</string>
+  <string name="keyboard_key_alt" tools:machine_translated="true">Alt</string>
+  <string name="keyboard_key_shift" tools:machine_translated="true">Shift (ბგერა)</string>
+  <string name="keyboard_key_escape" tools:machine_translated="true">Esc</string>
+  <string name="keyboard_key_tab" tools:machine_translated="true">ტაბულაცია</string>
+  <string name="keyboard_key_enter" tools:machine_translated="true">შეიყვანეთ</string>
+  <string name="keyboard_key_backspace" tools:machine_translated="true">უკანა სივრცე/წინა სიმბოლო წაშლის კლავიში.</string>
+  <string name="keyboard_key_delete" tools:machine_translated="true">წაშლა</string>
+  <string name="keyboard_key_insert" tools:machine_translated="true">ჩასმა</string>
+  <string name="keyboard_key_arrow_up" tools:machine_translated="true">↑</string>
+  <string name="keyboard_key_arrow_down" tools:machine_translated="true">↓</string>
+  <string name="keyboard_key_arrow_left" tools:machine_translated="true">←</string>
+  <string name="keyboard_key_arrow_right" tools:machine_translated="true">→</string>
+  <string name="keyboard_key_home" tools:machine_translated="true">მთავარი გვერდი</string>
+  <string name="keyboard_key_end" tools:machine_translated="true">დასასრული</string>
+  <string name="keyboard_key_page_up" tools:machine_translated="true">გვერდის წინ გადასვლა</string>
+  <string name="keyboard_key_page_down" tools:machine_translated="true">გვერდის გადახვევა ქვემოთ</string>
+  <string name="keyboard_key_text_input" tools:machine_translated="true">ტექსტის შეყვანა</string>
+  <string name="keyboard_key_toggle_compose" tools:machine_translated="true">კომპოზიცია</string>
+  <string name="keyboard_key_toggle_ime" tools:machine_translated="true">კლავიატურა</string>
+  <string name="keyboard_key_f1" tools:machine_translated="true">F1</string>
+  <string name="keyboard_key_f2" tools:machine_translated="true">F2</string>
+  <string name="keyboard_key_f3" tools:machine_translated="true">F3</string>
+  <string name="keyboard_key_f4" tools:machine_translated="true">F4</string>
+  <string name="keyboard_key_f5" tools:machine_translated="true">F5</string>
+  <string name="keyboard_key_f6" tools:machine_translated="true">F6</string>
+  <string name="keyboard_key_f7" tools:machine_translated="true">F7</string>
+  <string name="keyboard_key_f8" tools:machine_translated="true">F8</string>
+  <string name="keyboard_key_f9" tools:machine_translated="true">F9</string>
+  <string name="keyboard_key_f10" tools:machine_translated="true">F10</string>
+  <string name="keyboard_key_f11" tools:machine_translated="true">F11</string>
+  <string name="keyboard_key_f12" tools:machine_translated="true">F12</string>
+  <string name="keyboard_settings_title" tools:machine_translated="true">ტერმინალის კლავიატურა</string>
+  <string name="keyboard_layouts" tools:machine_translated="true">კლავიატურის განლაგებები</string>
+  <string name="keyboard_macros" tools:machine_translated="true">გააზიარებული მაკროები</string>
+  <string name="keyboard_missing_macro" tools:machine_translated="true">მეკრო არ არის.</string>
+  <string name="keyboard_unsupported" tools:machine_translated="true">არ არის მხარდაჭერული კონფიგურაცია.</string>
+  <string name="keyboard_action_failed" tools:machine_translated="true">კლავიატურის მოქმედება ჩაიშალა.</string>
+  <string name="keyboard_move_up" tools:machine_translated="true">გადაადგილება ზემოთ</string>
+  <string name="keyboard_move_down" tools:machine_translated="true">შემოიხედეთ ქვემოთ.</string>
+  <string name="keyboard_move_left" tools:machine_translated="true">გადაადგილდით მარცხნივ</string>
+  <string name="keyboard_move_right" tools:machine_translated="true">გადაადგილდით მარჯვნივ</string>
+  <string name="keyboard_off" tools:machine_translated="true">გამორთული</string>
+  <string name="keyboard_once" tools:machine_translated="true">შემდეგი კლავიშა</string>
+  <string name="keyboard_locked" tools:machine_translated="true">დაბლოკილი.</string>
+  <string name="keyboard_new_layout" tools:machine_translated="true">ახალი განლაგება</string>
+  <string name="keyboard_new_macro" tools:machine_translated="true">ახალი მაკრო.</string>
+  <string name="keyboard_copy_suffix" tools:machine_translated="true">(კოპირება)</string>
+  <string name="keyboard_back" tools:machine_translated="true">უკან</string>
+  <string name="keyboard_error" tools:machine_translated="true">შეცდომა: ცვლილების განხორციელება ვერ მოხერხდა: %1$s</string>
+  <string name="keyboard_add_layout" tools:machine_translated="true">დაამატეთ განლაგება</string>
+  <string name="keyboard_add_macro" tools:machine_translated="true">დამატეთ მაკრო.</string>
+  <string name="keyboard_edit" tools:machine_translated="true">რედაქტირება</string>
+  <string name="keyboard_duplicate" tools:machine_translated="true">დუბლიკატი</string>
+  <string name="keyboard_delete" tools:machine_translated="true">წაშლა</string>
+  <string name="keyboard_default" tools:machine_translated="true">დანიშნეთ აპლიკაციის სტანდარტულ კონფიგურაციად.</string>
+  <string name="keyboard_used_by" tools:machine_translated="true">გამოიყენება: %1$s</string>
+  <string name="keyboard_confirm" tools:machine_translated="true">დადასტურება</string>
+  <string name="keyboard_confirm_message" tools:machine_translated="true">დავაპლიროთ ეს მავნე ცვლილება? შესაძლოა, შენახული რედაქტირებები წავა. საერთო მაკროები ინახება, როდესაც განლაგება გადატვირთება.</string>
+  <string name="keyboard_cancel" tools:machine_translated="true">გაუქმება</string>
+  <string name="keyboard_name" tools:machine_translated="true">სახელი</string>
+  <string name="keyboard_width" tools:machine_translated="true">ბტონის სიგანე (dp, ყველა ბტონი)</string>
+  <string name="keyboard_height" tools:machine_translated="true">ბტონის სიმაღლე (dp, ყველა ბტონი)</string>
+  <string name="keyboard_grid_help" tools:machine_translated="true">დააკლიკეთ კლავიშზე, რათა რედაქტირება გაუკეთოთ. შეხეთ და ხანგრძლივად დააჭირეთ, შემდეგ გადაიტანეთ, რათა გადაადგილოთ. გადაიტანეთ სექციებს შორის, რათა დააფიქსიროთ ან მოხსნათ ფიქსაცია. ღილაკის ზომა გამოიყენება ყველა კლავიშზე.</string>
+  <string name="keyboard_drag_button" tools:machine_translated="true">გადაიტანეთ, რათა შეცვალოთ ღილაკების თანმიმდევრობა.</string>
+  <string name="keyboard_add_button" tools:machine_translated="true">დამატება</string>
+  <string name="keyboard_visible" tools:machine_translated="true">ხილვადი.</string>
+  <string name="keyboard_row" tools:machine_translated="true">რიგი (0-დან იწყება)</string>
+  <string name="keyboard_column" tools:machine_translated="true">სვეტი (0-დან იწყება)</string>
+  <string name="keyboard_row_span" tools:machine_translated="true">სხივების რაოდენობა</string>
+  <string name="keyboard_column_span" tools:machine_translated="true">სვეტის სიგანე</string>
+  <string name="keyboard_remove_button" tools:machine_translated="true">კლავიშის წაშლა</string>
+  <string name="keyboard_save" tools:machine_translated="true">შენახვა</string>
+  <string name="keyboard_reset" tools:machine_translated="true">დააბრუნე საწყისი პარამეტრები</string>
+  <string name="keyboard_use_default" tools:machine_translated="true">გამოიყენეთ აპლიკაციის სტანდარტული პარამეტრები.</string>
+  <string name="keyboard_visual_editor" tools:machine_translated="true">ვიზუალური რედაქტორი</string>
+  <string name="keyboard_text_editor" tools:machine_translated="true">ტექსტური რედაქტორი</string>
+  <string name="keyboard_macro_help" tools:machine_translated="true">ერთი მოქმედება თითო სტრიქონში: key ctrl+b, text \"hello\", key enter, bytes 1b 5b 41. ტექსტი იყენებს JSON-ის სტრიქის ფორმატირებას.</string>
+  <string name="keyboard_steps" tools:machine_translated="true">მაკროსის ნაბიჯები</string>
+  <string name="keyboard_add_text" tools:machine_translated="true">დაამატეთ ტექსტი</string>
+  <string name="keyboard_add_key" tools:machine_translated="true">დამატება: კლავიშა</string>
+  <string name="keyboard_add_bytes" tools:machine_translated="true">დამატეთ ბაიტები</string>
+  <string name="keyboard_text" tools:machine_translated="true">გაგზავნისთვის განკუთვნილი ტექსტი</string>
+  <string name="keyboard_bytes" tools:machine_translated="true">ბაიტების ზუსტი მნიშვნელობები (თექვსმეტობითი)</string>
+  <string name="keyboard_character" tools:machine_translated="true">სიმბოლო</string>
+  <string name="terminal_key_space" tools:machine_translated="true">სივრცე</string>
+  <string name="terminal_key_keypad" tools:machine_translated="true">ციფრული კლავიატურის %1$s</string>
+  <string name="keyboard_button_label" tools:machine_translated="true">ბატონის წარწერა</string>
+  <string name="keyboard_preset_citrus" tools:machine_translated="true">ციტრუსი</string>
+  <string name="keyboard_preset_citrus_subtitle" tools:machine_translated="true">კომპაქტური ტერმინალის მართვის პანელი</string>
+  <string name="keyboard_preset_last_stop" tools:machine_translated="true">უკანასკნელი გაჩერება</string>
+  <string name="keyboard_preset_last_stop_subtitle" tools:machine_translated="true">მომავლის ტერმინალის კონტროლები</string>
+  <string name="keyboard_preset_claw" tools:machine_translated="true">კლავიატურის გამართული და სახალისო სახელწოდება.</string>
+  <string name="keyboard_preset_claw_subtitle" tools:machine_translated="true">ოპტიმიზებულია Claude Code-ისთვის.</string>
+  <string name="keyboard_preset_scribe" tools:machine_translated="true">სკრიბი</string>
+  <string name="keyboard_preset_scribe_subtitle" tools:machine_translated="true">ოპტიმიზებულია Codex CLI-ისთვის.</string>
+  <string name="keyboard_choose_preset" tools:machine_translated="true">აირჩიეთ კლავიატურის წინასწარ განსაზღვრული პარამეტრი.</string>
+  <string name="keyboard_original_layout" tools:machine_translated="true">კლასიკური CB</string>
+  <string name="keyboard_fit_to_width" tools:machine_translated="true">ეკრანზე ყველა სვეტის მოქცევა, გადახვევის გარეშე.</string>
+  <string name="keyboard_layer" tools:machine_translated="true">შრის %1$d</string>
+  <string name="keyboard_layer_short" tools:machine_translated="true">შრიგ%1$d</string>
+  <string name="keyboard_add_layer_switch" tools:machine_translated="true">შრის გადართვა</string>
+  <string name="keyboard_layer_destination" tools:machine_translated="true">შრის დანიშნულების ადგილი</string>
+  <string name="keyboard_layer_next" tools:machine_translated="true">შემდეგი, არცთუ ცარიელი ფენა</string>
+  <string name="keyboard_fn" tools:machine_translated="true">FN</string>
+  <string name="keyboard_layer_empty" tools:machine_translated="true">მიზნობრივი ფენა ცარიელია.</string>
+  <string name="keyboard_action_stop" tools:machine_translated="true">შეაჩერე</string>
+  <string name="keyboard_action_history" tools:machine_translated="true">ისტორია</string>
+  <string name="keyboard_action_mode" tools:machine_translated="true">რეჟიმი</string>
+  <string name="keyboard_action_newline" tools:machine_translated="true">ახალი სტრიქონი</string>
+  <string name="keyboard_action_log" tools:machine_translated="true">დოკუმენტი</string>
+  <string name="keyboard_action_edit" tools:machine_translated="true">რედაქტირება</string>
+  <string name="keyboard_action_copy" tools:machine_translated="true">კოპირება</string>
+  <string name="keyboard_key_paste" tools:machine_translated="true">გააკეთე ჩასწორება</string>
+  <string name="keyboard_shortcut_description" tools:machine_translated="true">%1$s (%2$s)</string>
+  <string name="keyboard_action_stop_full" tools:machine_translated="true">შეაჩერე</string>
+  <string name="keyboard_action_history_full" tools:machine_translated="true">ბრძანებების ისტორიაში ძიება</string>
+  <string name="keyboard_action_mode_full" tools:machine_translated="true">გადართეთ უფლებების რეჟიმები</string>
+  <string name="keyboard_action_newline_full" tools:machine_translated="true">ახალი სტრიქის ჩასმა</string>
+  <string name="keyboard_action_log_full" tools:machine_translated="true">ტრანსკრიპტის ჩართვა/გამორთვა</string>
+  <string name="keyboard_action_edit_full" tools:machine_translated="true">გარე რედაქტორის გახსნა</string>
+  <string name="keyboard_action_copy_full" tools:machine_translated="true">პასუხის კოპირება</string>
+  <string name="macro_assign" tools:machine_translated="true">დანიშნეთ მაკრო.</string>
+  <string name="macro_import" tools:machine_translated="true">მაკროსის იმპორტირება</string>
+  <string name="macro_export" tools:machine_translated="true">მაკროსის ექსპორტი</string>
+  <string name="macro_none" tools:machine_translated="true">შენახული მაკრო არ არის.</string>
+  <string name="automation_run_macro" tools:machine_translated="true">მაკროს გაშვება</string>
+  <string name="macro_choose" tools:machine_translated="true">აირჩიეთ მაკრო.</string>
+  <string name="macro_manage" tools:machine_translated="true">მაკროსების მართვა</string>
+  <string name="keyboard_selected" tools:machine_translated="true">შერჩეულია</string>
+  <string name="keyboard_app_default" tools:machine_translated="true">აპლიკაციის სტანდარტული პარამეტრები</string>
+  <string name="keyboard_select" tools:machine_translated="true">გამოიყენეთ ეს.</string>
+  <string name="keyboard_change" tools:machine_translated="true">გადააკეთეთ განლაგება</string>
+  <string name="keyboard_customize" tools:machine_translated="true">დააკონფიგურიროთ</string>
+  <string name="keyboard_edit_shared" tools:machine_translated="true">გააზიარე განლაგების რედაქტირება</string>
+  <string name="keyboard_make_default" tools:machine_translated="true">დანიშნეთ აპლიკაციის სტანდარტულ კონფიგურაციად.</string>
+  <string name="keyboard_saving" tools:machine_translated="true">შენახვა…</string>
+  <string name="keyboard_context_name" tools:machine_translated="true">%1$s — %2$s</string>
+  <string name="keyboard_copy_name" tools:machine_translated="true">ინდივიდუალური/მორგებული</string>
+  <string name="keyboard_reset_inherited" tools:machine_translated="true">გამოიყენეთ ნაგულისხმევი კლავიატურა.</string>
+  <string name="keyboard_inherit_named" tools:machine_translated="true">%1$s — %2$s</string>
+  <string name="keyboard_from_profile" tools:machine_translated="true">პროფილებიდან: „%1$s“</string>
+  <string name="keyboard_advanced" tools:machine_translated="true">გაუმჯობესებული</string>
+  <string name="keyboard_usage_layout" tools:machine_translated="true">კლავიატურა: %1$s</string>
+  <string name="keyboard_usage_automation" tools:machine_translated="true">ავტორიზაციის შემდეგ ავტომატიზაცია: %1$s</string>
+  <string name="keyboard_usage_profile" tools:machine_translated="true">პროფილი: %1$s</string>
+  <string name="keyboard_usage_host" tools:machine_translated="true">მასპინძელი: %1$s</string>
+  <string name="keyboard_delete_layout_title" tools:machine_translated="true">გაუქმება „%1$s“?</string>
+  <string name="keyboard_delete_macro_title" tools:machine_translated="true">შლილი იქნას მაკრო „%1$s“?</string>
+  <string name="keyboard_delete_layout_message" tools:machine_translated="true">ამ განლაგებას მომხმარებელი კომპიუტერები და პროფილი გამოიყენებენ, ამიტომ მათ საკუთარი, წინასწარ დაყენებული კლავიატურა ექნებათ. თუ ეს არის აპლიკაციის სტანდარტული განლაგება, მაშინ სხვა განლაგება ხდება სტანდარტული.</string>
+  <string name="keyboard_delete_macro_message" tools:machine_translated="true">ეს მოქმედებას აცილებს საერთო ბიბლიოთეკიდან.</string>
+  <string name="keyboard_reset_message" tools:machine_translated="true">დააბრუნეთ ამ განლაგის თავდაპირველი კლავიშები და ზომები? ცვლილებები ძალაში შევა, როდესაც შეინახებთ. გაზიარებული მაკროები შენარჩუნდება.</string>
+  <string name="macro_shared_title" tools:machine_translated="true">გააზიარე მაკროს რედაქტირება?</string>
+  <string name="macro_shared_message" tools:machine_translated="true">ეს მაკრო სხვაგან გამოიყენება. შექმენით ცალკე ასლი ან შეარჩიეთ საერთო ვერსია, რათა ყველა მომხმარებელს შეეძლოს მისი რედაქტირება.</string>
+  <string name="macro_make_copy" tools:machine_translated="true">კოპირება</string>
+  <string name="macro_edit_shared" tools:machine_translated="true">გააზიარე და რედაქტირე მაკრო.</string>
+  <string name="macro_global_save_notice" tools:machine_translated="true">ახლა განახლებების შენახვა ხდება, რის შედეგადაც ეს მაკრო სრულად შენახულია იქ, სადაც ის გამოიყენება, თუნდაც მოგვიანებით წაშალოთ გარშემორტული რედაქტორის ნაწილი.</string>
+  <string name="macro_remove_uses_first" tools:machine_translated="true">ეს მაკროს წაშლიანად, ჯერ მოაცილეთ ან გადაანაწილეთ მასში გამოყენებული ფუნქციები.</string>
+  <string name="keyboard_session_only" tools:machine_translated="true">ეს სესიա.</string>
+  <string name="keyboard_read_only" tools:machine_translated="true">ეს მოწყობილობა მხოლოდ კითხვის რეჟიმშია. მისი კლავიატურა არ შეიძლება შეცვალოს.</string>
+  <string name="keyboard_manage_layouts" tools:machine_translated="true">გაერთიანებული განლაგებების მართვა</string>
+  <string name="keyboard_done" tools:machine_translated="true">მზადაა.</string>
+  <string name="automation_draft_host" tools:machine_translated="true">ეს ნაბიჯები დაინახავთ ახალ ჰოსტში.</string>
+  <string name="automation_no_forwards_new_host" tools:machine_translated="true">შენახეთ ეს ჰოსტი და დაამატეთ პორტის გადაგზავნის პარამეტრები, სანამ გადაგზავნის ფუნქციებს გამოიყენებთ.</string>
+  <string name="keyboard_action_type" tools:machine_translated="true">მოქმედება</string>
+  <string name="keyboard_action_key" tools:machine_translated="true">კლავიშა</string>
+  <string name="keyboard_action_macro" tools:machine_translated="true">მაკრო</string>
+  <string name="keyboard_action_modifier" tools:machine_translated="true">მოდიფიკატორი</string>
+  <string name="keyboard_action_app" tools:machine_translated="true">აპლიკაციის მოქმედება</string>
+  <string name="keyboard_action_layer" tools:machine_translated="true">შრის გადართვა</string>
+  <string name="keyboard_usage_shared_layout" tools:machine_translated="true">ერთობლივი განლაგება: განახლებების შენახვა, რათა ყველა მომხმარებელს ჰქონდეს წვდომა.</string>
+  <string name="keyboard_layout_unavailable" tools:machine_translated="true">ეს კლავიატურის განლაგება ამჟამად არ არის ხელმისაწვდომი.</string>
+  <string name="keyboard_grid_advanced_help" tools:machine_translated="true">რიგები და სვეტები იწყება 0-დან თითოეულ განყოფილებაში. კლავიშები სიმაღლით ერთ რიგს მოიცავს. სვეტის სიგანე განსაზღვრავს, რამდენი უჯრედის სიგანეზეა განლაგებული კლავიში.</string>
+  <string name="keyboard_appearance" tools:machine_translated="true">გარეგნობა</string>
+  <string name="keyboard_background_color" tools:machine_translated="true">ფონის ფერი</string>
+  <string name="keyboard_text_color" tools:machine_translated="true">ტექსტის ფერი</string>
+  <string name="keyboard_outline_color" tools:machine_translated="true">კონტურის ფერი</string>
+  <string name="keyboard_color_value" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="keyboard_theme_color" tools:machine_translated="true">სტანდარტული თემა</string>
+  <string name="keyboard_background_opacity" tools:machine_translated="true">ფონის გაუმჭვირვალობა: %1$d%%</string>
+  <string name="keyboard_outlined" tools:machine_translated="true">გამოსახულია კონტური.</string>
+  <string name="keyboard_outline_thickness" tools:machine_translated="true">გარჩევის სისქე: %1$.1f დპ</string>
+  <string name="keyboard_reset_appearance" tools:machine_translated="true">გარეკნის პარამეტრების აღდგენა</string>
+  <string name="keyboard_appearance_state_help" tools:machine_translated="true">აქტიური მოდიფიკატორები და ფენების გადამრთველები იყენებენ თემის აქცენტს.</string>
+  <string name="keyboard_behavior" tools:machine_translated="true">ქცევა</string>
+  <string name="keyboard_repeat_on_hold" tools:machine_translated="true">გაიმეორე, სანამ ღილაკს მიჭერით.</string>
+  <string name="keyboard_repeat_default" tools:machine_translated="true">გამოიყენეთ სტანდარტული გამეორების რეჟიმი.</string>
+  <string name="keyboard_haptics_app_setting" tools:machine_translated="true">აპლიკაციის პარამეტრები</string>
+  <string name="keyboard_haptics_on" tools:machine_translated="true">ჩართულია</string>
+  <string name="keyboard_haptics_off" tools:machine_translated="true">გამორთული</string>
+  <string name="keyboard_haptics_value" tools:machine_translated="true">ტაქტილური უკუქავშირი: %1$s</string>
+  <string name="keyboard_pinned_section" tools:machine_translated="true">ფირიპინებული კლავიშები</string>
+  <string name="keyboard_scrolling_section" tools:machine_translated="true">გადახვევადი კლავიშები</string>
+  <string name="keyboard_drop_section" tools:machine_translated="true">გადაიტანეთ კლავიშები აქ.</string>
+  <string name="keyboard_pin_to_right" tools:machine_translated="true">დააფიქსირეთ მარჯვენა მხარეს.</string>
+  <string name="keyboard_navigation_summary" tools:machine_translated="true">აირჩიეთ განლაგებები, დააკონფიგურირეთ კლავიშები და მართეთ მაკროები.</string>
+  <string name="keyboard_edit_layout_title" tools:machine_translated="true">გადააკეთეთ განლაგება</string>
+  <string name="keyboard_edit_key_title" tools:machine_translated="true">რედაქტირება კლავიშის</string>
+  <string name="keyboard_layout_settings" tools:machine_translated="true">გადასაწყობის პარამეტრები</string>
+  <string name="keyboard_mode_scrollable" tools:machine_translated="true">გადახვევადი</string>
+  <string name="keyboard_mode_fit" tools:machine_translated="true">სიგანეზე მორგება</string>
+  <string name="keyboard_dimensions_summary" tools:machine_translated="true">%1$s · %2$s × %3$s dp</string>
+  <string name="keyboard_canvas_title" tools:machine_translated="true">კლავიატურა</string>
+  <string name="keyboard_canvas_hint" tools:machine_translated="true">შეხეთ, რათა რედაქტირება მოახდინოთ · დააჭირეთ და გადაიტანეთ, რათა გადაადგილდეს.</string>
+  <string name="keyboard_pinned_hint" tools:machine_translated="true">ფიქსირებული კლავიშები კლავიატურის ბოლოში რჩება (მარჯვენა-მარცხნივ მიმავალ ინტერფეისებში, ისინი მარცხნივ არის განლაგებული).</string>
+  <string name="keyboard_scrolling_hint" tools:machine_translated="true">გადაიტანეთ კლავიშა განყოფილებაში „მონიშნული კლავიშები“, რათა ის კლავიატურის ბოლოს რჩეს. გადაიტანეთ ის უკან, განყოფილებაში „გადახვევადი კლავიშები“, რათა მონიშვნა მოიხსნას.</string>
+  <string name="keyboard_group_expanded" tools:machine_translated="true">გაფართოებული</string>
+  <string name="keyboard_group_collapsed" tools:machine_translated="true">დახურული.</string>
+  <string name="keyboard_edit_copy" tools:machine_translated="true">რედაქტირება</string>
+  <string name="keyboard_continue_editing" tools:machine_translated="true">გააგრძელეთ რედაქტირება</string>
+  <string name="keyboard_copy_help" tools:machine_translated="true">ქმნის %1$s-ისთვის განკუთვნილ განლაგებას. სხვა მომხმარებლები ინარჩუნებენ თავიანთ არსებულ განლაგებას.</string>
+  <string name="keyboard_parent_save_hint" tools:machine_translated="true">ცვლილებები ამოქმედდება ამ ჰოსტის ან პროფილის შენახვისას.</string>
+  <string name="keyboard_key_save_hint" tools:machine_translated="true">ამ ღილაკის შენახვა განახლებს განლაგების პროექტს. შეინახეთ განლაგება, რათა შეინარჩუნოთ თქვენი ცვლილებები.</string>
+  <string name="keyboard_placement" tools:machine_translated="true">განლაგება</string>
+  <string name="keyboard_show_key" tools:machine_translated="true">ჩვენიხეთ კლავიშა</string>
+  <string name="keyboard_pin_choice" tools:machine_translated="true">დასასრულში დამაგრებული</string>
+  <string name="keyboard_change_shortcut" tools:machine_translated="true">მალეჭრილის შეცვლა</string>
+  <string name="keyboard_action_help" tools:machine_translated="true">აირჩიეთ, რა ფუნქცია უნდა შესრულდეს ამ ღილაკის დაჭერისას.</string>
+  <string name="keyboard_appearance_summary" tools:machine_translated="true">ფონი, ტექსტი და კონტური.</string>
+  <string name="keyboard_behavior_summary" tools:machine_translated="true">%1$s · ტაქტილური უკუკავშირი: %2$s</string>
+  <string name="keyboard_repeat_off" tools:machine_translated="true">ერთხელ დააწკაპეთ.</string>
+  <string name="keyboard_repeat_on" tools:machine_translated="true">გაგრძელდება, სანამ ღილაკს მიჭერით.</string>
+  <string name="keyboard_advanced_summary" tools:machine_translated="true">ხაზი, სვეტი და კლავიშის სიგანე.</string>
+  <string name="keyboard_usage_count" tools:machine_translated="true">გამოიყენა %1$d-მა</string>
+  <string name="keyboard_remove_key_message" tools:machine_translated="true">შლილი ეს ღილაკი განლაგების ესკიზიდან?</string>
+  <string name="keyboard_key_discard_title" tools:machine_translated="true">დავაწესოთ თუ არა კლავიშების ცვლილებები?</string>
+  <string name="keyboard_key_discard_message" tools:machine_translated="true">გამოიყენეთ ეს ცვლილებები განლაგებაში, ან უარყავით ისინი.</string>
+  <string name="keyboard_apply_key" tools:machine_translated="true">ცვლილებების გამოყენება</string>
+  <string name="keyboard_library_edit" tools:machine_translated="true">გადააკეთეთ განლაგება</string>
+  <string name="keyboard_key_type" tools:machine_translated="true">ბტონი ან სწრაფი გასაღები.</string>
+  <string name="keyboard_preview_label" tools:machine_translated="true">წინასწარი ჩვენება</string>
+  <string name="keyboard_own_layout" tools:machine_translated="true">მომხმარებლის მიერ არჩეული</string>
+  <string name="keyboard_inherited_selection" tools:machine_translated="true">გამოიყენეთ მემკვიდრეობითი განლაგება.</string>
+  <string name="keyboard_more_layout_actions" tools:machine_translated="true">გადასაწყობის ფუნქციები</string>
+  <string name="keyboard_outline_preview" tools:machine_translated="true">ფერის წინასწარი ჩვენება</string>
+  <string name="keyboard_empty_layer" tools:machine_translated="true">დაამატეთ ღილაკი, რომლითაც ამ ფენის ჩართვა მოხდება.</string>
+  <string name="keyboard_immediate_hint" tools:machine_translated="true">ცვლილებები ამ ტერმინალზე ამოქმედდება განლაგების შენახვისას.</string>
+  <string name="keyboard_shared_confirm" tools:machine_translated="true">ამ განლაგების შენახვა ავტომატურად განახლებს ყველა მომხმარებელს. შეგიძლიათ, შეცვალოთ მისი ასლი.</string>
+  <string name="keyboard_shared_title" tools:machine_translated="true">სხვაზიარებული განლაგების რედაქტირება?</string>
+  <string name="keyboard_this_configuration" tools:machine_translated="true">ეს კონფიგურაცია.</string>
+  <string name="keyboard_builtin_presets" tools:machine_translated="true">ჩაშენებული პარამეტრები</string>
+  <string name="keyboard_builtin_presets_help" tools:machine_translated="true">წინასწარ დაყენებული პარამეტრები უცვლელად რჩება. რედაქტირების შედეგად შეიქმნება თქვენი საკუთარი ასლი.</string>
+  <string name="keyboard_builtin_preset" tools:machine_translated="true">წინასწარ დაყენებული პარამეტრი</string>
+  <string name="pref_zmodem_title" tools:machine_translated="true">Z-Modem-ით ფაილების გადაცემის ჩართვა</string>
+  <string name="pref_zmodem_summary" tools:machine_translated="true">ამოიცნობს დისტანციური ფაილების ატვირთვისა და ჩამოტვირთვის მოთხოვნებს SSH და Telnet-ის საშუალებით.</string>
+  <string name="zmodem_title" tools:machine_translated="true">Z-Modem-ის ფაილების გადაცემა</string>
+  <string name="zmodem_progress" tools:machine_translated="true">%1$s: %2$d ბაიტი</string>
+  <string name="zmodem_cancel" tools:machine_translated="true">გადაცემის გაუქმება</string>
+  <string name="zmodem_select" tools:machine_translated="true">აირჩიეთ ფაილები ან ჩამოსატვირთი საქაღალდე.</string>
+  <string name="zmodem_failed" tools:machine_translated="true">ფაილის გადატანა წარუმატებლად დასრულდა.</string>
+  <string name="zmodem_dismiss" tools:machine_translated="true">უარყოფა</string>
+  <string name="zmodem_progress_total" tools:machine_translated="true">%1$s: %2$d / %3$d ბაიტი</string>
+  <string name="zmodem_cancelling" tools:machine_translated="true">ტრანსფერის გაუქმება…</string>
 </resources>

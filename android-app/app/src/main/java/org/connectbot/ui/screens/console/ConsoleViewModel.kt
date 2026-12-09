@@ -17,7 +17,6 @@
 
 package org.connectbot.ui.screens.console
 
-import android.content.SharedPreferences
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -32,12 +31,13 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.connectbot.data.EntityIds
 import org.connectbot.di.CoroutineDispatchers
 import org.connectbot.service.TerminalBridge
 import org.connectbot.service.TerminalManager
+import org.connectbot.sshlib.PortForwarder
 import org.connectbot.terminal.ProgressState
-import org.connectbot.util.NotificationPermissionHelper
-import org.connectbot.util.PreferenceConstants
+import java.util.UUID
 import javax.inject.Inject
 
 data class ConsoleUiState(
@@ -56,16 +56,14 @@ data class ConsoleUiState(
 class ConsoleViewModel @Inject constructor(
     private val savedStateHandle: SavedStateHandle,
     private val dispatchers: CoroutineDispatchers,
-    private val prefs: SharedPreferences,
-    private val notificationPermissionHelper: NotificationPermissionHelper,
 ) : ViewModel() {
-    private val hostId: Long = savedStateHandle.get<Long>("hostId") ?: -1L
+    private val hostId: UUID = EntityIds.parse(savedStateHandle.get<String>("hostId"))
     private var terminalManager: TerminalManager? = null
-    private var pendingInitialHostId: Long? = hostId.takeIf { it != -1L }
-    private var selectedHostId: Long? = null
+    private var pendingInitialHostId: UUID? = hostId.takeIf { it != EntityIds.NONE }
+    private var selectedHostId: UUID? = null
 
-    private val progressJobs = mutableMapOf<Long, Job>()
-    private val networkStatusJobs = mutableMapOf<Long, Job>()
+    private val progressJobs = mutableMapOf<UUID, Job>()
+    private val networkStatusJobs = mutableMapOf<UUID, Job>()
 
     private val _uiState = MutableStateFlow(ConsoleUiState())
     val uiState: StateFlow<ConsoleUiState> = _uiState.asStateFlow()
@@ -73,10 +71,41 @@ class ConsoleViewModel @Inject constructor(
     private val _networkStatusMessages = MutableSharedFlow<String>(extraBufferCapacity = 8)
     val networkStatusMessages: SharedFlow<String> = _networkStatusMessages.asSharedFlow()
 
-    fun shouldShowNotificationWarning(): Boolean {
-        if (!prefs.contains(PreferenceConstants.NOTIFICATION_PERMISSION_DENIED)) return false
-        val connPersist = prefs.getBoolean(PreferenceConstants.CONNECTION_PERSIST, true)
-        return !connPersist || !notificationPermissionHelper.isGranted()
+    /** Save the captured session's font size only while that session and profile remain active. */
+    suspend fun saveFontSize(bridge: TerminalBridge, profile: TerminalBridge.ActiveProfile, size: Int): Boolean {
+        val state = _uiState.value
+        if (state.bridges.getOrNull(state.currentBridgeIndex) !== bridge) return false
+        return bridge.saveFontSize(profile, size)
+    }
+
+    fun connectionDetails(): ConnectionDetails? {
+        val state = _uiState.value
+        val bridge = state.bridges.getOrNull(state.currentBridgeIndex) ?: return null
+        val transport = bridge.transport
+        return ConnectionDetails(
+            host = bridge.host,
+            status = when {
+                bridge.isDisconnected -> ConnectionStatus.DISCONNECTED
+                bridge.isConnecting -> ConnectionStatus.CONNECTING
+                else -> ConnectionStatus.CONNECTED
+            },
+            localAddress = transport?.getLocalIpAddress(),
+            ssh = transport?.getSshConnectionInfo(),
+            cryptoPolicies = transport?.getSshPolicyDetails().orEmpty(),
+            portForwards = transport?.getPortForwards().orEmpty().map { forward ->
+                val forwarder = forward.getIdentifier() as? PortForwarder
+                PortForwardDetails(
+                    nickname = forward.nickname,
+                    type = forward.type,
+                    sourceAddress = forward.sourceAddr,
+                    configuredPort = forward.sourcePort,
+                    destinationAddress = forward.destAddr,
+                    destinationPort = forward.destPort,
+                    boundPort = forwarder?.boundPort,
+                    isActive = !bridge.isDisconnected && forwarder?.isActive == true,
+                )
+            },
+        )
     }
 
     fun setTerminalManager(manager: TerminalManager) {
@@ -97,7 +126,7 @@ class ConsoleViewModel @Inject constructor(
                 }
             }
 
-            if (hostId != -1L) {
+            if (hostId != EntityIds.NONE) {
                 viewModelScope.launch {
                     ensureBridgeExists()
                 }
@@ -133,7 +162,7 @@ class ConsoleViewModel @Inject constructor(
 
     private fun syncBridgeJobs(
         bridges: List<TerminalBridge>,
-        jobs: MutableMap<Long, Job>,
+        jobs: MutableMap<UUID, Job>,
         createJob: (TerminalBridge) -> Job,
     ) {
         val activeHostIds = bridges.map { it.host.id }.toSet()
@@ -171,7 +200,7 @@ class ConsoleViewModel @Inject constructor(
         updateProgressState(progressInfo)
     }
 
-    private fun findBridgeIndex(bridges: List<TerminalBridge>, bridgeHostId: Long?): Int {
+    private fun findBridgeIndex(bridges: List<TerminalBridge>, bridgeHostId: UUID?): Int {
         if (bridgeHostId == null) {
             return -1
         }
@@ -220,7 +249,7 @@ class ConsoleViewModel @Inject constructor(
                 }
 
                 if (existingBridge == null) {
-                    if (hostId < 0L) {
+                    if (hostId == EntityIds.NONE) {
                         handleInitialSelectionError("Temporary connection not found")
                     } else {
                         val bridge = terminalManager?.openConnectionForHostId(hostId)

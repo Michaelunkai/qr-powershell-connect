@@ -18,6 +18,7 @@
 package org.connectbot
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -41,6 +42,7 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import java.util.UUID
 
 @HiltAndroidTest
 @RunWith(AndroidJUnit4::class)
@@ -63,6 +65,7 @@ class PubkeyListScreenTest {
                 PubkeyListScreen(
                     onNavigateBack = {},
                     onNavigateToGenerate = {},
+                    onNavigateToImportFido2 = {},
                     onNavigateToEdit = {},
                 )
             }
@@ -82,6 +85,7 @@ class PubkeyListScreenTest {
                 PubkeyListScreen(
                     onNavigateBack = { backCalled = true },
                     onNavigateToGenerate = {},
+                    onNavigateToImportFido2 = {},
                     onNavigateToEdit = {},
                 )
             }
@@ -96,20 +100,7 @@ class PubkeyListScreenTest {
 
     @Test
     fun pubkeyListScreen_emptyState_displaysMessage() {
-        composeTestRule.setContent {
-            ConnectBotTheme {
-                PubkeyListScreen(
-                    onNavigateBack = {},
-                    onNavigateToGenerate = {},
-                    onNavigateToEdit = {},
-                )
-            }
-        }
-
-        composeTestRule.waitUntil(timeoutMillis = 3000) {
-            composeTestRule.onAllNodesWithText("No keys found.", useUnmergedTree = true)
-                .fetchSemanticsNodes().isNotEmpty()
-        }
+        setPubkeyListContent(PubkeyListUiState(pubkeys = emptyList(), isLoading = false))
 
         composeTestRule
             .onNodeWithText("No keys found.", useUnmergedTree = true)
@@ -125,6 +116,7 @@ class PubkeyListScreenTest {
                 PubkeyListScreen(
                     onNavigateBack = {},
                     onNavigateToGenerate = { generateCalled = true },
+                    onNavigateToImportFido2 = {},
                     onNavigateToEdit = {},
                 )
             }
@@ -181,6 +173,7 @@ class PubkeyListScreenTest {
             .assertExists()
         composeTestRule
             .onNodeWithTag(PubkeyListTestTags.PASSWORD_FIELD)
+            .assertIsFocused()
             .performTextInput("secret")
         composeTestRule
             .onNodeWithTag(PubkeyListTestTags.PASSWORD_CONFIRM_BUTTON)
@@ -308,10 +301,24 @@ class PubkeyListScreenTest {
             .performClick()
     }
 
+    @Test
+    fun pubkeyListScreenContent_displaysNumericPivSlot() {
+        val key = testPubkey(nickname = "PIV key", type = "EC", encrypted = false).copy(
+            privateKey = null,
+            storageType = KeyStorageType.PIV,
+            pivSlot = 0x9C,
+        )
+        setPubkeyListContent(PubkeyListUiState(pubkeys = listOf(key)))
+        composeTestRule.onNodeWithText(
+            composeTestRule.activity.getString(R.string.pubkey_piv_type, "EC", "9C"),
+        ).assertExists()
+    }
+
     private fun setPubkeyListContent(
         uiState: PubkeyListUiState = PubkeyListUiState(),
         onNavigateBack: () -> Unit = {},
         onNavigateToGenerate: () -> Unit = {},
+        onNavigateToImportFido2: () -> Unit = {},
         onNavigateToEdit: (Pubkey) -> Unit = {},
         onDeletePubkey: (Pubkey) -> Unit = {},
         onToggleKeyLoad: (Pubkey, (Pubkey, (String) -> Unit) -> Unit) -> Unit = { _, _ -> },
@@ -327,17 +334,18 @@ class PubkeyListScreenTest {
                     snackbarHostState = androidx.compose.material3.SnackbarHostState(),
                     onNavigateBack = onNavigateBack,
                     onNavigateToGenerate = onNavigateToGenerate,
+                    onNavigateToImportFido2 = onNavigateToImportFido2,
                     onNavigateToEdit = onNavigateToEdit,
                     onDeletePubkey = onDeletePubkey,
                     onToggleKeyLoad = onToggleKeyLoad,
                     onCopyPublicKey = onCopyPublicKey,
                     onCopyPrivateKeyOpenSSH = { _, _ -> },
                     onCopyPrivateKeyPem = { _, _ -> },
-                    onCopyPrivateKeyEncrypt = { _, _, _ -> },
+                    onCopyEncryptedPrivateKey = { _, _, _ -> },
                     onExportPublicKey = onExportPublicKey,
                     onExportPrivateKeyOpenSSH = { _, _ -> },
                     onExportPrivateKeyPem = { _, _ -> },
-                    onExportPrivateKeyEncrypt = { _, _, _ -> },
+                    onExportEncryptedPrivateKey = { _, _, _ -> },
                     onImportKey = onImportKey,
                     onImportKeyFromClipboard = onImportKeyFromClipboard,
                 )
@@ -351,7 +359,7 @@ class PubkeyListScreenTest {
         encrypted: Boolean = true,
         isBiometric: Boolean = false,
     ): Pubkey = Pubkey(
-        id = nickname.hashCode().toLong(),
+        id = UUID.nameUUIDFromBytes(nickname.toByteArray()),
         nickname = nickname,
         type = type,
         encrypted = encrypted,

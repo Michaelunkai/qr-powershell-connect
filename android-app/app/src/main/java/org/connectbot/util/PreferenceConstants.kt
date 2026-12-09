@@ -23,6 +23,10 @@ package org.connectbot.util
 object PreferenceConstants {
     const val MEMKEYS: String = "memkeys"
 
+    /** How long, in seconds, the connection to a YubiKey stays open after use; 0 closes it right away. */
+    const val PIV_SESSION_IDLE_SECONDS: String = "pivSessionIdleSeconds"
+    const val PIV_SESSION_IDLE_SECONDS_DEFAULT: String = "300"
+
     const val SCROLLBACK: String = "scrollback"
 
     const val ROTATION: String = "rotation"
@@ -68,10 +72,17 @@ object PreferenceConstants {
     const val BELL_VOLUME: String = "bellVolume"
     const val BELL_VIBRATE: String = "bellVibrate"
     const val BELL_NOTIFICATION: String = "bellNotification"
+    const val CONNECTION_LOST_NOTIFICATION: String = "connectionLostNotification"
     const val DEFAULT_BELL_VOLUME: Float = 0.25f
 
-    const val CONNECTION_PERSIST: String = "connPersist"
+    // Retain the historical key so saved notification opt-outs remain alert opt-outs.
+    const val CONNECTION_ALERTS: String = "connPersist"
+    const val NOTIFICATION_PERMISSION_REQUESTED: String = "notificationPermissionRequested"
     const val NOTIFICATION_PERMISSION_DENIED: String = "notificationPermissionDenied"
+
+    const val ZMODEM = "zmodem"
+
+    const val MOSH_RELEASE_TAG: String = "moshReleaseTag"
 
     const val SHIFT_FKEYS: String = "shiftfkeys"
     const val CTRL_FKEYS: String = "ctrlfkeys"

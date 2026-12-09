@@ -39,7 +39,6 @@ import androidx.annotation.MainThread
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
-import com.trilead.ssh2.crypto.PublicKeyUtils
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -63,17 +62,18 @@ import org.connectbot.data.PubkeyRepository
 import org.connectbot.data.entity.Host
 import org.connectbot.data.entity.Pubkey
 import org.connectbot.di.CoroutineDispatchers
+import org.connectbot.fido2.Fido2Manager
+import org.connectbot.sshlib.SshSigning
 import org.connectbot.transport.TransportFactory
+import org.connectbot.util.CryptoProviderState
 import org.connectbot.util.PreferenceConstants
-import org.connectbot.util.ProviderLoader
-import org.connectbot.util.ProviderLoaderListener
 import org.connectbot.util.PubkeyUtils
 import timber.log.Timber
 import java.io.IOException
 import java.lang.ref.WeakReference
 import java.security.KeyPair
+import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
-import java.util.concurrent.atomic.AtomicLong
 import javax.inject.Inject
 
 /**
@@ -85,8 +85,7 @@ import javax.inject.Inject
 class TerminalManager :
     Service(),
     BridgeDisconnectedListener,
-    OnSharedPreferenceChangeListener,
-    ProviderLoaderListener {
+    OnSharedPreferenceChangeListener {
 
     private val _bridges = ArrayList<TerminalBridge>()
     private val _bridgesFlow = MutableStateFlow<List<TerminalBridge>>(emptyList())
@@ -98,6 +97,11 @@ class TerminalManager :
     private val _disconnected = ArrayList<Host>()
     private val _disconnectedFlow = MutableStateFlow<List<Host>>(emptyList())
     val disconnectedFlow: StateFlow<List<Host>> = _disconnectedFlow.asStateFlow()
+
+    private val endedSessionAttention = ConcurrentHashMap<UUID, SessionAttention>()
+
+    fun getSessionAttention(hostId: UUID): SessionAttentionState? = bridgesFlow.value.find { it.host.id == hostId }?.sessionAttention?.snapshot()
+        ?: endedSessionAttention[hostId]?.snapshot()
 
     private var disconnectListener: BridgeDisconnectedListener? = null
 
@@ -151,6 +155,9 @@ class TerminalManager :
     internal lateinit var connectionNotifier: ConnectionNotifier
 
     @Inject
+    internal lateinit var fido2Manager: Fido2Manager
+
+    @Inject
     internal lateinit var dispatchers: CoroutineDispatchers
 
     @Inject
@@ -181,27 +188,43 @@ class TerminalManager :
 
     @MainThread
     fun setVisibleConsole(owner: Any, bridge: TerminalBridge?) {
+        visibleBridge?.sessionAttention?.onHidden()
         visibleConsoleOwner = owner
         visibleBridge = bridge
+        bridge?.sessionAttention?.onOpened()
+        if (::connectionNotifier.isInitialized && bridge != null) {
+            connectionNotifier.handleAction(this, ConnectionNotifier.ACTION_SEEN, bridge.notificationSessionId)
+        }
+        notifyHostStatusChanged()
     }
 
     @MainThread
     fun clearVisibleConsole(owner: Any) {
         if (visibleConsoleOwner === owner) {
+            visibleBridge?.sessionAttention?.onHidden()
             visibleConsoleOwner = null
             visibleBridge = null
         }
     }
 
+    @MainThread
+    fun onConsoleClosed(owner: Any, bridge: TerminalBridge) {
+        // A departing console must not acknowledge or hide a newer console for the same bridge.
+        if (visibleBridge === bridge && visibleConsoleOwner !== owner) return
+        clearVisibleConsole(owner)
+        bridge.sessionAttention.onConsoleClosed()
+        notifyHostStatusChanged()
+    }
+
     /** Route each bell once, using the originating bridge and the visible console. */
     fun onBell(bridge: TerminalBridge) {
+        val sessionId = bridge.notificationSessionId
         scope.launch(dispatchers.main) {
+            if (bridge.notificationSessionId != sessionId) return@launch
             if (isUiVisible && visibleBridge === bridge) {
                 playBeep()
             } else {
-                withContext(dispatchers.io) {
-                    sendActivityNotification(bridge.host)
-                }
+                sendActivityNotification(bridge)
             }
         }
     }
@@ -216,36 +239,13 @@ class TerminalManager :
     var isUiVisible = false
         private set
 
-    private var probeJob: Job? = null
-
     private val uiVisibilityObserver = object : DefaultLifecycleObserver {
         override fun onStart(owner: LifecycleOwner) {
             isUiVisible = true
-            reconnectWaitingNow()
-            // Check live sessions right away (the phone may have slept, roamed or
-            // the PC may have restarted) and keep checking while on screen, so a
-            // silently dead connection redials instead of freezing the terminal.
-            probeJob?.cancel()
-            probeJob = scope.launch {
-                while (true) {
-                    probeLiveConnections()
-                    delay(LIVENESS_PROBE_INTERVAL_MS)
-                }
-            }
         }
 
         override fun onStop(owner: LifecycleOwner) {
             isUiVisible = false
-            probeJob?.cancel()
-            probeJob = null
-        }
-    }
-
-    private fun probeLiveConnections() {
-        val live = synchronized(_bridges) { _bridges.toList() }
-        for (bridge in live) {
-            val ssh = bridge.transport as? org.connectbot.transport.SSH ?: continue
-            scope.launch(dispatchers.io) { ssh.probe() }
         }
     }
 
@@ -254,16 +254,6 @@ class TerminalManager :
     private var savingKeys = false
 
     private val pendingReconnect: MutableList<WeakReference<TerminalBridge>> = ArrayList()
-    private val reconnectAttempts = ConcurrentHashMap<TerminalBridge, Int>()
-    private val reconnectJobs = ConcurrentHashMap<TerminalBridge, Job>()
-
-    fun resetReconnect(bridge: TerminalBridge) {
-        reconnectJobs.remove(bridge)?.cancel()
-        reconnectAttempts.remove(bridge)
-        synchronized(pendingReconnect) { pendingReconnect.removeAll { it.get() == null || it.get() === bridge } }
-    }
-
-    private val nextTemporaryHostId = AtomicLong(-1L)
 
     internal var hardKeyboardHidden = false
 
@@ -314,13 +304,9 @@ class TerminalManager :
         }
 
         vibrator = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            // API 31+ uses VibratorManager
-            val manager = getSystemService(VIBRATOR_MANAGER_SERVICE) as? VibratorManager
-            manager?.defaultVibrator
+            getSystemService(VibratorManager::class.java)?.defaultVibrator
         } else {
-            // Pre-API 31 uses direct Vibrator service
-            @Suppress("Deprecation")
-            getSystemService(VIBRATOR_SERVICE) as? Vibrator
+            getSystemService(Vibrator::class.java)
         }
 
         wantKeyVibration = prefs.getBoolean(PreferenceConstants.BUMPY_ARROWS, true)
@@ -338,7 +324,7 @@ class TerminalManager :
         connectivityMonitor = ConnectivityMonitor(this, lockingWifi)
         connectivityMonitor.init()
 
-        ProviderLoader.load(this, this)
+        scope.launch(dispatchers.main) { CryptoProviderState.ensureLoaded(this@TerminalManager, dispatchers) }
     }
 
     private fun updateSavingKeys() {
@@ -356,6 +342,7 @@ class TerminalManager :
 
         disconnectAll(excludeLocal = false)
 
+        connectionNotifier.updateSessions(this, emptyList())
         connectionNotifier.hideRunningNotification(this)
 
         disableMediaPlayer()
@@ -364,12 +351,6 @@ class TerminalManager :
 
         super.onDestroy()
     }
-
-    /**
-     * Generate a unique negative ID for a temporary host.
-     * Temporary hosts use negative IDs to distinguish them from database hosts.
-     */
-    private fun generateTemporaryHostId(): Long = nextTemporaryHostId.getAndDecrement()
 
     /**
      * Disconnect all currently connected bridges.
@@ -397,7 +378,7 @@ class TerminalManager :
     /**
      * Disconnect active bridges and queued reconnects for a database host.
      */
-    fun disconnectHost(hostId: Long) {
+    fun disconnectHost(hostId: UUID) {
         val bridges = synchronized(_bridges) {
             _bridges.filter { it.host.id == hostId }
         }
@@ -422,6 +403,7 @@ class TerminalManager :
             throw IllegalArgumentException("Connection already open for that nickname")
         }
 
+        endedSessionAttention.remove(host.id)
         val bridge = TerminalBridge(this, host, dispatchers)
         bridge.setOnDisconnectedListener(this)
         bridge.startConnection()
@@ -443,9 +425,11 @@ class TerminalManager :
             connectivityMonitor.incRef()
         }
 
-        if (prefs.getBoolean(PreferenceConstants.CONNECTION_PERSIST, true)) {
-            connectionNotifier.showRunningNotification(this)
-        }
+        // Foreground state is independent of alert preferences and notification permission.
+        // Android 8 and 16 ActiveServices.setServiceForegroundInnerLocked establishes it
+        // before posting the notification; Android controls whether that notification is visible.
+        // https://android.googlesource.com/platform/frameworks/base/+/refs/heads/android16-release/services/core/java/com/android/server/am/ActiveServices.java
+        connectionNotifier.showRunningNotification(this, notificationSessions())
 
         // also update database with new connected time
         touchHost(host)
@@ -477,9 +461,9 @@ class TerminalManager :
             ?: TransportFactory.getTransport(scheme)?.createHost(uri)
             ?: throw IllegalArgumentException("No transport found for scheme '$scheme' in URI: $uri")
 
-        // Assign unique negative ID to temporary hosts (id == 0)
-        val finalHost = if (host.id == 0L) {
-            host.copy(id = generateTemporaryHostId())
+        // Mark hosts that are absent from the database as temporary
+        val finalHost = if (hostRepository.findHostById(host.id) == null) {
+            host.copy(isTemporary = true)
         } else {
             host
         }
@@ -494,7 +478,7 @@ class TerminalManager :
      * @param hostId the database ID of the host to connect to
      * @return TerminalBridge for the connection, or null if host not found
      */
-    suspend fun openConnectionForHostId(hostId: Long): TerminalBridge? {
+    suspend fun openConnectionForHostId(hostId: UUID): TerminalBridge? {
         val host = hostRepository.findHostById(hostId) ?: return null
         return openConnection(host)
     }
@@ -535,9 +519,9 @@ class TerminalManager :
      * Called by child bridge when somehow it's been disconnected.
      */
     override fun onDisconnected(bridge: TerminalBridge) {
-        resetReconnect(bridge)
         var shouldHideRunningNotification = false
         Timber.d("Bridge Disconnected. Removing it.")
+        endedSessionAttention[bridge.host.id] = bridge.sessionAttention
 
         synchronized(_bridges) {
             // remove this bridge from our list
@@ -625,7 +609,7 @@ class TerminalManager :
 
         removeKey(pubkey.nickname)
 
-        val sshPubKey = PublicKeyUtils.extractPublicKeyBlob(pair.public)
+        val sshPubKey = SshSigning.encodePublicKeyBlob(pair.public)
 
         val keyHolder = KeyHolder()
         keyHolder.pubkey = pubkey
@@ -693,7 +677,6 @@ class TerminalManager :
                 e is UserNotAuthenticatedException
             if (isKeyInvalidated) {
                 val message = res.getString(R.string.terminal_auth_biometric_invalidated, pubkey.nickname)
-                    ?: "Biometric key '${pubkey.nickname}' has been invalidated. Please generate a new key."
                 Timber.e(e, message)
                 return BiometricKeyResult.KeyInvalidated(message)
             } else {
@@ -707,7 +690,7 @@ class TerminalManager :
         val keyPair = KeyPair(publicKey, privateKey)
 
         // Extract OpenSSH format public key for SSH authentication
-        val sshPubKey = PublicKeyUtils.extractPublicKeyBlob(keyPair.public)
+        val sshPubKey = SshSigning.encodePublicKeyBlob(keyPair.public)
 
         val keyHolder = KeyHolder()
         keyHolder.pubkey = pubkey
@@ -809,14 +792,6 @@ class TerminalManager :
         idleJob = null
     }
 
-    override fun onProviderLoaderSuccess() {
-        Timber.d("Installed crypto provider successfully")
-    }
-
-    override fun onProviderLoaderError() {
-        Timber.e("Failure while installing crypto provider")
-    }
-
     inner class TerminalBinder : Binder() {
         fun getService(): TerminalManager = this@TerminalManager
     }
@@ -833,7 +808,13 @@ class TerminalManager :
      */
     private fun keepServiceAlive() {
         stopIdleTimer()
-        startService(Intent(this, TerminalManager::class.java))
+        try {
+            startService(Intent(this, TerminalManager::class.java))
+        } catch (e: IllegalStateException) {
+            // A background bind/rebind may not promote a bound service to a started service.
+            // Active sessions already maintain a foreground service; keep the binder and keys.
+            Timber.w(e, "Android denied starting TerminalManager while binding")
+        }
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -949,13 +930,46 @@ class TerminalManager :
      * being shown. When user selects the notification, it will bring them
      * directly to the console displaying the host.
      *
-     * @param host
+     * @param bridge the session that emitted the bell
      */
-    fun sendActivityNotification(host: Host) {
-        if (prefs.getBoolean(PreferenceConstants.BELL_NOTIFICATION, false)) {
-            connectionNotifier.showActivityNotification(this, host)
+    fun sendActivityNotification(bridge: TerminalBridge) {
+        if (isNotificationEnabled(PreferenceConstants.BELL_NOTIFICATION)) {
+            connectionNotifier.showActivityNotification(this, bridge.notificationSession())
         }
     }
+
+    fun onSessionEnded(bridge: TerminalBridge, reason: DisconnectReason) {
+        val session = bridge.notificationSession()
+        scope.launch(dispatchers.main) {
+            if (bridge.notificationSessionId != session.id) return@launch
+            val alert = isNotificationEnabled(PreferenceConstants.CONNECTION_LOST_NOTIFICATION) &&
+                !(isUiVisible && visibleBridge === bridge)
+            connectionNotifier.sessionEnded(this@TerminalManager, session, reason, alert)
+        }
+    }
+
+    private fun isNotificationEnabled(preference: String): Boolean = prefs.getBoolean(PreferenceConstants.CONNECTION_ALERTS, true) &&
+        // Android 8+ uses system channels; legacy preferences must not silently override them.
+        (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O || prefs.getBoolean(preference, true))
+
+    fun acknowledgeNotification(sessionId: String) {
+        connectionNotifier.handleAction(this, ConnectionNotifier.ACTION_SEEN, sessionId)
+    }
+
+    suspend fun reconnectFromNotification(bridge: TerminalBridge, sessionId: String) = withContext(dispatchers.io) {
+        if (bridge.notificationSessionId == sessionId && bridge.isDisconnected && !bridge.connecting) {
+            requestReconnect(bridge)
+        }
+    }
+
+    private fun TerminalBridge.notificationSession() = NotificationSession(
+        id = notificationSessionId,
+        host = host,
+        connected = !connecting && !isDisconnected,
+        connecting = connecting,
+    )
+
+    private fun notificationSessions() = bridgesFlow.value.map { it.notificationSession() }
 
     override fun onSharedPreferenceChanged(
         sharedPreferences: SharedPreferences,
@@ -1064,15 +1078,12 @@ class TerminalManager :
      * @param bridge the TerminalBridge to reconnect when possible
      */
     fun requestReconnect(bridge: TerminalBridge) {
-        reconnectJobs.remove(bridge)?.cancel()
-        val attempt = reconnectAttempts.merge(bridge, 1) { old, _ -> (old + 1).coerceAtMost(6) } ?: 1
-        reconnectJobs[bridge] = scope.launch {
-            delay(org.connectbot.bridge.ReconnectDelay.milliseconds(attempt - 1))
-            if (!bridge.isAwaitingClose()) {
-                synchronized(pendingReconnect) {
-                    if (pendingReconnect.none { it.get() === bridge }) pendingReconnect.add(WeakReference(bridge))
-                    if (!bridge.isUsingNetwork() || connectivityMonitor.getCurrentNetworkInfo()?.isConnected == true) reconnectPending()
-                }
+        synchronized(pendingReconnect) {
+            pendingReconnect.add(WeakReference(bridge))
+            if (!bridge.isUsingNetwork() ||
+                connectivityMonitor.getCurrentNetworkInfo()?.isConnected == true
+            ) {
+                reconnectPending()
             }
         }
     }
@@ -1083,36 +1094,11 @@ class TerminalManager :
      */
     private fun reconnectPending() {
         synchronized(pendingReconnect) {
-            if (pendingReconnect.isEmpty()) return
-            // The mesh VPN may have been stopped by the OS or a network change;
-            // ask the approved Tailscale app to bring it back before dialing.
-            org.connectbot.bridge.TailscaleStartup.connectIfNeeded(this)
             for (ref in pendingReconnect) {
                 val bridge = ref.get() ?: continue
-                if (bridge.isAwaitingClose()) continue
                 bridge.startConnection()
             }
             pendingReconnect.clear()
-        }
-    }
-
-    /**
-     * The user just opened the app: skip whatever backoff remains for sessions
-     * waiting to retry, so the terminal is live again within seconds instead of
-     * after the next scheduled attempt.
-     */
-    private fun reconnectWaitingNow() {
-        val waiting = reconnectJobs.keys.filter { it.disconnected && !it.connecting && !it.isAwaitingClose() }
-        if (waiting.isEmpty()) return
-        scope.launch(dispatchers.io) {
-            synchronized(pendingReconnect) {
-                for (bridge in waiting) {
-                    reconnectJobs.remove(bridge)?.cancel()
-                    reconnectAttempts.remove(bridge)
-                    if (pendingReconnect.none { it.get() === bridge }) pendingReconnect.add(WeakReference(bridge))
-                }
-                reconnectPending()
-            }
         }
     }
 
@@ -1125,6 +1111,9 @@ class TerminalManager :
     }
 
     private fun notifyHostStatusChanged() {
+        if (::connectionNotifier.isInitialized) {
+            connectionNotifier.updateSessions(this, notificationSessions())
+        }
         scope.launch {
             _hostStatusChanged.emit(Unit)
         }
@@ -1134,9 +1123,6 @@ class TerminalManager :
         const val TAG = "CB.TerminalManager"
 
         const val VIBRATE_DURATION: Long = 30
-
-        /** How often live sessions are checked while the app is on screen. */
-        const val LIVENESS_PROBE_INTERVAL_MS = 45_000L
 
         // Must match AUTH_VALIDITY_DURATION_SECONDS in BiometricKeyManager
         const val BIOMETRIC_AUTH_VALIDITY_SECONDS = 30

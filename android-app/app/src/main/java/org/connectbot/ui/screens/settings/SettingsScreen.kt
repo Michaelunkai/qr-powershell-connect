@@ -18,6 +18,7 @@
 package org.connectbot.ui.screens.settings
 
 import android.Manifest
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
@@ -38,6 +39,8 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Error
@@ -53,13 +56,13 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.rememberSliderState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -70,27 +73,29 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.connectbot.BuildConfig
 import org.connectbot.R
+import org.connectbot.data.EntityIds
 import org.connectbot.terminal.ImeShortcutInputMode
 import org.connectbot.ui.ObservePermissionOnResume
 import org.connectbot.ui.PreviewScreen
-import org.connectbot.ui.common.getLocalizedFontDisplayName
 import org.connectbot.ui.components.FontDownloadProgressDialog
+import org.connectbot.ui.components.TextInputAlertDialog
 import org.connectbot.ui.theme.ConnectBotTheme
 import org.connectbot.util.LanguageDownloadState
-import org.connectbot.util.LocalFontProvider
 import org.connectbot.util.PreferenceConstants
-import org.connectbot.util.TerminalFont
 import org.connectbot.util.ThemeMode
 import org.connectbot.util.isNotificationPermissionGranted
 import org.xmlpull.v1.XmlPullParser
 import java.util.Locale
+import java.util.UUID
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -98,6 +103,7 @@ fun SettingsScreen(
     onNavigateBack: () -> Unit,
     modifier: Modifier = Modifier,
     highlightItem: String? = null,
+    onNavigateToKeyboard: () -> Unit = {},
     viewModel: SettingsViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsState()
@@ -142,9 +148,15 @@ fun SettingsScreen(
         }
     }
 
+    LaunchedEffect(Unit) {
+        viewModel.openNotificationChannelSettings.collect { intent ->
+            context.startActivity(intent)
+        }
+    }
+
     // Re-check permission status when screen resumes (e.g., user grants/revokes in Settings)
     ObservePermissionOnResume { isGranted ->
-        viewModel.onNotificationPermissionResult(isGranted)
+        viewModel.onNotificationPermissionChanged(isGranted)
     }
 
     // Show permission denied dialog if needed
@@ -168,15 +180,16 @@ fun SettingsScreen(
         uiState = uiState,
         onNavigateBack = onNavigateBack,
         highlightItem = highlightItem,
+        onNavigateToKeyboard = onNavigateToKeyboard,
         onAuthOnLaunchChange = viewModel::updateAuthOnLaunch,
         onMemkeysChange = viewModel::updateMemkeys,
-        onConnPersistChange = viewModel::updateConnPersist,
+        onPivSessionIdleChange = viewModel::updatePivSessionIdle,
+        onConnectionAlertsChange = viewModel::updateConnectionAlerts,
         onWifilockChange = viewModel::updateWifilock,
         onBackupkeysChange = viewModel::updateBackupkeys,
         onScrollbackChange = viewModel::updateScrollback,
         onAddCustomTerminalType = viewModel::addCustomTerminalType,
         onRemoveCustomTerminalType = viewModel::removeCustomTerminalType,
-        onFontFamilyChange = viewModel::updateFontFamily,
         onAddCustomFont = viewModel::addCustomFont,
         onRemoveCustomFont = viewModel::removeCustomFont,
         onClearFontError = viewModel::clearFontValidationError,
@@ -193,6 +206,7 @@ fun SettingsScreen(
         onSwipeSessionsChange = viewModel::updateSwipeSessions,
         onVolumeFontChange = viewModel::updateVolumeFont,
         onKeepAliveChange = viewModel::updateKeepAlive,
+        onZmodemChange = viewModel::updateZmodem,
         onAlwaysVisibleChange = viewModel::updateAlwaysVisible,
         onImeToggleKeyChange = viewModel::updateImeToggleKey,
         onImeShortcutInputModeChange = viewModel::updateImeShortcutInputMode,
@@ -206,6 +220,8 @@ fun SettingsScreen(
         onBellVolumeChange = viewModel::updateBellVolume,
         onBellVibrateChange = viewModel::updateBellVibrate,
         onBellNotificationChange = viewModel::updateBellNotification,
+        onConnectionLostNotificationChange = viewModel::updateConnectionLostNotification,
+        onNotificationSettingsClick = viewModel::openNotificationSettings,
         modifier = modifier,
     )
 }
@@ -217,20 +233,19 @@ fun SettingsScreenContent(
     onNavigateBack: () -> Unit,
     onAuthOnLaunchChange: (Boolean) -> Unit,
     onMemkeysChange: (Boolean) -> Unit,
-    onConnPersistChange: (Boolean) -> Unit,
+    onConnectionAlertsChange: (Boolean) -> Unit,
     onWifilockChange: (Boolean) -> Unit,
     onBackupkeysChange: (Boolean) -> Unit,
     onScrollbackChange: (String) -> Unit,
     onAddCustomTerminalType: (String) -> Unit,
     onRemoveCustomTerminalType: (String) -> Unit,
-    onFontFamilyChange: (String) -> Unit,
     onAddCustomFont: (String) -> Unit,
     onRemoveCustomFont: (String) -> Unit,
     onClearFontError: () -> Unit,
     onImportLocalFont: (Uri, String) -> Unit,
     onDeleteLocalFont: (String) -> Unit,
     onClearImportError: () -> Unit,
-    onDefaultProfileChange: (Long) -> Unit,
+    onDefaultProfileChange: (UUID) -> Unit,
     onLanguageChange: (String) -> Unit,
     onThemeModeChange: (ThemeMode) -> Unit,
     onRotationChange: (String) -> Unit,
@@ -253,8 +268,13 @@ fun SettingsScreenContent(
     onBellVolumeChange: (Float) -> Unit,
     onBellVibrateChange: (Boolean) -> Unit,
     onBellNotificationChange: (Boolean) -> Unit,
+    onConnectionLostNotificationChange: (Boolean) -> Unit,
+    onNotificationSettingsClick: () -> Unit,
     modifier: Modifier = Modifier,
     highlightItem: String? = null,
+    onZmodemChange: (Boolean) -> Unit = {},
+    onNavigateToKeyboard: () -> Unit = {},
+    onPivSessionIdleChange: (String) -> Unit = {},
 ) {
     Scaffold(
         topBar = {
@@ -270,27 +290,27 @@ fun SettingsScreenContent(
         modifier = modifier,
     ) { padding ->
         val listState = rememberLazyListState()
-        var highlightConnPersist by remember { mutableStateOf(false) }
-        val connPersistHighlightColor by animateColorAsState(
-            targetValue = if (highlightConnPersist) {
+        var highlightConnectionAlerts by remember { mutableStateOf(false) }
+        val connectionAlertsHighlightColor by animateColorAsState(
+            targetValue = if (highlightConnectionAlerts) {
                 MaterialTheme.colorScheme.primaryContainer
             } else {
                 Color.Transparent
             },
             animationSpec = tween(durationMillis = 500),
-            label = "connPersistHighlight",
+            label = "connectionAlertsHighlight",
         )
 
         LaunchedEffect(highlightItem) {
-            if (highlightItem == "conn_persist") {
-                // When canAuthenticate: items are [security header, authOnLaunch, memkeys, connPersist]
-                // When !canAuthenticate: items are [memkeys, connPersist]
-                val connPersistIndex = if (uiState.canAuthenticate) 3 else 1
-                listState.animateScrollToItem(connPersistIndex)
+            if (highlightItem == "conn_persist" || highlightItem == "connection_alerts") {
+                // When canAuthenticate: items are [security header, authOnLaunch, memkeys, pivSessionIdle, connectionAlerts]
+                // When !canAuthenticate: items are [memkeys, pivSessionIdle, connectionAlerts]
+                val connectionAlertsIndex = if (uiState.canAuthenticate) 4 else 2
+                listState.animateScrollToItem(connectionAlertsIndex)
                 delay(300)
-                highlightConnPersist = true
+                highlightConnectionAlerts = true
                 delay(1500)
-                highlightConnPersist = false
+                highlightConnectionAlerts = false
             }
         }
 
@@ -320,13 +340,72 @@ fun SettingsScreenContent(
             }
 
             item {
-                SwitchPreference(
-                    title = stringResource(R.string.pref_conn_persist_title),
-                    summary = stringResource(R.string.pref_conn_persist_summary),
-                    checked = uiState.connPersist,
-                    onCheckedChange = onConnPersistChange,
-                    highlightColor = connPersistHighlightColor,
+                val pivIdleEntries = listOf(
+                    stringResource(R.string.pref_piv_session_idle_never) to "0",
+                    stringResource(R.string.pref_piv_session_idle_1_minute) to "60",
+                    stringResource(R.string.pref_piv_session_idle_5_minutes) to "300",
+                    stringResource(R.string.pref_piv_session_idle_15_minutes) to "900",
+                    stringResource(R.string.pref_piv_session_idle_1_hour) to "3600",
                 )
+                ListPreference(
+                    title = stringResource(R.string.pref_piv_session_idle_title),
+                    summary = pivIdleEntries.firstOrNull { it.second == uiState.pivSessionIdleSeconds }?.first
+                        ?: stringResource(R.string.pref_piv_session_idle_5_minutes),
+                    value = uiState.pivSessionIdleSeconds,
+                    entries = pivIdleEntries,
+                    onValueChange = onPivSessionIdleChange,
+                )
+            }
+
+            item {
+                SwitchPreference(
+                    title = stringResource(R.string.pref_connection_alerts_title),
+                    summary = stringResource(
+                        if (uiState.connectionAlerts) R.string.pref_connection_alerts_summary else R.string.pref_connection_alerts_disabled_summary,
+                    ),
+                    checked = uiState.connectionAlerts,
+                    onCheckedChange = onConnectionAlertsChange,
+                    highlightColor = connectionAlertsHighlightColor,
+                )
+            }
+
+            item {
+                ListItem {
+                    Text(stringResource(R.string.pref_service_notification_visibility))
+                }
+            }
+            if (!uiState.notificationsAvailable) {
+                item {
+                    ListItem(
+                        trailingContent = { Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = null) },
+                        modifier = Modifier.clickable(onClick = onNotificationSettingsClick),
+                    ) {
+                        Text(stringResource(R.string.pref_notifications_blocked))
+                    }
+                }
+            }
+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                item {
+                    NotificationChannelsPreference(onClick = onNotificationSettingsClick)
+                }
+            } else if (uiState.connectionAlerts) {
+                item {
+                    SwitchPreference(
+                        title = stringResource(R.string.pref_bell_notification_title),
+                        summary = stringResource(R.string.pref_bell_notification_summary),
+                        checked = uiState.bellNotification,
+                        onCheckedChange = onBellNotificationChange,
+                    )
+                }
+                item {
+                    SwitchPreference(
+                        title = stringResource(R.string.pref_connection_lost_notification_title),
+                        summary = stringResource(R.string.pref_connection_lost_notification_summary),
+                        checked = uiState.connectionLostNotification,
+                        onCheckedChange = onConnectionLostNotificationChange,
+                    )
+                }
             }
 
             item {
@@ -369,31 +448,11 @@ fun SettingsScreenContent(
             }
 
             item {
-                // Build combined font list: presets + custom fonts + local fonts
-                // Only show downloadable preset fonts if Google Play Services is available
-                val presetEntries = if (BuildConfig.HAS_DOWNLOADABLE_FONTS) {
-                    TerminalFont.entries.map { it.displayName to it.name }
-                } else {
-                    // In OSS builds, only show System Default (which doesn't require download)
-                    listOf(TerminalFont.SYSTEM_DEFAULT.displayName to TerminalFont.SYSTEM_DEFAULT.name)
-                }
-                val customEntries = if (BuildConfig.HAS_DOWNLOADABLE_FONTS) {
-                    uiState.customFonts.map { it to TerminalFont.createCustomFontValue(it) }
-                } else {
-                    emptyList()
-                }
-                val localEntries = uiState.localFonts.map { (displayName, fileName) ->
-                    displayName to LocalFontProvider.createLocalFontValue(fileName)
-                }
-                val allEntries = presetEntries + customEntries + localEntries
+                PreferenceCategory(title = stringResource(R.string.pref_fonts_category))
+            }
 
-                ListPreference(
-                    title = stringResource(R.string.pref_fontfamily_title),
-                    summary = getLocalizedFontDisplayName(uiState.fontFamily),
-                    value = uiState.fontFamily,
-                    entries = allEntries,
-                    onValueChange = onFontFamilyChange,
-                )
+            item {
+                ListItem { Text(stringResource(R.string.pref_fonts_profile_guidance)) }
             }
 
             // Only show downloadable fonts UI if Google Play Services is available
@@ -426,20 +485,20 @@ fun SettingsScreenContent(
             }
 
             item {
-                val selectedProfile = if (uiState.defaultProfileId == 0L) {
+                val selectedProfile = if (uiState.defaultProfileId == EntityIds.NONE) {
                     null
                 } else {
                     uiState.availableProfiles.find { it.id == uiState.defaultProfileId }
                 }
                 val noneLabel = stringResource(R.string.pref_default_profile_none)
-                val profileEntries = listOf(noneLabel to "0") +
+                val profileEntries = listOf(noneLabel to EntityIds.NONE.toString()) +
                     uiState.availableProfiles.map { it.name to it.id.toString() }
                 ListPreference(
                     title = stringResource(R.string.pref_default_profile_title),
                     summary = selectedProfile?.name ?: noneLabel,
                     value = uiState.defaultProfileId.toString(),
                     entries = profileEntries,
-                    onValueChange = { onDefaultProfileChange(it.toLong()) },
+                    onValueChange = { onDefaultProfileChange(EntityIds.parse(it)) },
                 )
             }
 
@@ -511,6 +570,15 @@ fun SettingsScreenContent(
 
             item {
                 SwitchPreference(
+                    title = stringResource(R.string.pref_zmodem_title),
+                    summary = stringResource(R.string.pref_zmodem_summary),
+                    checked = uiState.zmodem,
+                    onCheckedChange = onZmodemChange,
+                )
+            }
+
+            item {
+                SwitchPreference(
                     title = stringResource(R.string.pref_fullscreen_title),
                     summary = stringResource(R.string.pref_fullscreen_summary),
                     checked = uiState.fullscreen,
@@ -565,6 +633,12 @@ fun SettingsScreenContent(
 
             item {
                 PreferenceCategory(title = stringResource(R.string.pref_keyboard_category))
+                ListItem(
+                    supportingContent = { Text(stringResource(R.string.keyboard_navigation_summary)) },
+                    trailingContent = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null) },
+                    modifier = Modifier.clickable(onClick = onNavigateToKeyboard),
+                ) { Text(stringResource(R.string.keyboard_settings_title)) }
+                HorizontalDivider()
             }
 
             item {
@@ -577,12 +651,6 @@ fun SettingsScreenContent(
             }
 
             item {
-                SwitchPreference(
-                    title = stringResource(R.string.pref_imetogglekey_title),
-                    summary = stringResource(R.string.pref_imetogglekey_summary),
-                    checked = uiState.imeTogglekey,
-                    onCheckedChange = onImeToggleKeyChange,
-                )
             }
 
             item {
@@ -726,15 +794,6 @@ fun SettingsScreenContent(
                     onCheckedChange = onBellVibrateChange,
                 )
             }
-
-            item {
-                SwitchPreference(
-                    title = stringResource(R.string.pref_bell_notification_title),
-                    summary = stringResource(R.string.pref_bell_notification_summary),
-                    checked = uiState.bellNotification,
-                    onCheckedChange = onBellNotificationChange,
-                )
-            }
         }
     }
 
@@ -743,7 +802,7 @@ fun SettingsScreenContent(
     }
 }
 
-private fun buildAvailableLanguageList(context: android.content.Context): List<Pair<String, String>> {
+private fun buildAvailableLanguageList(context: Context): List<Pair<String, String>> {
     val localeTags = mutableListOf<String>()
     val parser = context.resources.getXml(R.xml._generated_res_locale_config)
     while (parser.next() != XmlPullParser.END_DOCUMENT) {
@@ -796,7 +855,6 @@ private fun SwitchPreference(
 ) {
     Column(modifier = modifier) {
         ListItem(
-            headlineContent = { Text(title) },
             supportingContent = { Text(summary) },
             trailingContent = {
                 Switch(
@@ -808,7 +866,21 @@ private fun SwitchPreference(
                 containerColor = highlightColor,
             ),
             modifier = Modifier.clickable { onCheckedChange(!checked) },
-        )
+        ) { Text(title) }
+        HorizontalDivider()
+    }
+}
+
+@Composable
+private fun NotificationChannelsPreference(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(modifier = modifier) {
+        ListItem(
+            trailingContent = { Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = null) },
+            modifier = Modifier.clickable(onClick = onClick),
+        ) { Text(stringResource(R.string.pref_notification_channels_title)) }
         HorizontalDivider()
     }
 }
@@ -825,10 +897,9 @@ private fun TextPreference(
 
     Column(modifier = modifier) {
         ListItem(
-            headlineContent = { Text(title) },
             supportingContent = { Text(summary) },
             modifier = Modifier.clickable { showDialog = true },
-        )
+        ) { Text(title) }
         HorizontalDivider()
 
         if (showDialog) {
@@ -854,27 +925,13 @@ private fun TextPreferenceDialog(
 ) {
     var textValue by remember { mutableStateOf(value) }
 
-    AlertDialog(
+    TextInputAlertDialog(
         onDismissRequest = onDismiss,
+        onConfirm = { onConfirm(textValue) },
+        value = textValue,
+        onValueChange = { textValue = it },
+        dismissButtonText = stringResource(R.string.delete_neg),
         title = { Text(title) },
-        text = {
-            OutlinedTextField(
-                value = textValue,
-                onValueChange = { textValue = it },
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth(),
-            )
-        },
-        confirmButton = {
-            TextButton(onClick = { onConfirm(textValue) }) {
-                Text(stringResource(android.R.string.ok))
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text(stringResource(R.string.delete_neg))
-            }
-        },
     )
 }
 
@@ -891,10 +948,9 @@ private fun ListPreference(
 
     Column(modifier = modifier) {
         ListItem(
-            headlineContent = { Text(title) },
             supportingContent = { Text(summary) },
             modifier = Modifier.clickable { showDialog = true },
-        )
+        ) { Text(title) }
         HorizontalDivider()
 
         if (showDialog) {
@@ -927,9 +983,8 @@ private fun ListPreferenceDialog(
             Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                 entries.forEach { (label, entryValue) ->
                     ListItem(
-                        headlineContent = { Text(label) },
                         modifier = Modifier.clickable { onConfirm(entryValue) },
-                    )
+                    ) { Text(label) }
                 }
             }
         },
@@ -966,10 +1021,9 @@ private fun LanguageListPreference(
 
     Column(modifier = modifier) {
         ListItem(
-            headlineContent = { Text(title) },
             supportingContent = { Text(summary) },
             modifier = Modifier.clickable { showDialog = true },
-        )
+        ) { Text(title) }
         HorizontalDivider()
 
         if (showDialog) {
@@ -1017,7 +1071,6 @@ private fun LanguageListPreferenceDialog(
                     val isDownloading = state is LanguageDownloadState.Downloading
                     val needsDownload = tag.isNotEmpty() && !installedLanguages.contains(tag)
                     ListItem(
-                        headlineContent = { Text(label) },
                         trailingContent = when {
                             isDownloading -> {
                                 {
@@ -1050,7 +1103,7 @@ private fun LanguageListPreferenceDialog(
                             else -> null
                         },
                         modifier = if (isDownloading) Modifier else Modifier.clickable { onEntryClick(tag) },
-                    )
+                    ) { Text(label) }
                 }
             }
         },
@@ -1076,10 +1129,9 @@ private fun ListPreferenceWithCustom(
 
     Column(modifier = modifier) {
         ListItem(
-            headlineContent = { Text(title) },
             supportingContent = { Text(summary) },
             modifier = Modifier.clickable { showDialog = true },
-        )
+        ) { Text(title) }
         HorizontalDivider()
 
         if (showDialog) {
@@ -1111,41 +1163,20 @@ private fun ListPreferenceWithCustomDialog(
     var customValue by remember { mutableStateOf(value) }
 
     if (showCustomInput) {
-        AlertDialog(
+        TextInputAlertDialog(
             onDismissRequest = {
                 showCustomInput = false
                 onDismiss()
             },
+            onConfirm = {
+                showCustomInput = false
+                onConfirm(customValue)
+            },
+            value = customValue,
+            onValueChange = { customValue = it },
+            confirmEnabled = customValue.isNotBlank(),
             title = { Text(title) },
-            text = {
-                OutlinedTextField(
-                    value = customValue,
-                    onValueChange = { customValue = it },
-                    label = { Text(stringResource(R.string.dialog_custom_value_label)) },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        if (customValue.isNotBlank()) {
-                            onConfirm(customValue)
-                        }
-                    },
-                    enabled = customValue.isNotBlank(),
-                ) {
-                    Text(stringResource(android.R.string.ok))
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = {
-                    showCustomInput = false
-                    onDismiss()
-                }) {
-                    Text(stringResource(android.R.string.cancel))
-                }
-            },
+            label = { Text(stringResource(R.string.dialog_custom_value_label)) },
         )
     } else {
         AlertDialog(
@@ -1155,23 +1186,21 @@ private fun ListPreferenceWithCustomDialog(
                 Column {
                     entries.forEach { (label, entryValue) ->
                         ListItem(
-                            headlineContent = { Text(label) },
                             modifier = Modifier.clickable { onConfirm(entryValue) },
-                        )
+                        ) { Text(label) }
                     }
                     HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
                     ListItem(
-                        headlineContent = {
-                            Text(
-                                text = customLabel,
-                                color = MaterialTheme.colorScheme.primary,
-                            )
-                        },
                         modifier = Modifier.clickable {
                             customValue = value
                             showCustomInput = true
                         },
-                    )
+                    ) {
+                        Text(
+                            text = customLabel,
+                            color = MaterialTheme.colorScheme.primary,
+                        )
+                    }
                 }
             },
             confirmButton = {
@@ -1190,6 +1219,9 @@ private fun SliderPreference(
     onValueChange: (Float) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val sliderState = rememberSliderState(value = value, trackRange = 0f..1f)
+    sliderState.value = value
+
     Column(modifier = modifier) {
         Column(
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
@@ -1199,9 +1231,8 @@ private fun SliderPreference(
                 style = MaterialTheme.typography.bodyLarge,
             )
             Slider(
-                value = value,
+                state = sliderState,
                 onValueChange = onValueChange,
-                valueRange = 0f..1f,
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = 4.dp),
@@ -1228,15 +1259,13 @@ private fun AddCustomTerminalTypePreference(
 
     Column(modifier = modifier) {
         ListItem(
-            headlineContent = { Text(stringResource(R.string.pref_customterminal_title)) },
             supportingContent = { Text(stringResource(R.string.pref_customterminal_summary)) },
             modifier = Modifier.clickable { showAddDialog = true },
-        )
+        ) { Text(stringResource(R.string.pref_customterminal_title)) }
 
         // Show existing custom terminal types with remove option
         customTerminalTypes.forEach { terminalType ->
             ListItem(
-                headlineContent = { Text(terminalType) },
                 leadingContent = {
                     Icon(
                         imageVector = Icons.Default.Terminal,
@@ -1253,50 +1282,32 @@ private fun AddCustomTerminalTypePreference(
                     }
                 },
                 modifier = Modifier.padding(start = 16.dp),
-            )
+            ) { Text(terminalType) }
         }
 
         HorizontalDivider()
     }
 
     if (showAddDialog) {
-        AlertDialog(
+        TextInputAlertDialog(
             onDismissRequest = {
                 showAddDialog = false
                 newTerminalType = ""
             },
-            title = { Text(stringResource(R.string.dialog_customterminal_title)) },
-            text = {
-                OutlinedTextField(
-                    value = newTerminalType,
-                    onValueChange = { newTerminalType = it },
-                    label = { Text(stringResource(R.string.dialog_customterminal_hint)) },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        if (newTerminalType.isNotBlank()) {
-                            onAddTerminalType(newTerminalType.trim())
-                            showAddDialog = false
-                            newTerminalType = ""
-                        }
-                    },
-                    enabled = newTerminalType.isNotBlank(),
-                ) {
-                    Text(stringResource(R.string.button_add))
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = {
+            onConfirm = {
+                if (newTerminalType.isNotBlank()) {
+                    onAddTerminalType(newTerminalType.trim())
                     showAddDialog = false
                     newTerminalType = ""
-                }) {
-                    Text(stringResource(R.string.delete_neg))
                 }
             },
+            value = newTerminalType,
+            onValueChange = { newTerminalType = it },
+            confirmEnabled = newTerminalType.isNotBlank(),
+            confirmButtonText = stringResource(R.string.button_add),
+            dismissButtonText = stringResource(R.string.delete_neg),
+            title = { Text(stringResource(R.string.dialog_customterminal_title)) },
+            label = { Text(stringResource(R.string.dialog_customterminal_hint)) },
         )
     }
 }
@@ -1324,15 +1335,13 @@ private fun AddCustomFontPreference(
 
     Column(modifier = modifier) {
         ListItem(
-            headlineContent = { Text(stringResource(R.string.pref_customfont_title)) },
             supportingContent = { Text(stringResource(R.string.pref_customfont_summary)) },
             modifier = Modifier.clickable { showAddDialog = true },
-        )
+        ) { Text(stringResource(R.string.pref_customfont_title)) }
 
         // Show existing custom fonts with remove option
         customFonts.forEach { fontName ->
             ListItem(
-                headlineContent = { Text(fontName) },
                 leadingContent = {
                     Icon(
                         imageVector = Icons.Default.FontDownload,
@@ -1349,14 +1358,14 @@ private fun AddCustomFontPreference(
                     }
                 },
                 modifier = Modifier.padding(start = 16.dp),
-            )
+            ) { Text(fontName) }
         }
 
         HorizontalDivider()
     }
 
     if (showAddDialog) {
-        AlertDialog(
+        TextInputAlertDialog(
             onDismissRequest = {
                 if (!validationInProgress) {
                     showAddDialog = false
@@ -1364,57 +1373,34 @@ private fun AddCustomFontPreference(
                     onClearError()
                 }
             },
+            onConfirm = {
+                if (newFontName.isNotBlank() && !validationInProgress) {
+                    onAddFont(newFontName.trim())
+                }
+            },
+            value = newFontName,
+            onValueChange = {
+                newFontName = it
+                onClearError()
+            },
+            confirmEnabled = newFontName.isNotBlank() && !validationInProgress,
+            dismissEnabled = !validationInProgress,
+            confirmButtonText = stringResource(R.string.button_add),
+            enabled = !validationInProgress,
             title = { Text(stringResource(R.string.dialog_customfont_title)) },
-            text = {
-                Column {
-                    OutlinedTextField(
-                        value = newFontName,
-                        onValueChange = {
-                            newFontName = it
-                            onClearError()
-                        },
-                        label = { Text(stringResource(R.string.dialog_customfont_hint)) },
-                        singleLine = true,
-                        enabled = !validationInProgress,
-                        isError = validationError != null,
-                        supportingText = if (validationError != null) {
-                            { Text(validationError, color = MaterialTheme.colorScheme.error) }
-                        } else if (validationInProgress) {
-                            { Text(stringResource(R.string.font_validating)) }
-                        } else {
-                            null
-                        },
-                        keyboardOptions = KeyboardOptions(
-                            autoCorrectEnabled = false,
-                        ),
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                }
+            label = { Text(stringResource(R.string.dialog_customfont_hint)) },
+            supportingText = if (validationError != null) {
+                { Text(validationError, color = MaterialTheme.colorScheme.error) }
+            } else if (validationInProgress) {
+                { Text(stringResource(R.string.font_validating)) }
+            } else {
+                null
             },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        if (newFontName.isNotBlank()) {
-                            onAddFont(newFontName.trim())
-                        }
-                    },
-                    enabled = newFontName.isNotBlank() && !validationInProgress,
-                ) {
-                    Text(stringResource(R.string.button_add))
-                }
-            },
-            dismissButton = {
-                TextButton(
-                    onClick = {
-                        showAddDialog = false
-                        newFontName = ""
-                        onClearError()
-                    },
-                    enabled = !validationInProgress,
-                ) {
-                    Text(stringResource(android.R.string.cancel))
-                }
-            },
+            isError = validationError != null,
+            keyboardOptions = KeyboardOptions(
+                autoCorrectEnabled = false,
+                imeAction = ImeAction.Done,
+            ),
         )
     }
 
@@ -1455,7 +1441,6 @@ private fun LocalFontPreference(
 
     Column(modifier = modifier) {
         ListItem(
-            headlineContent = { Text(stringResource(R.string.pref_localfont_title)) },
             supportingContent = {
                 Text(
                     if (importInProgress) {
@@ -1468,12 +1453,11 @@ private fun LocalFontPreference(
             modifier = Modifier.clickable(enabled = !importInProgress) {
                 fontPickerLauncher.launch(arrayOf("font/*", "application/x-font-ttf", "application/x-font-otf"))
             },
-        )
+        ) { Text(stringResource(R.string.pref_localfont_title)) }
 
         // Show existing local fonts with delete option
         localFonts.forEach { (displayName, fileName) ->
             ListItem(
-                headlineContent = { Text(displayName) },
                 leadingContent = {
                     Icon(
                         imageVector = Icons.Default.FolderOpen,
@@ -1490,7 +1474,7 @@ private fun LocalFontPreference(
                     }
                 },
                 modifier = Modifier.padding(start = 16.dp),
-            )
+            ) { Text(displayName) }
         }
 
         HorizontalDivider()
@@ -1498,7 +1482,7 @@ private fun LocalFontPreference(
 
     // Dialog to get display name for imported font
     if (showNameDialog) {
-        AlertDialog(
+        TextInputAlertDialog(
             onDismissRequest = {
                 if (!importInProgress) {
                     showNameDialog = false
@@ -1507,57 +1491,32 @@ private fun LocalFontPreference(
                     onClearError()
                 }
             },
+            onConfirm = {
+                pendingUri?.let { uri ->
+                    if (fontDisplayName.isNotBlank() && !importInProgress) {
+                        onImportFont(uri, fontDisplayName.trim())
+                    }
+                }
+            },
+            value = fontDisplayName,
+            onValueChange = {
+                fontDisplayName = it
+                onClearError()
+            },
+            confirmEnabled = fontDisplayName.isNotBlank() && !importInProgress,
+            dismissEnabled = !importInProgress,
+            confirmButtonText = stringResource(R.string.button_import),
+            enabled = !importInProgress,
             title = { Text(stringResource(R.string.dialog_localfont_title)) },
-            text = {
-                Column {
-                    OutlinedTextField(
-                        value = fontDisplayName,
-                        onValueChange = {
-                            fontDisplayName = it
-                            onClearError()
-                        },
-                        label = { Text(stringResource(R.string.dialog_localfont_hint)) },
-                        singleLine = true,
-                        enabled = !importInProgress,
-                        isError = importError != null,
-                        supportingText = if (importError != null) {
-                            { Text(importError, color = MaterialTheme.colorScheme.error) }
-                        } else if (importInProgress) {
-                            { Text(stringResource(R.string.font_importing)) }
-                        } else {
-                            null
-                        },
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                }
+            label = { Text(stringResource(R.string.dialog_localfont_hint)) },
+            supportingText = if (importError != null) {
+                { Text(importError, color = MaterialTheme.colorScheme.error) }
+            } else if (importInProgress) {
+                { Text(stringResource(R.string.font_importing)) }
+            } else {
+                null
             },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        pendingUri?.let { uri ->
-                            if (fontDisplayName.isNotBlank()) {
-                                onImportFont(uri, fontDisplayName.trim())
-                            }
-                        }
-                    },
-                    enabled = fontDisplayName.isNotBlank() && !importInProgress,
-                ) {
-                    Text(stringResource(R.string.button_import))
-                }
-            },
-            dismissButton = {
-                TextButton(
-                    onClick = {
-                        showNameDialog = false
-                        pendingUri = null
-                        fontDisplayName = ""
-                        onClearError()
-                    },
-                    enabled = !importInProgress,
-                ) {
-                    Text(stringResource(android.R.string.cancel))
-                }
-            },
+            isError = importError != null,
         )
     }
 
@@ -1580,7 +1539,7 @@ private fun SettingsScreenPreview() {
                 authOnLaunch = false,
                 canAuthenticate = true,
                 memkeys = true,
-                connPersist = true,
+                connectionAlerts = true,
                 wifilock = false,
                 backupkeys = true,
                 scrollback = "500",
@@ -1616,13 +1575,12 @@ private fun SettingsScreenPreview() {
             onNavigateBack = {},
             onAuthOnLaunchChange = {},
             onMemkeysChange = {},
-            onConnPersistChange = {},
+            onConnectionAlertsChange = {},
             onWifilockChange = {},
             onBackupkeysChange = {},
             onScrollbackChange = {},
             onAddCustomTerminalType = {},
             onRemoveCustomTerminalType = {},
-            onFontFamilyChange = {},
             onAddCustomFont = {},
             onRemoveCustomFont = {},
             onClearFontError = {},
@@ -1652,6 +1610,8 @@ private fun SettingsScreenPreview() {
             onBellVolumeChange = {},
             onBellVibrateChange = {},
             onBellNotificationChange = {},
+            onConnectionLostNotificationChange = {},
+            onNotificationSettingsClick = {},
         )
     }
 }
@@ -1663,8 +1623,8 @@ private fun NotificationPermissionDeniedDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.notification_permission_denied_title)) },
-        text = { Text(stringResource(R.string.notification_permission_denied_message)) },
+        title = { Text(stringResource(R.string.connection_alert_permission_denied_title)) },
+        text = { Text(stringResource(R.string.connection_alert_permission_denied_message)) },
         confirmButton = {
             TextButton(onClick = onOpenSettings) {
                 Text(stringResource(R.string.open_settings))

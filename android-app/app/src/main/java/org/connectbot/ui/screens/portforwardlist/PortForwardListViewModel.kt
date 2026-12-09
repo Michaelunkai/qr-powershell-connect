@@ -1,6 +1,6 @@
 /*
  * ConnectBot: simple, powerful, open-source SSH client for Android
- * Copyright 2025 Kenny Root
+ * Copyright 2025-2026 Kenny Root
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -28,6 +28,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.connectbot.data.EntityIds
 import org.connectbot.data.HostRepository
 import org.connectbot.data.entity.PortForward
 import org.connectbot.di.CoroutineDispatchers
@@ -35,6 +36,7 @@ import org.connectbot.service.TerminalBridge
 import org.connectbot.service.TerminalManager
 import org.connectbot.util.HostConstants
 import timber.log.Timber
+import java.util.UUID
 import javax.inject.Inject
 
 data class PortForwardListUiState(
@@ -50,7 +52,7 @@ class PortForwardListViewModel @Inject constructor(
     private val repository: HostRepository,
     private val dispatchers: CoroutineDispatchers,
 ) : ViewModel() {
-    private val hostId: Long = savedStateHandle.get<Long>("hostId") ?: -1L
+    private val hostId: UUID = EntityIds.parse(savedStateHandle.get<String>("hostId"))
     private val _terminalManager = MutableStateFlow<TerminalManager?>(null)
     private val _refreshTrigger = MutableStateFlow(0)
 
@@ -118,7 +120,11 @@ class PortForwardListViewModel @Inject constructor(
         _terminalManager.value = manager
     }
 
-    fun addPortForward(nickname: String, type: String, sourcePort: String, sourceAddr: String, destination: String) {
+    fun refreshBridgeState() {
+        _refreshTrigger.value += 1
+    }
+
+    fun addPortForward(nickname: String, type: String, sourcePort: String, sourceAddr: String, destination: String, startEnabled: Boolean = true) {
         viewModelScope.launch {
             try {
                 val srcPort = validatePort(sourcePort, "source")
@@ -137,6 +143,7 @@ class PortForwardListViewModel @Inject constructor(
                         sourcePort = srcPort,
                         destAddr = parsed.address,
                         destPort = parsed.port,
+                        startEnabled = startEnabled,
                     )
                     repository.savePortForward(portForward)
                 }
@@ -144,7 +151,7 @@ class PortForwardListViewModel @Inject constructor(
                 withActiveBridge { bridge ->
                     bridge.transport?.let {
                         it.addPortForward(newPortForward)
-                        it.enablePortForward(newPortForward)
+                        if (newPortForward.startEnabled) it.enablePortForward(newPortForward)
                     }
 
                     Timber.d("Added port forward ${newPortForward.nickname} to active connection")
@@ -164,6 +171,7 @@ class PortForwardListViewModel @Inject constructor(
         sourcePort: String,
         sourceAddr: String,
         destination: String,
+        startEnabled: Boolean = portForward.startEnabled,
     ) {
         viewModelScope.launch {
             try {
@@ -182,6 +190,7 @@ class PortForwardListViewModel @Inject constructor(
                         sourcePort = srcPort,
                         destAddr = parsed.address,
                         destPort = parsed.port,
+                        startEnabled = startEnabled,
                     )
                     repository.savePortForward(updatedPf)
                     updatedPf

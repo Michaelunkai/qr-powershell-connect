@@ -5,7 +5,6 @@
   <string name="title_pubkey_list">Açık-anahtarlar</string>
   <string name="title_port_forwards_list">Port yönlendirme</string>
   <string name="title_help">Yardım</string>
-  <string name="title_colors">Renkler</string>
   <string name="title_color_picker">Bir renk seç</string>
   <string name="title_settings">Ayarlar</string>
   <string name="title_pubkey_generate">Oluştur</string>
@@ -44,7 +43,6 @@
   <string name="prompt_allow_agent_to_use_key">Uzak anasistemin \'%1$s\' anahtarını\nkullanmasına izin ver?</string>
   <string name="host_verification_failure_warning_header">UYARI: UZAK ANASİSTEM KİMLİĞİ DEĞİŞMİŞ!</string>
   <string name="host_verification_failure_warning">BİRİLERİNİN KÖTÜ BİRŞEYLER YAPIYOR OLMASI OLASI!\nBirileri şu anda sizi dinliyor olabilir (aradaki adam saldırısı)!\nSadece anasistem anahtarı da değişmiş olabilir.</string>
-  <string name="prompt_host_disconnected">Anasistem bağlantısı kesildi.\nOturumu kapat?</string>
   <string name="prompt_continue_connecting">Bağlanmaya devam etmek\nistediğinize emin misiniz?</string>
   <string name="host_authenticity_warning">Anasistem \'%1$s\' in gerçekliği doğrulanamadı.</string>
   <string name="host_fingerprint">Anasistem %1$s anahtar parmakizi %2$s</string>
@@ -57,7 +55,6 @@
   <string name="pref_scrollback_title">Geri kaydırma boyu</string>
   <string name="pref_scrollback_summary">Her bir konsol için bellekte tutulacak geri kaydırma arabellek boyu</string>
   <string name="pref_ui_category">Kullanıcı arayüzü</string>
-  <string name="pref_rotation_title">Dönme kipi</string>
   <string name="pref_fullscreen_title">Tüm ekran</string>
   <string name="pref_fullscreen_summary">Konsolda iken durum çubuğunu gizle</string>
   <string name="pref_keyboard_category">Klavye</string>
@@ -87,7 +84,6 @@
   <string name="hostpref_pubkeyid_title">Umumi-anahtar doğrulaması yap</string>
   <string name="hostpref_authagent_title">SSH auth agent teyidi kullan</string>
   <string name="hostpref_postlogin_title">post-login otomasyonu</string>
-  <string name="hostpref_postlogin_summary">Uzak sunucuya bağlanıldığında çalıştırılacak komutlar</string>
   <string name="hostpref_compression_title">Sıkıştırma</string>
   <string name="hostpref_compression_summary">Yavaş ağlarda yardımcı olabilir</string>
   <string name="hostpref_wantsession_title">Shell oturumu başlat</string>
@@ -121,10 +117,6 @@
   <string name="list_host_edit">Sunucu düzenle</string>
   <string name="list_host_portforwards">Port yönlendirmeleri düzenle</string>
   <string name="list_host_delete">Sunucuyu sil</string>
-  <string name="list_rotation_default">Varsayılan</string>
-  <string name="list_rotation_land">Yatay zorunlu</string>
-  <string name="list_rotation_port">Dikey zorunlu</string>
-  <string name="list_rotation_auto">Otomatik</string>
   <string name="list_camera_ctrlaspace">Ctrl+A ardından Boşluk</string>
   <string name="list_camera_ctrla">Ctrl+A</string>
   <string name="list_camera_esc">Esc</string>
@@ -155,10 +147,7 @@
   <string name="notification_text">%1$s sizi uyarıyor</string>
   <string name="no">Hayır</string>
   <string name="yes">Evet</string>
-  <string name="menu_colors_reset">Sıfırla</string>
   <string name="app_is_running">ConnectBot çalışıyor</string>
-  <string name="colors_fg_label">ÖR: %1$d</string>
-  <string name="color_bg_label">AR: %1$d</string>
   <string name="image_description_connected">Bağlandı.</string>
   <string name="image_description_show_keyboard">Klavye göster.</string>
   <string name="app_copyright" tools:machine_translated="true">Telif hakkı © Kenny Root</string>
@@ -182,8 +171,6 @@
   <string name="pubkey_import_reuse_password" tools:machine_translated="true">Şifreleme için aynı parolayı kullanın</string>
   <string name="pubkey_import_new_password" tools:machine_translated="true">Yeni parola</string>
   <string name="pubkey_import_confirm_password" tools:machine_translated="true">Şifreyi tekrar girin</string>
-  <string name="pubkey_list_empty" tools:machine_translated="true">\"Menü\"ye dokunarak anahtar çifti oluşturun veya içe aktarın.</string>
-  <string name="pubkey_unknown_format" tools:machine_translated="true">Bilinmeyen format</string>
   <string name="pubkey_unlock_message" tools:machine_translated="true">Şifrelenmiş anahtar \'%1$s\'yi açmak için şifreyi girin.</string>
   <string name="pubkey_nickname_exists" tools:machine_translated="true">Bu takma ada sahip bir anahtar zaten mevcut.</string>
   <string name="prompt_username" tools:machine_translated="true">Kullanıcı adı:</string>
@@ -232,8 +219,6 @@
   <string name="pref_ctrlfkeys_summary" tools:machine_translated="true">Yazılım klavyelerinde sayı tuşlarına Ctrl tuşuyla birlikte basıldığında F1-F10 tuşları gönderilir.</string>
   <string name="pref_volumefont_title" tools:machine_translated="true">Ses tuşları yazı tipi boyutunu değiştirir.</string>
   <string name="pref_volumefont_summary" tools:machine_translated="true">Yazı tipi boyutu, profil ayarlarından da değiştirilebilir.</string>
-  <string name="pref_conn_persist_title" tools:machine_translated="true">Arka planda bağlantıyı sürdür.</string>
-  <string name="pref_conn_persist_summary" tools:machine_translated="true">Diğer uygulamalara geçseniz bile oturumlarınızı açık tutun.</string>
   <string name="pref_stickymodifiers_title" tools:machine_translated="true">Sabit değiştiriciler</string>
   <string name="only_alt" tools:machine_translated="true">Yalnızca Alt</string>
   <string name="pref_bumpyarrows_summary" tools:machine_translated="true">Yön tuşlarına basıldığında titreşim; gecikmeli bağlantılarda kullanışlıdır.</string>
@@ -243,7 +228,7 @@
   <string name="color_pink" tools:machine_translated="true">Pembe</string>
   <string name="color_purple" tools:machine_translated="true">Mor</string>
   <string name="color_deep_purple" tools:machine_translated="true">Koyu Mor</string>
-  <string name="color_indigo" tools:machine_translated="true">Koyu mavi</string>
+  <string name="color_indigo" tools:machine_translated="true">Çivit mavisi</string>
   <string name="color_blue" tools:machine_translated="true">Mavi</string>
   <string name="color_light_blue" tools:machine_translated="true">Açık Mavi</string>
   <string name="color_cyan" tools:machine_translated="true">Camgöbeği</string>
@@ -252,12 +237,12 @@
   <string name="color_light_green" tools:machine_translated="true">Açık Yeşil</string>
   <string name="color_lime" tools:machine_translated="true">Limon yeşili</string>
   <string name="color_yellow" tools:machine_translated="true">Sarı</string>
-  <string name="color_amber" tools:machine_translated="true">Krem rengi</string>
+  <string name="color_amber" tools:machine_translated="true">Kehribar</string>
   <string name="color_orange" tools:machine_translated="true">Turuncu</string>
   <string name="color_gray" tools:machine_translated="true">Gri</string>
   <string name="hostpref_fontfamily_title" tools:machine_translated="true">Yazı tipi</string>
   <string name="hostpref_colorscheme_title" tools:machine_translated="true">Terminal renk teması</string>
-  <string name="hostpref_quickdisconnect_title" tools:machine_translated="true">Bağlantı kesildiğinde kapatma seçeneğini göster</string>
+  <string name="hostpref_quickdisconnect_title" tools:machine_translated="true">Bağlantı kesildiğinde kapat</string>
   <string name="hostpref_quickdisconnect_summary" tools:machine_translated="true">Bağlantı kesildikten sonra herhangi bir uyarı göstermeden hemen kapatın.</string>
   <string name="hostpref_save_password_summary" tools:machine_translated="true">Oturum açma parolasını güvenli bir şekilde saklayarak otomatik kimlik doğrulamayı etkinleştirin</string>
   <string name="hostpref_password_title" tools:machine_translated="true">Şifre</string>
@@ -281,7 +266,7 @@
   <string name="profile_editor_section_terminal" tools:machine_translated="true">Terminal</string>
   <string name="profile_editor_font_family_title" tools:machine_translated="true">Yazı Tipi Ailesi</string>
   <string name="profile_editor_font_size_title" tools:machine_translated="true">Yazı Tipi Boyutu: %d</string>
-  <string name="profile_editor_force_size_title" tools:machine_translated="true">Kuvvet Boyutu</string>
+  <string name="profile_editor_force_size_title" tools:machine_translated="true">Boyutu zorla</string>
   <string name="profile_editor_force_size_summary" tools:machine_translated="true">Terminalin boyutunu otomatik olarak ekran boyutuna göre ayarlamak yerine, belirli bir boyuta (sütun x satır) zorla ayarlayın.</string>
   <string name="profile_editor_force_size_enable" tools:machine_translated="true">Zorunlu boyutlandırma özelliğini etkinleştir</string>
   <string name="profile_editor_force_size_columns" tools:machine_translated="true">Sütunlar</string>
@@ -319,15 +304,11 @@
   <string name="terminal_auth_saved_password_fail" tools:machine_translated="true">Kaydedilmiş parola ile kimlik doğrulama başarısız oldu</string>
   <string name="terminal_auth_biometric" tools:machine_translated="true">\'%1$s\' anahtarının kilidini açmak için biyometrik kimlik doğrulama işlemi başlatılıyor.</string>
   <string name="terminal_auth_biometric_invalidated" tools:machine_translated="true">Biyometrik anahtar \'%1$s\' geçersiz hale getirildi. Bu, cihaza yeni parmak izleri kaydedildiğinde meydana gelebilir. Lütfen yeni bir anahtar oluşturun.</string>
-  <string name="list_color_schemes" tools:machine_translated="true">Renk şemaları</string>
-  <string name="button_manage_schemes" tools:machine_translated="true">Renk Şemalarını Yönet</string>
   <string name="title_scheme_manager" tools:machine_translated="true">Renk Şemalarını Yönet</string>
   <string name="button_new_scheme" tools:machine_translated="true">Yeni Tema</string>
   <string name="button_duplicate_scheme" tools:machine_translated="true">Kopyala</string>
-  <string name="button_rename_scheme" tools:machine_translated="true">Yeniden adlandır</string>
   <string name="button_delete_scheme" tools:machine_translated="true">Sil</string>
   <string name="dialog_title_new_scheme" tools:machine_translated="true">Yeni Renk Şeması</string>
-  <string name="dialog_title_rename_scheme" tools:machine_translated="true">Renk Şemasının Adını Değiştir</string>
   <string name="label_scheme_name" tools:machine_translated="true">Şema Adı</string>
   <string name="label_scheme_description" tools:machine_translated="true">Açıklama (isteğe bağlı)</string>
   <string name="dialog_title_delete_scheme" tools:machine_translated="true">Şemayı silmek istediğinizden emin misiniz?</string>
@@ -337,7 +318,6 @@
   <string name="label_built_in_scheme" tools:machine_translated="true">Yerleşik</string>
   <string name="label_custom_scheme" tools:machine_translated="true">Özel</string>
   <string name="empty_custom_schemes" tools:machine_translated="true">Özel şema bulunmuyor. Yeni bir şema oluşturmak için \"Yeni Şema\"ya dokunun.</string>
-  <string name="button_edit_palette" tools:machine_translated="true">Renk Paletini Düzenle</string>
   <string name="button_export_scheme" tools:machine_translated="true">Renk Şemasını Dışa Aktar</string>
   <string name="button_import_scheme" tools:machine_translated="true">Şema İçeri Aktar</string>
   <string name="message_export_success" tools:machine_translated="true">%1$s başarıyla dışa aktarıldı.</string>
@@ -360,7 +340,6 @@
   <string name="label_background_color" tools:machine_translated="true">Arka plan</string>
   <string name="label_base_scheme" tools:machine_translated="true">Temel şema:</string>
   <string name="menu_manage_colors" tools:machine_translated="true">Renk Şemalarını Yönet</string>
-  <string name="palette_editor_builtin_note" tools:machine_translated="true">Yerleşik temalar salt okunur durumdadır. Özelleştirmek için kopyalayın.</string>
   <string name="section_color_preview" tools:machine_translated="true">Önizleme</string>
   <string name="image_description_disconnected" tools:machine_translated="true">Bağlantısı kesildi.</string>
   <string name="image_description_toggle_control_character" tools:machine_translated="true">Kontrol karakterini değiştir.</string>
@@ -373,8 +352,8 @@
   <string name="image_description_right" tools:machine_translated="true">Sağa bakan ok</string>
   <string name="button_key_esc" tools:machine_translated="true">Esc</string>
   <string name="button_key_ctrl" tools:machine_translated="true">Ctrl</string>
-  <string name="button_key_home" tools:machine_translated="true">Ana Sayfa</string>
-  <string name="button_key_end" tools:machine_translated="true">Bitti</string>
+  <string name="button_key_home" tools:machine_translated="true">Home</string>
+  <string name="button_key_end" tools:machine_translated="true">End</string>
   <string name="button_key_pgup" tools:machine_translated="true">Sayfa Yukarı</string>
   <string name="button_key_pgdn" tools:machine_translated="true">Sayfa Aşağı</string>
   <string name="button_key_f1" tools:machine_translated="true">F1</string>
@@ -398,7 +377,7 @@
   <string name="button_ok" tools:machine_translated="true">Tamam</string>
   <string name="button_close" tools:machine_translated="true">Kapat</string>
   <string name="button_back" tools:machine_translated="true">Geri</string>
-  <string name="button_navigate_up" tools:machine_translated="true">Yukarı kaydır</string>
+  <string name="button_navigate_up" tools:machine_translated="true">Üst düzeye git</string>
   <string name="button_more_options" tools:machine_translated="true">Daha fazla seçenek</string>
   <string name="button_host_options" tools:machine_translated="true">Ev sahibi seçenekleri</string>
   <string name="button_collapse" tools:machine_translated="true">Daralt</string>
@@ -413,9 +392,6 @@
   <string name="empty_port_forwards_message" tools:machine_translated="true">Herhangi bir ana bilgisayar için port yönlendirme yapılandırılmamış.</string>
   <string name="empty_urls_message" tools:machine_translated="true">Terminal arabelleğinde URL bulunamadı.</string>
   <string name="console_default_title" tools:machine_translated="true">Konsol</string>
-  <string name="host_editor_quick_connect_label" tools:machine_translated="true">Hızlı bağlantı</string>
-  <string name="host_editor_quick_connect_placeholder" tools:machine_translated="true">kullanıcı\@sunucuadı:port</string>
-  <string name="host_editor_quick_connect_example" tools:machine_translated="true">Örnek: root\@192.168.1.1:22</string>
   <string name="host_editor_show_advanced" tools:machine_translated="true">Gelişmiş seçenekleri göster</string>
   <string name="host_editor_hide_advanced" tools:machine_translated="true">Gelişmiş seçenekleri gizle</string>
   <string name="resize_width_label" tools:machine_translated="true">Genişlik (sütun)</string>
@@ -463,15 +439,9 @@
   <string name="pubkey_import_from_clipboard" tools:machine_translated="true">Panodan aktar</string>
   <string name="pubkey_import_clipboard_key_label" tools:machine_translated="true">Özel anahtar içeriği</string>
   <string name="pubkey_paste_from_clipboard" tools:machine_translated="true">Panoya kopyalananı yapıştır</string>
-  <string name="notification_permission_title" tools:machine_translated="true">Arka planda bağlantıda kalın.</string>
-  <string name="notification_permission_message" tools:machine_translated="true">ConnectBot’un, uygulamalar arasında geçiş yaparken bağlantılarınızın aktif kalması için bildirim iznine ihtiyacı vardır. Bu izin verilmezse, sistem pil ömrünü korumak için bağlantılarınızı kesebilir.</string>
   <string name="grant_permission" tools:machine_translated="true">İzin Ver</string>
   <string name="connect_anyway" tools:machine_translated="true">Yine de bağlanın</string>
-  <string name="notification_permission_denied_title" tools:machine_translated="true">Bildirim izni gerekiyor</string>
-  <string name="notification_permission_denied_message" tools:machine_translated="true">Arka planda bağlantılarınızın aktif kalmasını sağlamak için lütfen sistem ayarlarında ConnectBot için bildirimleri etkinleştirin.</string>
   <string name="open_settings" tools:machine_translated="true">Ayarları aç</string>
-  <string name="notification_permission_denied_snackbar" tools:machine_translated="true">Bildirim izni verilmezse bağlantılar kesilebilir.</string>
-  <string name="notification_permission_console_warning" tools:machine_translated="true">Arka planda bağlantı kesilebilir.</string>
   <string name="terminal_no_route" tools:machine_translated="true">Yerel bir sunucuya erişmeye mi çalışıyorsunuz? Yerel ağ izinlerini verin.</string>
   <string name="loading_message" tools:machine_translated="true">Yükleniyor…</string>
   <string name="migration_checking" tools:machine_translated="true">Veritabanı kontrol ediliyor…</string>
@@ -494,7 +464,6 @@
   <string name="forget_host_keys_confirm" tools:machine_translated="true">\'%1$s\' için saklanan ana bilgisayar anahtarlarını silmek istediğinizden emin misiniz? Bir sonraki bağlantıda ana bilgisayar anahtarının doğrulanması istenecektir.</string>
   <string name="list_pubkey_edit" tools:machine_translated="true">Herkese açık anahtarı düzenle</string>
   <string name="hostpref_ipversion_title" tools:machine_translated="true">IP sürümü</string>
-  <string name="hostpref_ipversion_summary" tools:machine_translated="true">Bağlanırken hangi IP adresi sürümünün kullanılacağını seçin.</string>
   <string name="ipversion_auto" tools:machine_translated="true">Otomatik</string>
   <string name="ipversion_ipv4" tools:machine_translated="true">Yalnızca IPv4</string>
   <string name="ipversion_ipv6" tools:machine_translated="true">Yalnızca IPv6</string>
@@ -539,9 +508,6 @@
   <string name="pref_customterminal_summary" tools:machine_translated="true">Uzak sunucular için özel TERM değerleri ekleyin.</string>
   <string name="dialog_customterminal_title" tools:machine_translated="true">Özel Terminal Türü Ekle</string>
   <string name="dialog_customterminal_hint" tools:machine_translated="true">Terminal türü (örneğin, rxvt-unicode)</string>
-  <string name="dialog_manage_customterminal_title" tools:machine_translated="true">Özel Terminal Türlerini Yönet</string>
-  <string name="button_add_custom" tools:machine_translated="true">Özel öğe ekle…</string>
-  <string name="button_manage_custom" tools:machine_translated="true">Özel öğeleri yönet…</string>
   <string name="dialog_custom_value_label" tools:machine_translated="true">Özel değeri girin</string>
   <string name="list_camera_ctrlaspace_description" tools:machine_translated="true">Ctrl+A, ardından Boşluk tuşu</string>
   <string name="list_camera_ctrla_description" tools:machine_translated="true">Ctrl+A</string>
@@ -555,7 +521,6 @@
   <string name="import_hosts_success" tools:machine_translated="true">%1$d sayıda ana bilgisayar (%2$d adet atlandı) ve %3$d sayıda profil (%4$d adet atlandı) başarıyla içe aktarıldı.</string>
   <string name="export_hosts_failed" tools:machine_translated="true">Ana makinelerin dışa aktarılması başarısız oldu: %s</string>
   <string name="import_hosts_failed" tools:machine_translated="true">Ana bilgisayarların içe aktarılması başarısız oldu: %s</string>
-  <string name="export_hosts_title" tools:machine_translated="true">Dışa Aktarılacak Sunucular</string>
   <string name="shortcut_customize_title" tools:machine_translated="true">Kısayol Simgesini Özelleştir</string>
   <string name="shortcut_icon_color" tools:machine_translated="true">Simge Rengi</string>
   <string name="shortcut_icon_style" tools:machine_translated="true">Simge Stili</string>
@@ -574,4 +539,558 @@
   <string name="auth_prompt_subtitle" tools:machine_translated="true">Devam etmek için kimliğinizi doğrulayın</string>
   <string name="auth_banner_title" tools:machine_translated="true">%1$s\'den gelen kimlik doğrulama mesajı</string>
   <string name="terminal_auth_banner_header" tools:machine_translated="true">[%1$s] Kimlik doğrulama mesajı:</string>
+  <string name="pref_imetogglekey_title" tools:machine_translated="true">IME geçiş tuşunu göster</string>
+  <string name="pref_imetogglekey_summary" tools:machine_translated="true">Özel tuşlar satırına, bileşim arabelleği gerektiren diller (Japonca, Çince, Korece vb.) için bileşim modunu etkinleştiren bir IME düğmesi ekleyin.</string>
+  <string name="pref_ime_shortcut_mode_title" tools:machine_translated="true">Tam IME için Ctrl/Alt kısayolları</string>
+  <string name="pref_ime_shortcut_mode_disabled" tools:machine_translated="true">Geçici çözüm kullanma</string>
+  <string name="pref_ime_shortcut_mode_type_null" tools:machine_translated="true">Ham anahtar olayları</string>
+  <string name="pref_ime_shortcut_mode_force_ascii" tools:machine_translated="true">ASCII\'yi zorla etkinleştir (önerilir)</string>
+  <string name="pref_swipe_sessions_title" tools:machine_translated="true">Oturumlar arasında kaydırarak geçiş yapın.</string>
+  <string name="pref_swipe_sessions_summary" tools:machine_translated="true">Terminal oturumları arasında geçiş yapmak için yatay kaydırma özelliğini etkinleştirin. Erişilebilirlik için varsayılan olarak devre dışıdır.</string>
+  <string name="console_switch_session" tools:machine_translated="true">Oturumu değiştir</string>
+  <string name="console_previous_session" tools:machine_translated="true">Önceki oturum</string>
+  <string name="console_next_session" tools:machine_translated="true">Sonraki oturum</string>
+  <string name="button_key_alt" tools:machine_translated="true">Alt</string>
+  <string name="image_description_toggle_alt_key" tools:machine_translated="true">Alt tuşunu etkinleştir/devre dışı bırak.</string>
+  <string name="button_key_ime" tools:machine_translated="true">IME</string>
+  <string name="image_description_toggle_compose_mode" tools:machine_translated="true">Sanal klavyedeki IME giriş alanı için kompozisyon modunu etkinleştir/devre dışı bırak.</string>
+  <string name="console_menu_compose_mode" tools:machine_translated="true">Kompozisyon modu (IME)</string>
+  <string name="hostpref_profile_edit" tools:machine_translated="true">Seçili profili düzenle</string>
+  <string name="terminal_mosh_installing" tools:machine_translated="true">Mosh desteği hazırlanıyor…</string>
+  <string name="terminal_mosh_starting" tools:machine_translated="true">Mosh bağlantısı başlatılıyor…</string>
+  <string name="terminal_mosh_install_timeout" tools:machine_translated="true">Uyarı: Mosh kurulumu zaman aşımına uğradı.</string>
+  <string name="terminal_mosh_launching_server" tools:machine_translated="true">Uzak sunucuda mosh-server başlatılıyor…</string>
+  <string name="terminal_mosh_server_failed" tools:machine_translated="true">Uzak sunucuda mosh-server başlatılamadı.</string>
+  <string name="terminal_mosh_client_failed" tools:machine_translated="true">mosh istemcisi başlatılamadı.</string>
+  <string name="terminal_mosh_connected" tools:machine_translated="true">Mosh bağlantısı kuruldu.</string>
+  <string name="terminal_mosh_error" tools:machine_translated="true">Mosh hatası: %1$s</string>
+  <string name="hostpref_mosh_server_title" tools:machine_translated="true">Mosh sunucu komutu</string>
+  <string name="hostpref_mosh_server_summary" tools:machine_translated="true">Özel mosh sunucu yolu veya komutu (varsayılanı kullanmak için boş bırakın).</string>
+  <string name="hostpref_mosh_port_title" tools:machine_translated="true">Mosh UDP bağlantı noktası</string>
+  <string name="hostpref_mosh_port_summary" tools:machine_translated="true">Mosh için sabit bir UDP bağlantı noktası (otomatik olarak 60000–61000 aralığında çalışması için 0 girin).</string>
+  <string name="hostpref_locale_title" tools:machine_translated="true">Yerel Ayar</string>
+  <string name="hostpref_locale_summary" tools:machine_translated="true">Mosh oturumu için kullanılacak yerel ayar (örneğin, en_US.UTF-8).</string>
+  <string name="mosh_feature_title" tools:machine_translated="true">Mosh</string>
+  <string name="pref_mosh_release_title" tools:machine_translated="true">Mosh sürümü ve kaynak kodu</string>
+  <string name="pref_mosh_installing" tools:machine_translated="true">Mosh desteği hazırlanıyor…</string>
+  <string name="editor_discard_changes_title" tools:machine_translated="true">Değişiklikleri kaydetmeden çıkmak istiyor musunuz?</string>
+  <string name="editor_discard_changes_message" tools:machine_translated="true">Kaydetmeden çıkarsanız, yaptığınız değişiklikler kaybolacaktır.</string>
+  <string name="editor_discard" tools:machine_translated="true">Kaydetmeden çıkış yap</string>
+  <string name="editor_save" tools:machine_translated="true">Kaydet</string>
+  <string name="import_json_file_too_large" tools:machine_translated="true">İçe aktarılmak istenen JSON dosyası çok büyük (maksimum 8 MB).</string>
+  <string name="import_file_unavailable" tools:machine_translated="true">Seçilen dosya açılamıyor.</string>
+  <string name="profile_inline_images" tools:machine_translated="true">Satır İçi Görüntüler</string>
+  <string name="inline_images_off" tools:machine_translated="true">Kapalı</string>
+  <string name="inline_images_ask" tools:machine_translated="true">Sor</string>
+  <string name="inline_images_on" tools:machine_translated="true">Açık</string>
+  <string name="inline_images_prompt_title" tools:machine_translated="true">Satır içi resimler gösterilsin mi?</string>
+  <string name="inline_images_prompt_message" tools:machine_translated="true">Bu oturumun geri kalanında bu ana bilgisayarın satır içi görüntüleri göstermesine izin verilsin mi?</string>
+  <string name="automation_load_failed" tools:machine_translated="true">Otomasyon yüklenemedi.</string>
+  <string name="automation_save_failed" tools:machine_translated="true">Otomasyon kaydedilemedi.</string>
+  <string name="automation_invalid_action" tools:machine_translated="true">Metni, deseni, süreyi veya seçilen bağlantı noktası yönlendirmesini kontrol edin.</string>
+  <string name="automation_action_failed" tools:machine_translated="true">İşlem başarısız oldu.</string>
+  <string name="automation_timed_out" tools:machine_translated="true">Belirlenen süre içinde metin gelmediği için işlem başarısız oldu.</string>
+  <string name="automation_buffer_overflow" tools:machine_translated="true">Otomasyonun işleyebileceğinden daha fazla veri geldi.</string>
+  <string name="automation_no_session" tools:machine_translated="true">Bu işlem için açık bir terminal oturumu gereklidir.</string>
+  <string name="automation_forward_missing" tools:machine_translated="true">Bağlantı noktası yönlendirmesi eksik.</string>
+  <string name="automation_forward_unsupported" tools:machine_translated="true">Bu bağlantı, port yönlendirmeyi desteklemiyor.</string>
+  <string name="automation_wait_text" tools:machine_translated="true">Dize için bekleyin.</string>
+  <string name="automation_send_text" tools:machine_translated="true">Dizeyi gönder</string>
+  <string name="automation_send_key" tools:machine_translated="true">Özel tuşu gönder</string>
+  <string name="automation_delay" tools:machine_translated="true">Bekle</string>
+  <string name="automation_disconnect" tools:machine_translated="true">Bağlantıyı Kes</string>
+  <string name="automation_enable_forward" tools:machine_translated="true">Port yönlendirmesini etkinleştir</string>
+  <string name="automation_disable_forward" tools:machine_translated="true">Port yönlendirmeyi devre dışı bırak</string>
+  <string name="automation_add" tools:machine_translated="true">İşlem ekle</string>
+  <string name="automation_save" tools:machine_translated="true">Kaydet</string>
+  <string name="automation_edit" tools:machine_translated="true">Düzenle</string>
+  <string name="automation_delete" tools:machine_translated="true">Sil</string>
+  <string name="automation_move_up" tools:machine_translated="true">Yukarı taşı</string>
+  <string name="automation_move_down" tools:machine_translated="true">Aşağı kaydır</string>
+  <string name="automation_drag" tools:machine_translated="true">Sırayı değiştirmek için sürükleyin.</string>
+  <string name="automation_cancel" tools:machine_translated="true">İptal et</string>
+  <string name="automation_text" tools:machine_translated="true">Metin</string>
+  <string name="automation_regex" tools:machine_translated="true">Düzenli ifade</string>
+  <string name="automation_regex_help" tools:machine_translated="true">Gelen metni, ANSI biçimlendirmesi olmadan eşleştirir. Düzenli ifade (regex), RE2 sözdizimini destekler; ileriye dönük ve geriye dönük referanslar desteklenmez.</string>
+  <string name="automation_duration" tools:machine_translated="true">Süre (saniye)</string>
+  <string name="automation_timeout" tools:machine_translated="true">Zaman Aşımı (saniye)</string>
+  <string name="automation_key" tools:machine_translated="true">Tuş</string>
+  <string name="automation_forward" tools:machine_translated="true">Bağlantı yönlendirme</string>
+  <string name="automation_failure" tools:machine_translated="true">Başarısızlık durumunda</string>
+  <string name="automation_stop" tools:machine_translated="true">Otomasyonu durdurun.</string>
+  <string name="automation_continue" tools:machine_translated="true">Devam et</string>
+  <string name="automation_save_host" tools:machine_translated="true">Otomasyon ayarlarını yapmak için sunucuyu kaydedin.</string>
+  <string name="automation_progress" tools:machine_translated="true">Otomasyon: %1$d / %2$d</string>
+  <string name="automation_failure_step" tools:machine_translated="true">İşlem %1$d: %2$s</string>
+  <string name="automation_cancel_run" tools:machine_translated="true">Otomasyonu iptal et</string>
+  <string name="automation_key_enter" tools:machine_translated="true">Enter</string>
+  <string name="automation_key_tab" tools:machine_translated="true">Sekme</string>
+  <string name="automation_key_escape" tools:machine_translated="true">Esc</string>
+  <string name="automation_key_backspace" tools:machine_translated="true">Geri Tuşu</string>
+  <string name="automation_key_delete" tools:machine_translated="true">Sil</string>
+  <string name="automation_key_up" tools:machine_translated="true">Yukarı ok</string>
+  <string name="automation_key_down" tools:machine_translated="true">Aşağı ok</string>
+  <string name="automation_key_left" tools:machine_translated="true">Sol ok</string>
+  <string name="automation_key_right" tools:machine_translated="true">Sağ ok</string>
+  <string name="automation_key_home" tools:machine_translated="true">Home</string>
+  <string name="automation_key_end" tools:machine_translated="true">Son</string>
+  <string name="automation_key_insert" tools:machine_translated="true">Ekle</string>
+  <string name="automation_key_page_up" tools:machine_translated="true">Sayfa Yukarı</string>
+  <string name="automation_key_page_down" tools:machine_translated="true">Sayfa Aşağı</string>
+  <string name="automation_key_function" tools:machine_translated="true">F%1$s</string>
+  <string name="automation_key_shift" tools:machine_translated="true">Shift tuşu</string>
+  <string name="automation_seconds" tools:machine_translated="true">%1$.3f sn</string>
+  <plurals name="automation_count" tools:machine_translated="true">
+    <item quantity="one">%1$d işlem</item>
+    <item quantity="other">%1$d işlem</item>
+  </plurals>
+  <string name="host_status_unread_output" tools:machine_translated="true">Okunmamış çıktı</string>
+  <string name="host_status_user_disconnected" tools:machine_translated="true">Bu sunucudan bağlantınız kesildi.</string>
+  <string name="host_status_session_exit" tools:machine_translated="true">Uzak oturum sona erdi.</string>
+  <string name="host_status_remote_closed" tools:machine_translated="true">Sunucu bağlantıyı kapattı. Tekrar bağlanabilirsiniz.</string>
+  <string name="host_status_connection_lost" tools:machine_translated="true">Bağlantı kesildi. Tekrar bağlanabilirsiniz.</string>
+  <string name="host_status_network_lost" tools:machine_translated="true">Ağ bağlantısı kesildi. Ağ bağlantısı yeniden kurulduğunda yeniden bağlanın.</string>
+  <string name="host_status_auth_failed" tools:machine_translated="true">Kimlik doğrulama başarısız oldu. Yeniden bağlanmadan önce kullanıcı adınızı, parolanızı veya anahtarınızı kontrol edin.</string>
+  <string name="host_status_connection_ended" tools:machine_translated="true">Bağlantı sona erdi.</string>
+  <string name="host_status_action_required" tools:machine_translated="true">Bağlantıya müdahale gerekiyor.</string>
+  <string name="host_status_unread_explanation" tools:machine_translated="true">%1$s Konsolu açarak kalan çıktıları görüntüleyin.</string>
+  <string name="hostpref_mosh_network_timeout_title" tools:machine_translated="true">Mosh ağ zaman aşımı (saniye)</string>
+  <string name="hostpref_mosh_network_timeout_summary" tools:machine_translated="true">Sunucunun kapanmasından önce istemci güncellemelerinin yapılmaması için geçen süre. Sunucu ayarını kullanmak veya bir hafta sürmesi için boş bırakın; sürenin devre dışı bırakılması için 0 kullanın.</string>
+  <string name="hostpref_mosh_network_timeout_error" tools:machine_translated="true">0 ile 2147483647 arasında bir tam sayı girin veya boş bırakın.</string>
+  <string name="notification_channel_sessions" tools:machine_translated="true">Devam eden oturumlar</string>
+  <string name="notification_channel_attention" tools:machine_translated="true">İlgilenilmesi gereken oturumlar</string>
+  <string name="notification_channel_bells" tools:machine_translated="true">Terminal zil sesleri</string>
+  <string name="notification_channel_connections" tools:machine_translated="true">Kesilen bağlantılar</string>
+  <string name="pref_notification_channels_title" tools:machine_translated="true">Ayarlar bölümünde bildirim kanallarını yönetin.</string>
+  <string name="notification_summary" tools:machine_translated="true">%1$s · %2$s</string>
+  <string name="notification_connected" tools:machine_translated="true">Bağlantı kuruldu.</string>
+  <string name="notification_connecting" tools:machine_translated="true">Bağlantı kuruluyor…</string>
+  <string name="notification_disconnected" tools:machine_translated="true">Bağlantısı Kesildi</string>
+  <string name="notification_bell" tools:machine_translated="true">Terminal uyarı sesi</string>
+  <string name="notification_session_detail" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="notification_event_time" tools:machine_translated="true">%1$s · %2$s</string>
+  <string name="notification_mark_seen" tools:machine_translated="true">Görüldü olarak işaretle</string>
+  <string name="notification_mute_bells" tools:machine_translated="true">Uyarı seslerini kapat</string>
+  <string name="pref_connection_lost_notification_title" tools:machine_translated="true">Beklenmedik bağlantı kesilmesi uyarıları</string>
+  <string name="pref_connection_lost_notification_summary" tools:machine_translated="true">Görüntülemediğiniz bir oturum beklenmedik şekilde bağlantısı kesildiğinde ses çıkarmayan bir açılır pencere gösterin.</string>
+  <plurals name="notification_connected_sessions" tools:machine_translated="true">
+		<item quantity="one">%d oturum bağlandı</item>
+		<item quantity="other">%d oturum bağlı</item>
+	</plurals>
+  <plurals name="notification_attention_sessions" tools:machine_translated="true">
+		<item quantity="one">%d öğeye müdahale gerekiyor.</item>
+		<item quantity="other">%d öğeye müdahale gerekiyor.</item>
+	</plurals>
+  <plurals name="notification_more_sessions" tools:machine_translated="true">
+		<item quantity="one">+%d oturum daha</item>
+		<item quantity="other">+%d oturum daha</item>
+	</plurals>
+  <string name="pref_connection_alerts_title" tools:machine_translated="true">Bağlantı uyarıları</string>
+  <string name="pref_connection_alerts_summary" tools:machine_translated="true">Terminal zil sesi ve bağlantı kesintisi uyarılarını göster.</string>
+  <string name="pref_connection_alerts_disabled_summary" tools:machine_translated="true">Bağlantı uyarıları devre dışı. Arka plan bağlantı desteği etkin kalmaya devam ediyor.</string>
+  <string name="pref_service_notification_visibility" tools:machine_translated="true">Android, devam eden bağlantı bildiriminin görünürlüğünü, bağlantı uyarılarından bağımsız olarak kontrol eder.</string>
+  <string name="pref_notifications_blocked" tools:machine_translated="true">Android, ConnectBot için bildirimleri engelledi. Arka plan bağlantı desteği etkin kalmaya devam ediyor.</string>
+  <string name="connection_alert_permission_title" tools:machine_translated="true">Bağlantı bildirimleri</string>
+  <string name="connection_alert_permission_message" tools:machine_translated="true">Bağlı cihazları görmek ve terminal uyarı sesi ile bağlantı kesilmesi uyarılarını almak için bildirimlere izin verin. Bu izne gerek olmasa bile bağlantılar arka planda çalışmaya devam edebilir.</string>
+  <string name="connection_alert_permission_denied_title" tools:machine_translated="true">Bildirimleri etkinleştir</string>
+  <string name="connection_alert_permission_denied_message" tools:machine_translated="true">Android ayarlarında ConnectBot için bildirimleri etkinleştirerek bağlı cihazları görüntüleyebilir ve terminal zil sesi ile bağlantı kesilmesi uyarılarını alabilirsiniz. Arka plan bağlantı desteği etkin kalır.</string>
+  <string name="profile_bold_as_bright" tools:machine_translated="true">Kalın metin için parlak renkler</string>
+  <string name="profile_bold_as_bright_summary" tools:machine_translated="true">Kalın yazı için parlak ANSI renklerini kullanın. Bu ayar, yeni terminal oturumları için geçerlidir.</string>
+  <string name="known_hosts_title" tools:machine_translated="true">Güvenilir ana bilgisayarlar</string>
+  <string name="hostpref_known_hosts_title" tools:machine_translated="true">Bilinen ana bilgisayar anahtarları</string>
+  <string name="hostpref_known_hosts_summary" tools:machine_translated="true">Bu ana bilgisayar için güvenilir olarak tanımlanan anahtarları görüntüleyin, içe aktarın veya kaldırın.</string>
+  <string name="known_hosts_empty" tools:machine_translated="true">Şu anda güvenilir olarak tanımlanmış hiçbir ana bilgisayar bulunmuyor.</string>
+  <string name="known_host_algorithm" tools:machine_translated="true">Algoritma: %1$s</string>
+  <string name="known_host_delete" tools:machine_translated="true">Güvenilir ana bilgisayarı sil</string>
+  <string name="known_host_delete_confirm" tools:machine_translated="true">Sil</string>
+  <string name="known_host_delete_title" tools:machine_translated="true">Güvenilir ana bilgisayarı sil?</string>
+  <string name="known_host_delete_message" tools:machine_translated="true">Bir sonraki bağlantınızda %1$s için geçerli olan anahtarın tekrar doğrulanması gerekecektir.</string>
+  <string name="known_hosts_error" tools:machine_translated="true">Tanınan ana bilgisayarlar güncellenemedi.</string>
+  <string name="known_host_import" tools:machine_translated="true">Ana bilgisayar anahtarını içe aktar</string>
+  <string name="known_host_import_title" tools:machine_translated="true">Güvenilir SSH ana bilgisayarının genel anahtarını içe aktar</string>
+  <string name="known_host_import_key_label" tools:machine_translated="true">OpenSSH genel anahtarı</string>
+  <string name="known_host_import_help" tools:machine_translated="true">Tamamlanmış genel anahtarı, örneğin “ssh-ed25519 AAAA…” şeklinde yapıştırın. Yalnızca parmak izi kullanılarak anahtar içe aktarılamaz.</string>
+  <string name="known_host_import_invalid" tools:machine_translated="true">Geçerli bir OpenSSH genel anahtarı girin. Algoritma ve kodlanmış anahtarın eşleşmesi gerekir.</string>
+  <string name="known_host_import_confirm" tools:machine_translated="true">İçe Aktar</string>
+  <string name="logs_exit_history" tools:machine_translated="true">Son süreç sonlandırmaları</string>
+  <string name="logs_exit_history_empty" tools:machine_translated="true">Herhangi bir işlem sonlandırma kaydı bulunamadı.</string>
+  <string name="logs_exit_history_unavailable" tools:machine_translated="true">İşlem çıkış geçmişi kullanılamıyor.</string>
+  <string name="logs_exit_description_unavailable" tools:machine_translated="true">Açıklama bulunmuyor.</string>
+  <string name="logs_exit_details" tools:machine_translated="true">Saat: %1$s\nİşlem: %2$s (PID %3$d)\nNeden: %4$s (%5$d)\nDurum/sinyal: %6$d\nAçıklama: %7$s\nSon örneklenen bellek: PSS %8$d kB, RSS %9$d kB</string>
+  <string name="save_tombstone" tools:machine_translated="true">Çökme Raporunu Kaydet</string>
+  <string name="tombstone_save_info" tools:machine_translated="true">Kullanılabilir en son yerel kod çökme raporunu seçtiğiniz konuma kaydedin.</string>
+  <string name="tombstone_saved" tools:machine_translated="true">Kayıt başarıyla oluşturuldu.</string>
+  <string name="tombstone_unavailable" tools:machine_translated="true">Kullanılabilir bir yerel kod çökme raporu yok. Android bu raporu zaten silmiş olabilir.</string>
+  <string name="tombstone_save_failed" tools:machine_translated="true">Hata raporu kaydedilemedi.</string>
+  <string name="pubkey_import_save_failed" tools:machine_translated="true">Anahtar kaydedilemedi. Farklı bir takma ad deneyin veya yeniden deneyin.</string>
+  <string name="shortcut_create_failed" tools:machine_translated="true">Kısayol oluşturulamadı. Lütfen tekrar deneyin.</string>
+  <string name="terminal_jump_cycle" tools:machine_translated="true">Atlama ana bilgisayar zincirinde bir döngü var. Atlama ana bilgisayar ayarlarını kontrol edin.</string>
+  <string name="terminal_jump_too_deep" tools:machine_translated="true">Bağlantı için gereken ara sunucu sayısı 32\'yi aştı.</string>
+  <string name="telnet_echo_title" tools:machine_translated="true">Yerel yankılama</string>
+  <string name="telnet_echo_summary" tools:machine_translated="true">Girilen metnin yerel olarak görüntülenip görüntülenmeyeceğine karar verin. Her zaman açık seçeneği, sunucu tarafından yankılanan metnin tekrarlanmasına neden olabilir.</string>
+  <string name="telnet_echo_auto" tools:machine_translated="true">Otomatik</string>
+  <string name="telnet_echo_on" tools:machine_translated="true">Her zaman açık</string>
+  <string name="telnet_echo_off" tools:machine_translated="true">Her zaman kapalı.</string>
+  <string name="telnet_negotiation_title" tools:machine_translated="true">Müzakere başlatma</string>
+  <string name="telnet_negotiation_summary" tools:machine_translated="true">Bağlantı kurulduğunda terminal özelliklerini belirleyin veya sunucunun bu özellikleri talep etmesini bekleyin.</string>
+  <string name="telnet_negotiation_interactive" tools:machine_translated="true">Bağlantı kurulduğunda anlaşmaya var.</string>
+  <string name="telnet_negotiation_passive" tools:machine_translated="true">Sunucunun yanıtını bekleyin.</string>
+  <string name="telnet_nonbinary_title" tools:machine_translated="true">İkili olmayan veri</string>
+  <string name="telnet_nonbinary_summary" tools:machine_translated="true">Sunucu ikili modu kabul etmiyorsa, eski sekiz bitlik baytların kullanılmasına izin verin veya ASCII kullanılmasını zorunlu tutun. Her iki taraf da aynı kodlamayı kullanmalıdır.</string>
+  <string name="telnet_nonbinary_legacy" tools:machine_translated="true">Eski sekiz bitlik baytların kullanılmasına izin ver.</string>
+  <string name="telnet_nonbinary_ascii" tools:machine_translated="true">ASCII gereklidir.</string>
+  <string name="telnet_newline_title" tools:machine_translated="true">Yapıştırılan metindeki satır sonları</string>
+  <string name="telnet_newline_summary" tools:machine_translated="true">İkili modun dışındaki durumlarda, yapıştırılan LF karakterini CRLF\'ye dönüştürün veya LF karakterini olduğu gibi bırakın. Bu aynı zamanda otomatikleştirilmiş metinler için de geçerlidir.</string>
+  <string name="telnet_newline_crlf" tools:machine_translated="true">LF karakterini CRLF\'ye dönüştür.</string>
+  <string name="telnet_newline_lf" tools:machine_translated="true">LF karakterini koru.</string>
+  <string name="telnet_ascii_input_rejected" tools:machine_translated="true">Girdi gönderilmedi. Bu bağlantı, sunucu ikili modu etkinleştirene kadar ASCII kullanmayı gerektiriyor.</string>
+  <string name="telnet_input_rejected" tools:machine_translated="true">Girdi, bu Telnet sunucusuna gönderilemedi.</string>
+  <string name="terminal_connection_failed" tools:machine_translated="true">Bağlantı başarısız oldu.</string>
+  <string name="terminal_connected" tools:machine_translated="true">Bağlantı kuruldu.</string>
+  <string name="terminal_auth_success" tools:machine_translated="true">Kimlik doğrulama başarılı.</string>
+  <string name="terminal_session_failed" tools:machine_translated="true">SSH oturumu açılamadı.</string>
+  <string name="terminal_pty_rejected" tools:machine_translated="true">SSH sunucusu, terminal isteğini reddetti.</string>
+  <string name="terminal_shell_rejected" tools:machine_translated="true">SSH sunucusu, kabuk oturumu isteğini reddetti.</string>
+  <string name="console_menu_connection_info" tools:machine_translated="true">Bağlantı bilgileri</string>
+  <string name="connection_info_protocol" tools:machine_translated="true">Protokol</string>
+  <string name="connection_info_host" tools:machine_translated="true">Ana bilgisayar</string>
+  <string name="connection_info_port" tools:machine_translated="true">Port</string>
+  <string name="connection_info_ssh_port" tools:machine_translated="true">SSH bağlantı noktası</string>
+  <string name="connection_info_username" tools:machine_translated="true">Kullanıcı adı</string>
+  <string name="connection_info_status" tools:machine_translated="true">Durum</string>
+  <string name="connection_info_connecting" tools:machine_translated="true">Bağlanıyor</string>
+  <string name="connection_info_connected" tools:machine_translated="true">Bağlantı kuruldu.</string>
+  <string name="connection_info_disconnected" tools:machine_translated="true">Bağlantı kesildi.</string>
+  <string name="connection_info_local_address" tools:machine_translated="true">Yerel adres</string>
+  <string name="connection_info_ssh_bootstrap" tools:machine_translated="true">Mosh\'u başlatmak için kullanılan ilk SSH bağlantı aşamasına ait ayrıntılar.</string>
+  <string name="connection_info_ssh_negotiation" tools:machine_translated="true">SSH bağlantısı üzerinden yürütülen algoritmaların ayrıntıları</string>
+  <string name="connection_info_unavailable" tools:machine_translated="true">SSH bağlantı bilgileri bulunamadı.</string>
+  <string name="connection_info_key_exchange" tools:machine_translated="true">Anahtar değişimi</string>
+  <string name="connection_info_host_key" tools:machine_translated="true">Sunucu anahtarı</string>
+  <string name="connection_info_cipher_outbound" tools:machine_translated="true">Şifreleme: istemciden sunucuya</string>
+  <string name="connection_info_cipher_inbound" tools:machine_translated="true">Şifreleme: sunucudan istemciye</string>
+  <string name="connection_info_mac_outbound" tools:machine_translated="true">Bütünlük: istemciden sunucuya</string>
+  <string name="connection_info_mac_inbound" tools:machine_translated="true">Bütünlük: sunucudan istemciye</string>
+  <string name="connection_info_integrated_mac" tools:machine_translated="true">Şifreleme ile entegre edildi.</string>
+  <string name="connection_info_post_quantum" tools:machine_translated="true">Kuantum sonrası anahtar değişimi</string>
+  <string name="connection_info_yes" tools:machine_translated="true">Evet</string>
+  <string name="connection_info_no" tools:machine_translated="true">Hayır</string>
+  <string name="connection_info_port_forwards" tools:machine_translated="true">Yönlendirilen portlar</string>
+  <string name="connection_info_configured_source" tools:machine_translated="true">Kaynak yapılandırıldı.</string>
+  <string name="connection_info_bound_port" tools:machine_translated="true">Atanan port</string>
+  <string name="connection_info_not_bound" tools:machine_translated="true">Bağlanmadı</string>
+  <string name="connection_info_forward_status" tools:machine_translated="true">Yönlendirme durumu</string>
+  <string name="connection_info_forward_active" tools:machine_translated="true">Etkin</string>
+  <string name="connection_info_forward_inactive" tools:machine_translated="true">Etkin değil</string>
+  <string name="connection_info_forward_destination" tools:machine_translated="true">Hedef</string>
+  <string name="crypto_policy_title" tools:machine_translated="true">Kriptografik politika</string>
+  <string name="crypto_policy_default" tools:machine_translated="true">Varsayılan</string>
+  <string name="crypto_policy_future" tools:machine_translated="true">Gelecek</string>
+  <string name="crypto_policy_legacy" tools:machine_translated="true">Eski sürüm</string>
+  <string name="crypto_policy_fips" tools:machine_translated="true">FIPS algoritmaları</string>
+  <string name="crypto_policy_custom" tools:machine_translated="true">Özel</string>
+  <string name="crypto_policy_default_subtitle" tools:machine_translated="true">Önerilen algoritmalar ve anahtar boyutları</string>
+  <string name="crypto_policy_future_subtitle" tools:machine_translated="true">Kuantum sonrası anahtar değişimi gerektir.</string>
+  <string name="crypto_policy_fips_subtitle" tools:machine_translated="true">Algoritmaları sınırlandır; FIPS doğrulaması yapılmamıştır.</string>
+  <string name="crypto_policy_legacy_subtitle" tools:machine_translated="true">Uyumluluk için eski algoritmaların kullanılmasına izin ver.</string>
+  <string name="crypto_policy_custom_subtitle" tools:machine_translated="true">Algoritmaları ve minimum anahtar boyutlarını seçin.</string>
+  <string name="crypto_policy_default_summary" tools:machine_translated="true">SSH kitaplığı tarafından desteklenen modern algoritmalar ve anahtar boyutu gereksinimleri.</string>
+  <string name="crypto_policy_future_summary" tools:machine_translated="true">Kuantum sonrası hibrit anahtar değişimi, 256 bitlik şifreleme anahtarları ve daha güçlü RSA anahtarları gerektirir.</string>
+  <string name="crypto_policy_fips_summary" tools:machine_translated="true">Algoritma seçeneklerini sınırlar; FIPS doğrulama işlemi gerçekleştirmez.</string>
+  <string name="crypto_policy_legacy_summary" tools:machine_translated="true">Uyumluluk için eski algoritmaların ve daha küçük RSA ve DH anahtarlarının kullanılmasını sağlar. Modern algoritmalar öncelikli olarak kullanılmaya devam eder.</string>
+  <string name="crypto_policy_custom_summary" tools:machine_translated="true">Varsayılan ayarları özelleştirin. Algoritma seçimleri ve anahtar boyutu minimumları birbirinden bağımsızdır.</string>
+  <string name="crypto_minimum_rsa" tools:machine_translated="true">Minimum RSA bit sayısı</string>
+  <string name="crypto_minimum_dh" tools:machine_translated="true">Minimum DH bit sayısı</string>
+  <string name="crypto_inherit_bits" tools:machine_translated="true">Varsayılan değeri kullan (%1$d bit)</string>
+  <string name="crypto_minimum_summary" tools:machine_translated="true">Varsayılan ayarı kullanmak için boş bırakın. Açıkça etkinleştirilmiş algoritmalar için de geçerlidir.</string>
+  <string name="crypto_minimum_invalid" tools:machine_translated="true">En az 1024 bit girin. DH değeri 8192 bitin üzerine çıkmamalıdır.</string>
+  <string name="crypto_category_kex" tools:machine_translated="true">Anahtar değişimi algoritmaları</string>
+  <string name="crypto_category_cipher" tools:machine_translated="true">Şifreleme algoritmaları</string>
+  <string name="crypto_category_mac" tools:machine_translated="true">Mesaj kimlik doğrulama algoritmaları</string>
+  <string name="crypto_category_hostkey" tools:machine_translated="true">Ana bilgisayar anahtarı algoritmaları</string>
+  <string name="crypto_category_pubkey" tools:machine_translated="true">Herkese açık anahtar kimlik doğrulama algoritmaları</string>
+  <string name="crypto_mode_title" tools:machine_translated="true">Seçim modu</string>
+  <string name="crypto_mode_default" tools:machine_translated="true">Varsayılan Ayarları Kullan</string>
+  <string name="crypto_mode_delta" tools:machine_translated="true">Varsayılanı Değiştir</string>
+  <string name="crypto_mode_exact" tools:machine_translated="true">Yalnızca bunları kullanın.</string>
+  <string name="crypto_apply" tools:machine_translated="true">Uygula</string>
+  <string name="crypto_expression" tools:machine_translated="true">Algoritma ifadesi</string>
+  <string name="crypto_expression_help" tools:machine_translated="true">Virgülle ayrılmış adlar. Varsayılan Ayarları Değiştir bölümünde, her adın başına şu karakterlerden birini ekleyin: ^ (ilk kısım), + (sona ekle) veya - (hariç tut).</string>
+  <string name="crypto_expression_invalid" tools:machine_translated="true">Benzersiz SSH adları kullanın ve tek bir seçim modu seçin. Kesin listeler boş olmamalıdır.</string>
+  <string name="crypto_effective_order" tools:machine_translated="true">Geçerli öncelik sırası</string>
+  <string name="crypto_algorithm_unavailable" tools:machine_translated="true">Bu cihazda kullanılamıyor; yapılandırmanızda saklandı.</string>
+  <string name="crypto_algorithm_filtered" tools:machine_translated="true">Anahtar boyutu minimumu nedeniyle hariç tutuldu.</string>
+  <string name="crypto_algorithm_default" tools:machine_translated="true">Varsayılan olarak etkinleştirildi.</string>
+  <string name="crypto_algorithm_optional" tools:machine_translated="true">Kullanılabilir; Varsayılan ayarda etkin değil.</string>
+  <string name="crypto_prepend" tools:machine_translated="true">Öncelikle şunu tercih edin.</string>
+  <string name="crypto_append" tools:machine_translated="true">Ekle</string>
+  <string name="crypto_exclude" tools:machine_translated="true">Hariç tut</string>
+  <string name="crypto_inherit" tools:machine_translated="true">Varsayılan Ayarları Kullan</string>
+  <string name="crypto_reason_unsupported" tools:machine_translated="true">bu kitaplık tarafından desteklenmiyor</string>
+  <string name="crypto_reason_unavailable" tools:machine_translated="true">yüklenmiş şifreleme sağlayıcılarıyla kullanılamıyor.</string>
+  <string name="crypto_reason_dh_small" tools:machine_translated="true">DH grubu, yapılandırılmış minimum değerden daha küçüktür.</string>
+  <string name="crypto_reason_rsa_small" tools:machine_translated="true">anahtar veya sertifika, RSA veya sertifika politikası gereksinimlerini karşılamıyor.</string>
+  <string name="crypto_connection_warning" tools:machine_translated="true">Uyarı — %1$s: %2$s: %3$s atlandı (%4$s).</string>
+  <string name="crypto_no_algorithms" tools:machine_translated="true">Kriptografik politika, kullanılabilecek hiçbir %1$s bırakmıyor.</string>
+  <string name="crypto_policy_failed" tools:machine_translated="true">%1$s için şifreleme politikası başarısız oldu: %2$s</string>
+  <string name="crypto_policy_host" tools:machine_translated="true">Kriptografik politika — %1$s</string>
+  <string name="crypto_minimums" tools:machine_translated="true">Minimum anahtar boyutları</string>
+  <string name="crypto_minimum_values" tools:machine_translated="true">RSA: %1$d bit; sonlu alanlı DH: %2$d bit</string>
+  <string name="crypto_show_effective_order" tools:machine_translated="true">Etkili tercih sıralamasını göster.</string>
+  <string name="crypto_hide_effective_order" tools:machine_translated="true">Etkili tercih sıralamasını gizle</string>
+  <string name="crypto_change_algorithm_state" tools:machine_translated="true">%1$s için durumu değiştir.</string>
+  <string name="crypto_states_help" tools:machine_translated="true">^ İlk seçeneği tercih et · + Ekle · ✓ Varsayılanı uygula · − Hariç tut</string>
+  <string name="keyboard_key_ctrl" tools:machine_translated="true">Ctrl</string>
+  <string name="keyboard_key_alt" tools:machine_translated="true">Alt</string>
+  <string name="keyboard_key_shift" tools:machine_translated="true">Shift tuşu</string>
+  <string name="keyboard_key_escape" tools:machine_translated="true">Esc</string>
+  <string name="keyboard_key_tab" tools:machine_translated="true">Sekme</string>
+  <string name="keyboard_key_enter" tools:machine_translated="true">Giriş yap</string>
+  <string name="keyboard_key_backspace" tools:machine_translated="true">Geri Silme</string>
+  <string name="keyboard_key_delete" tools:machine_translated="true">Sil</string>
+  <string name="keyboard_key_insert" tools:machine_translated="true">Ekle</string>
+  <string name="keyboard_key_arrow_up" tools:machine_translated="true">Yukarı ok tuşu.</string>
+  <string name="keyboard_key_arrow_down" tools:machine_translated="true">↓</string>
+  <string name="keyboard_key_arrow_left" tools:machine_translated="true">←</string>
+  <string name="keyboard_key_arrow_right" tools:machine_translated="true">→</string>
+  <string name="keyboard_key_home" tools:machine_translated="true">Ana Sayfa</string>
+  <string name="keyboard_key_end" tools:machine_translated="true">Son</string>
+  <string name="keyboard_key_page_up" tools:machine_translated="true">Sayfa Yukarı</string>
+  <string name="keyboard_key_page_down" tools:machine_translated="true">Sayfa Aşağı</string>
+  <string name="keyboard_key_text_input" tools:machine_translated="true">Metin girişi</string>
+  <string name="keyboard_key_toggle_compose" tools:machine_translated="true">Birleştir</string>
+  <string name="keyboard_key_toggle_ime" tools:machine_translated="true">Klavye</string>
+  <string name="keyboard_key_f1" tools:machine_translated="true">F1</string>
+  <string name="keyboard_key_f2" tools:machine_translated="true">F2</string>
+  <string name="keyboard_key_f3" tools:machine_translated="true">F3</string>
+  <string name="keyboard_key_f4" tools:machine_translated="true">F4</string>
+  <string name="keyboard_key_f5" tools:machine_translated="true">F5</string>
+  <string name="keyboard_key_f6" tools:machine_translated="true">F6</string>
+  <string name="keyboard_key_f7" tools:machine_translated="true">F7</string>
+  <string name="keyboard_key_f8" tools:machine_translated="true">F8</string>
+  <string name="keyboard_key_f9" tools:machine_translated="true">F9</string>
+  <string name="keyboard_key_f10" tools:machine_translated="true">F10</string>
+  <string name="keyboard_key_f11" tools:machine_translated="true">F11</string>
+  <string name="keyboard_key_f12" tools:machine_translated="true">F12</string>
+  <string name="keyboard_settings_title" tools:machine_translated="true">Terminal klavyesi</string>
+  <string name="keyboard_layouts" tools:machine_translated="true">Klavye düzenleri</string>
+  <string name="keyboard_macros" tools:machine_translated="true">Paylaşılan makrolar</string>
+  <string name="keyboard_missing_macro" tools:machine_translated="true">Eksik makro</string>
+  <string name="keyboard_unsupported" tools:machine_translated="true">Desteklenmeyen yapılandırma</string>
+  <string name="keyboard_action_failed" tools:machine_translated="true">Klavye işlemi başarısız oldu.</string>
+  <string name="keyboard_move_up" tools:machine_translated="true">Yukarı kaydır</string>
+  <string name="keyboard_move_down" tools:machine_translated="true">Aşağı kaydır</string>
+  <string name="keyboard_move_left" tools:machine_translated="true">Sola kaydır</string>
+  <string name="keyboard_move_right" tools:machine_translated="true">Sağa kaydır</string>
+  <string name="keyboard_off" tools:machine_translated="true">Kapalı</string>
+  <string name="keyboard_once" tools:machine_translated="true">Sonraki tuş</string>
+  <string name="keyboard_locked" tools:machine_translated="true">Kilitli</string>
+  <string name="keyboard_new_layout" tools:machine_translated="true">Yeni düzen</string>
+  <string name="keyboard_new_macro" tools:machine_translated="true">Yeni makro</string>
+  <string name="keyboard_copy_suffix" tools:machine_translated="true">(kopyala)</string>
+  <string name="keyboard_back" tools:machine_translated="true">Geri</string>
+  <string name="keyboard_error" tools:machine_translated="true">Değişiklik uygulanamadı: %1$s</string>
+  <string name="keyboard_add_layout" tools:machine_translated="true">Klavye düzenini ekle.</string>
+  <string name="keyboard_add_macro" tools:machine_translated="true">Makro ekle</string>
+  <string name="keyboard_edit" tools:machine_translated="true">Düzenle</string>
+  <string name="keyboard_duplicate" tools:machine_translated="true">Yinelenen</string>
+  <string name="keyboard_delete" tools:machine_translated="true">Sil</string>
+  <string name="keyboard_default" tools:machine_translated="true">Uygulamanın varsayılan düzeni olarak kullan</string>
+  <string name="keyboard_used_by" tools:machine_translated="true">Şurada kullanıldı: %1$s</string>
+  <string name="keyboard_confirm" tools:machine_translated="true">Onayla</string>
+  <string name="keyboard_confirm_message" tools:machine_translated="true">Bu kalıcı değişikliği uygulamak ister misiniz? Kaydedilmiş düzen düzenlemeleri kaybolabilir. Bir düzeni sıfırlarken paylaşılan makrolar korunur.</string>
+  <string name="keyboard_cancel" tools:machine_translated="true">İptal et</string>
+  <string name="keyboard_name" tools:machine_translated="true">Ad</string>
+  <string name="keyboard_width" tools:machine_translated="true">Düğme genişliği (dp, tüm düğmeler)</string>
+  <string name="keyboard_height" tools:machine_translated="true">Düğme yüksekliği (dp, tüm düğmeler)</string>
+  <string name="keyboard_grid_help" tools:machine_translated="true">Bir tuşu düzenlemek için üzerine dokunun. Tuşa dokunup basılı tutun, ardından hareket ettirmek için sürükleyin. Sabitlemek veya sabitlemeyi kaldırmak için bölümler arasında sürükleyin. Düğme boyutu tüm tuşlar için geçerlidir.</string>
+  <string name="keyboard_drag_button" tools:machine_translated="true">Düğmelerin sırasını değiştirmek için sürükleyin.</string>
+  <string name="keyboard_add_button" tools:machine_translated="true">Tuş ekle</string>
+  <string name="keyboard_visible" tools:machine_translated="true">Görünür</string>
+  <string name="keyboard_row" tools:machine_translated="true">Satır (0\'dan başlayarak)</string>
+  <string name="keyboard_column" tools:machine_translated="true">Sütun (0\'dan başlar)</string>
+  <string name="keyboard_row_span" tools:machine_translated="true">Satır aralığı</string>
+  <string name="keyboard_column_span" tools:machine_translated="true">Sütun genişliği</string>
+  <string name="keyboard_remove_button" tools:machine_translated="true">Silme tuşu</string>
+  <string name="keyboard_save" tools:machine_translated="true">Kaydet</string>
+  <string name="keyboard_reset" tools:machine_translated="true">Varsayılan ayarlara geri dön</string>
+  <string name="keyboard_use_default" tools:machine_translated="true">Uygulamanın varsayılan ayarlarını kullanın.</string>
+  <string name="keyboard_visual_editor" tools:machine_translated="true">Görsel düzenleyici</string>
+  <string name="keyboard_text_editor" tools:machine_translated="true">Metin düzenleyici</string>
+  <string name="keyboard_macro_help" tools:machine_translated="true">Her satırda bir işlem: key ctrl+b, text \"hello\", key enter, bytes 1b 5b 41. Metin, JSON dizesi kaçış karakterlerini kullanır.</string>
+  <string name="keyboard_steps" tools:machine_translated="true">Makro adımları</string>
+  <string name="keyboard_add_text" tools:machine_translated="true">Metin ekle</string>
+  <string name="keyboard_add_key" tools:machine_translated="true">Tuşu ekle</string>
+  <string name="keyboard_add_bytes" tools:machine_translated="true">Bayt ekle</string>
+  <string name="keyboard_text" tools:machine_translated="true">Gönderilecek metin</string>
+  <string name="keyboard_bytes" tools:machine_translated="true">Kesin byte değeri (onaltılık).</string>
+  <string name="keyboard_character" tools:machine_translated="true">Karakter</string>
+  <string name="terminal_key_space" tools:machine_translated="true">Boşluk</string>
+  <string name="terminal_key_keypad" tools:machine_translated="true">Tuş Takımı %1$s</string>
+  <string name="keyboard_button_label" tools:machine_translated="true">Düğme etiketi</string>
+  <string name="keyboard_preset_citrus" tools:machine_translated="true">Narenciye</string>
+  <string name="keyboard_preset_citrus_subtitle" tools:machine_translated="true">Kompakt terminal kontrolleri</string>
+  <string name="keyboard_preset_last_stop" tools:machine_translated="true">Son Durak</string>
+  <string name="keyboard_preset_last_stop_subtitle" tools:machine_translated="true">Geniş terminal kontrolleri</string>
+  <string name="keyboard_preset_claw" tools:machine_translated="true">Pençe</string>
+  <string name="keyboard_preset_claw_subtitle" tools:machine_translated="true">Claude Code için optimize edilmiştir.</string>
+  <string name="keyboard_preset_scribe" tools:machine_translated="true">Kodex CLI klavye ön ayarı için kısa ad.</string>
+  <string name="keyboard_preset_scribe_subtitle" tools:machine_translated="true">Codex CLI için optimize edilmiştir.</string>
+  <string name="keyboard_choose_preset" tools:machine_translated="true">Bir klavye ön ayarı seçin.</string>
+  <string name="keyboard_original_layout" tools:machine_translated="true">Klasik CB</string>
+  <string name="keyboard_fit_to_width" tools:machine_translated="true">Ekran genişliğine göre ayarla</string>
+  <string name="keyboard_layer" tools:machine_translated="true">Katman %1$d</string>
+  <string name="keyboard_layer_short" tools:machine_translated="true">Katman %1$d</string>
+  <string name="keyboard_add_layer_switch" tools:machine_translated="true">Katman değiştirme</string>
+  <string name="keyboard_layer_destination" tools:machine_translated="true">Katman hedefi</string>
+  <string name="keyboard_layer_next" tools:machine_translated="true">Sonraki dolu katman</string>
+  <string name="keyboard_fn" tools:machine_translated="true">FN</string>
+  <string name="keyboard_layer_empty" tools:machine_translated="true">Hedef katman boş.</string>
+  <string name="keyboard_action_stop" tools:machine_translated="true">Durdur</string>
+  <string name="keyboard_action_history" tools:machine_translated="true">Kısaltılmış Geçmiş</string>
+  <string name="keyboard_action_mode" tools:machine_translated="true">Mod</string>
+  <string name="keyboard_action_newline" tools:machine_translated="true">Yeni Satır</string>
+  <string name="keyboard_action_log" tools:machine_translated="true">Günlük</string>
+  <string name="keyboard_action_edit" tools:machine_translated="true">Düzenle</string>
+  <string name="keyboard_action_copy" tools:machine_translated="true">Kopyala</string>
+  <string name="keyboard_key_paste" tools:machine_translated="true">Yapıştır</string>
+  <string name="keyboard_shortcut_description" tools:machine_translated="true">%1$s (%2$s)</string>
+  <string name="keyboard_action_stop_full" tools:machine_translated="true">Kesintiye uğrat</string>
+  <string name="keyboard_action_history_full" tools:machine_translated="true">Komut geçmişinde ara</string>
+  <string name="keyboard_action_mode_full" tools:machine_translated="true">İzin modlarını değiştirin.</string>
+  <string name="keyboard_action_newline_full" tools:machine_translated="true">Yeni satır ekle</string>
+  <string name="keyboard_action_log_full" tools:machine_translated="true">Konuşma dökümünü göster/gizle</string>
+  <string name="keyboard_action_edit_full" tools:machine_translated="true">Harici düzenleyiciyi aç</string>
+  <string name="keyboard_action_copy_full" tools:machine_translated="true">Yanıtı kopyala</string>
+  <string name="macro_assign" tools:machine_translated="true">Makroyu ata</string>
+  <string name="macro_import" tools:machine_translated="true">Makroyu içe aktar</string>
+  <string name="macro_export" tools:machine_translated="true">Makroyu dışa aktar</string>
+  <string name="macro_none" tools:machine_translated="true">Kaydedilmiş makro bulunmuyor.</string>
+  <string name="automation_run_macro" tools:machine_translated="true">Makroyu çalıştır</string>
+  <string name="macro_choose" tools:machine_translated="true">Makro seçin</string>
+  <string name="macro_manage" tools:machine_translated="true">Makroları yönet</string>
+  <string name="keyboard_selected" tools:machine_translated="true">Seçildi</string>
+  <string name="keyboard_app_default" tools:machine_translated="true">Uygulama varsayılanı</string>
+  <string name="keyboard_select" tools:machine_translated="true">Bunu kullanın.</string>
+  <string name="keyboard_change" tools:machine_translated="true">Klavye düzenini değiştir</string>
+  <string name="keyboard_customize" tools:machine_translated="true">Özelleştir</string>
+  <string name="keyboard_edit_shared" tools:machine_translated="true">Paylaşılan düzeni düzenle</string>
+  <string name="keyboard_make_default" tools:machine_translated="true">Uygulamanın varsayılan düzeni olarak kullan</string>
+  <string name="keyboard_saving" tools:machine_translated="true">Kaydediliyor…</string>
+  <string name="keyboard_context_name" tools:machine_translated="true">%1$s — %2$s</string>
+  <string name="keyboard_copy_name" tools:machine_translated="true">Özel</string>
+  <string name="keyboard_reset_inherited" tools:machine_translated="true">Devralınan klavyeyi kullanın.</string>
+  <string name="keyboard_inherit_named" tools:machine_translated="true">%1$s — %2$s</string>
+  <string name="keyboard_from_profile" tools:machine_translated="true">\"%1$s\" profilinden</string>
+  <string name="keyboard_advanced" tools:machine_translated="true">Gelişmiş</string>
+  <string name="keyboard_usage_layout" tools:machine_translated="true">Klavye: %1$s</string>
+  <string name="keyboard_usage_automation" tools:machine_translated="true">Giriş yaptıktan sonraki otomasyon: %1$s</string>
+  <string name="keyboard_usage_profile" tools:machine_translated="true">Profil: %1$s</string>
+  <string name="keyboard_usage_host" tools:machine_translated="true">Ana bilgisayar: %1$s</string>
+  <string name="keyboard_delete_layout_title" tools:machine_translated="true">\"%1$s\" düzenini silmek ister misiniz?</string>
+  <string name="keyboard_delete_macro_title" tools:machine_translated="true">“%1$s” adlı makroyu silmek istiyor musunuz?</string>
+  <string name="keyboard_delete_layout_message" tools:machine_translated="true">Bu düzeni kullanan ana makineler ve profiller, varsayılan klavyelerini kullanacaktır. Bu, uygulamanın varsayılan düzeni ise, başka bir düzen varsayılan olarak ayarlanır.</string>
+  <string name="keyboard_delete_macro_message" tools:machine_translated="true">Bu, makroyu paylaşılan kitaplıktan kaldırır.</string>
+  <string name="keyboard_reset_message" tools:machine_translated="true">Bu düzenin orijinal tuşlarını ve boyutlarını geri yükle? Değişiklikler kaydederken uygulanır. Paylaşılan makrolar korunur.</string>
+  <string name="macro_shared_title" tools:machine_translated="true">Paylaşılan bir makroyu düzenle?</string>
+  <string name="macro_shared_message" tools:machine_translated="true">Bu makro başka yerlerde de kullanılıyor. Ayrı bir kopya oluşturun veya tüm kullanıcılar için paylaşılan sürümü düzenleyin.</string>
+  <string name="macro_make_copy" tools:machine_translated="true">Kopyasını oluşturun.</string>
+  <string name="macro_edit_shared" tools:machine_translated="true">Paylaşılan makroyu düzenle</string>
+  <string name="macro_global_save_notice" tools:machine_translated="true">Güncellemeleri kaydederek bu makroyu, kullanıldığı her yerde güncellersiniz; böylece daha sonra düzenleyiciyi silmeniz durumunda bile makro korunur.</string>
+  <string name="macro_remove_uses_first" tools:machine_translated="true">Bu makroyu silmeden önce bu kullanımları kaldırın veya yeniden atayın.</string>
+  <string name="keyboard_session_only" tools:machine_translated="true">Bu oturum</string>
+  <string name="keyboard_read_only" tools:machine_translated="true">Bu ana bilgisayar salt okunur durumdadır. Klavyesi değiştirilemez.</string>
+  <string name="keyboard_manage_layouts" tools:machine_translated="true">Klavye düzenlerini yönet</string>
+  <string name="keyboard_done" tools:machine_translated="true">Tamamlandı.</string>
+  <string name="automation_draft_host" tools:machine_translated="true">Bu adımlar yeni ana bilgisayarda kaydedilecektir.</string>
+  <string name="automation_no_forwards_new_host" tools:machine_translated="true">Bu sunucuyu kaydedin ve yönlendirme işlemlerini kullanmadan önce port yönlendirmelerini ekleyin.</string>
+  <string name="keyboard_action_type" tools:machine_translated="true">İşlem</string>
+  <string name="keyboard_action_key" tools:machine_translated="true">Tuş</string>
+  <string name="keyboard_action_macro" tools:machine_translated="true">Makro</string>
+  <string name="keyboard_action_modifier" tools:machine_translated="true">Değiştirici</string>
+  <string name="keyboard_action_app" tools:machine_translated="true">Uygulama eylemi</string>
+  <string name="keyboard_action_layer" tools:machine_translated="true">Katmanı değiştir</string>
+  <string name="keyboard_usage_shared_layout" tools:machine_translated="true">Paylaşılan düzen: güncellemeler kaydedilir ve bu düzeni kullanan herkes bu güncellemelerden yararlanır.</string>
+  <string name="keyboard_layout_unavailable" tools:machine_translated="true">Bu klavye düzeni kullanılamıyor.</string>
+  <string name="keyboard_grid_advanced_help" tools:machine_translated="true">Her bölüm içinde satırlar ve sütunlar 0\'dan başlar. Tuşların yüksekliği bir satır kadardır. Sütun genişliği, bir tuşun kaç hücre kapladığını belirler.</string>
+  <string name="keyboard_appearance" tools:machine_translated="true">Görünüm</string>
+  <string name="keyboard_background_color" tools:machine_translated="true">Arka plan rengi</string>
+  <string name="keyboard_text_color" tools:machine_translated="true">Metin rengi</string>
+  <string name="keyboard_outline_color" tools:machine_translated="true">Kenar rengi</string>
+  <string name="keyboard_color_value" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="keyboard_theme_color" tools:machine_translated="true">Varsayılan tema</string>
+  <string name="keyboard_background_opacity" tools:machine_translated="true">Arka plan opaklığı: %1$d%%</string>
+  <string name="keyboard_outlined" tools:machine_translated="true">Kenarlıklı</string>
+  <string name="keyboard_outline_thickness" tools:machine_translated="true">Kenarlık kalınlığı: %1$.1f dp</string>
+  <string name="keyboard_reset_appearance" tools:machine_translated="true">Görünümü sıfırla</string>
+  <string name="keyboard_appearance_state_help" tools:machine_translated="true">Etkin değiştiriciler ve katman geçişleri, tema vurgulamasını kullanır.</string>
+  <string name="keyboard_behavior" tools:machine_translated="true">Davranış</string>
+  <string name="keyboard_repeat_on_hold" tools:machine_translated="true">Tuş basılı tutulduğu sürece tekrarla.</string>
+  <string name="keyboard_repeat_default" tools:machine_translated="true">Varsayılan tekrar davranışını kullanın.</string>
+  <string name="keyboard_haptics_app_setting" tools:machine_translated="true">Uygulama ayarı</string>
+  <string name="keyboard_haptics_on" tools:machine_translated="true">Açık</string>
+  <string name="keyboard_haptics_off" tools:machine_translated="true">Kapalı</string>
+  <string name="keyboard_haptics_value" tools:machine_translated="true">Dokunsal geri bildirim: %1$s</string>
+  <string name="keyboard_pinned_section" tools:machine_translated="true">Sabitlenmiş tuşlar</string>
+  <string name="keyboard_scrolling_section" tools:machine_translated="true">Kaydırılabilir tuşlar</string>
+  <string name="keyboard_drop_section" tools:machine_translated="true">Tuşları buraya sürükleyin.</string>
+  <string name="keyboard_pin_to_right" tools:machine_translated="true">Sağa sabitle</string>
+  <string name="keyboard_navigation_summary" tools:machine_translated="true">Klavye düzenlerini seçin, tuşları özelleştirin ve makroları yönetin.</string>
+  <string name="keyboard_edit_layout_title" tools:machine_translated="true">Düzeni düzenle</string>
+  <string name="keyboard_edit_key_title" tools:machine_translated="true">Tuşu düzenle</string>
+  <string name="keyboard_layout_settings" tools:machine_translated="true">Düzen ayarları</string>
+  <string name="keyboard_mode_scrollable" tools:machine_translated="true">Kaydırılabilir</string>
+  <string name="keyboard_mode_fit" tools:machine_translated="true">Genişliğe göre ayarla</string>
+  <string name="keyboard_dimensions_summary" tools:machine_translated="true">%1$s · %2$s × %3$s dp</string>
+  <string name="keyboard_canvas_title" tools:machine_translated="true">Klavye</string>
+  <string name="keyboard_canvas_hint" tools:machine_translated="true">Düzenlemek için dokunun · Sürükleyerek taşıyın.</string>
+  <string name="keyboard_pinned_hint" tools:machine_translated="true">Sabitlenmiş tuşlar klavyenin sonunda kalır (sağdan sola okuma yönünde olan arayüzlerde solda).</string>
+  <string name="keyboard_scrolling_hint" tools:machine_translated="true">Bir tuşu \"Sabitlenmiş Tuşlar\" bölümüne sürükleyerek klavyenin sonunda kalmasını sağlayın. Tuşu tekrar \"Kaydırılabilir Tuşlar\" bölümüne sürükleyerek sabitlemeyi kaldırın.</string>
+  <string name="keyboard_group_expanded" tools:machine_translated="true">Genişletildi</string>
+  <string name="keyboard_group_collapsed" tools:machine_translated="true">Daraltıldı.</string>
+  <string name="keyboard_edit_copy" tools:machine_translated="true">Bir kopyayı düzenle</string>
+  <string name="keyboard_continue_editing" tools:machine_translated="true">Düzenlemeye devam edin.</string>
+  <string name="keyboard_copy_help" tools:machine_translated="true">%1$s için yeni bir düzen oluşturur. Diğer kullanıcılar mevcut düzenlerini korur.</string>
+  <string name="keyboard_parent_save_hint" tools:machine_translated="true">Değişiklikler, bu ana bilgisayarı veya profili kaydettiğinizde uygulanır.</string>
+  <string name="keyboard_key_save_hint" tools:machine_translated="true">Bu tuşu kaydederek düzen şemasını güncelleyin. Yaptığınız değişiklikleri korumak için düzen şemasını kaydedin.</string>
+  <string name="keyboard_placement" tools:machine_translated="true">Yerleşim</string>
+  <string name="keyboard_show_key" tools:machine_translated="true">Tuşu göster</string>
+  <string name="keyboard_pin_choice" tools:machine_translated="true">Sonuca sabitlendi.</string>
+  <string name="keyboard_change_shortcut" tools:machine_translated="true">Kısayolu değiştir</string>
+  <string name="keyboard_action_help" tools:machine_translated="true">Bu tuşa basıldığında ne olacağını seçin.</string>
+  <string name="keyboard_appearance_summary" tools:machine_translated="true">Arka plan, metin ve kenarlık</string>
+  <string name="keyboard_behavior_summary" tools:machine_translated="true">%1$s · Dokunsal geri bildirim: %2$s</string>
+  <string name="keyboard_repeat_off" tools:machine_translated="true">Tek kez basın.</string>
+  <string name="keyboard_repeat_on" tools:machine_translated="true">Tuş basılı tutulduğu sürece tekrar eder.</string>
+  <string name="keyboard_advanced_summary" tools:machine_translated="true">Satır, sütun ve tuş genişliği</string>
+  <string name="keyboard_usage_count" tools:machine_translated="true">Kullanım yeri sayısı: %1$d</string>
+  <string name="keyboard_remove_key_message" tools:machine_translated="true">Bu tuşu düzen şemasından kaldıralım mı?</string>
+  <string name="keyboard_key_discard_title" tools:machine_translated="true">Tuş değişikliklerini uygula?</string>
+  <string name="keyboard_key_discard_message" tools:machine_translated="true">Bu değişiklikleri düzen düzenine uygulayın veya değişiklikleri iptal edin.</string>
+  <string name="keyboard_apply_key" tools:machine_translated="true">Değişiklikleri uygula</string>
+  <string name="keyboard_library_edit" tools:machine_translated="true">Düzeni düzenle</string>
+  <string name="keyboard_key_type" tools:machine_translated="true">Tuş veya kısayol</string>
+  <string name="keyboard_preview_label" tools:machine_translated="true">Önizleme</string>
+  <string name="keyboard_own_layout" tools:machine_translated="true">Özel seçim</string>
+  <string name="keyboard_inherited_selection" tools:machine_translated="true">Mevcut düzeni kullanın.</string>
+  <string name="keyboard_more_layout_actions" tools:machine_translated="true">Düzenleme işlemleri</string>
+  <string name="keyboard_outline_preview" tools:machine_translated="true">Renk önizlemesi</string>
+  <string name="keyboard_empty_layer" tools:machine_translated="true">Bu katmanı başlatmak için bir tuş ekleyin.</string>
+  <string name="keyboard_immediate_hint" tools:machine_translated="true">Düzeni kaydettiğinizde, değişiklikler bu terminalde uygulanır.</string>
+  <string name="keyboard_shared_confirm" tools:machine_translated="true">Bu düzeni kaydederek, tüm kullanıcılar için güncellemeler yapılır. Bunun yerine, düzenin bir kopyasını düzenleyebilirsiniz.</string>
+  <string name="keyboard_shared_title" tools:machine_translated="true">Paylaşılan klavye düzenini düzenle?</string>
+  <string name="keyboard_this_configuration" tools:machine_translated="true">bu yapılandırma</string>
+  <string name="keyboard_builtin_presets" tools:machine_translated="true">Yerleşik ön ayarlar</string>
+  <string name="keyboard_builtin_presets_help" tools:machine_translated="true">Yerleşik ön ayarlar değişmeden kalır. Düzenleme yaptığınızda kendi kopyanız oluşturulur.</string>
+  <string name="keyboard_builtin_preset" tools:machine_translated="true">Yerleşik ön ayar</string>
+  <string name="pref_zmodem_title" tools:machine_translated="true">Z-Modem ile otomatik dosya aktarımını etkinleştir.</string>
+  <string name="pref_zmodem_summary" tools:machine_translated="true">SSH ve Telnet üzerinden yapılan uzaktan dosya yükleme ve indirme isteklerini algıla.</string>
+  <string name="zmodem_title" tools:machine_translated="true">Z-Modem ile dosya aktarımı</string>
+  <string name="zmodem_progress" tools:machine_translated="true">%1$s: %2$d bayt</string>
+  <string name="zmodem_cancel" tools:machine_translated="true">Aktarım işlemini iptal et</string>
+  <string name="zmodem_select" tools:machine_translated="true">Dosya seçin veya indirme klasörü belirleyin.</string>
+  <string name="zmodem_failed" tools:machine_translated="true">Dosya aktarımı başarısız oldu.</string>
+  <string name="zmodem_dismiss" tools:machine_translated="true">Kapat</string>
+  <string name="zmodem_progress_total" tools:machine_translated="true">%1$s: %2$d / %3$d bayt</string>
+  <string name="zmodem_cancelling" tools:machine_translated="true">Aktarım iptal ediliyor…</string>
 </resources>

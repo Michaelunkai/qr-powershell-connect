@@ -21,6 +21,7 @@ import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.ClipboardManager
 import android.content.Context
+import android.content.res.Configuration
 import androidx.annotation.VisibleForTesting
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
@@ -33,9 +34,11 @@ import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
@@ -47,18 +50,23 @@ import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.imeAnimationSource
 import androidx.compose.foundation.layout.imeAnimationTarget
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.ContentPaste
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.LinkOff
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Save
 import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -76,11 +84,13 @@ import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
@@ -90,6 +100,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
@@ -108,13 +119,19 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.ui.keepScreenOn
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalAccessibilityManager
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
@@ -130,7 +147,10 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
 import androidx.preference.PreferenceManager
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancelChildren
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.connectbot.R
@@ -138,28 +158,37 @@ import org.connectbot.data.entity.Host
 import org.connectbot.service.AuthBanner
 import org.connectbot.service.DisconnectReason
 import org.connectbot.service.PromptRequest
+import org.connectbot.service.PromptResponse
 import org.connectbot.service.TerminalBridge
+import org.connectbot.service.descriptionResource
 import org.connectbot.terminal.ComposeController
 import org.connectbot.terminal.ImeShortcutInputMode
 import org.connectbot.terminal.ProgressState
 import org.connectbot.terminal.SelectionController
 import org.connectbot.terminal.Terminal
+import org.connectbot.terminal.TerminalDimensions
 import org.connectbot.ui.LoadingScreen
 import org.connectbot.ui.LocalTerminalManager
 import org.connectbot.ui.components.AuthBannerDialog
+import org.connectbot.ui.components.ConnectionInfoDialog
+import org.connectbot.ui.components.Fido2NfcTapOverlay
 import org.connectbot.ui.components.FloatingTextInputDialog
 import org.connectbot.ui.components.InlinePrompt
 import org.connectbot.ui.components.ResizeDialog
-import org.connectbot.ui.components.TERMINAL_KEYBOARD_HEIGHT_DP
 import org.connectbot.ui.components.TerminalKeyboard
 import org.connectbot.ui.components.UrlScanDialog
+import org.connectbot.ui.screens.keyboard.ConsoleKeyboardSettings
+import org.connectbot.ui.screens.keyboard.KeyboardWorkflowDialog
 import org.connectbot.ui.theme.terminal
 import org.connectbot.util.PreferenceConstants
 import org.connectbot.util.UrlUtils
 import org.connectbot.util.rememberTerminalTypefaceResultFromStoredValue
+import org.connectbot.util.terminalTypefaceWithWeight
 import timber.log.Timber
+import java.util.UUID
 import kotlin.math.abs
 import kotlin.math.max
+import kotlin.math.roundToInt
 
 /**
  * Check if a hardware keyboard is currently attached to the device.
@@ -171,8 +200,8 @@ private fun rememberHasHardwareKeyboard(): Boolean {
 
     return remember(configuration) {
         val keyboardType = configuration.keyboard
-        keyboardType == android.content.res.Configuration.KEYBOARD_QWERTY ||
-            keyboardType == android.content.res.Configuration.KEYBOARD_12KEY
+        keyboardType == Configuration.KEYBOARD_QWERTY ||
+            keyboardType == Configuration.KEYBOARD_12KEY
     }
 }
 
@@ -181,6 +210,66 @@ const val AUTO_HIDE_DELAY_MS = 3000L
 
 internal object ConsoleTestTags {
     const val AUTH_BANNER_MESSAGE = "auth_banner_message"
+}
+
+private const val FONT_SIZE_NOTICE_TIMEOUT_MS = 5_000L
+
+private data class FontSizeNoticeState(
+    val profile: TerminalBridge.ActiveProfile?,
+    val size: Int,
+    val revision: Int,
+)
+
+@Composable
+internal fun FontSizeNotice(
+    size: Int,
+    dimensions: TerminalDimensions?,
+    canSave: Boolean,
+    onSave: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val detailsDescription = if (dimensions != null) {
+        stringResource(R.string.console_font_size_dimensions_description, size, dimensions.columns, dimensions.rows)
+    } else {
+        stringResource(R.string.console_font_size_current_description, size)
+    }
+    val saveDescription = stringResource(R.string.console_font_size_save_description)
+    Surface(
+        modifier = modifier.widthIn(max = 320.dp).semantics { liveRegion = LiveRegionMode.Polite },
+        shape = MaterialTheme.shapes.medium,
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        shadowElevation = 6.dp,
+    ) {
+        Row(
+            modifier = Modifier.padding(start = 12.dp, end = 4.dp, top = 4.dp, bottom = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = if (dimensions != null) {
+                        stringResource(R.string.console_font_size_dimensions, size, dimensions.columns, dimensions.rows)
+                    } else {
+                        stringResource(R.string.console_font_size_current, size)
+                    },
+                    modifier = Modifier.semantics { contentDescription = detailsDescription },
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+                Text(
+                    text = stringResource(if (canSave) R.string.console_font_size_shared_profile else R.string.console_font_size_profile_unavailable),
+                    style = MaterialTheme.typography.bodySmall,
+                )
+            }
+            TextButton(
+                onClick = onSave,
+                enabled = canSave,
+                modifier = Modifier.semantics { contentDescription = saveDescription },
+            ) {
+                Icon(Icons.Default.Save, contentDescription = null, modifier = Modifier.size(18.dp))
+                Spacer(modifier = Modifier.width(4.dp))
+                Text(stringResource(R.string.console_font_size_save))
+            }
+        }
+    }
 }
 
 internal fun handleConsoleShortcut(
@@ -274,9 +363,9 @@ internal fun shouldRecordSoftwareKeyboardDismissal(
 
 @VisibleForTesting
 internal fun shouldShowSoftwareKeyboardForSessionOpen(
-    previousBridgeId: Long?,
+    previousBridgeId: UUID?,
     previousSessionOpen: Boolean,
-    currentBridgeId: Long?,
+    currentBridgeId: UUID?,
     sessionOpen: Boolean,
     hasHardwareKeyboard: Boolean,
 ): Boolean = currentBridgeId != null &&
@@ -287,8 +376,8 @@ internal fun shouldShowSoftwareKeyboardForSessionOpen(
 
 @VisibleForTesting
 internal fun shouldPreserveSoftwareKeyboardForBridgeChange(
-    previousBridgeId: Long?,
-    currentBridgeId: Long?,
+    previousBridgeId: UUID?,
+    currentBridgeId: UUID?,
     showSoftwareKeyboard: Boolean,
     hasHardwareKeyboard: Boolean,
 ): Boolean = previousBridgeId != null &&
@@ -362,8 +451,11 @@ private fun Modifier.sessionSwipeNavigation(
 @Composable
 private fun ConsoleTerminalPage(
     bridge: TerminalBridge,
+    disconnected: Boolean,
+    connecting: Boolean,
     isActive: Boolean,
     keyboardAlwaysVisible: Boolean,
+    pgUpDnGestureEnabled: Boolean,
     showSoftwareKeyboard: Boolean,
     resizeSuspended: Boolean,
     forceSize: Pair<Int, Int>?,
@@ -372,6 +464,7 @@ private fun ConsoleTerminalPage(
     hasPlayedKeyboardAnimation: Boolean,
     imeVisible: Boolean,
     handleTerminalInteraction: () -> Unit,
+    onTerminalTap: () -> Unit,
     onShowSoftwareKeyboardChange: (Boolean) -> Unit,
     onImeVisibilityChange: (Boolean) -> Unit,
     onTextInputRequest: () -> Unit,
@@ -391,11 +484,22 @@ private fun ConsoleTerminalPage(
     modifier: Modifier = Modifier,
     terminalModifier: Modifier = Modifier,
 ) {
-    Box(modifier = modifier) {
+    val keyboardDensity = LocalDensity.current
+    var keyboardHeight by remember { mutableStateOf(0.dp) }
+    var consoleHeight by remember { mutableStateOf(480.dp) }
+    Box(modifier = modifier.onSizeChanged { consoleHeight = with(keyboardDensity) { it.height.toDp() } }) {
         val fontResult = rememberTerminalTypefaceResultFromStoredValue(bridge.fontFamily)
         val coroutineScope = rememberCoroutineScope()
         val fontSize by bridge.fontSizeFlow.collectAsState()
+        val fontWeight by bridge.fontWeightFlow.collectAsState()
+        val terminalTypeface = remember(fontResult.typeface, fontWeight) {
+            terminalTypefaceWithWeight(fontResult.typeface, fontWeight)
+        }
         val delKeyMode by bridge.delKeyModeFlow.collectAsState()
+
+        LaunchedEffect(bridge, isActive) {
+            if (isActive) bridge.transportMessages.collect { snackbarHostState.showSnackbar(it) }
+        }
 
         LaunchedEffect(fontResult.loadFailed, fontResult.isLoading) {
             if (fontResult.loadFailed && !fontResult.isLoading) {
@@ -412,11 +516,11 @@ private fun ConsoleTerminalPage(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(
-                    bottom = if (keyboardAlwaysVisible) TERMINAL_KEYBOARD_HEIGHT_DP.dp else 0.dp,
+                    bottom = if (keyboardAlwaysVisible) keyboardHeight else 0.dp,
                 )
                 .then(terminalModifier)
                 .testTag("terminal"),
-            typeface = fontResult.typeface,
+            typeface = terminalTypeface,
             initialFontSize = fontSize.sp,
             keyboardEnabled = true,
             showSoftKeyboard = showSoftwareKeyboard && isActive,
@@ -434,7 +538,7 @@ private fun ConsoleTerminalPage(
                     onComposeControllerChange(controller)
                 }
             },
-            onTerminalTap = { handleTerminalInteraction() },
+            onTerminalTap = onTerminalTap,
             onImeVisibilityChanged = { visible ->
                 if (isActive) {
                     onImeVisibilityChange(visible)
@@ -444,6 +548,14 @@ private fun ConsoleTerminalPage(
             delKeyMode = delKeyMode,
             onPasteRequest = onPasteRequest,
             onInterceptKey = onInterceptKey,
+            onPageGesture = if (pgUpDnGestureEnabled) {
+                { key ->
+                    bridge.keyHandler.sendPressedKey(key)
+                    bridge.tryKeyVibrate()
+                }
+            } else {
+                null
+            },
         )
 
         SideEffect {
@@ -460,6 +572,7 @@ private fun ConsoleTerminalPage(
                     .testTag("terminal_keyboard"),
             ) {
                 TerminalKeyboard(
+                    modifier = Modifier.heightIn(max = consoleHeight / 2).onSizeChanged { keyboardHeight = with(keyboardDensity) { it.height.toDp() } },
                     bridge = bridge,
                     onInteraction = { handleTerminalInteraction() },
                     onHideIme = {
@@ -469,6 +582,7 @@ private fun ConsoleTerminalPage(
                         onShowSoftwareKeyboardChange(true)
                     },
                     onOpenTextInput = onTextInputRequest,
+                    onPasteRequest = onPasteRequest,
                     onScrollInProgressChange = onKeyboardScrollInProgressChange,
                     imeVisible = imeVisible,
                     playAnimation = !hasPlayedKeyboardAnimation,
@@ -479,58 +593,113 @@ private fun ConsoleTerminalPage(
                 )
             }
 
-            val promptState by bridge.promptManager.promptState.collectAsState()
+            ConsoleAuthenticationOverlay(bridge, disconnected, connecting, termFocusRequester, onDisconnectRequest, onReconnect)
+        }
+    }
+}
 
-            InlinePrompt(
-                promptRequest = promptState,
-                onResponse = { response ->
-                    bridge.promptManager.respond(response)
-                },
-                onCancel = {
-                    bridge.promptManager.cancelPrompt()
-                },
-                onDismiss = {
-                    termFocusRequester.requestFocus()
-                },
-                modifier = Modifier.align(Alignment.BottomCenter),
+@Composable
+private fun BoxScope.ConsoleAuthenticationOverlay(
+    bridge: TerminalBridge,
+    disconnected: Boolean,
+    connecting: Boolean,
+    termFocusRequester: FocusRequester,
+    onDisconnectRequest: () -> Unit,
+    onReconnect: () -> Unit,
+) {
+    val promptState by bridge.promptManager.promptState.collectAsState()
+
+    // Handle FIDO2 connect prompt based on transport preference
+    LaunchedEffect(promptState) {
+        val fido2Prompt = promptState as? PromptRequest.Fido2ConnectPrompt
+        if (fido2Prompt != null) {
+            val fido2Manager = bridge.fido2Manager
+
+            // NFC tap happens during the signing phase, so no USB discovery is needed.
+            if (fido2Prompt.transport == org.connectbot.data.entity.Fido2Transport.NFC) {
+                bridge.promptManager.respond(PromptResponse.Fido2Response(true))
+                return@LaunchedEffect
+            }
+
+            val connected = fido2Manager.awaitFreshUsbConnection()
+            // Keep discovery active because signing still needs the device.
+            bridge.promptManager.respond(PromptResponse.Fido2Response(connected))
+        }
+    }
+
+    val waitingForNfc by bridge.fido2Manager.waitingForNfcSigning.collectAsState()
+    val nfcTagLost by bridge.fido2Manager.nfcSigningTagLost.collectAsState()
+    val signingRequest by bridge.fido2Manager.signingRequest.collectAsState()
+    val request = signingRequest
+    if (waitingForNfc && request?.owner === bridge) {
+        Fido2NfcTapOverlay(
+            tagLost = nfcTagLost,
+            onCancel = { bridge.fido2Manager.cancelNfcSigning(request) },
+            modifier = Modifier.align(Alignment.BottomCenter),
+        )
+    }
+
+    InlinePrompt(
+        promptRequest = promptState,
+        onResponse = { response ->
+            bridge.promptManager.respond(response)
+        },
+        onCancel = {
+            bridge.promptManager.cancelPrompt()
+        },
+        onDismiss = {
+            termFocusRequester.requestFocus()
+        },
+        modifier = Modifier.align(Alignment.BottomCenter),
+    )
+
+    AnimatedVisibility(
+        visible = disconnected && !connecting && promptState == null,
+        enter = slideInVertically(initialOffsetY = { it }),
+        exit = slideOutVertically(targetOffsetY = { it }),
+        modifier = Modifier.align(Alignment.BottomCenter),
+    ) {
+        val terminalColors = MaterialTheme.colorScheme.terminal
+        val authenticationFailure = bridge.authenticationFailure
+        val authenticationFailed = bridge.disconnectReason == DisconnectReason.AUTH_FAIL || authenticationFailure != null
+        val background = if (authenticationFailed) MaterialTheme.colorScheme.errorContainer else terminalColors.overlayBackground
+        val foreground = if (authenticationFailed) MaterialTheme.colorScheme.onErrorContainer else terminalColors.overlayText
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(background)
+                .semantics { liveRegion = LiveRegionMode.Assertive }
+                .padding(16.dp),
+        ) {
+            if (authenticationFailed) {
+                Text(
+                    text = stringResource(R.string.console_authentication_failed_title),
+                    style = MaterialTheme.typography.titleLarge,
+                    color = foreground,
+                    modifier = Modifier.padding(bottom = 8.dp),
+                )
+            }
+            Text(
+                text = authenticationFailure ?: stringResource(bridge.disconnectReason.descriptionResource()),
+                style = MaterialTheme.typography.bodyLarge,
+                color = foreground,
+                modifier = Modifier.padding(bottom = 16.dp),
             )
-
-            AnimatedVisibility(
-                visible = bridge.isDisconnected && !bridge.isConnecting && promptState == null,
-                enter = slideInVertically(initialOffsetY = { it }),
-                exit = slideOutVertically(targetOffsetY = { it }),
-                modifier = Modifier.align(Alignment.BottomCenter),
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.End,
             ) {
-                val terminalColors = MaterialTheme.colorScheme.terminal
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .background(terminalColors.overlayBackground)
-                        .padding(16.dp),
-                ) {
+                TextButton(onClick = onDisconnectRequest) {
                     Text(
-                        text = stringResource(R.string.alert_disconnect_msg),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = terminalColors.overlayText,
-                        modifier = Modifier.padding(bottom = 16.dp),
+                        stringResource(R.string.console_menu_close),
+                        color = foreground,
                     )
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.End,
-                    ) {
-                        TextButton(onClick = onDisconnectRequest) {
-                            Text(
-                                stringResource(R.string.console_menu_close),
-                                color = terminalColors.overlayText,
-                            )
-                        }
-                        Button(
-                            onClick = onReconnect,
-                            modifier = Modifier.padding(start = 8.dp),
-                        ) {
-                            Text(stringResource(R.string.console_menu_reconnect))
-                        }
-                    }
+                }
+                Button(
+                    onClick = onReconnect,
+                    modifier = Modifier.padding(start = 8.dp),
+                ) {
+                    Text(stringResource(R.string.console_menu_reconnect))
                 }
             }
         }
@@ -541,7 +710,7 @@ private fun ConsoleTerminalPage(
 @Composable
 fun ConsoleScreen(
     onNavigateBack: () -> Unit,
-    onNavigateToPortForwards: (Long) -> Unit,
+    onNavigateToPortForwards: (UUID) -> Unit,
     modifier: Modifier = Modifier,
     onNavigateToSettings: () -> Unit = {},
     viewModel: ConsoleViewModel = hiltViewModel(),
@@ -552,7 +721,6 @@ fun ConsoleScreen(
     val coroutineScope = rememberCoroutineScope()
 
     // Capture latest callback for use in effects
-    val currentOnNavigateBack by rememberUpdatedState(onNavigateBack)
     val currentOnNavigateToSettings by rememberUpdatedState(onNavigateToSettings)
 
     LaunchedEffect(terminalManager) {
@@ -561,7 +729,7 @@ fun ConsoleScreen(
 
     // Read preferences
     val prefs = remember { PreferenceManager.getDefaultSharedPreferences(context) }
-    val keyboardAlwaysVisible = remember { prefs.getBoolean(PreferenceConstants.KEY_ALWAYS_VISIBLE, false) }
+    val keyboardAlwaysVisible = remember { prefs.getBoolean(PreferenceConstants.KEY_ALWAYS_VISIBLE, true) }
     val swipeSessionsEnabled = remember {
         prefs.getBoolean(PreferenceConstants.SWIPE_SESSIONS, false)
     }
@@ -574,6 +742,9 @@ fun ConsoleScreen(
         ImeShortcutInputMode.entries.firstOrNull { it.name == storedMode }
             ?: ImeShortcutInputMode.FORCE_ASCII
     }
+    val pgUpDnGestureEnabled = remember {
+        prefs.getBoolean(PreferenceConstants.PG_UPDN_GESTURE, false)
+    }
     var fullscreen by remember { mutableStateOf(prefs.getBoolean(PreferenceConstants.FULLSCREEN, false)) }
     var titleBarHide by remember { mutableStateOf(prefs.getBoolean(PreferenceConstants.TITLEBARHIDE, false)) }
     val volumeKeysChangeFontSize = remember { prefs.getBoolean(PreferenceConstants.VOLUME_FONT, true) }
@@ -582,6 +753,16 @@ fun ConsoleScreen(
     // Keyboard state
     val hasHardwareKeyboard = rememberHasHardwareKeyboard()
     var showSoftwareKeyboard by remember { mutableStateOf(!hasHardwareKeyboard) }
+
+    val keyboardController = LocalSoftwareKeyboardController.current
+    val navigateBack: () -> Unit = {
+        // Hide while the console still owns input; disposal may run after focus
+        // has moved, when the terminal's guarded IME cleanup cannot hide it.
+        showSoftwareKeyboard = false
+        keyboardController?.hide()
+        onNavigateBack()
+    }
+    val currentOnNavigateBack by rememberUpdatedState(navigateBack)
 
     var rotation by remember(hasHardwareKeyboard) {
         val prefValue = prefs.getString(PreferenceConstants.ROTATION, PreferenceConstants.ROTATION_DEFAULT)
@@ -613,10 +794,11 @@ fun ConsoleScreen(
     var showExtraKeyboard by remember { mutableStateOf(true) } // Start visible to show animation
     var hasPlayedKeyboardAnimation by remember { mutableStateOf(false) }
     var showTitleBar by remember { mutableStateOf(!titleBarHide) }
-    // Non-state holder for auto-hide job to avoid unnecessary recompositions
+    // Non-state holders for auto-hide jobs to avoid unnecessary recompositions
     val autoHideJobRef = remember {
         object {
-            var job: Job? = null
+            var keyboardJob: Job? = null
+            var titleBarJob: Job? = null
         }
     }
     var scannedUrls by remember { mutableStateOf<List<String>>(emptyList()) }
@@ -624,55 +806,92 @@ fun ConsoleScreen(
     var composeController by remember { mutableStateOf<ComposeController?>(null) }
     var imeVisible by remember { mutableStateOf(false) }
     var keyboardScrollInProgress by remember { mutableStateOf(false) }
-    var previousBridgeIdForImeState by remember { mutableStateOf<Long?>(null) }
-    var ignoreImeHiddenForBridgeId by remember { mutableStateOf<Long?>(null) }
-    var previousBridgeIdForSessionOpen by remember { mutableStateOf<Long?>(null) }
+    var previousBridgeIdForImeState by remember { mutableStateOf<UUID?>(null) }
+    var ignoreImeHiddenForBridgeId by remember { mutableStateOf<UUID?>(null) }
+    var previousBridgeIdForSessionOpen by remember { mutableStateOf<UUID?>(null) }
     var previousSessionOpen by remember { mutableStateOf(false) }
 
     val currentBridge = uiState.bridges
         .getOrNull(uiState.currentBridgeIndex)
+    currentBridge?.takeIf { it.transport?.supportsZmodem == true }?.let { key(it) { ZmodemTransferDialog(it) } }
     val currentBridgeId = currentBridge?.host?.id
+    var fontSizeNotice by remember(currentBridge) { mutableStateOf<FontSizeNoticeState?>(null) }
+    val activeProfile by currentBridge?.activeProfile?.collectAsState() ?: remember { mutableStateOf(null) }
+    val accessibilityManager = LocalAccessibilityManager.current
+    LaunchedEffect(fontSizeNotice?.revision, activeProfile) {
+        val notice = fontSizeNotice ?: return@LaunchedEffect
+        if (notice.profile != activeProfile) {
+            fontSizeNotice = null
+            return@LaunchedEffect
+        }
+        val timeout = accessibilityManager?.calculateRecommendedTimeoutMillis(
+            originalTimeoutMillis = FONT_SIZE_NOTICE_TIMEOUT_MS,
+            containsIcons = false,
+            containsText = true,
+            containsControls = true,
+        ) ?: FONT_SIZE_NOTICE_TIMEOUT_MS
+        delay(timeout)
+        fontSizeNotice = null
+    }
+    var showKeyboardSettings by rememberSaveable(currentBridgeId) { mutableStateOf(false) }
+    var showConnectionInfoDialog by remember(currentBridgeId) { mutableStateOf(false) }
+    val automationState by currentBridge?.automationState?.collectAsState()
+        ?: remember { mutableStateOf(org.connectbot.service.automation.AutomationState()) }
 
+    val consoleOwner = remember(terminalManager, currentBridge) { Any() }
     LifecycleResumeEffect(terminalManager, currentBridge) {
-        val owner = Any()
-        terminalManager?.setVisibleConsole(owner, currentBridge)
+        terminalManager?.setVisibleConsole(consoleOwner, currentBridge)
         onPauseOrDispose {
-            terminalManager?.clearVisibleConsole(owner)
+            terminalManager?.clearVisibleConsole(consoleOwner)
         }
     }
 
-    // Get current prompt state to check if biometric prompt is active
+    DisposableEffect(terminalManager, currentBridge) {
+        onDispose {
+            currentBridge?.let { terminalManager?.onConsoleClosed(consoleOwner, it) }
+        }
+    }
+
+    // Get current prompt state to check if a hardware key dialog is active
     val promptState by currentBridge?.promptManager?.promptState?.collectAsState()
         ?: remember { mutableStateOf(null) }
     val authBanners by currentBridge?.authBanners?.collectAsState()
         ?: remember { mutableStateOf(emptyList()) }
     val currentAuthBanner = authBanners.firstOrNull()
-    var wasBiometricPromptActive by remember { mutableStateOf(false) }
-    val isBiometricPromptActive = promptState is PromptRequest.BiometricPrompt
+    var wasHardwareKeyPromptActive by remember { mutableStateOf(false) }
+    val isHardwareKeyPromptActive = promptState is PromptRequest.BiometricPrompt || promptState is PromptRequest.YubiKeyPivPrompt
 
     // Check if any modal (menu or dialog) is currently active
-    val anyModalActive = showMenu || showUrlScanDialog || showResizeDialog ||
-        showDisconnectDialog || showTextInputDialog || isBiometricPromptActive || currentAuthBanner != null
+    val anyModalActive = showKeyboardSettings || showMenu || showUrlScanDialog || showResizeDialog ||
+        showDisconnectDialog || showSessionPickerDialog || showTextInputDialog || showConnectionInfoDialog ||
+        isHardwareKeyPromptActive || currentAuthBanner != null
+
+    fun restartTitleBarTimer() {
+        autoHideJobRef.titleBarJob?.cancel()
+        if (titleBarHide && !showMenu) {
+            autoHideJobRef.titleBarJob = coroutineScope.launch {
+                delay(AUTO_HIDE_DELAY_MS)
+                showTitleBar = false
+            }
+        }
+    }
 
     /**
-     * Unified interaction handler for terminal and keyboard.
      * Manages visibility of the extra keyboard and title bar based on preferences.
-     *
-     * Intent Matrix:
-     * | keyboardAlwaysVisible | titleBarHide | keyboardScrollInProgress | anyModalActive | isTerminalTap | Action                     |
-     * |-----------------------|--------------|--------------------------|----------------|---------------|----------------------------|
-     * | false                 | any          | false                    | false          | any           | Show KB, Start/Reset Timer |
-     * | any                   | true         | false                    | false          | true          | Show TB, Start/Reset Timer |
-     * | true                  | false        | any                      | any            | any           | Ensure Both Shown, No Timer|
-     * | any                   | any          | true                     | any            | any           | Show KB, Cancel Timer      |
-     * | any                   | any          | any                      | true           | any           | Cancel Timer               |
+     * Terminal taps reveal both; keyboard interactions reset only the keyboard timer.
      *
      * @param isTerminalTap Whether this call was triggered by a terminal tap or title bar action.
      * @param isInteraction Whether this call was triggered by a user interaction (tap, key press, scroll).
      *                      If false, only the timer is managed without forcing visibility to true.
+     * @param resetTitleBarTimer Whether this interaction should extend title bar visibility.
      */
-    fun handleTerminalInteraction(isTerminalTap: Boolean = false, isInteraction: Boolean = true) {
-        autoHideJobRef.job?.cancel()
+    fun handleTerminalInteraction(
+        isTerminalTap: Boolean = false,
+        isInteraction: Boolean = true,
+        resetTitleBarTimer: Boolean = true,
+    ) {
+        autoHideJobRef.keyboardJob?.cancel()
+        if (resetTitleBarTimer) restartTitleBarTimer()
 
         if (isInteraction || keyboardScrollInProgress) {
             // Show emulated keyboard on any interaction or while scrolling (unless always visible)
@@ -689,21 +908,10 @@ fun ConsoleScreen(
         if (keyboardAlwaysVisible) showExtraKeyboard = true
         if (!titleBarHide) showTitleBar = true
 
-        // Only start the auto-hide timer if we are not actively scrolling,
-        // no modal is active, and at least one element is configured to auto-hide.
-        if (!keyboardScrollInProgress && !anyModalActive && (!keyboardAlwaysVisible || titleBarHide)) {
-            autoHideJobRef.job = coroutineScope.launch {
+        if (!keyboardScrollInProgress && !keyboardAlwaysVisible) {
+            autoHideJobRef.keyboardJob = coroutineScope.launch {
                 delay(AUTO_HIDE_DELAY_MS)
-                // Accessing Compose State within coroutine to avoid stale closures
-                // Hide keyboard if not always visible
-                if (!keyboardAlwaysVisible) {
-                    showExtraKeyboard = false
-                }
-                // Hide title bar if auto-hide is enabled
-                if (titleBarHide) {
-                    showTitleBar = false
-                }
-                // Mark animation as played after first timeout
+                showExtraKeyboard = false
                 hasPlayedKeyboardAnimation = true
             }
         }
@@ -724,11 +932,10 @@ fun ConsoleScreen(
         viewModel.selectBridge(index)
     }
 
-    // Sync our state when user dismisses modals or prompts
-    LaunchedEffect(anyModalActive) {
-        if (!anyModalActive) {
-            // When modals are dismissed, restart the auto-hide timer
-            handleTerminalInteraction(isInteraction = false)
+    // Resume title bar auto-hide when the overflow menu closes.
+    LaunchedEffect(showMenu) {
+        if (!showMenu) {
+            restartTitleBarTimer()
         }
     }
 
@@ -832,12 +1039,12 @@ fun ConsoleScreen(
         imeVisible = systemImeVisible
     }
 
-    // Show software keyboard after biometric prompt completes (unless hardware keyboard is connected)
-    LaunchedEffect(isBiometricPromptActive) {
-        if (wasBiometricPromptActive && !isBiometricPromptActive && !hasHardwareKeyboard) {
+    // Show the software keyboard after a hardware key dialog closes, unless a physical keyboard is connected
+    LaunchedEffect(isHardwareKeyPromptActive) {
+        if (wasHardwareKeyPromptActive && !isHardwareKeyPromptActive && !hasHardwareKeyboard) {
             showSoftwareKeyboard = true
         }
-        wasBiometricPromptActive = isBiometricPromptActive
+        wasHardwareKeyPromptActive = isHardwareKeyPromptActive
     }
 
     val hasMultipleSessions = uiState.bridges.size > 1 && !uiState.isLoading
@@ -846,6 +1053,7 @@ fun ConsoleScreen(
     // These values are computed from bridge state and will recompute when uiState.revision changes
     val sessionOpen = currentBridge?.isSessionOpen == true
     val disconnected = currentBridge?.isDisconnected == true
+    val connecting = currentBridge?.isConnecting == true
     val canForwardPorts = currentBridge?.canFowardPorts() == true
     val snackbarHostState = remember { SnackbarHostState() }
 
@@ -913,23 +1121,6 @@ fun ConsoleScreen(
         }
     }
 
-    // Show snackbar on each open when connections won't persist in background
-    val notificationWarningMessage = stringResource(R.string.notification_permission_console_warning)
-    val settingsLabel = stringResource(R.string.list_menu_settings)
-    LaunchedEffect(Unit) {
-        if (viewModel.shouldShowNotificationWarning()) {
-            val result = snackbarHostState.showSnackbar(
-                message = notificationWarningMessage,
-                actionLabel = settingsLabel,
-                withDismissAction = true,
-                duration = SnackbarDuration.Long,
-            )
-            if (result == SnackbarResult.ActionPerformed) {
-                currentOnNavigateToSettings()
-            }
-        }
-    }
-
     // Show snackbar when there's an error
     LaunchedEffect(uiState.error) {
         uiState.error?.let { error ->
@@ -975,6 +1166,22 @@ fun ConsoleScreen(
         }
     }
 
+    fun adjustFontSize(increase: Boolean) {
+        val bridge = currentBridge ?: return
+        val before = bridge.fontSizeFlow.value
+        if (increase) bridge.increaseFontSize() else bridge.decreaseFontSize()
+        val after = bridge.fontSizeFlow.value
+        if (after != before && after > 0) {
+            fontSizeNotice = FontSizeNoticeState(
+                profile = bridge.activeProfile.value,
+                size = after.roundToInt(),
+                revision = (fontSizeNotice?.revision ?: 0) + 1,
+            )
+        }
+    }
+
+    val fontSizeSaveError = stringResource(R.string.console_font_size_save_error)
+
     Scaffold(
         snackbarHost = { SnackbarHost(snackbarHostState) },
         modifier = modifier
@@ -989,8 +1196,8 @@ fun ConsoleScreen(
                 volumeKeysChangeFontSize = volumeKeysChangeFontSize,
                 copySelection = { selectionController?.copySelection() },
                 pasteClipboardContents = { pasteClipboardContents() },
-                increaseFontSize = { currentBridge?.increaseFontSize() },
-                decreaseFontSize = { currentBridge?.decreaseFontSize() },
+                increaseFontSize = { adjustFontSize(increase = true) },
+                decreaseFontSize = { adjustFontSize(increase = false) },
             )
         }
 
@@ -1009,6 +1216,26 @@ fun ConsoleScreen(
                 .windowInsetsPadding(WindowInsets.imeAnimationTarget)
                 .onPreviewKeyEvent(handleShortcut),
         ) {
+            if (automationState.running || automationState.error != null) {
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+                    Column(Modifier.weight(1f).padding(horizontal = 8.dp)) {
+                        if (automationState.running) {
+                            Text(stringResource(R.string.automation_progress, automationState.step, automationState.total))
+                        }
+                        automationState.error?.let { error ->
+                            Text(
+                                stringResource(R.string.automation_failure_step, automationState.failedStep ?: automationState.step, stringResource(error)),
+                                color = MaterialTheme.colorScheme.error,
+                            )
+                        }
+                    }
+                    if (automationState.running) {
+                        TextButton(onClick = { currentBridge?.cancelAutomation() }) {
+                            Text(stringResource(R.string.automation_cancel_run))
+                        }
+                    }
+                }
+            }
             when {
                 uiState.isLoading -> {
                     LoadingScreen(modifier = Modifier.fillMaxSize())
@@ -1036,8 +1263,11 @@ fun ConsoleScreen(
                         key(bridge.host.id) {
                             ConsoleTerminalPage(
                                 bridge = bridge,
+                                disconnected = disconnected,
+                                connecting = connecting,
                                 isActive = true,
                                 keyboardAlwaysVisible = keyboardAlwaysVisible,
+                                pgUpDnGestureEnabled = pgUpDnGestureEnabled,
                                 showSoftwareKeyboard = showSoftwareKeyboard,
                                 resizeSuspended = resizeSuspended,
                                 forceSize = forceSize,
@@ -1045,7 +1275,13 @@ fun ConsoleScreen(
                                 showExtraKeyboard = showExtraKeyboard,
                                 hasPlayedKeyboardAnimation = hasPlayedKeyboardAnimation,
                                 imeVisible = imeVisible,
-                                handleTerminalInteraction = { handleTerminalInteraction(isTerminalTap = true) },
+                                handleTerminalInteraction = {
+                                    handleTerminalInteraction(resetTitleBarTimer = false)
+                                },
+                                onTerminalTap = {
+                                    showSoftwareKeyboard = true
+                                    handleTerminalInteraction(isTerminalTap = true)
+                                },
                                 onShowSoftwareKeyboardChange = { showSoftwareKeyboard = it },
                                 onImeVisibilityChange = { imeVisible = it },
                                 onTextInputRequest = { showTextInputDialog = true },
@@ -1054,7 +1290,7 @@ fun ConsoleScreen(
                                 },
                                 onKeyboardScrollInProgressChange = { inProgress ->
                                     keyboardScrollInProgress = inProgress
-                                    handleTerminalInteraction()
+                                    handleTerminalInteraction(isInteraction = inProgress, resetTitleBarTimer = false)
                                 },
                                 onSelectionControllerChange = { selectionController = it },
                                 onComposeControllerChange = { composeController = it },
@@ -1075,8 +1311,50 @@ fun ConsoleScreen(
                                 terminalModifier = terminalModifier,
                             )
                         }
+                        fontSizeNotice?.let { notice ->
+                            val dimensions by bridge.terminalDimensions.collectAsState()
+                            FontSizeNotice(
+                                size = notice.size,
+                                dimensions = dimensions,
+                                canSave = notice.profile != null,
+                                onSave = {
+                                    val profile = notice.profile ?: return@FontSizeNotice
+                                    fontSizeNotice = null
+                                    coroutineScope.launch {
+                                        val saved = try {
+                                            viewModel.saveFontSize(bridge, profile, notice.size)
+                                        } catch (e: CancellationException) {
+                                            throw e
+                                        } catch (e: Exception) {
+                                            Timber.e(e, "Failed to save terminal font size")
+                                            false
+                                        }
+                                        if (!saved) snackbarHostState.showSnackbar(fontSizeSaveError)
+                                    }
+                                },
+                                modifier = Modifier.align(Alignment.TopCenter).padding(8.dp),
+                            )
+                        }
                     }
                 }
+            }
+        }
+
+        if (showKeyboardSettings && currentBridge != null) {
+            KeyboardWorkflowDialog(onDismiss = { showKeyboardSettings = false }) {
+                ConsoleKeyboardSettings(currentBridge, onNavigateBack = { showKeyboardSettings = false })
+            }
+        }
+        if (showConnectionInfoDialog) {
+            var details by remember(currentBridgeId) { mutableStateOf(viewModel.connectionDetails()) }
+            LaunchedEffect(currentBridgeId, viewModel) {
+                while (true) {
+                    details = viewModel.connectionDetails()
+                    delay(1_000)
+                }
+            }
+            details?.let { details ->
+                ConnectionInfoDialog(details = details, onDismiss = { showConnectionInfoDialog = false })
             }
         }
 
@@ -1172,7 +1450,7 @@ fun ConsoleScreen(
                         titleBarHeight = with(density) { it.height.toDp() }
                     },
                 navigationIcon = {
-                    IconButton(onClick = onNavigateBack) {
+                    IconButton(onClick = navigateBack) {
                         Icon(
                             Icons.AutoMirrored.Filled.ArrowBack,
                             stringResource(R.string.button_back),
@@ -1202,6 +1480,7 @@ fun ConsoleScreen(
                     IconButton(
                         onClick = { showTextInputDialog = true },
                         enabled = currentBridge != null,
+                        modifier = Modifier.testTag("title_bar_text_input"),
                     ) {
                         Icon(
                             Icons.Default.Edit,
@@ -1230,6 +1509,7 @@ fun ConsoleScreen(
                                 viewModel.refreshMenuState()
                                 menuImeWasVisible = imeVisible
                                 resizeSuspended = true
+                                autoHideJobRef.titleBarJob?.cancel()
                                 showMenu = true
                             },
                         ) {
@@ -1242,10 +1522,6 @@ fun ConsoleScreen(
                             expanded = showMenu,
                             onDismissRequest = {
                                 showMenu = false
-                                // Hide title bar again after closing menu if auto-hide is enabled
-                                if (titleBarHide) {
-                                    showTitleBar = false
-                                }
                                 termFocusRequester.requestFocus()
                             },
                         ) {
@@ -1304,6 +1580,16 @@ fun ConsoleScreen(
                                 },
                             )
 
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.console_menu_connection_info)) },
+                                onClick = {
+                                    showMenu = false
+                                    showConnectionInfoDialog = true
+                                },
+                                leadingIcon = { Icon(Icons.Default.Info, contentDescription = null) },
+                                enabled = currentBridge != null,
+                            )
+
                             // URL Scan
                             DropdownMenuItem(
                                 text = { Text(stringResource(R.string.console_menu_urlscan)) },
@@ -1328,6 +1614,15 @@ fun ConsoleScreen(
                                     showResizeDialog = true
                                 },
                                 enabled = sessionOpen,
+                            )
+
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.keyboard_settings_title)) },
+                                onClick = {
+                                    showMenu = false
+                                    showKeyboardSettings = true
+                                },
+                                enabled = currentBridge != null,
                             )
 
                             // Compose mode (IME) toggle — persistent entry so users can always
@@ -1459,7 +1754,7 @@ private fun HostDisconnectDialog(
 }
 
 @Composable
-private fun SessionPickerDialog(
+internal fun SessionPickerDialog(
     bridges: List<TerminalBridge>,
     currentBridgeIndex: Int,
     onDismiss: () -> Unit,
@@ -1478,7 +1773,6 @@ private fun SessionPickerDialog(
             ) {
                 items(
                     count = bridges.size,
-                    key = { index -> bridges[index].host.id },
                 ) { index ->
                     val bridge = bridges[index]
                     TextButton(

@@ -5,7 +5,6 @@
   <string name="title_pubkey_list">Јавни кључеви</string>
   <string name="title_port_forwards_list">Прослеђени портови</string>
   <string name="title_help">Помоћ</string>
-  <string name="title_colors">Боје</string>
   <string name="title_color_picker">Изаберите боју</string>
   <string name="pubkey_generate">Генериши</string>
   <string name="pubkey_delete">Обриши кључ</string>
@@ -31,10 +30,9 @@
   <string name="prompt_password_can_be_blank">Напомена: лозинка може да буде празна</string>
   <string name="prompt_bits">Бита:</string>
   <string name="prompt_pubkey_password">Лозинка за кључ „%1$s“</string>
-  <string name="prompt_allow_agent_to_use_key">Дозволити удаљеном домаћину да\nкористи тастер „%1$s“?</string>
+  <string name="prompt_allow_agent_to_use_key">Дозволити удаљеном домаћину да\nкористи кључ „%1$s“?</string>
   <string name="host_verification_failure_warning_header">УПОЗОРЕЊЕ: ИДЕНТИФИКАЦИЈА УДАЉЕНОГ ДОМАЋИНА ЈЕ ИЗМЕЊЕНА!</string>
   <string name="host_verification_failure_warning">МОГУЋЕ ЈЕ ДА НЕКО РАДИ НЕШТО ЛОШЕ!\nНеко вас можда управо прислушкује (човек-између напад)!\nТакође је могуће да је кључ домаћина управо измењен.</string>
-  <string name="prompt_host_disconnected">Домаћин је прекинуо везу.\nДа затворим сесију?</string>
   <string name="prompt_continue_connecting">Желите ли заиста да\nнаставите повезивање?</string>
   <string name="host_authenticity_warning">Не могу да утврдим аутентичност домаћина „%1$s“.</string>
   <string name="host_fingerprint">Отисак домаћина %1$s је %2$s</string>
@@ -47,7 +45,6 @@
   <string name="pref_scrollback_title">Величина преписа</string>
   <string name="pref_scrollback_summary">Величина бафера преписа који се држи у меморији за сваку конзолу</string>
   <string name="pref_ui_category">Корисничко сучеље</string>
-  <string name="pref_rotation_title">Режим ротације</string>
   <string name="pref_titlebarhide_title">Аутоматски сакриј траку наслова</string>
   <string name="pref_titlebarhide_summary">Тапните конзолу да бисте приказали траку наслова и приступили менију</string>
   <string name="pref_fullscreen_title">Цео екран</string>
@@ -87,7 +84,6 @@
   <string name="hostpref_pubkeyid_title">Користи аутентификацију кључем</string>
   <string name="hostpref_authagent_title">Користи ССХ агента за аутентификацију</string>
   <string name="hostpref_postlogin_title">Аутоматизација по пријави</string>
-  <string name="hostpref_postlogin_summary">Наредбе за покретање на удаљеном серверу након аутентификације</string>
   <string name="hostpref_compression_title">Компресија</string>
   <string name="hostpref_compression_summary">Ово може да помогне при спорим мрежама</string>
   <string name="hostpref_wantsession_title">Покрени сесију шкољке</string>
@@ -123,10 +119,6 @@
   <string name="list_host_edit">Уреди домаћина</string>
   <string name="list_host_portforwards">Уреди прослеђења портова</string>
   <string name="list_host_delete">Обриши домаћина</string>
-  <string name="list_rotation_default">Подразумевана</string>
-  <string name="list_rotation_land">Наметни пејзаж</string>
-  <string name="list_rotation_port">Наметни портрет</string>
-  <string name="list_rotation_auto">Аутоматска</string>
   <string name="list_camera_ctrlaspace">Ctrl+A онда размакница</string>
   <string name="list_camera_ctrla">Ctrl+A</string>
   <string name="list_camera_esc">Esc</string>
@@ -158,10 +150,7 @@
   <string name="notification_text">%1$s жели вашу пажњу.</string>
   <string name="no">Не</string>
   <string name="yes">Да</string>
-  <string name="menu_colors_reset">Ресетуј</string>
   <string name="app_is_running">Конектбот је покренут</string>
-  <string name="colors_fg_label">FG: %1$d</string>
-  <string name="color_bg_label">BG: %1$d</string>
   <string name="image_description_connected">Повезан.</string>
   <string name="image_description_toggle_control_character">Мењај контролни знак.</string>
   <string name="image_description_send_escape_character">Пошаљи Esc знак.</string>
@@ -197,8 +186,6 @@
   <string name="pubkey_import_reuse_password" tools:machine_translated="true">Користите исту лозинку за шифровање.</string>
   <string name="pubkey_import_new_password" tools:machine_translated="true">Нова лозинка</string>
   <string name="pubkey_import_confirm_password" tools:machine_translated="true">Потврдите лозинку</string>
-  <string name="pubkey_list_empty" tools:machine_translated="true">Dodirnite „Meni“ da biste kreirali ili uvezi ključne parove.</string>
-  <string name="pubkey_unknown_format" tools:machine_translated="true">Непознати формат</string>
   <string name="pubkey_unlock_message" tools:machine_translated="true">Унесите лозинку да бисте откључали кључ „%1$s“.</string>
   <string name="pubkey_nickname_exists" tools:machine_translated="true">Кључ са овим надимком већ постоји</string>
   <string name="prompt_username" tools:machine_translated="true">Корисничко име:</string>
@@ -239,8 +226,6 @@
   <string name="pref_alwaysvisible_title" tools:machine_translated="true">Специјални тастери увек видљиви</string>
   <string name="pref_pg_updn_gesture_title" tools:machine_translated="true">Покрет за прелазак на следећу/претходну страницу</string>
   <string name="pref_pg_updn_gesture_summary" tools:machine_translated="true">Превуците прву трећину екрана слева како бисте послали команду за померање курсора нагоре/надоле у терминал.</string>
-  <string name="pref_conn_persist_title" tools:machine_translated="true">Ostanite povezani u pozadini</string>
-  <string name="pref_conn_persist_summary" tools:machine_translated="true">Održavajte sesije aktivnim čak i kada prelazite na druge aplikacije.</string>
   <string name="pref_bumpyarrows_summary" tools:machine_translated="true">Vibrira prilikom slanja komandi pomoću tastera sa strelicama; korisno za sporije internet konekcije.</string>
   <string name="pref_bell_summary" tools:machine_translated="true">Омогући звук приликом добијања обавештења у терминалу</string>
   <string name="pref_bell_vibrate_summary" tools:machine_translated="true">Вибрација при доласку обавештења са уређаја</string>
@@ -284,7 +269,7 @@
   <string name="profile_editor_section_terminal" tools:machine_translated="true">Терминал</string>
   <string name="profile_editor_font_family_title" tools:machine_translated="true">Породица фонтова</string>
   <string name="profile_editor_font_size_title" tools:machine_translated="true">Величина фонта: %d</string>
-  <string name="profile_editor_force_size_title" tools:machine_translated="true">Величина силе</string>
+  <string name="profile_editor_force_size_title" tools:machine_translated="true">Фиксна величина</string>
   <string name="profile_editor_force_size_summary" tools:machine_translated="true">Prisilite terminal da ima određenu veličinu (broj kolona x broj redova) umesto da se automatski prilagođava veličini ekrana.</string>
   <string name="profile_editor_force_size_enable" tools:machine_translated="true">Omogućite prisilno podešavanje veličine.</string>
   <string name="profile_editor_force_size_columns" tools:machine_translated="true">Колумне</string>
@@ -321,15 +306,11 @@
   <string name="terminal_auth_saved_password_fail" tools:machine_translated="true">Провера сачуване лозинке није успела</string>
   <string name="terminal_auth_biometric" tools:machine_translated="true">Захтева се биометријска аутентификација за кључ „%1$s“.</string>
   <string name="terminal_auth_biometric_invalidated" tools:machine_translated="true">Биометријски кључ „%1$s“ је поништен. То се може десити када се на уређају региструју нови отисци прстију. Молимо вас да генеришете нови кључ.</string>
-  <string name="list_color_schemes" tools:machine_translated="true">Шеме боја</string>
-  <string name="button_manage_schemes" tools:machine_translated="true">Upravljanje šemama boja</string>
   <string name="title_scheme_manager" tools:machine_translated="true">Управљајте шемама боја</string>
   <string name="button_new_scheme" tools:machine_translated="true">Нова шема</string>
   <string name="button_duplicate_scheme" tools:machine_translated="true">Дупликуј</string>
-  <string name="button_rename_scheme" tools:machine_translated="true">Preimenuj</string>
   <string name="button_delete_scheme" tools:machine_translated="true">Избриши</string>
   <string name="dialog_title_new_scheme" tools:machine_translated="true">Нова шема боја</string>
-  <string name="dialog_title_rename_scheme" tools:machine_translated="true">Преименујте шему боја</string>
   <string name="label_scheme_name" tools:machine_translated="true">Назив шеме</string>
   <string name="label_scheme_description" tools:machine_translated="true">Opis (opciono)</string>
   <string name="dialog_title_delete_scheme" tools:machine_translated="true">Да ли сте сигурни да желите да избришете схему?</string>
@@ -339,7 +320,6 @@
   <string name="label_built_in_scheme" tools:machine_translated="true">Уграђено</string>
   <string name="label_custom_scheme" tools:machine_translated="true">Прилагођено/Кориснички дефинисано</string>
   <string name="empty_custom_schemes" tools:machine_translated="true">Нема прилагођених шема. Додирните „Нова шема“ да бисте је креирали.</string>
-  <string name="button_edit_palette" tools:machine_translated="true">Uredi paletu</string>
   <string name="button_export_scheme" tools:machine_translated="true">Извези шему</string>
   <string name="button_import_scheme" tools:machine_translated="true">Увези шему боја</string>
   <string name="message_export_success" tools:machine_translated="true">Извезено %1$s</string>
@@ -362,7 +342,6 @@
   <string name="label_background_color" tools:machine_translated="true">Позадина</string>
   <string name="label_base_scheme" tools:machine_translated="true">Osnovna šema:</string>
   <string name="menu_manage_colors" tools:machine_translated="true">Upravljanje šemama boja</string>
-  <string name="palette_editor_builtin_note" tools:machine_translated="true">Уграђене теме се не могу мењати. Направите копију да бисте је прилагодили.</string>
   <string name="section_color_preview" tools:machine_translated="true">Преглед</string>
   <string name="image_description_disconnected" tools:machine_translated="true">Прекинута веза.</string>
   <string name="image_description_send_tab_character" tools:machine_translated="true">Пошаљи знак TAB.</string>
@@ -373,9 +352,9 @@
   <string name="image_description_right" tools:machine_translated="true">Стрелица удесно</string>
   <string name="button_key_esc" tools:machine_translated="true">Esc</string>
   <string name="button_key_ctrl" tools:machine_translated="true">Ctrl</string>
-  <string name="button_key_home" tools:machine_translated="true">Почетна</string>
-  <string name="button_key_end" tools:machine_translated="true">Кraj</string>
-  <string name="button_key_pgup" tools:machine_translated="true">Sledeća stranica</string>
+  <string name="button_key_home" tools:machine_translated="true">Home</string>
+  <string name="button_key_end" tools:machine_translated="true">End</string>
+  <string name="button_key_pgup" tools:machine_translated="true">PgUp</string>
   <string name="button_key_pgdn" tools:machine_translated="true">Sledeća stranica</string>
   <string name="button_key_f1" tools:machine_translated="true">F1</string>
   <string name="button_key_f2" tools:machine_translated="true">F2</string>
@@ -413,9 +392,6 @@
   <string name="empty_port_forwards_message" tools:machine_translated="true">Није подешено преусмеравање портова.</string>
   <string name="empty_urls_message" tools:machine_translated="true">Није пронађен ниједан URL у меморији терминала</string>
   <string name="console_default_title" tools:machine_translated="true">Конзола</string>
-  <string name="host_editor_quick_connect_label" tools:machine_translated="true">Брза веза</string>
-  <string name="host_editor_quick_connect_placeholder" tools:machine_translated="true">корисник\@домен:порт</string>
-  <string name="host_editor_quick_connect_example" tools:machine_translated="true">Пример: root\@192.168.1.1:22</string>
   <string name="host_editor_show_advanced" tools:machine_translated="true">Prikaži napredne opcije</string>
   <string name="host_editor_hide_advanced" tools:machine_translated="true">Sakrij napredne opcije</string>
   <string name="resize_width_label" tools:machine_translated="true">Ширина (колоне)</string>
@@ -463,15 +439,9 @@
   <string name="pubkey_import_from_clipboard" tools:machine_translated="true">Увези из припремљеног текста</string>
   <string name="pubkey_import_clipboard_key_label" tools:machine_translated="true">Садржај приватног кључа</string>
   <string name="pubkey_paste_from_clipboard" tools:machine_translated="true">Налепи садржај из припремљеног подручја</string>
-  <string name="notification_permission_title" tools:machine_translated="true">Ostanite povezani u pozadini</string>
-  <string name="notification_permission_message" tools:machine_translated="true">ConnectBot-у је потребno dozvola za slanje obaveštenja kako bi vaše veze ostale aktivne kada prelazite između aplikacija. Bez ove dozvole, sistem može prekinuti vaše veze radi štednje baterije.</string>
   <string name="grant_permission" tools:machine_translated="true">Дозволи</string>
   <string name="connect_anyway" tools:machine_translated="true">Poveži se svakako</string>
-  <string name="notification_permission_denied_title" tools:machine_translated="true">Потребно је одобрење за слање обавештења.</string>
-  <string name="notification_permission_denied_message" tools:machine_translated="true">Da biste omogućili da vaše veze budu aktivne u pozadini, molimo vas da uključite obaveštenja za ConnectBot u podešavanjima sistema.</string>
   <string name="open_settings" tools:machine_translated="true">Otvori podešavanja</string>
-  <string name="notification_permission_denied_snackbar" tools:machine_translated="true">Везе могу бити прекинуте ако нисте добили дозволу за примање обавештења.</string>
-  <string name="notification_permission_console_warning" tools:machine_translated="true">Веза може да се прекине док је апликација у позадини</string>
   <string name="terminal_no_route" tools:machine_translated="true">Да ли покушавате да се повежете са уређајем у локалној мрежи? Дозволите приступ локалној мрежи.</string>
   <string name="loading_message" tools:machine_translated="true">Учитавање…</string>
   <string name="migration_checking" tools:machine_translated="true">Провера базе података…</string>
@@ -494,7 +464,6 @@
   <string name="forget_host_keys_confirm" tools:machine_translated="true">Da li ste sigurni da želite da izbrišete sačuvane ključeve za server \'%1$s\'? Bićete podstaknuti da potvrdite ključ servera pri sledećoj konekciji.</string>
   <string name="list_pubkey_edit" tools:machine_translated="true">Uredi javni ključ</string>
   <string name="hostpref_ipversion_title" tools:machine_translated="true">Верзија IP протокола</string>
-  <string name="hostpref_ipversion_summary" tools:machine_translated="true">Изаберите верзију IP адресе која ће се користити при повезивању.</string>
   <string name="ipversion_auto" tools:machine_translated="true">Аутоматски</string>
   <string name="ipversion_ipv4" tools:machine_translated="true">Само IPv4</string>
   <string name="ipversion_ipv6" tools:machine_translated="true">Само IPv6</string>
@@ -539,9 +508,6 @@
   <string name="pref_customterminal_summary" tools:machine_translated="true">Dodajte prilagođene vrednosti za promenljivu TERM za udaljene servere.</string>
   <string name="dialog_customterminal_title" tools:machine_translated="true">Додај прилагођени тип терминала</string>
   <string name="dialog_customterminal_hint" tools:machine_translated="true">Tip terminala (npr. rxvt-unicode)</string>
-  <string name="dialog_manage_customterminal_title" tools:machine_translated="true">Управљање прилагођеним типовима терминала</string>
-  <string name="button_add_custom" tools:machine_translated="true">Dodaj prilagođeni…</string>
-  <string name="button_manage_custom" tools:machine_translated="true">Upravljajte prilagođenim…</string>
   <string name="dialog_custom_value_label" tools:machine_translated="true">Унесите прилагођену вредност</string>
   <string name="list_camera_ctrlaspace_description" tools:machine_translated="true">Ctrl+A, zatim taster sa razmakom.</string>
   <string name="list_camera_ctrla_description" tools:machine_translated="true">Ctrl+A</string>
@@ -555,7 +521,6 @@
   <string name="import_hosts_success" tools:machine_translated="true">Увезено %1$d хостова (%2$d прескочено) и %3$d профила (%4$d прескочено)</string>
   <string name="export_hosts_failed" tools:machine_translated="true">Извоз хостова није успео: %s</string>
   <string name="import_hosts_failed" tools:machine_translated="true">Увоз хостова није успео: %s</string>
-  <string name="export_hosts_title" tools:machine_translated="true">Извоз хостова</string>
   <string name="shortcut_customize_title" tools:machine_translated="true">Прилагодите пречицу</string>
   <string name="shortcut_icon_color" tools:machine_translated="true">Боја иконе</string>
   <string name="shortcut_icon_style" tools:machine_translated="true">Стил иконе</string>
@@ -574,4 +539,562 @@
   <string name="auth_prompt_subtitle" tools:machine_translated="true">Потврдите свој идентитет да бисте наставили</string>
   <string name="auth_banner_title" tools:machine_translated="true">Порука за аутентификацију од %1$s</string>
   <string name="terminal_auth_banner_header" tools:machine_translated="true">[%1$s] Порука о аутентификацији:</string>
+  <string name="pref_imetogglekey_title" tools:machine_translated="true">Прикажи тастер за пребацивање режима уноса (IME)</string>
+  <string name="pref_imetogglekey_summary" tools:machine_translated="true">Dodajte IME dugme u red sa posebnim tasterima, koje će omogućavati/isključivati režim za unos složenih znakova za jezike kojima je potreban međuskladišni prostor za unos (japanski, kineski, korejski, itd.).</string>
+  <string name="pref_ime_shortcut_mode_title" tools:machine_translated="true">Пречице за потпуни ИМЕ са комбинацијама тастера Ctrl/Alt</string>
+  <string name="pref_ime_shortcut_mode_disabled" tools:machine_translated="true">Без заобилазног решења</string>
+  <string name="pref_ime_shortcut_mode_type_null" tools:machine_translated="true">Neobrađeni događaji sa tastature</string>
+  <string name="pref_ime_shortcut_mode_force_ascii" tools:machine_translated="true">Prisilno korišćenje ASCII (preporučeno)</string>
+  <string name="pref_swipe_sessions_title" tools:machine_translated="true">Prebacujte se između sesija pomoću gesta klizanja.</string>
+  <string name="pref_swipe_sessions_summary" tools:machine_translated="true">Omogućite horizontalno prebacivanje prstom za promenu sesija terminala. Podrazumevano je isključeno radi poboljšanja pristupačnosti.</string>
+  <string name="console_switch_session" tools:machine_translated="true">Пребаци се на другу сесију.</string>
+  <string name="console_previous_session" tools:machine_translated="true">Претходна сесија</string>
+  <string name="console_next_session" tools:machine_translated="true">Следећа сесија</string>
+  <string name="button_key_alt" tools:machine_translated="true">Alt</string>
+  <string name="image_description_toggle_alt_key" tools:machine_translated="true">Prebacite stanje tastera Alt.</string>
+  <string name="button_key_ime" tools:machine_translated="true">ИМЕ</string>
+  <string name="image_description_toggle_compose_mode" tools:machine_translated="true">Prebacite između režima za unos i režima za komponovanje za IME.</string>
+  <string name="console_menu_compose_mode" tools:machine_translated="true">Режим за унос текста (IME)</string>
+  <string name="hostpref_profile_edit" tools:machine_translated="true">Uredi odabrani profil</string>
+  <string name="terminal_mosh_installing" tools:machine_translated="true">Priprema podrške za Mosh…</string>
+  <string name="terminal_mosh_starting" tools:machine_translated="true">Покрећем Мош везу…</string>
+  <string name="terminal_mosh_install_timeout" tools:machine_translated="true">Упозорење: Инсталација програма Mosh је истекла.</string>
+  <string name="terminal_mosh_launching_server" tools:machine_translated="true">Покрећем сервер „mosh“ на удаљеном хосту…</string>
+  <string name="terminal_mosh_server_failed" tools:machine_translated="true">Неуспешно покретање програма mosh-server на удаљеном серверу.</string>
+  <string name="terminal_mosh_client_failed" tools:machine_translated="true">Неуспешно покретање клијентске апликације Mosh.</string>
+  <string name="terminal_mosh_connected" tools:machine_translated="true">Успостављена је веза са програмом Mosh.</string>
+  <string name="terminal_mosh_error" tools:machine_translated="true">Грешка у програму Mosh: %1$s</string>
+  <string name="hostpref_mosh_server_title" tools:machine_translated="true">Команда за сервер Mosh-а</string>
+  <string name="hostpref_mosh_server_summary" tools:machine_translated="true">Прилагођена путања или команда за сервер „Mosh” (оставите празно ако желите да се користи подразумевана вредност).</string>
+  <string name="hostpref_mosh_port_title" tools:machine_translated="true">UDP порт за Mosh.</string>
+  <string name="hostpref_mosh_port_summary" tools:machine_translated="true">Фиксирани УДП порт за Мош (0 за аутоматски опсег од 60000 до 61000).</string>
+  <string name="hostpref_locale_title" tools:machine_translated="true">Локација</string>
+  <string name="hostpref_locale_summary" tools:machine_translated="true">Локација за сесију програма „Mosh” (нпр. en_US.UTF-8).</string>
+  <string name="mosh_feature_title" tools:machine_translated="true">Mosh</string>
+  <string name="pref_mosh_release_title" tools:machine_translated="true">Izdanje programa Mosh i izvorni kod.</string>
+  <string name="pref_mosh_installing" tools:machine_translated="true">Priprema podrške za Mosh…</string>
+  <string name="editor_discard_changes_title" tools:machine_translated="true">Odbaciti izmene?</string>
+  <string name="editor_discard_changes_message" tools:machine_translated="true">Ваше измене биће изгубљене ако напустите страницу без чувања.</string>
+  <string name="editor_discard" tools:machine_translated="true">Откажи</string>
+  <string name="editor_save" tools:machine_translated="true">Сачувајте</string>
+  <string name="import_json_file_too_large" tools:machine_translated="true">JSON datoteka je prevelika za uvoz (maksimalno 8 MB).</string>
+  <string name="import_file_unavailable" tools:machine_translated="true">Не може да се отвори изабрана датотека.</string>
+  <string name="profile_inline_images" tools:machine_translated="true">Уграђене слике</string>
+  <string name="inline_images_off" tools:machine_translated="true">Искључено.</string>
+  <string name="inline_images_ask" tools:machine_translated="true">Питајте</string>
+  <string name="inline_images_on" tools:machine_translated="true">Укључено</string>
+  <string name="inline_images_prompt_title" tools:machine_translated="true">Прикажи слике у тексту?</string>
+  <string name="inline_images_prompt_message" tools:machine_translated="true">Дозволите да овај сервер приказује слике у тексту током целог трајања ове сесије?</string>
+  <string name="automation_load_failed" tools:machine_translated="true">Није успело учитавање аутоматизације.</string>
+  <string name="automation_save_failed" tools:machine_translated="true">Није било могуће сачувати аутоматизацију.</string>
+  <string name="automation_invalid_action" tools:machine_translated="true">Проверите текст, шаблон, трајање или изабрано прослеђивање порта.</string>
+  <string name="automation_action_failed" tools:machine_translated="true">Акција није успела.</string>
+  <string name="automation_timed_out" tools:machine_translated="true">Истекао је задати временски период док се чекало на текст.</string>
+  <string name="automation_buffer_overflow" tools:machine_translated="true">Previše podataka je stiglo pre nego što je automatizovani sistem mogao da ih obradi.</string>
+  <string name="automation_no_session" tools:machine_translated="true">Ова акција захтева отворену сесију терминала.</string>
+  <string name="automation_forward_missing" tools:machine_translated="true">Прослеђивање порта недостаје.</string>
+  <string name="automation_forward_unsupported" tools:machine_translated="true">Ова веза не подржава прослеђивање портова.</string>
+  <string name="automation_wait_text" tools:machine_translated="true">Сачекајте док се ниска не појави.</string>
+  <string name="automation_send_text" tools:machine_translated="true">Пошаљи ниску знакова.</string>
+  <string name="automation_send_key" tools:machine_translated="true">Пошаљи посебан тастер.</string>
+  <string name="automation_delay" tools:machine_translated="true">Сачекајте.</string>
+  <string name="automation_disconnect" tools:machine_translated="true">Искључи везу.</string>
+  <string name="automation_enable_forward" tools:machine_translated="true">Омогући прослеђивање порта.</string>
+  <string name="automation_disable_forward" tools:machine_translated="true">Онемогући прослеђивање порта.</string>
+  <string name="automation_add" tools:machine_translated="true">Додај акцију</string>
+  <string name="automation_save" tools:machine_translated="true">Сачувајте</string>
+  <string name="automation_edit" tools:machine_translated="true">Измени</string>
+  <string name="automation_delete" tools:machine_translated="true">Избриши</string>
+  <string name="automation_move_up" tools:machine_translated="true">Pomeri nagore.</string>
+  <string name="automation_move_down" tools:machine_translated="true">Pomeri naniže.</string>
+  <string name="automation_drag" tools:machine_translated="true">Превуците да бисте променили редослед.</string>
+  <string name="automation_cancel" tools:machine_translated="true">Откажи</string>
+  <string name="automation_text" tools:machine_translated="true">Текст</string>
+  <string name="automation_regex" tools:machine_translated="true">Регуларни израз</string>
+  <string name="automation_regex_help" tools:machine_translated="true">Упоређује улазни текст без ANSI форматирања. Регуларни изрази подржавају синтаксу RE2; lookaround и повратне референце нису подржани.</string>
+  <string name="automation_duration" tools:machine_translated="true">Trajanje (u sekundama)</string>
+  <string name="automation_timeout" tools:machine_translated="true">Време чекања (у секундама).</string>
+  <string name="automation_key" tools:machine_translated="true">Тастер</string>
+  <string name="automation_forward" tools:machine_translated="true">Прослеђивање порта</string>
+  <string name="automation_failure" tools:machine_translated="true">U slučaju greške.</string>
+  <string name="automation_stop" tools:machine_translated="true">Зауставите аутоматизацију.</string>
+  <string name="automation_continue" tools:machine_translated="true">Настави</string>
+  <string name="automation_save_host" tools:machine_translated="true">Sačuvajte uređaj da biste podesili automatizaciju.</string>
+  <string name="automation_progress" tools:machine_translated="true">Аутоматизација: %1$d од укупно %2$d</string>
+  <string name="automation_failure_step" tools:machine_translated="true">Акција број %1$d: %2$s</string>
+  <string name="automation_cancel_run" tools:machine_translated="true">Откажи аутоматизацију.</string>
+  <string name="automation_key_enter" tools:machine_translated="true">Enter</string>
+  <string name="automation_key_tab" tools:machine_translated="true">Tab</string>
+  <string name="automation_key_escape" tools:machine_translated="true">Esc</string>
+  <string name="automation_key_backspace" tools:machine_translated="true">Тастер за брисање</string>
+  <string name="automation_key_delete" tools:machine_translated="true">Избриши</string>
+  <string name="automation_key_up" tools:machine_translated="true">Стрелица нагоре.</string>
+  <string name="automation_key_down" tools:machine_translated="true">Стрелица надоле</string>
+  <string name="automation_key_left" tools:machine_translated="true">Стрелица лево.</string>
+  <string name="automation_key_right" tools:machine_translated="true">Стрелица удесно.</string>
+  <string name="automation_key_home" tools:machine_translated="true">Home</string>
+  <string name="automation_key_end" tools:machine_translated="true">End</string>
+  <string name="automation_key_insert" tools:machine_translated="true">Уметни</string>
+  <string name="automation_key_page_up" tools:machine_translated="true">Page Up</string>
+  <string name="automation_key_page_down" tools:machine_translated="true">Sledeća stranica</string>
+  <string name="automation_key_function" tools:machine_translated="true">F%1$s</string>
+  <string name="automation_key_shift" tools:machine_translated="true">Тастер Shift</string>
+  <string name="automation_seconds" tools:machine_translated="true">%.3f sekundi</string>
+  <plurals name="automation_count" tools:machine_translated="true">
+    <item quantity="one">%1$d радња</item>
+    <item quantity="few">%1$d радње</item>
+    <item quantity="other">%1$d радњи</item>
+  </plurals>
+  <string name="host_status_unread_output" tools:machine_translated="true">Nepročitana izlazna poruka</string>
+  <string name="host_status_user_disconnected" tools:machine_translated="true">Прекинули сте везу са овим уређајем.</string>
+  <string name="host_status_session_exit" tools:machine_translated="true">Удаљена сесија је завршена.</string>
+  <string name="host_status_remote_closed" tools:machine_translated="true">Домаћин је прекинуо везу. Можете поново да се повежете.</string>
+  <string name="host_status_connection_lost" tools:machine_translated="true">Veza je prekinuta. Možete se ponovo povezati.</string>
+  <string name="host_status_network_lost" tools:machine_translated="true">Изгубљена је мрежна веза. Поново се повежите када мрежа буде доступна.</string>
+  <string name="host_status_auth_failed" tools:machine_translated="true">Аутентификација није успела. Проверите корисничко име, лозинку или кључ пре поновног повезивања.</string>
+  <string name="host_status_connection_ended" tools:machine_translated="true">Веза је прекинута.</string>
+  <string name="host_status_action_required" tools:machine_translated="true">Потребна је интервенција у вези са повезаношћу.</string>
+  <string name="host_status_unread_explanation" tools:machine_translated="true">%1$s Otvorite konzolu da biste pročitali preostali izlaz.</string>
+  <string name="hostpref_mosh_network_timeout_title" tools:machine_translated="true">Временски лимит мреже за Mosh (у секундама)</string>
+  <string name="hostpref_mosh_network_timeout_summary" tools:machine_translated="true">Vreme za koje server čeka na ažuriranja od strane klijenta pre nego što se isključi. Ostavite polje prazno da bi se koristila serverova konfiguracija ili jedan nedelja; koristite 0 da biste onemogućili postavljanje roka važenja.</string>
+  <string name="hostpref_mosh_network_timeout_error" tools:machine_translated="true">Unesite ceo broj između 0 i 2147483647, ili ostavite polje prazno.</string>
+  <string name="notification_channel_sessions" tools:machine_translated="true">Aktivne sesije</string>
+  <string name="notification_channel_attention" tools:machine_translated="true">Сесије којима је потребна пажња.</string>
+  <string name="notification_channel_bells" tools:machine_translated="true">Звучни сигнали терминала</string>
+  <string name="notification_channel_connections" tools:machine_translated="true">Прекинуте везе</string>
+  <string name="pref_notification_channels_title" tools:machine_translated="true">Upravljajte kanalima za obaveštenja u podešavanjima.</string>
+  <string name="notification_summary" tools:machine_translated="true">%1$s · %2$s</string>
+  <string name="notification_connected" tools:machine_translated="true">Повезано</string>
+  <string name="notification_connecting" tools:machine_translated="true">Успоставља се веза…</string>
+  <string name="notification_disconnected" tools:machine_translated="true">Прекинута веза</string>
+  <string name="notification_bell" tools:machine_translated="true">Звучни сигнал терминала</string>
+  <string name="notification_session_detail" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="notification_event_time" tools:machine_translated="true">%1$s · %2$s</string>
+  <string name="notification_mark_seen" tools:machine_translated="true">Означи као прочитано</string>
+  <string name="notification_mute_bells" tools:machine_translated="true">Искључи звучне сигнале.</string>
+  <string name="pref_connection_lost_notification_title" tools:machine_translated="true">Обавештења о прекинутој вези</string>
+  <string name="pref_connection_lost_notification_summary" tools:machine_translated="true">Prikaži iskačući prozor bez zvuka kada se sesija koju ne pratite neočekivano prekine.</string>
+  <plurals name="notification_connected_sessions" tools:machine_translated="true">
+    <item quantity="one">%d сесија повезана</item>
+    <item quantity="few">%d сесије повезане</item>
+    <item quantity="other">%d сесија повезано</item>
+  </plurals>
+  <plurals name="notification_attention_sessions" tools:machine_translated="true">
+    <item quantity="one">%d захтева пажњу</item>
+    <item quantity="few">%d захтевају пажњу</item>
+    <item quantity="other">%d захтева пажњу</item>
+  </plurals>
+  <plurals name="notification_more_sessions" tools:machine_translated="true">
+    <item quantity="one">+%d додатна сесија</item>
+    <item quantity="few">+%d додатне сесије</item>
+    <item quantity="other">+%d додатних сесија</item>
+  </plurals>
+  <string name="pref_connection_alerts_title" tools:machine_translated="true">Обавештења о прекиду везе</string>
+  <string name="pref_connection_alerts_summary" tools:machine_translated="true">Прикажи звучни сигнал терминала и обавештења о прекиду везе.</string>
+  <string name="pref_connection_alerts_disabled_summary" tools:machine_translated="true">Обавештења о повезивању су искључена. Подршка за повезивање у позадини остаје укључена.</string>
+  <string name="pref_service_notification_visibility" tools:machine_translated="true">Андроид контролише приказ обавештења о активnoj vezi, nezavisno od upozorenja o vezi.</string>
+  <string name="pref_notifications_blocked" tools:machine_translated="true">Андроид је блокирао обавештења за апликацију ConnectBot. Подршка за позадинску везу остаје укључена.</string>
+  <string name="connection_alert_permission_title" tools:machine_translated="true">Obaveštenja o povezivanju</string>
+  <string name="connection_alert_permission_message" tools:machine_translated="true">Omogućite primanje obaveštenja kako biste videli povezana uređaja i primali upozorenja o zvuku terminala i prekidu veze. Povezani uređaji i dalje mogu da rade u pozadini, čak i bez ove dozvole.</string>
+  <string name="connection_alert_permission_denied_title" tools:machine_translated="true">Omogući obaveštenja</string>
+  <string name="connection_alert_permission_denied_message" tools:machine_translated="true">Omogućite obaveštenja za ConnectBot u podešavanjima na Android uređaju kako biste videli povezane hostove i primali upozorenja o zvuku terminala i prekidu veze. Podrška za pozadinsku vezu ostaje omogućena.</string>
+  <string name="profile_bold_as_bright" tools:machine_translated="true">Светле боје за подебљани текст</string>
+  <string name="profile_bold_as_bright_summary" tools:machine_translated="true">Користите светле ANSI боје за подебљани текст. Примењује се на нове сесије терминала.</string>
+  <string name="known_hosts_title" tools:machine_translated="true">Познати хостови</string>
+  <string name="hostpref_known_hosts_title" tools:machine_translated="true">Познати кључеви хоста</string>
+  <string name="hostpref_known_hosts_summary" tools:machine_translated="true">Прегледајте, увезите или уклоните поуздане кључеве за овај хост.</string>
+  <string name="known_hosts_empty" tools:machine_translated="true">Није пронађен ниједан познати хост.</string>
+  <string name="known_host_algorithm" tools:machine_translated="true">Алгоритм: %1$s</string>
+  <string name="known_host_delete" tools:machine_translated="true">Избриши познати хост</string>
+  <string name="known_host_delete_confirm" tools:machine_translated="true">Избриши</string>
+  <string name="known_host_delete_title" tools:machine_translated="true">Избрисати познати хост?</string>
+  <string name="known_host_delete_message" tools:machine_translated="true">Кључ за %1$s ће морати поново да се провери следећи пут када се повежете.</string>
+  <string name="known_hosts_error" tools:machine_translated="true">Није могуће ажурирати листу познатих хостова.</string>
+  <string name="known_host_import" tools:machine_translated="true">Увези кључ хоста.</string>
+  <string name="known_host_import_title" tools:machine_translated="true">Увези кључ хоста.</string>
+  <string name="known_host_import_key_label" tools:machine_translated="true">OpenSSH јавни кључ</string>
+  <string name="known_host_import_help" tools:machine_translated="true">Налепите цео јавни кључ, на пример „ssh-ed25519 AAAA…”. Сам отисак кључа не може да се увезе.</string>
+  <string name="known_host_import_invalid" tools:machine_translated="true">Унесите важећи јавни кључ OpenSSH. Алгоритам и кодирани кључ морају да се подударају.</string>
+  <string name="known_host_import_confirm" tools:machine_translated="true">Увези</string>
+  <string name="logs_exit_history" tools:machine_translated="true">Недавни завршеци процеса</string>
+  <string name="logs_exit_history_empty" tools:machine_translated="true">Није доступна ниједна евиденција о завршетку процеса.</string>
+  <string name="logs_exit_history_unavailable" tools:machine_translated="true">Није могуће приказати историју завршетка процеса.</string>
+  <string name="logs_exit_description_unavailable" tools:machine_translated="true">Није доступан опис.</string>
+  <string name="logs_exit_details" tools:machine_translated="true">Време: %1$s\nПроцес: %2$s (PID %3$d)\nРазлог: %4$s (%5$d)\nСтатус/сигнал: %6$d\nОпис: %7$s\nПоследња измерена меморија: PSS %8$d kB, RSS %9$d kB</string>
+  <string name="save_tombstone" tools:machine_translated="true">Сачувај извештај о грешци</string>
+  <string name="tombstone_save_info" tools:machine_translated="true">Сачувајте најновији доступни извештај о паду нативног кода на место које изаберете.</string>
+  <string name="tombstone_saved" tools:machine_translated="true">Извештај о паду је сачуван.</string>
+  <string name="tombstone_unavailable" tools:machine_translated="true">Нема доступног извештаја о паду нативног кода. Android га је можда већ уклонио.</string>
+  <string name="tombstone_save_failed" tools:machine_translated="true">Није било могуће сачувати податке о грешци.</string>
+  <string name="pubkey_import_save_failed" tools:machine_translated="true">Неуспешно сачуван кључ. Покушајте са другим надимком или поново.</string>
+  <string name="shortcut_create_failed" tools:machine_translated="true">Није било могуће креирати пречицу. Молимо покушајте поново.</string>
+  <string name="terminal_jump_cycle" tools:machine_translated="true">У ланцу хостова за преусмеравање постоји циклус. Проверите подешавања хостова за преусмеравање.</string>
+  <string name="terminal_jump_too_deep" tools:machine_translated="true">Ланац хостова за преусмеравање премашује ограничење од 32 хоста.</string>
+  <string name="telnet_echo_title" tools:machine_translated="true">Локално приказивање унетих података.</string>
+  <string name="telnet_echo_summary" tools:machine_translated="true">Odaberite da li će se uneti tekst prikazivati lokalno. Ako je opcija „Uvek uključeno“ aktivna, tekst može da se duplira kada server šalje povratnu informaciju.</string>
+  <string name="telnet_echo_auto" tools:machine_translated="true">Аутоматски</string>
+  <string name="telnet_echo_on" tools:machine_translated="true">Увек укључено.</string>
+  <string name="telnet_echo_off" tools:machine_translated="true">Увек искључено.</string>
+  <string name="telnet_negotiation_title" tools:machine_translated="true">Покретање преговора.</string>
+  <string name="telnet_negotiation_summary" tools:machine_translated="true">Pregovarajte o mogućnostima terminala pri uspostavljanju veze ili sačekajte da server zatraži te mogućnosti.</string>
+  <string name="telnet_negotiation_interactive" tools:machine_translated="true">Преговарајте при успостављању везе.</string>
+  <string name="telnet_negotiation_passive" tools:machine_translated="true">Сачекајте одговор сервера.</string>
+  <string name="telnet_nonbinary_title" tools:machine_translated="true">Небинарни подаци</string>
+  <string name="telnet_nonbinary_summary" tools:machine_translated="true">Ако сервер одбија бинарни режим, дозволите коришћење старих осамбитниx бајтова или захтевајте коришћење ASCII кодирања. Обе стране морају да користе исто кодирање.</string>
+  <string name="telnet_nonbinary_legacy" tools:machine_translated="true">Дозволите употребу старих осмобитних карактера.</string>
+  <string name="telnet_nonbinary_ascii" tools:machine_translated="true">Захтевај ASCII.</string>
+  <string name="telnet_newline_title" tools:machine_translated="true">Убачене крајнице редова</string>
+  <string name="telnet_newline_summary" tools:machine_translated="true">Izvan binarnog režima, pretvorite zaljepljeni znak za novi red (LF) u CRLF ili zadržite znak LF. Ovo se takođe primenjuje i na tekst koji se koristi za automatizaciju.</string>
+  <string name="telnet_newline_crlf" tools:machine_translated="true">Претвори LF у CRLF.</string>
+  <string name="telnet_newline_lf" tools:machine_translated="true">Задржи LF.</string>
+  <string name="telnet_ascii_input_rejected" tools:machine_translated="true">Унос није послат. За ову везу потребан је ASCII формат док сервер не омогући бинарни режим.</string>
+  <string name="telnet_input_rejected" tools:machine_translated="true">Није могуће послати унос на овај Telnet сервер.</string>
+  <string name="terminal_connection_failed" tools:machine_translated="true">Повезивање није успело.</string>
+  <string name="terminal_connected" tools:machine_translated="true">Успостављена веза.</string>
+  <string name="terminal_auth_success" tools:machine_translated="true">Аутентификација је успешна.</string>
+  <string name="terminal_session_failed" tools:machine_translated="true">Није могуће отворити SSH сесију.</string>
+  <string name="terminal_pty_rejected" tools:machine_translated="true">SSH сервер је одбио захтев за отварање терминала.</string>
+  <string name="terminal_shell_rejected" tools:machine_translated="true">SSH сервер је одбио захтев за покретање интерактивне љуске.</string>
+  <string name="console_menu_connection_info" tools:machine_translated="true">Информације о вези</string>
+  <string name="connection_info_protocol" tools:machine_translated="true">Протокол</string>
+  <string name="connection_info_host" tools:machine_translated="true">Домаћин</string>
+  <string name="connection_info_port" tools:machine_translated="true">Порт</string>
+  <string name="connection_info_ssh_port" tools:machine_translated="true">SSH порт</string>
+  <string name="connection_info_username" tools:machine_translated="true">Корисничко име</string>
+  <string name="connection_info_status" tools:machine_translated="true">Статус</string>
+  <string name="connection_info_connecting" tools:machine_translated="true">Успоставља се веза.</string>
+  <string name="connection_info_connected" tools:machine_translated="true">Повезано</string>
+  <string name="connection_info_disconnected" tools:machine_translated="true">Веза прекинута.</string>
+  <string name="connection_info_local_address" tools:machine_translated="true">Локална адреса</string>
+  <string name="connection_info_ssh_bootstrap" tools:machine_translated="true">Подешавања за почетну SSH комуникацију која се користи за покретање Mosh-а, а не за активну Mosh везу.</string>
+  <string name="connection_info_ssh_negotiation" tools:machine_translated="true">Детаљи о преговорима алгоритма преко SSH везе.</string>
+  <string name="connection_info_unavailable" tools:machine_translated="true">Detalji o uspostavljanju SSH konekcije nisu dostupni.</string>
+  <string name="connection_info_key_exchange" tools:machine_translated="true">Razmena ključeva</string>
+  <string name="connection_info_host_key" tools:machine_translated="true">Кључ хоста сервера</string>
+  <string name="connection_info_cipher_outbound" tools:machine_translated="true">Шифровање: од клијента до сервера.</string>
+  <string name="connection_info_cipher_inbound" tools:machine_translated="true">Шифровање: од сервера до клијента.</string>
+  <string name="connection_info_mac_outbound" tools:machine_translated="true">Целост: од клијента до сервера.</string>
+  <string name="connection_info_mac_inbound" tools:machine_translated="true">Целост: од сервера do клијента.</string>
+  <string name="connection_info_integrated_mac" tools:machine_translated="true">Интегрисано са шифровањем.</string>
+  <string name="connection_info_post_quantum" tools:machine_translated="true">Размена кључева за постквантни период</string>
+  <string name="connection_info_yes" tools:machine_translated="true">Да.</string>
+  <string name="connection_info_no" tools:machine_translated="true">Не.</string>
+  <string name="connection_info_port_forwards" tools:machine_translated="true">Прослеђивање портова</string>
+  <string name="connection_info_configured_source" tools:machine_translated="true">Конфигурисан извор.</string>
+  <string name="connection_info_bound_port" tools:machine_translated="true">Додељени порт</string>
+  <string name="connection_info_not_bound" tools:machine_translated="true">Није повезано.</string>
+  <string name="connection_info_forward_status" tools:machine_translated="true">Статус прослеђивања</string>
+  <string name="connection_info_forward_active" tools:machine_translated="true">Активно</string>
+  <string name="connection_info_forward_inactive" tools:machine_translated="true">Неактивно</string>
+  <string name="connection_info_forward_destination" tools:machine_translated="true">Одредиште</string>
+  <string name="crypto_policy_title" tools:machine_translated="true">Криптографска политика</string>
+  <string name="crypto_policy_default" tools:machine_translated="true">Podrazumevano</string>
+  <string name="crypto_policy_future" tools:machine_translated="true">У будућности</string>
+  <string name="crypto_policy_legacy" tools:machine_translated="true">Стара верзија</string>
+  <string name="crypto_policy_fips" tools:machine_translated="true">FIPS алгоритми</string>
+  <string name="crypto_policy_custom" tools:machine_translated="true">Прилагођено</string>
+  <string name="crypto_policy_default_subtitle" tools:machine_translated="true">Preporučeni algoritmi i veličine ključeva.</string>
+  <string name="crypto_policy_future_subtitle" tools:machine_translated="true">Захтевај размену кључева након квантног периода.</string>
+  <string name="crypto_policy_fips_subtitle" tools:machine_translated="true">Ograničite algoritme; nisu potvrđeni prema standardu FIPS.</string>
+  <string name="crypto_policy_legacy_subtitle" tools:machine_translated="true">Дозволите коришћење старијих алгоритама ради компатибилности.</string>
+  <string name="crypto_policy_custom_subtitle" tools:machine_translated="true">Изаберите алгоритме и минималне величине кључева.</string>
+  <string name="crypto_policy_default_summary" tools:machine_translated="true">Савремени алгоритми и захтеви за величину кључа које подржава SSH библиотека.</string>
+  <string name="crypto_policy_future_summary" tools:machine_translated="true">Захтева хибридну размену кључева отпорну на квантне напада, 256-битне кључеве за шифровање и јаче RSA кључеве.</string>
+  <string name="crypto_policy_fips_summary" tools:machine_translated="true">Ограничава избор алгоритама; не успоставља FIPS валидацију.</string>
+  <string name="crypto_policy_legacy_summary" tools:machine_translated="true">Omogućava korišćenje starijih algoritama i manjih RSA i DH ključeva radi kompatibilnosti. Moderni algoritmi i dalje ostaju preferirani.</string>
+  <string name="crypto_policy_custom_summary" tools:machine_translated="true">Прилагодите подразумеване подешавања. Избор алгоритма и минималне величине кључа су независни.</string>
+  <string name="crypto_minimum_rsa" tools:machine_translated="true">Минимални број битова за RSA.</string>
+  <string name="crypto_minimum_dh" tools:machine_translated="true">Минимални број битова за Дифи-Хелманову криптографију.</string>
+  <string name="crypto_inherit_bits" tools:machine_translated="true">Преузми подразумеване вредности (%1$d бита)</string>
+  <string name="crypto_minimum_summary" tools:machine_translated="true">Оставите поље празно да бисте користили подразумеване подешаване. Важи и за алгоритме који су експлицитно омогућени.</string>
+  <string name="crypto_minimum_invalid" tools:machine_translated="true">Унесите најмање 1024 бита. Вредност за DH не сме да премаши 8192 бита.</string>
+  <string name="crypto_category_kex" tools:machine_translated="true">Алгоритми за размену кључева</string>
+  <string name="crypto_category_cipher" tools:machine_translated="true">Algoritmi za šifrovanje</string>
+  <string name="crypto_category_mac" tools:machine_translated="true">Алгоритми за аутентификацију порука</string>
+  <string name="crypto_category_hostkey" tools:machine_translated="true">Алгоритми за хост кључ</string>
+  <string name="crypto_category_pubkey" tools:machine_translated="true">Алгоритми за аутентификацију помоћу јавног кључа</string>
+  <string name="crypto_mode_title" tools:machine_translated="true">Режим избора</string>
+  <string name="crypto_mode_default" tools:machine_translated="true">Преузми подразумеване вредности.</string>
+  <string name="crypto_mode_delta" tools:machine_translated="true">Измените подразумеване вредности.</string>
+  <string name="crypto_mode_exact" tools:machine_translated="true">Користите само ове.</string>
+  <string name="crypto_apply" tools:machine_translated="true">Примени</string>
+  <string name="crypto_expression" tools:machine_translated="true">Израз алгоритма</string>
+  <string name="crypto_expression_help" tools:machine_translated="true">Имена раздвојена запетама. У опцији „Измени подразумеване вредности“, додајте префикс сваком имену са ^ (на почетку), + (на крају) или - (искључите).</string>
+  <string name="crypto_expression_invalid" tools:machine_translated="true">Користите јединствена имена за SSH и један режим избора. Листе не смеју бити празне.</string>
+  <string name="crypto_effective_order" tools:machine_translated="true">Важећи редослед приоритета.</string>
+  <string name="crypto_algorithm_unavailable" tools:machine_translated="true">Није доступно на овом уређају; задржано у вашој конфигурацији.</string>
+  <string name="crypto_algorithm_filtered" tools:machine_translated="true">Искључено због минималне дозвољене величине кључа.</string>
+  <string name="crypto_algorithm_default" tools:machine_translated="true">Omogućeno u podešavanjima po zadatku.</string>
+  <string name="crypto_algorithm_optional" tools:machine_translated="true">Доступно; није омогућено у подразумеваним подешавањима.</string>
+  <string name="crypto_prepend" tools:machine_translated="true">Предност има први.</string>
+  <string name="crypto_append" tools:machine_translated="true">Додај</string>
+  <string name="crypto_exclude" tools:machine_translated="true">Изузми</string>
+  <string name="crypto_inherit" tools:machine_translated="true">Prati podrazumevana podešavanja.</string>
+  <string name="crypto_reason_unsupported" tools:machine_translated="true">није имплементирано у овој библиотеци.</string>
+  <string name="crypto_reason_unavailable" tools:machine_translated="true">није доступно са инсталираним криптографским провајдерима.</string>
+  <string name="crypto_reason_dh_small" tools:machine_translated="true">Група DH је мања од конфигурисаног минималног броја.</string>
+  <string name="crypto_reason_rsa_small" tools:machine_translated="true">кључ или сертификат не испуњава услове за РСА или политику сертификата.</string>
+  <string name="crypto_connection_warning" tools:machine_translated="true">Упозорење — %1$s: %2$s: %3$s је прескочено (%4$s).</string>
+  <string name="crypto_no_algorithms" tools:machine_translated="true">Криптографска политика не дозвољава коришћење ниједног од %1$s.</string>
+  <string name="crypto_policy_failed" tools:machine_translated="true">Криптографска политика није успела за %1$s: %2$s</string>
+  <string name="crypto_policy_host" tools:machine_translated="true">Криптографска политика — %1$s</string>
+  <string name="crypto_minimums" tools:machine_translated="true">Минималне величине кључева</string>
+  <string name="crypto_minimum_values" tools:machine_translated="true">RSA: %1$d bitova; DH sa konačnim poljem: %2$d bitova</string>
+  <string name="crypto_show_effective_order" tools:machine_translated="true">Прикажи ефективни редослед преференција.</string>
+  <string name="crypto_hide_effective_order" tools:machine_translated="true">Sakrij važeći redosled preferencija.</string>
+  <string name="crypto_change_algorithm_state" tools:machine_translated="true">Промените стање за %1$s.</string>
+  <string name="crypto_states_help" tools:machine_translated="true">^ Prednost prvom · + Dodaj · ✓ Prati zadane postavke · − Izuzmi</string>
+  <string name="keyboard_key_ctrl" tools:machine_translated="true">Ctrl</string>
+  <string name="keyboard_key_alt" tools:machine_translated="true">Alt</string>
+  <string name="keyboard_key_shift" tools:machine_translated="true">Пребацивање</string>
+  <string name="keyboard_key_escape" tools:machine_translated="true">Esc</string>
+  <string name="keyboard_key_tab" tools:machine_translated="true">Таб</string>
+  <string name="keyboard_key_enter" tools:machine_translated="true">Притисните Enter.</string>
+  <string name="keyboard_key_backspace" tools:machine_translated="true">Тастер за брисање</string>
+  <string name="keyboard_key_delete" tools:machine_translated="true">Избриши</string>
+  <string name="keyboard_key_insert" tools:machine_translated="true">Уметни</string>
+  <string name="keyboard_key_arrow_up" tools:machine_translated="true">↑</string>
+  <string name="keyboard_key_arrow_down" tools:machine_translated="true">↓</string>
+  <string name="keyboard_key_arrow_left" tools:machine_translated="true">←</string>
+  <string name="keyboard_key_arrow_right" tools:machine_translated="true">→</string>
+  <string name="keyboard_key_home" tools:machine_translated="true">Почетна страница</string>
+  <string name="keyboard_key_end" tools:machine_translated="true">Кraj</string>
+  <string name="keyboard_key_page_up" tools:machine_translated="true">Str. gore</string>
+  <string name="keyboard_key_page_down" tools:machine_translated="true">Str. dole</string>
+  <string name="keyboard_key_text_input" tools:machine_translated="true">Унос текста</string>
+  <string name="keyboard_key_toggle_compose" tools:machine_translated="true">Компонуј</string>
+  <string name="keyboard_key_toggle_ime" tools:machine_translated="true">Тастатура</string>
+  <string name="keyboard_key_f1" tools:machine_translated="true">F1</string>
+  <string name="keyboard_key_f2" tools:machine_translated="true">F2</string>
+  <string name="keyboard_key_f3" tools:machine_translated="true">F3</string>
+  <string name="keyboard_key_f4" tools:machine_translated="true">F4</string>
+  <string name="keyboard_key_f5" tools:machine_translated="true">F5</string>
+  <string name="keyboard_key_f6" tools:machine_translated="true">F6</string>
+  <string name="keyboard_key_f7" tools:machine_translated="true">F7</string>
+  <string name="keyboard_key_f8" tools:machine_translated="true">F8</string>
+  <string name="keyboard_key_f9" tools:machine_translated="true">F9</string>
+  <string name="keyboard_key_f10" tools:machine_translated="true">F10</string>
+  <string name="keyboard_key_f11" tools:machine_translated="true">F11</string>
+  <string name="keyboard_key_f12" tools:machine_translated="true">F12</string>
+  <string name="keyboard_settings_title" tools:machine_translated="true">Конфигурација тастатуре терминала</string>
+  <string name="keyboard_layouts" tools:machine_translated="true">Конфигурације распореда тастатуре</string>
+  <string name="keyboard_macros" tools:machine_translated="true">Заједничке макро команде</string>
+  <string name="keyboard_missing_macro" tools:machine_translated="true">Недостаје макро.</string>
+  <string name="keyboard_unsupported" tools:machine_translated="true">Неподржана конфигурација.</string>
+  <string name="keyboard_action_failed" tools:machine_translated="true">Операција са тастатуром није успела.</string>
+  <string name="keyboard_move_up" tools:machine_translated="true">Pomakni se nagore.</string>
+  <string name="keyboard_move_down" tools:machine_translated="true">Премести надоле.</string>
+  <string name="keyboard_move_left" tools:machine_translated="true">Pomeri ulevo.</string>
+  <string name="keyboard_move_right" tools:machine_translated="true">Pomakni se udesno.</string>
+  <string name="keyboard_off" tools:machine_translated="true">Искључено.</string>
+  <string name="keyboard_once" tools:machine_translated="true">Следећи тастер</string>
+  <string name="keyboard_locked" tools:machine_translated="true">Закључано.</string>
+  <string name="keyboard_new_layout" tools:machine_translated="true">Нова раскладна схема</string>
+  <string name="keyboard_new_macro" tools:machine_translated="true">Нова макрокоманда.</string>
+  <string name="keyboard_copy_suffix" tools:machine_translated="true">(копирај)</string>
+  <string name="keyboard_back" tools:machine_translated="true">Назад</string>
+  <string name="keyboard_error" tools:machine_translated="true">Није могуће применити промену: %1$s</string>
+  <string name="keyboard_add_layout" tools:machine_translated="true">Додај распоред</string>
+  <string name="keyboard_add_macro" tools:machine_translated="true">Додај макро.</string>
+  <string name="keyboard_edit" tools:machine_translated="true">Измени</string>
+  <string name="keyboard_duplicate" tools:machine_translated="true">Дупликат</string>
+  <string name="keyboard_delete" tools:machine_translated="true">Избриши</string>
+  <string name="keyboard_default" tools:machine_translated="true">Користи као подразумевану опцију за апликацију.</string>
+  <string name="keyboard_used_by" tools:machine_translated="true">Користи се у: %1$s</string>
+  <string name="keyboard_confirm" tools:machine_translated="true">Потврди.</string>
+  <string name="keyboard_confirm_message" tools:machine_translated="true">Da li želite da primenite ovu štetnu izmenu? Sačuvane izmene rasporeda mogu biti izgubljene. Zajedničke makrokomande se čuvaju prilikom resetovanja rasporeda.</string>
+  <string name="keyboard_cancel" tools:machine_translated="true">Откажи.</string>
+  <string name="keyboard_name" tools:machine_translated="true">Назив</string>
+  <string name="keyboard_width" tools:machine_translated="true">Ширина дугмета (dp, за сва дугмад)</string>
+  <string name="keyboard_height" tools:machine_translated="true">Висина дугмета (dp, за сва дугмад)</string>
+  <string name="keyboard_grid_help" tools:machine_translated="true">Dodirnite taster da biste ga uredili. Dodirnite i zadržite, a zatim povucite da biste ga premestili. Povucite između sekcija da biste ga „prikačili“ ili „otkačili“. Veličina dugmeta primenjuje se na svaki taster.</string>
+  <string name="keyboard_drag_button" tools:machine_translated="true">Превуците да бисте променили редослед дугмета.</string>
+  <string name="keyboard_add_button" tools:machine_translated="true">Додај тастер</string>
+  <string name="keyboard_visible" tools:machine_translated="true">Приказује се.</string>
+  <string name="keyboard_row" tools:machine_translated="true">Ред (почиње од 0)</string>
+  <string name="keyboard_column" tools:machine_translated="true">Колумна (почиње од 0)</string>
+  <string name="keyboard_row_span" tools:machine_translated="true">Обим реда</string>
+  <string name="keyboard_column_span" tools:machine_translated="true">Обим колоне</string>
+  <string name="keyboard_remove_button" tools:machine_translated="true">Уклони дугме</string>
+  <string name="keyboard_save" tools:machine_translated="true">Сачувајте</string>
+  <string name="keyboard_reset" tools:machine_translated="true">Вратити подразумеване подешавања.</string>
+  <string name="keyboard_use_default" tools:machine_translated="true">Koristite podrazumevane postavke aplikacije.</string>
+  <string name="keyboard_visual_editor" tools:machine_translated="true">Визуелни едитор</string>
+  <string name="keyboard_text_editor" tools:machine_translated="true">Текстуални едитор</string>
+  <string name="keyboard_macro_help" tools:machine_translated="true">Једна радња по реду: key ctrl+b, text \"hello\", key enter, bytes 1b 5b 41. Текст користи JSON ескејпинг низова.</string>
+  <string name="keyboard_steps" tools:machine_translated="true">Кораци макроа</string>
+  <string name="keyboard_add_text" tools:machine_translated="true">Додајте текст.</string>
+  <string name="keyboard_add_key" tools:machine_translated="true">Додајте тастер.</string>
+  <string name="keyboard_add_bytes" tools:machine_translated="true">Додај бајтове.</string>
+  <string name="keyboard_text" tools:machine_translated="true">Текст за слање.</string>
+  <string name="keyboard_bytes" tools:machine_translated="true">Тачне вредности бајтова (хексадецимално)</string>
+  <string name="keyboard_character" tools:machine_translated="true">Карактер</string>
+  <string name="terminal_key_space" tools:machine_translated="true">Размак</string>
+  <string name="terminal_key_keypad" tools:machine_translated="true">Тастер %1$s</string>
+  <string name="keyboard_button_label" tools:machine_translated="true">Натпис на дугмету</string>
+  <string name="keyboard_preset_citrus" tools:machine_translated="true">Цитрус</string>
+  <string name="keyboard_preset_citrus_subtitle" tools:machine_translated="true">Kompaktni elementi za upravljanje terminalom.</string>
+  <string name="keyboard_preset_last_stop" tools:machine_translated="true">Последња станица</string>
+  <string name="keyboard_preset_last_stop_subtitle" tools:machine_translated="true">Prostrane kontrole terminala</string>
+  <string name="keyboard_preset_claw" tools:machine_translated="true">Канџа</string>
+  <string name="keyboard_preset_claw_subtitle" tools:machine_translated="true">Оптимизовано за Claude Code.</string>
+  <string name="keyboard_preset_scribe" tools:machine_translated="true">Scribe</string>
+  <string name="keyboard_preset_scribe_subtitle" tools:machine_translated="true">Оптимизовано за Codex CLI.</string>
+  <string name="keyboard_choose_preset" tools:machine_translated="true">Изаберите задани избор за тастатуру.</string>
+  <string name="keyboard_original_layout" tools:machine_translated="true">Класична конфигурација тастатуре CB</string>
+  <string name="keyboard_fit_to_width" tools:machine_translated="true">Прилагоди ширину</string>
+  <string name="keyboard_layer" tools:machine_translated="true">Слој %1$d</string>
+  <string name="keyboard_layer_short" tools:machine_translated="true">Слој %1$d</string>
+  <string name="keyboard_add_layer_switch" tools:machine_translated="true">Прелазак на други слој</string>
+  <string name="keyboard_layer_destination" tools:machine_translated="true">Одредиште слоја</string>
+  <string name="keyboard_layer_next" tools:machine_translated="true">Следећи слој који садржи податке</string>
+  <string name="keyboard_fn" tools:machine_translated="true">FN</string>
+  <string name="keyboard_layer_empty" tools:machine_translated="true">Odredišni sloj je prazan.</string>
+  <string name="keyboard_action_stop" tools:machine_translated="true">Заустави</string>
+  <string name="keyboard_action_history" tools:machine_translated="true">Историја (кратка верзија)</string>
+  <string name="keyboard_action_mode" tools:machine_translated="true">Режим</string>
+  <string name="keyboard_action_newline" tools:machine_translated="true">Нови ред</string>
+  <string name="keyboard_action_log" tools:machine_translated="true">Евидентирај</string>
+  <string name="keyboard_action_edit" tools:machine_translated="true">Уреди</string>
+  <string name="keyboard_action_copy" tools:machine_translated="true">Копирај</string>
+  <string name="keyboard_key_paste" tools:machine_translated="true">Налепи</string>
+  <string name="keyboard_shortcut_description" tools:machine_translated="true">%1$s (%2$s)</string>
+  <string name="keyboard_action_stop_full" tools:machine_translated="true">Прекини</string>
+  <string name="keyboard_action_history_full" tools:machine_translated="true">Претражи историју команди</string>
+  <string name="keyboard_action_mode_full" tools:machine_translated="true">Прелазите између режима дозвола.</string>
+  <string name="keyboard_action_newline_full" tools:machine_translated="true">Уметни нови ред</string>
+  <string name="keyboard_action_log_full" tools:machine_translated="true">Prikaži/sakrij transkript.</string>
+  <string name="keyboard_action_edit_full" tools:machine_translated="true">Otvori spoljni uređivač.</string>
+  <string name="keyboard_action_copy_full" tools:machine_translated="true">Копирај одговор</string>
+  <string name="macro_assign" tools:machine_translated="true">Додели макро.</string>
+  <string name="macro_import" tools:machine_translated="true">Увези макро</string>
+  <string name="macro_export" tools:machine_translated="true">Извезите макро.</string>
+  <string name="macro_none" tools:machine_translated="true">Нема сачуваних макроа.</string>
+  <string name="automation_run_macro" tools:machine_translated="true">Покрени макро.</string>
+  <string name="macro_choose" tools:machine_translated="true">Изаберите макро.</string>
+  <string name="macro_manage" tools:machine_translated="true">Upravljajte макроима</string>
+  <string name="keyboard_selected" tools:machine_translated="true">Изабрано</string>
+  <string name="keyboard_app_default" tools:machine_translated="true">Podrazumevana postavka aplikacije</string>
+  <string name="keyboard_select" tools:machine_translated="true">Koristite ovo.</string>
+  <string name="keyboard_change" tools:machine_translated="true">Промените распоред тастера.</string>
+  <string name="keyboard_customize" tools:machine_translated="true">Прилагодите</string>
+  <string name="keyboard_edit_shared" tools:machine_translated="true">Уредите заједнички распоред.</string>
+  <string name="keyboard_make_default" tools:machine_translated="true">Користи као подразумевану опцију за апликацију.</string>
+  <string name="keyboard_saving" tools:machine_translated="true">Сачувава се…</string>
+  <string name="keyboard_context_name" tools:machine_translated="true">%1$s — %2$s</string>
+  <string name="keyboard_copy_name" tools:machine_translated="true">Прилагођено</string>
+  <string name="keyboard_reset_inherited" tools:machine_translated="true">Koristite tastaturu koju ste nasledili.</string>
+  <string name="keyboard_inherit_named" tools:machine_translated="true">%1$s — %2$s</string>
+  <string name="keyboard_from_profile" tools:machine_translated="true">Из профила „%1$s“</string>
+  <string name="keyboard_advanced" tools:machine_translated="true">Napredno</string>
+  <string name="keyboard_usage_layout" tools:machine_translated="true">Тастатура: %1$s</string>
+  <string name="keyboard_usage_automation" tools:machine_translated="true">Аутоматизација након пријављивања: %1$s</string>
+  <string name="keyboard_usage_profile" tools:machine_translated="true">Профил: %1$s</string>
+  <string name="keyboard_usage_host" tools:machine_translated="true">Домаћин: %1$s</string>
+  <string name="keyboard_delete_layout_title" tools:machine_translated="true">Brisanje rasporeda „%1$s“?</string>
+  <string name="keyboard_delete_macro_title" tools:machine_translated="true">Brisanje makroa „%1$s“?</string>
+  <string name="keyboard_delete_layout_message" tools:machine_translated="true">Рачунари и профили који користе ову поставку тастатуре користиће подразумевану тастатуру. Ако је ово подразумевана поставка апликације, друга поставка постаје подразумевана.</string>
+  <string name="keyboard_delete_macro_message" tools:machine_translated="true">Ово уклања макро из заједничке библиотеке.</string>
+  <string name="keyboard_reset_message" tools:machine_translated="true">Vratiti originalne tastere i dimenzije ove konfiguracije? Izmene se primenjuju prilikom čuvanja. Zajedničke makrokomande se čuvaju.</string>
+  <string name="macro_shared_title" tools:machine_translated="true">Уреди дељену макро команду?</string>
+  <string name="macro_shared_message" tools:machine_translated="true">Ова макро команда се користи и на другим местима. Направите посебну копију или уредите заједничку верзију за све кориснике.</string>
+  <string name="macro_make_copy" tools:machine_translated="true">Направи копију.</string>
+  <string name="macro_edit_shared" tools:machine_translated="true">Уреди дељену макро команду.</string>
+  <string name="macro_global_save_notice" tools:machine_translated="true">Čuvanje izmena primenjuje se na ovu makro-komandu svuda gde se koristi, čak i ako kasnije uklonite okolni uređivač.</string>
+  <string name="macro_remove_uses_first" tools:machine_translated="true">Uklonite ili ponovo dodelite ove primene pre nego što obrišete ovu makrokomandu.</string>
+  <string name="keyboard_session_only" tools:machine_translated="true">Ова сесија</string>
+  <string name="keyboard_read_only" tools:machine_translated="true">Овај сервер је у режиму само за читање. Његова тастатура се не може мењати.</string>
+  <string name="keyboard_manage_layouts" tools:machine_translated="true">Upravljajte rasporedima.</string>
+  <string name="keyboard_done" tools:machine_translated="true">Готово.</string>
+  <string name="automation_draft_host" tools:machine_translated="true">Ови кораци ће бити сачувани уз нови хост.</string>
+  <string name="automation_no_forwards_new_host" tools:machine_translated="true">Sačuvajte ovaj host i dodajte pravila za prosljeđivanje portova pre nego što počnete da koristite akcije za prosljeđivanje.</string>
+  <string name="keyboard_action_type" tools:machine_translated="true">Акција</string>
+  <string name="keyboard_action_key" tools:machine_translated="true">Тастер</string>
+  <string name="keyboard_action_macro" tools:machine_translated="true">Макро</string>
+  <string name="keyboard_action_modifier" tools:machine_translated="true">Модификатор</string>
+  <string name="keyboard_action_app" tools:machine_translated="true">Акција апликације</string>
+  <string name="keyboard_action_layer" tools:machine_translated="true">Пребаците на други слој.</string>
+  <string name="keyboard_usage_shared_layout" tools:machine_translated="true">Заједнички распоред: чување ажурирања за све кориснике.</string>
+  <string name="keyboard_layout_unavailable" tools:machine_translated="true">Ova konfiguracija tastature nije dostupna.</string>
+  <string name="keyboard_grid_advanced_help" tools:machine_translated="true">Редови и колоне почињу од 0 у сваком одељку. Висина тастера је један ред. Опција „Обим колоне“ одређује колико ће ћелија тастер заузимати.</string>
+  <string name="keyboard_appearance" tools:machine_translated="true">Изглед</string>
+  <string name="keyboard_background_color" tools:machine_translated="true">Боја позадине</string>
+  <string name="keyboard_text_color" tools:machine_translated="true">Боја текста</string>
+  <string name="keyboard_outline_color" tools:machine_translated="true">Боја ивице</string>
+  <string name="keyboard_color_value" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="keyboard_theme_color" tools:machine_translated="true">Podrazumevana tema</string>
+  <string name="keyboard_background_opacity" tools:machine_translated="true">Непрозирност позадине: %1$d%%</string>
+  <string name="keyboard_outlined" tools:machine_translated="true">Означено ивицом</string>
+  <string name="keyboard_outline_thickness" tools:machine_translated="true">Дебљина ивице: %1$.1f dp</string>
+  <string name="keyboard_reset_appearance" tools:machine_translated="true">Vrati podrazumevani izgled.</string>
+  <string name="keyboard_appearance_state_help" tools:machine_translated="true">Aktivni modifikatori i prekidači slojeva koriste vizuelni stil teme.</string>
+  <string name="keyboard_behavior" tools:machine_translated="true">Ponašanje</string>
+  <string name="keyboard_repeat_on_hold" tools:machine_translated="true">Ponovi dok je pritisnuto.</string>
+  <string name="keyboard_repeat_default" tools:machine_translated="true">Koristite podrazumevano ponašanje pri ponavljanju.</string>
+  <string name="keyboard_haptics_app_setting" tools:machine_translated="true">Подешавање апликације</string>
+  <string name="keyboard_haptics_on" tools:machine_translated="true">Укључено</string>
+  <string name="keyboard_haptics_off" tools:machine_translated="true">Искључено</string>
+  <string name="keyboard_haptics_value" tools:machine_translated="true">Такtilna povratna sprega: %1$s</string>
+  <string name="keyboard_pinned_section" tools:machine_translated="true">Прикачене тастере</string>
+  <string name="keyboard_scrolling_section" tools:machine_translated="true">Ključevi koji se mogu pomerati.</string>
+  <string name="keyboard_drop_section" tools:machine_translated="true">Превуците тастере овде.</string>
+  <string name="keyboard_pin_to_right" tools:machine_translated="true">Fiksiraj desno</string>
+  <string name="keyboard_navigation_summary" tools:machine_translated="true">Изаберите распоред, прилагодите тастере и управљајте макросима.</string>
+  <string name="keyboard_edit_layout_title" tools:machine_translated="true">Уреди распоред</string>
+  <string name="keyboard_edit_key_title" tools:machine_translated="true">Измени назив дугмета.</string>
+  <string name="keyboard_layout_settings" tools:machine_translated="true">Подешавања распореда</string>
+  <string name="keyboard_mode_scrollable" tools:machine_translated="true">Može se skrolovati.</string>
+  <string name="keyboard_mode_fit" tools:machine_translated="true">Прилагоди ширини.</string>
+  <string name="keyboard_dimensions_summary" tools:machine_translated="true">%1$s · %2$s × %3$s dp</string>
+  <string name="keyboard_canvas_title" tools:machine_translated="true">Тастатура</string>
+  <string name="keyboard_canvas_hint" tools:machine_translated="true">Dodirnite da biste uredili · Dodirnite i povucite da biste premestili.</string>
+  <string name="keyboard_pinned_hint" tools:machine_translated="true">Причвршћене тастере треба да се налазе на крају тастатуре (на левој страни у интерфејсима који се читају с десна на лево).</string>
+  <string name="keyboard_scrolling_hint" tools:machine_translated="true">Превуците тастер у одељак „Прикачене тастере“ да би га задржали на крају тастатуре. Превуците га назад у одељак „Тастери за померање“ да бисте га уклонили из списка прикачених тастера.</string>
+  <string name="keyboard_group_expanded" tools:machine_translated="true">Проширено</string>
+  <string name="keyboard_group_collapsed" tools:machine_translated="true">Склопљено.</string>
+  <string name="keyboard_edit_copy" tools:machine_translated="true">Uredite kopiju.</string>
+  <string name="keyboard_continue_editing" tools:machine_translated="true">Nastavite sa uređivanjem.</string>
+  <string name="keyboard_copy_help" tools:machine_translated="true">Прави нови распоред за %1$s. Остали корисници задржавају свој тренутни распоред.</string>
+  <string name="keyboard_parent_save_hint" tools:machine_translated="true">Измене se primenjuju kada sačuvate ovaj uređaj ili profil.</string>
+  <string name="keyboard_key_save_hint" tools:machine_translated="true">Čuvanje ove postavke ažurira nacrt rasporeda. Sačuvajte raspored da biste zadržali svoje izmene.</string>
+  <string name="keyboard_placement" tools:machine_translated="true">Положај</string>
+  <string name="keyboard_show_key" tools:machine_translated="true">Прикажи тастер.</string>
+  <string name="keyboard_pin_choice" tools:machine_translated="true">Прикачен на крају.</string>
+  <string name="keyboard_change_shortcut" tools:machine_translated="true">Промените пречицу.</string>
+  <string name="keyboard_action_help" tools:machine_translated="true">Izaberite koju funkciju će ovaj taster obavljati kada se pritisne.</string>
+  <string name="keyboard_appearance_summary" tools:machine_translated="true">Позадина, текст и ивица.</string>
+  <string name="keyboard_behavior_summary" tools:machine_translated="true">%1$s · Тактилна повратна информација: %2$s</string>
+  <string name="keyboard_repeat_off" tools:machine_translated="true">Притисните једном.</string>
+  <string name="keyboard_repeat_on" tools:machine_translated="true">Ponavlja dok se drži.</string>
+  <string name="keyboard_advanced_summary" tools:machine_translated="true">Ред, колона и ширина тастера.</string>
+  <string name="keyboard_usage_count" tools:machine_translated="true">Број употреба: %1$d</string>
+  <string name="keyboard_remove_key_message" tools:machine_translated="true">Da li da uklonim ovaj taster iz nacrta rasporeda?</string>
+  <string name="keyboard_key_discard_title" tools:machine_translated="true">Primeni izmene na tasterima?</string>
+  <string name="keyboard_key_discard_message" tools:machine_translated="true">Primeni ove izmene na raspored ili ih poništi.</string>
+  <string name="keyboard_apply_key" tools:machine_translated="true">Primeni izmene.</string>
+  <string name="keyboard_library_edit" tools:machine_translated="true">Уреди распоред</string>
+  <string name="keyboard_key_type" tools:machine_translated="true">Тастер или пречица</string>
+  <string name="keyboard_preview_label" tools:machine_translated="true">Преглед</string>
+  <string name="keyboard_own_layout" tools:machine_translated="true">Прилагођени избор</string>
+  <string name="keyboard_inherited_selection" tools:machine_translated="true">Koristite nasleđeni raspored.</string>
+  <string name="keyboard_more_layout_actions" tools:machine_translated="true">Акције за распоред</string>
+  <string name="keyboard_outline_preview" tools:machine_translated="true">Преглед боја</string>
+  <string name="keyboard_empty_layer" tools:machine_translated="true">Dodajte taster za pokretanje ovog sloja.</string>
+  <string name="keyboard_immediate_hint" tools:machine_translated="true">Измене će se primeniti na ovaj terminal kada sačuvate raspored.</string>
+  <string name="keyboard_shared_confirm" tools:machine_translated="true">Čuvanje ove konfiguracije ažurira je za sve korisnike. Umesto toga, možete urediti kopiju.</string>
+  <string name="keyboard_shared_title" tools:machine_translated="true">Желите да измените подешавања за заједнички распоред тастатуре?</string>
+  <string name="keyboard_this_configuration" tools:machine_translated="true">ова конфигурација</string>
+  <string name="keyboard_builtin_presets" tools:machine_translated="true">Уграђени шаблони</string>
+  <string name="keyboard_builtin_presets_help" tools:machine_translated="true">Ugrađene unapred podešene postavke ostaju nepromenjene. Izmenom kreirate sopstvenu kopiju.</string>
+  <string name="keyboard_builtin_preset" tools:machine_translated="true">Уграђена подразумевана поставка.</string>
+  <string name="pref_zmodem_title" tools:machine_translated="true">Омогући пренос података помоћу протокола Z-Modem.</string>
+  <string name="pref_zmodem_summary" tools:machine_translated="true">Открива захтеве за пренос и преузимање датотека са удаљеног сервера преко SSH и Telnet протокола.</string>
+  <string name="zmodem_title" tools:machine_translated="true">Пренос датотека помоћу протокола Z-Modem</string>
+  <string name="zmodem_progress" tools:machine_translated="true">%1$s: %2$d bajta</string>
+  <string name="zmodem_cancel" tools:machine_translated="true">Отказати пренос</string>
+  <string name="zmodem_select" tools:machine_translated="true">Изаберите датотеке или директоријум за преузимање.</string>
+  <string name="zmodem_failed" tools:machine_translated="true">Пренос датотеке није успео.</string>
+  <string name="zmodem_dismiss" tools:machine_translated="true">Откажи</string>
+  <string name="zmodem_progress_total" tools:machine_translated="true">%1$s: %2$d / %3$d bajta</string>
+  <string name="zmodem_cancelling" tools:machine_translated="true">Отказивање преноса…</string>
 </resources>

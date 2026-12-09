@@ -5,7 +5,6 @@
   <string name="title_pubkey_list">กุญแจสาธารณะ</string>
   <string name="title_port_forwards_list">ฟอร์เวิร์ดพอร์ต</string>
   <string name="title_help">ช่วยเหลือ</string>
-  <string name="title_colors">สี</string>
   <string name="title_color_picker">เลือกสี</string>
   <string name="title_settings">ค่าตั้ง</string>
   <string name="title_pubkey_generate">สร้าง</string>
@@ -46,8 +45,6 @@
   <string name="pubkey_import_reuse_password" tools:machine_translated="true">ใช้รหัสผ่านเดิมสำหรับการเข้ารหัส</string>
   <string name="pubkey_import_new_password" tools:machine_translated="true">รหัสผ่านใหม่</string>
   <string name="pubkey_import_confirm_password" tools:machine_translated="true">ยืนยันรหัสผ่าน</string>
-  <string name="pubkey_list_empty" tools:machine_translated="true">แตะที่ \"เมนู\" เพื่อสร้างหรือนำเข้าคู่คีย์.</string>
-  <string name="pubkey_unknown_format" tools:machine_translated="true">รูปแบบไม่รู้จัก</string>
   <string name="pubkey_change_password" tools:machine_translated="true">เปลี่ยนรหัสผ่าน</string>
   <string name="pubkey_unlock" tools:machine_translated="true">ปลดล็อกคีย์</string>
   <string name="pubkey_unlock_message" tools:machine_translated="true">กรุณากรอกรหัสผ่านเพื่อปลดล็อกคีย์ \'%1$s\'</string>
@@ -70,7 +67,6 @@
   <string name="prompt_allow_agent_to_use_key" tools:machine_translated="true">อนุญาตให้เครื่องโฮสต์ระยะไกลใช้คีย์ \'%1$s\' หรือไม่?</string>
   <string name="host_verification_failure_warning_header" tools:machine_translated="true">คำเตือน: การระบุตัวตนของเซิร์ฟเวอร์ระยะไกลมีการเปลี่ยนแปลง!</string>
   <string name="host_verification_failure_warning" tools:machine_translated="true">เป็นไปได้ว่ามีใครบางคนกำลังทำเรื่องที่ไม่ดี!\nอาจมีใครบางคนกำลังแอบฟังหรือดักจับข้อมูลของคุณอยู่ตอนนี้ (การโจมตีแบบ Man-in-the-Middle)!\nนอกจากนี้ ยังเป็นไปได้ว่าคีย์ของโฮสต์เพิ่งถูกเปลี่ยนไป.</string>
-  <string name="prompt_host_disconnected" tools:machine_translated="true">เซิร์ฟเวอร์ได้ตัดการเชื่อมต่อแล้ว\nต้องการปิดเซสชันหรือไม่?</string>
   <string name="prompt_continue_connecting" tools:machine_translated="true">คุณแน่ใจหรือไม่ว่าต้องการเชื่อมต่อต่อไป?</string>
   <string name="host_authenticity_warning" tools:machine_translated="true">ไม่สามารถยืนยันความถูกต้องของโฮสต์ \'%1$s\' ได้.</string>
   <string name="host_fingerprint" tools:machine_translated="true">ค่าแฮชของคีย์สำหรับโฮสต์ %1$s คือ %2$s</string>
@@ -117,7 +113,6 @@
   <string name="pref_theme_system" tools:machine_translated="true">ค่าเริ่มต้นของระบบ</string>
   <string name="pref_theme_light" tools:machine_translated="true">ธีมสีอ่อน</string>
   <string name="pref_theme_dark" tools:machine_translated="true">สีเข้ม</string>
-  <string name="pref_rotation_title" tools:machine_translated="true">โหมดการหมุน</string>
   <string name="pref_titlebarhide_title" tools:machine_translated="true">ซ่อนแถบชื่อหน้าต่างโดยอัตโนมัติ</string>
   <string name="pref_titlebarhide_summary" tools:machine_translated="true">แตะที่ส่วนคอนโซลเพื่อแสดงแถบชื่อเรื่องและเข้าถึงเมนู</string>
   <string name="pref_alwaysvisible_title" tools:machine_translated="true">แสดงปุ่มพิเศษไว้เสมอ</string>
@@ -132,10 +127,8 @@
   <string name="pref_ctrlfkeys_summary" tools:machine_translated="true">บนแป้นพิมพ์เสมือนของซอฟต์แวร์ เมื่อกดปุ่มตัวเลข จะส่งสัญญาณ F1-F10 พร้อมกับการกดปุ่ม Ctrl</string>
   <string name="pref_volumefont_title" tools:machine_translated="true">ปุ่มปรับระดับเสียงจะเปลี่ยนขนาดตัวอักษร</string>
   <string name="pref_volumefont_summary" tools:machine_translated="true">นอกจากนี้ คุณยังสามารถปรับขนาดตัวอักษรได้ในการตั้งค่าโปรไฟล์</string>
-  <string name="pref_memkeys_title" tools:machine_translated="true">บันทึกปุ่มที่ใช้บ่อยไว้ในหน่วยความจำ</string>
+  <string name="pref_memkeys_title" tools:machine_translated="true">เก็บคีย์ไว้ในหน่วยความจำ</string>
   <string name="pref_memkeys_summary" tools:machine_translated="true">เก็บรักษาคีย์ที่ไม่ได้ล็อกไว้ในหน่วยความจำ จนกว่าบริการส่วนหลัง (backend service) จะหยุดทำงาน</string>
-  <string name="pref_conn_persist_title" tools:machine_translated="true">คงการเชื่อมต่อไว้ในเบื้องหลัง</string>
-  <string name="pref_conn_persist_summary" tools:machine_translated="true">รักษาการเชื่อมต่อไว้ แม้ว่าคุณจะสลับไปใช้งานแอปพลิเคชันอื่น</string>
   <string name="pref_keymode_title" tools:machine_translated="true">ทางลัดสำหรับโฟลเดอร์</string>
   <string name="pref_stickymodifiers_title" tools:machine_translated="true">ตัวปรับแต่งแบบคงที่</string>
   <string name="only_alt" tools:machine_translated="true">เฉพาะปุ่ม Alt</string>
@@ -144,7 +137,7 @@
   <string name="pref_keepalive_summary" tools:machine_translated="true">ป้องกันไม่ให้หน้าจอดับเมื่อใช้งานในโหมดคอนโซล</string>
   <string name="pref_wifilock_title" tools:machine_translated="true">เปิดใช้งาน Wi-Fi ไว้</string>
   <string name="pref_wifilock_summary" tools:machine_translated="true">ป้องกันไม่ให้ Wi-Fi ปิดใช้งานเมื่อมีการใช้งานอยู่</string>
-  <string name="pref_bumpyarrows_title" tools:machine_translated="true">ลูกศรที่มีพื้นผิวขรุขระ</string>
+  <string name="pref_bumpyarrows_title" tools:machine_translated="true">สั่นเมื่อกดปุ่มลูกศร</string>
   <string name="pref_bumpyarrows_summary" tools:machine_translated="true">สั่นเมื่อส่งสัญญาณปุ่มลูกศร เหมาะสำหรับใช้ในกรณีที่การเชื่อมต่อไม่เสถียร</string>
   <string name="pref_bell_category" tools:machine_translated="true">เสียงแจ้งเตือนของเทอร์มินัล</string>
   <string name="pref_bell_title" tools:machine_translated="true">เปิด/ปิดเสียงสัญญาณเตือน</string>
@@ -153,7 +146,7 @@
   <string name="pref_bell_vibrate_title" tools:machine_translated="true">สั่นเมื่อมีเสียงแจ้งเตือน</string>
   <string name="pref_bell_vibrate_summary" tools:machine_translated="true">สั่นเมื่อมีการแจ้งเตือนจากอุปกรณ์</string>
   <string name="pref_bell_notification_title" tools:machine_translated="true">การแจ้งเตือนแบบเบื้องหลัง</string>
-  <string name="pref_bell_notification_summary" tools:machine_translated="true">ส่งการแจ้งเตือนเมื่อโปรแกรมที่ทำงานอยู่เบื้องหลังส่งเสียงสัญญาณ.</string>
+  <string name="pref_bell_notification_summary" tools:machine_translated="true">แสดงป๊อปอัปแบบไม่มีเสียงเมื่อมีสัญญาณกระดิ่งในเซสชันที่คุณไม่ได้ดูอยู่</string>
   <string name="list_keymode_right" tools:machine_translated="true">ใช้ปุ่มด้านขวา</string>
   <string name="list_keymode_left" tools:machine_translated="true">ใช้ปุ่มด้านซ้ายของแป้นพิมพ์</string>
   <string name="list_keymode_none" tools:machine_translated="true">ปิดใช้งาน</string>
@@ -183,7 +176,6 @@
   <string name="hostpref_pubkeyid_title" tools:machine_translated="true">ใช้การยืนยันตัวตนด้วยคีย์สาธารณะ</string>
   <string name="hostpref_authagent_title" tools:machine_translated="true">ใช้ตัวแทนการรับรองความถูกต้องของ SSH</string>
   <string name="hostpref_postlogin_title" tools:machine_translated="true">การทำงานอัตโนมัติหลังเข้าสู่ระบบ</string>
-  <string name="hostpref_postlogin_summary" tools:machine_translated="true">คำสั่งที่จะรันบนเซิร์ฟเวอร์ระยะไกลหลังจากยืนยันตัวตนแล้ว</string>
   <string name="hostpref_compression_title" tools:machine_translated="true">การบีบอัด</string>
   <string name="hostpref_compression_summary" tools:machine_translated="true">วิธีนี้อาจช่วยให้การใช้งานบนเครือข่ายที่ช้าลงเป็นไปได้ด้วยดี</string>
   <string name="hostpref_wantsession_title" tools:machine_translated="true">เริ่มเซสชันเชลล์</string>
@@ -270,10 +262,6 @@
   <string name="list_host_delete" tools:machine_translated="true">ลบโฮสต์</string>
   <string name="list_host_duplicate" tools:machine_translated="true">ทำสำเนาโฮสต์</string>
   <string name="list_host_forget_keys" tools:machine_translated="true">ลบข้อมูลคีย์โฮสต์ที่บันทึกไว้</string>
-  <string name="list_rotation_default" tools:machine_translated="true">ค่าเริ่มต้น</string>
-  <string name="list_rotation_land" tools:machine_translated="true">บังคับให้แสดงผลในแนวนอน</string>
-  <string name="list_rotation_port" tools:machine_translated="true">บังคับให้แสดงผลในแนวนอน</string>
-  <string name="list_rotation_auto" tools:machine_translated="true">อัตโนมัติ</string>
   <string name="list_camera_ctrlaspace" tools:machine_translated="true">กด Ctrl+A แล้วตามด้วยปุ่ม Space</string>
   <string name="list_camera_ctrla" tools:machine_translated="true">Ctrl+A</string>
   <string name="list_camera_esc" tools:machine_translated="true">Esc</string>
@@ -313,16 +301,11 @@
   <string name="notification_text" tools:machine_translated="true">%1$s ต้องการให้คุณใส่ใจ.</string>
   <string name="no" tools:machine_translated="true">ไม่</string>
   <string name="yes" tools:machine_translated="true">ใช่</string>
-  <string name="list_color_schemes" tools:machine_translated="true">ชุดสี</string>
-  <string name="menu_colors_reset" tools:machine_translated="true">รีเซ็ต</string>
-  <string name="button_manage_schemes" tools:machine_translated="true">จัดการชุดสี</string>
   <string name="title_scheme_manager" tools:machine_translated="true">จัดการชุดสี</string>
   <string name="button_new_scheme" tools:machine_translated="true">สร้างชุดสีใหม่</string>
   <string name="button_duplicate_scheme" tools:machine_translated="true">ทำซ้ำ</string>
-  <string name="button_rename_scheme" tools:machine_translated="true">เปลี่ยนชื่อ</string>
   <string name="button_delete_scheme" tools:machine_translated="true">ลบ</string>
   <string name="dialog_title_new_scheme" tools:machine_translated="true">ชุดสีใหม่</string>
-  <string name="dialog_title_rename_scheme" tools:machine_translated="true">เปลี่ยนชื่อชุดสี</string>
   <string name="label_scheme_name" tools:machine_translated="true">ชื่อแผนงาน</string>
   <string name="label_scheme_description" tools:machine_translated="true">คำอธิบาย (ไม่บังคับ)</string>
   <string name="dialog_title_delete_scheme" tools:machine_translated="true">ต้องการลบแผนผังหรือไม่?</string>
@@ -332,7 +315,6 @@
   <string name="label_built_in_scheme" tools:machine_translated="true">เป็นส่วนหนึ่งของระบบ</string>
   <string name="label_custom_scheme" tools:machine_translated="true">ปรับแต่งเอง</string>
   <string name="empty_custom_schemes" tools:machine_translated="true">ไม่มีรูปแบบที่กำหนดเอง หากต้องการสร้างรูปแบบใหม่ ให้แตะที่ \"รูปแบบใหม่\"</string>
-  <string name="button_edit_palette" tools:machine_translated="true">แก้ไขชุดสี</string>
   <string name="button_export_scheme" tools:machine_translated="true">ส่งออกชุดสี</string>
   <string name="button_import_scheme" tools:machine_translated="true">นำเข้าชุดสี</string>
   <string name="message_export_success" tools:machine_translated="true">ส่งออก %1$s เรียบร้อยแล้ว</string>
@@ -351,19 +333,16 @@
   <string name="label_green" tools:machine_translated="true">สีเขียว</string>
   <string name="label_blue" tools:machine_translated="true">สีน้ำเงิน</string>
   <string name="label_hex_color" tools:machine_translated="true">รหัสสีฐานสิบหก</string>
-  <string name="colors_fg_label" tools:machine_translated="true">สีพื้นหน้า: %1$d</string>
-  <string name="color_bg_label" tools:machine_translated="true">สีพื้นหลัง: %1$d</string>
   <string name="section_fg_bg_colors" tools:machine_translated="true">สีพื้นหน้าและสีพื้นหลัง</string>
   <string name="label_foreground_color" tools:machine_translated="true">สีพื้นหน้า</string>
   <string name="label_background_color" tools:machine_translated="true">พื้นหลัง</string>
   <string name="label_base_scheme" tools:machine_translated="true">รูปแบบเริ่มต้น:</string>
   <string name="menu_manage_colors" tools:machine_translated="true">จัดการชุดสี</string>
-  <string name="palette_editor_builtin_note" tools:machine_translated="true">ชุดรูปแบบเริ่มต้นจะไม่สามารถแก้ไขได้ หากต้องการปรับแต่ง ให้ทำสำเนาชุดรูปแบบก่อน.</string>
   <string name="section_color_preview" tools:machine_translated="true">ตัวอย่าง</string>
   <string name="image_description_connected" tools:machine_translated="true">เชื่อมต่อแล้ว.</string>
   <string name="image_description_disconnected" tools:machine_translated="true">ตัดการเชื่อมต่อแล้ว.</string>
   <string name="image_description_toggle_control_character" tools:machine_translated="true">สลับอักขระควบคุม.</string>
-  <string name="image_description_send_escape_character" tools:machine_translated="true">ส่งอักขระควบคุม.</string>
+  <string name="image_description_send_escape_character" tools:machine_translated="true">ส่งอักขระ ESC</string>
   <string name="image_description_send_tab_character" tools:machine_translated="true">ส่งอักขระ TAB.</string>
   <string name="image_description_hide_keyboard" tools:machine_translated="true">ซ่อนแป้นพิมพ์.</string>
   <string name="image_description_show_keyboard" tools:machine_translated="true">แสดงแป้นพิมพ์.</string>
@@ -373,7 +352,7 @@
   <string name="image_description_right" tools:machine_translated="true">ลูกศรชี้ไปทางขวา</string>
   <string name="button_key_esc" tools:machine_translated="true">Esc</string>
   <string name="button_key_ctrl" tools:machine_translated="true">Ctrl</string>
-  <string name="button_key_home" tools:machine_translated="true">หน้าหลัก</string>
+  <string name="button_key_home" tools:machine_translated="true">Home</string>
   <string name="button_key_end" tools:machine_translated="true">สิ้นสุด</string>
   <string name="button_key_pgup" tools:machine_translated="true">เลื่อนหน้าขึ้น</string>
   <string name="button_key_pgdn" tools:machine_translated="true">เลื่อนหน้าลง</string>
@@ -413,9 +392,6 @@
   <string name="empty_port_forwards_message" tools:machine_translated="true">ยังไม่ได้ตั้งค่าการส่งต่อพอร์ต.</string>
   <string name="empty_urls_message" tools:machine_translated="true">ไม่พบ URL ใดๆ ในบัฟเฟอร์ของเทอร์มินัล</string>
   <string name="console_default_title" tools:machine_translated="true">หน้าจอคอนโซล</string>
-  <string name="host_editor_quick_connect_label" tools:machine_translated="true">เชื่อมต่ออย่างรวดเร็ว</string>
-  <string name="host_editor_quick_connect_placeholder" tools:machine_translated="true">ผู้ใช้\@ชื่อโฮสต์:พอร์ต</string>
-  <string name="host_editor_quick_connect_example" tools:machine_translated="true">ตัวอย่าง: root\@192.168.1.1:22</string>
   <string name="host_editor_show_advanced" tools:machine_translated="true">แสดงตัวเลือกขั้นสูง</string>
   <string name="host_editor_hide_advanced" tools:machine_translated="true">ซ่อนตัวเลือกขั้นสูง</string>
   <string name="resize_width_label" tools:machine_translated="true">ความกว้าง (จำนวนคอลัมน์)</string>
@@ -463,15 +439,9 @@
   <string name="pubkey_import_from_clipboard" tools:machine_translated="true">นำเข้าจากคลิปบอร์ด</string>
   <string name="pubkey_import_clipboard_key_label" tools:machine_translated="true">เนื้อหาของคีย์ส่วนตัว</string>
   <string name="pubkey_paste_from_clipboard" tools:machine_translated="true">วางเนื้อหาจากคลิปบอร์ด</string>
-  <string name="notification_permission_title" tools:machine_translated="true">เชื่อมต่อในเบื้องหลังต่อไป</string>
-  <string name="notification_permission_message" tools:machine_translated="true">ConnectBot จำเป็นต้องได้รับสิทธิ์ในการส่งการแจ้งเตือน เพื่อให้การเชื่อมต่อของคุณยังคงทำงานอยู่เมื่อคุณสลับไปใช้แอปอื่น หากไม่มีสิทธิ์นี้ ระบบอาจตัดการเชื่อมต่อของคุณเพื่อประหยัดพลังงานแบตเตอรี่.</string>
   <string name="grant_permission" tools:machine_translated="true">อนุญาต</string>
   <string name="connect_anyway" tools:machine_translated="true">เชื่อมต่อโดยไม่ให้สิทธิ์การแจ้งเตือน</string>
-  <string name="notification_permission_denied_title" tools:machine_translated="true">จำเป็นต้องให้สิทธิ์การแจ้งเตือน</string>
-  <string name="notification_permission_denied_message" tools:machine_translated="true">เพื่อให้การเชื่อมต่อของคุณยังคงทำงานอยู่เบื้องหลัง โปรดเปิดการแจ้งเตือนสำหรับ ConnectBot ในการตั้งค่าของระบบ.</string>
   <string name="open_settings" tools:machine_translated="true">เปิดการตั้งค่า</string>
-  <string name="notification_permission_denied_snackbar" tools:machine_translated="true">การเชื่อมต่ออาจถูกตัดการเชื่อมต่อหากไม่ได้ให้สิทธิ์การแจ้งเตือน</string>
-  <string name="notification_permission_console_warning" tools:machine_translated="true">การเชื่อมต่ออาจถูกตัดเมื่อแอปทำงานอยู่เบื้องหลัง</string>
   <string name="terminal_no_route" tools:machine_translated="true">คุณกำลังพยายามเข้าถึงเครื่องในเครือข่ายท้องถิ่นใช่หรือไม่ โปรดอนุญาตสิทธิ์การเข้าถึงเครือข่ายท้องถิ่น.</string>
   <string name="loading_message" tools:machine_translated="true">กำลังโหลด…</string>
   <string name="migration_checking" tools:machine_translated="true">กำลังตรวจสอบฐานข้อมูล…</string>
@@ -494,7 +464,6 @@
   <string name="forget_host_keys_confirm" tools:machine_translated="true">คุณแน่ใจหรือไม่ว่าต้องการลบข้อมูลคีย์โฮสต์ที่บันทึกไว้สำหรับ \'%1$s\'? ระบบจะแจ้งให้คุณตรวจสอบคีย์โฮสต์ในการเชื่อมต่อครั้งถัดไป.</string>
   <string name="list_pubkey_edit" tools:machine_translated="true">แก้ไขข้อมูลคีย์สาธารณะ</string>
   <string name="hostpref_ipversion_title" tools:machine_translated="true">รุ่นของ IP</string>
-  <string name="hostpref_ipversion_summary" tools:machine_translated="true">เลือกเวอร์ชันของที่อยู่ IP ที่ต้องการใช้เมื่อเชื่อมต่อ</string>
   <string name="ipversion_auto" tools:machine_translated="true">อัตโนมัติ</string>
   <string name="ipversion_ipv4" tools:machine_translated="true">ใช้เฉพาะ IPv4</string>
   <string name="ipversion_ipv6" tools:machine_translated="true">ใช้เฉพาะ IPv6</string>
@@ -539,9 +508,6 @@
   <string name="pref_customterminal_summary" tools:machine_translated="true">เพิ่มค่า TERM ที่กำหนดเองสำหรับเซิร์ฟเวอร์ระยะไกล</string>
   <string name="dialog_customterminal_title" tools:machine_translated="true">เพิ่มประเภทเทอร์มินัลที่กำหนดเอง</string>
   <string name="dialog_customterminal_hint" tools:machine_translated="true">ประเภทของเทอร์มินัล (เช่น rxvt-unicode)</string>
-  <string name="dialog_manage_customterminal_title" tools:machine_translated="true">จัดการประเภทเทอร์มินัลที่กำหนดเอง</string>
-  <string name="button_add_custom" tools:machine_translated="true">เพิ่มรายการที่กำหนดเอง…</string>
-  <string name="button_manage_custom" tools:machine_translated="true">จัดการรายการที่กำหนดเอง…</string>
   <string name="dialog_custom_value_label" tools:machine_translated="true">ป้อนค่าที่กำหนดเอง</string>
   <string name="list_camera_ctrlaspace_description" tools:machine_translated="true">กด Ctrl+A แล้วตามด้วยปุ่ม Space</string>
   <string name="list_camera_ctrla_description" tools:machine_translated="true">Ctrl+A</string>
@@ -555,7 +521,6 @@
   <string name="import_hosts_success" tools:machine_translated="true">นำเข้าโฮสต์จำนวน %1$d รายการ (ข้ามไป %2$d รายการ) และโปรไฟล์จำนวน %3$d รายการ (ข้ามไป %4$d รายการ)</string>
   <string name="export_hosts_failed" tools:machine_translated="true">ไม่สามารถส่งออกข้อมูลโฮสต์ได้: %s</string>
   <string name="import_hosts_failed" tools:machine_translated="true">ไม่สามารถนำเข้าข้อมูลโฮสต์ได้: %s</string>
-  <string name="export_hosts_title" tools:machine_translated="true">ส่งออกรายการโฮสต์</string>
   <string name="shortcut_customize_title" tools:machine_translated="true">ปรับแต่งทางลัด</string>
   <string name="shortcut_icon_color" tools:machine_translated="true">สีไอคอน</string>
   <string name="shortcut_icon_style" tools:machine_translated="true">รูปแบบไอคอน</string>
@@ -574,4 +539,558 @@
   <string name="auth_prompt_subtitle" tools:machine_translated="true">ยืนยันตัวตนของคุณเพื่อดำเนินการต่อ</string>
   <string name="auth_banner_title" tools:machine_translated="true">ข้อความยืนยันตัวตนจาก %1$s</string>
   <string name="terminal_auth_banner_header" tools:machine_translated="true">[%1$s] ข้อความยืนยันตัวตน:</string>
+  <string name="pref_imetogglekey_title" tools:machine_translated="true">แสดงปุ่มสลับ IME</string>
+  <string name="pref_imetogglekey_summary" tools:machine_translated="true">เพิ่มปุ่ม IME ลงในแถวของปุ่มพิเศษ เพื่อใช้สลับโหมดการป้อนข้อมูลสำหรับภาษาที่ต้องใช้บัฟเฟอร์ในการสร้างคำ (เช่น ภาษาญี่ปุ่น จีน เกาหลี เป็นต้น)</string>
+  <string name="pref_ime_shortcut_mode_title" tools:machine_translated="true">ทางลัด Ctrl/Alt สำหรับ IME แบบเต็ม</string>
+  <string name="pref_ime_shortcut_mode_disabled" tools:machine_translated="true">ไม่มีวิธีแก้ไขชั่วคราว</string>
+  <string name="pref_ime_shortcut_mode_type_null" tools:machine_translated="true">เหตุการณ์การกดปุ่มแบบดิบ</string>
+  <string name="pref_ime_shortcut_mode_force_ascii" tools:machine_translated="true">บังคับใช้รูปแบบ ASCII (แนะนำ)</string>
+  <string name="pref_swipe_sessions_title" tools:machine_translated="true">ปัดเพื่อสลับระหว่างเซสชัน</string>
+  <string name="pref_swipe_sessions_summary" tools:machine_translated="true">เปิดใช้งานการปัดหน้าจอในแนวนอนเพื่อสลับระหว่างเซสชันต่างๆ หากต้องการปิด ให้ตั้งค่าเริ่มต้นเพื่อรองรับการใช้งานสำหรับผู้พิการ</string>
+  <string name="console_switch_session" tools:machine_translated="true">สลับเซสชัน</string>
+  <string name="console_previous_session" tools:machine_translated="true">เซสชันก่อนหน้า</string>
+  <string name="console_next_session" tools:machine_translated="true">เซสชันถัดไป</string>
+  <string name="button_key_alt" tools:machine_translated="true">Alt</string>
+  <string name="image_description_toggle_alt_key" tools:machine_translated="true">สลับปุ่ม Alt</string>
+  <string name="button_key_ime" tools:machine_translated="true">ไอเอ็มอี</string>
+  <string name="image_description_toggle_compose_mode" tools:machine_translated="true">สลับโหมดการป้อนข้อมูลเพื่อเปิด/ปิดฟังก์ชัน IME</string>
+  <string name="console_menu_compose_mode" tools:machine_translated="true">โหมดการพิมพ์ (สำหรับระบบ IME)</string>
+  <string name="hostpref_profile_edit" tools:machine_translated="true">แก้ไขโปรไฟล์ที่เลือก</string>
+  <string name="terminal_mosh_installing" tools:machine_translated="true">กำลังเตรียมการติดตั้งส่วนประกอบที่รองรับโปรแกรม Mosh…</string>
+  <string name="terminal_mosh_starting" tools:machine_translated="true">กำลังเริ่มต้นการเชื่อมต่อแบบ Mosh…</string>
+  <string name="terminal_mosh_install_timeout" tools:machine_translated="true">คำเตือน: การติดตั้งโปรแกรม Mosh ใช้เวลานานเกินไป</string>
+  <string name="terminal_mosh_launching_server" tools:machine_translated="true">กำลังเริ่มการทำงานของโปรแกรม mosh-server บนเครื่องเซิร์ฟเวอร์ระยะไกล…</string>
+  <string name="terminal_mosh_server_failed" tools:machine_translated="true">ไม่สามารถเริ่มต้นใช้งาน mosh-server บนเครื่องระยะไกลได้</string>
+  <string name="terminal_mosh_client_failed" tools:machine_translated="true">ไม่สามารถเริ่มต้นโปรแกรม mosh-client ได้</string>
+  <string name="terminal_mosh_connected" tools:machine_translated="true">การเชื่อมต่อแบบ Mosh สำเร็จแล้ว</string>
+  <string name="terminal_mosh_error" tools:machine_translated="true">เกิดข้อผิดพลาดในโปรแกรม Mosh: %1$s</string>
+  <string name="hostpref_mosh_server_title" tools:machine_translated="true">คำสั่งสำหรับเซิร์ฟเวอร์ Mosh</string>
+  <string name="hostpref_mosh_server_summary" tools:machine_translated="true">ระบุเส้นทางหรือคำสั่งสำหรับเซิร์ฟเวอร์ Mosh ที่กำหนดเอง (หากต้องการใช้ค่าเริ่มต้น ให้เว้นว่างไว้)</string>
+  <string name="hostpref_mosh_port_title" tools:machine_translated="true">พอร์ต UDP ของ Mosh</string>
+  <string name="hostpref_mosh_port_summary" tools:machine_translated="true">กำหนดพอร์ต UDP ที่แน่นอนสำหรับโปรแกรม mosh (หากตั้งค่าเป็น 0 โปรแกรมจะเลือกพอร์ตโดยอัตโนมัติในช่วง 60000–61000)</string>
+  <string name="hostpref_locale_title" tools:machine_translated="true">ภาษาท้องถิ่น</string>
+  <string name="hostpref_locale_summary" tools:machine_translated="true">ภาษาที่ใช้สำหรับเซสชันของโปรแกรม Mosh (เช่น en_US.UTF-8)</string>
+  <string name="mosh_feature_title" tools:machine_translated="true">Mosh</string>
+  <string name="pref_mosh_release_title" tools:machine_translated="true">รุ่นของโปรแกรม Mosh และซอร์สโค้ด</string>
+  <string name="pref_mosh_installing" tools:machine_translated="true">กำลังเตรียมการติดตั้งส่วนประกอบที่รองรับ Mosh…</string>
+  <string name="editor_discard_changes_title" tools:machine_translated="true">ต้องการยกเลิกการเปลี่ยนแปลงหรือไม่</string>
+  <string name="editor_discard_changes_message" tools:machine_translated="true">การเปลี่ยนแปลงที่คุณทำจะหายไปหากคุณออกจากโปรแกรมโดยไม่ได้บันทึก</string>
+  <string name="editor_discard" tools:machine_translated="true">ยกเลิก</string>
+  <string name="editor_save" tools:machine_translated="true">บันทึก</string>
+  <string name="import_json_file_too_large" tools:machine_translated="true">ไฟล์ JSON มีขนาดใหญ่เกินไป ไม่สามารถนำเข้าได้ (สูงสุด 8 เมกะไบต์)</string>
+  <string name="import_file_unavailable" tools:machine_translated="true">ไม่สามารถเปิดไฟล์ที่เลือกได้</string>
+  <string name="profile_inline_images" tools:machine_translated="true">เปิด/ปิดการแสดงรูปภาพแบบอินไลน์</string>
+  <string name="inline_images_off" tools:machine_translated="true">ปิด</string>
+  <string name="inline_images_ask" tools:machine_translated="true">สอบถาม</string>
+  <string name="inline_images_on" tools:machine_translated="true">เปิดอยู่</string>
+  <string name="inline_images_prompt_title" tools:machine_translated="true">แสดงรูปภาพที่แทรกในข้อความหรือไม่</string>
+  <string name="inline_images_prompt_message" tools:machine_translated="true">อนุญาตให้เครื่องนี้แสดงรูปภาพแบบแทรกในเนื้อหาสำหรับช่วงเวลาที่เหลือของการใช้งานครั้งนี้หรือไม่</string>
+  <string name="automation_load_failed" tools:machine_translated="true">ไม่สามารถโหลดระบบอัตโนมัติได้</string>
+  <string name="automation_save_failed" tools:machine_translated="true">ไม่สามารถบันทึกการตั้งค่าอัตโนมัติได้</string>
+  <string name="automation_invalid_action" tools:machine_translated="true">ตรวจสอบข้อความ รูปแบบ ระยะเวลา หรือพอร์ตที่เลือกสำหรับการส่งต่อข้อมูล</string>
+  <string name="automation_action_failed" tools:machine_translated="true">การดำเนินการล้มเหลว</string>
+  <string name="automation_timed_out" tools:machine_translated="true">หมดเวลาในการรอข้อความ</string>
+  <string name="automation_buffer_overflow" tools:machine_translated="true">มีข้อมูลจำนวนมากเกินไปที่ส่งเข้ามา ก่อนที่ระบบอัตโนมัติจะสามารถประมวลผลได้ทัน</string>
+  <string name="automation_no_session" tools:machine_translated="true">การดำเนินการนี้จำเป็นต้องเปิดใช้งานหน้าต่างเทอร์มินัล</string>
+  <string name="automation_forward_missing" tools:machine_translated="true">การตั้งค่าพอร์ตเพื่อส่งต่อข้อมูลหายไป</string>
+  <string name="automation_forward_unsupported" tools:machine_translated="true">การเชื่อมต่อนี้ไม่รองรับการส่งต่อพอร์ต</string>
+  <string name="automation_wait_text" tools:machine_translated="true">รอสตริง</string>
+  <string name="automation_send_text" tools:machine_translated="true">ส่งสตริง</string>
+  <string name="automation_send_key" tools:machine_translated="true">ส่งปุ่มพิเศษ</string>
+  <string name="automation_delay" tools:machine_translated="true">รอ</string>
+  <string name="automation_disconnect" tools:machine_translated="true">ยกเลิกการเชื่อมต่อ</string>
+  <string name="automation_enable_forward" tools:machine_translated="true">เปิดใช้งานการส่งต่อพอร์ต</string>
+  <string name="automation_disable_forward" tools:machine_translated="true">ปิดใช้งานการส่งต่อพอร์ต</string>
+  <string name="automation_add" tools:machine_translated="true">เพิ่มการดำเนินการ</string>
+  <string name="automation_save" tools:machine_translated="true">บันทึก</string>
+  <string name="automation_edit" tools:machine_translated="true">แก้ไข</string>
+  <string name="automation_delete" tools:machine_translated="true">ลบ</string>
+  <string name="automation_move_up" tools:machine_translated="true">เลื่อนขึ้น</string>
+  <string name="automation_move_down" tools:machine_translated="true">เลื่อนลง</string>
+  <string name="automation_drag" tools:machine_translated="true">ลากเพื่อจัดเรียงลำดับใหม่</string>
+  <string name="automation_cancel" tools:machine_translated="true">ยกเลิก</string>
+  <string name="automation_text" tools:machine_translated="true">ข้อความ</string>
+  <string name="automation_regex" tools:machine_translated="true">นิพจน์ปกติ</string>
+  <string name="automation_regex_help" tools:machine_translated="true">ค้นหาข้อความที่รับเข้ามาโดยไม่ใช้รูปแบบ ANSI รูปแบบเรกซ์ (Regex) รองรับไวยากรณ์ RE2 แต่ไม่รองรับการอ้างอิงย้อนกลับและการตรวจสอบล่วงหน้า</string>
+  <string name="automation_duration" tools:machine_translated="true">ระยะเวลา (วินาที)</string>
+  <string name="automation_timeout" tools:machine_translated="true">ระยะหมดเวลา (วินาที)</string>
+  <string name="automation_key" tools:machine_translated="true">คีย์</string>
+  <string name="automation_forward" tools:machine_translated="true">การส่งต่อพอร์ต</string>
+  <string name="automation_failure" tools:machine_translated="true">เมื่อเกิดข้อผิดพลาด</string>
+  <string name="automation_stop" tools:machine_translated="true">หยุดการทำงานอัตโนมัติ</string>
+  <string name="automation_continue" tools:machine_translated="true">ดำเนินการต่อ</string>
+  <string name="automation_save_host" tools:machine_translated="true">บันทึกโฮสต์เพื่อกำหนดค่าระบบอัตโนมัติ</string>
+  <string name="automation_progress" tools:machine_translated="true">ระบบอัตโนมัติ: ขั้นตอนปัจจุบันคือ %1$d จากทั้งหมด %2$d</string>
+  <string name="automation_failure_step" tools:machine_translated="true">ขั้นตอนที่ %1$d: %2$s</string>
+  <string name="automation_cancel_run" tools:machine_translated="true">ยกเลิกการทำงานอัตโนมัติ</string>
+  <string name="automation_key_enter" tools:machine_translated="true">Enter</string>
+  <string name="automation_key_tab" tools:machine_translated="true">แท็บ</string>
+  <string name="automation_key_escape" tools:machine_translated="true">Esc</string>
+  <string name="automation_key_backspace" tools:machine_translated="true">ปุ่มลบอักขระก่อนหน้า</string>
+  <string name="automation_key_delete" tools:machine_translated="true">ลบ</string>
+  <string name="automation_key_up" tools:machine_translated="true">ลูกศรชี้ขึ้น</string>
+  <string name="automation_key_down" tools:machine_translated="true">ลูกศรชี้ลง</string>
+  <string name="automation_key_left" tools:machine_translated="true">ลูกศรชี้ไปทางซ้าย</string>
+  <string name="automation_key_right" tools:machine_translated="true">ลูกศรชี้ไปทางขวา</string>
+  <string name="automation_key_home" tools:machine_translated="true">Home</string>
+  <string name="automation_key_end" tools:machine_translated="true">สิ้นสุด</string>
+  <string name="automation_key_insert" tools:machine_translated="true">แทรก</string>
+  <string name="automation_key_page_up" tools:machine_translated="true">เลื่อนไปยังหน้าก่อนหน้า</string>
+  <string name="automation_key_page_down" tools:machine_translated="true">เลื่อนหน้าลง</string>
+  <string name="automation_key_function" tools:machine_translated="true">F%1$s</string>
+  <string name="automation_key_shift" tools:machine_translated="true">ปุ่ม Shift</string>
+  <string name="automation_seconds" tools:machine_translated="true">%.3f วินาที</string>
+  <plurals name="automation_count" tools:machine_translated="true">
+    <item quantity="one">ดำเนินการทั้งหมด %1$d รายการ</item>
+    <item quantity="other">ดำเนินการทั้งหมด %1$d รายการ</item>
+  </plurals>
+  <string name="host_status_unread_output" tools:machine_translated="true">ข้อมูลที่ยังไม่ได้อ่าน</string>
+  <string name="host_status_user_disconnected" tools:machine_translated="true">คุณได้ตัดการเชื่อมต่อจากโฮสต์นี้แล้ว</string>
+  <string name="host_status_session_exit" tools:machine_translated="true">เซสชันระยะไกลสิ้นสุดลงแล้ว</string>
+  <string name="host_status_remote_closed" tools:machine_translated="true">เซิร์ฟเวอร์ได้ปิดการเชื่อมต่อ คุณสามารถเชื่อมต่อใหม่อีกครั้งได้</string>
+  <string name="host_status_connection_lost" tools:machine_translated="true">การเชื่อมต่อขาดหายไป คุณสามารถลองเชื่อมต่อใหม่อีกครั้งได้</string>
+  <string name="host_status_network_lost" tools:machine_translated="true">การเชื่อมต่อเครือข่ายขาดหายไป โปรดเชื่อมต่อใหม่อีกครั้งเมื่อเครือข่ายพร้อมใช้งาน</string>
+  <string name="host_status_auth_failed" tools:machine_translated="true">การยืนยันตัวตนล้มเหลว โปรดตรวจสอบชื่อผู้ใช้ รหัสผ่าน หรือคีย์ ก่อนที่จะลองเชื่อมต่อใหม่อีกครั้ง</string>
+  <string name="host_status_connection_ended" tools:machine_translated="true">การเชื่อมต่อสิ้นสุดลงแล้ว</string>
+  <string name="host_status_action_required" tools:machine_translated="true">จำเป็นต้องตรวจสอบการเชื่อมต่อ</string>
+  <string name="host_status_unread_explanation" tools:machine_translated="true">%1$s เปิดคอนโซลเพื่อดูผลลัพธ์ที่เหลือ</string>
+  <string name="hostpref_mosh_network_timeout_title" tools:machine_translated="true">ระยะหมดเวลาเชื่อมต่อเครือข่ายของ Mosh (วินาที)</string>
+  <string name="hostpref_mosh_network_timeout_summary" tools:machine_translated="true">ระยะเวลาที่เซิร์ฟเวอร์จะรอโดยไม่มีการอัปเดตจากไคลเอนต์ ก่อนที่จะปิดการทำงาน หากปล่อยว่างไว้ เซิร์ฟเวอร์จะใช้ค่าที่ตั้งไว้ หรือหนึ่งสัปดาห์ หากใส่ 0 จะปิดการตั้งค่าระยะเวลาหมดอายุ</string>
+  <string name="hostpref_mosh_network_timeout_error" tools:machine_translated="true">ป้อนตัวเลขจำนวนเต็มตั้งแต่ 0 ถึง 2147483647 หรือเว้นว่างไว้</string>
+  <string name="notification_channel_sessions" tools:machine_translated="true">เซสชันที่ใช้งานอยู่</string>
+  <string name="notification_channel_attention" tools:machine_translated="true">เซสชันที่ต้องได้รับการดูแล</string>
+  <string name="notification_channel_bells" tools:machine_translated="true">เสียงแจ้งเตือนจากเทอร์มินัล</string>
+  <string name="notification_channel_connections" tools:machine_translated="true">การเชื่อมต่อขาดหายไป</string>
+  <string name="pref_notification_channels_title" tools:machine_translated="true">จัดการช่องทางการแจ้งเตือนในส่วนการตั้งค่า</string>
+  <string name="notification_summary" tools:machine_translated="true">%1$s · %2$s</string>
+  <string name="notification_connected" tools:machine_translated="true">เชื่อมต่อแล้ว</string>
+  <string name="notification_connecting" tools:machine_translated="true">กำลังเชื่อมต่อ…</string>
+  <string name="notification_disconnected" tools:machine_translated="true">เซสชันถูกตัดการเชื่อมต่อ</string>
+  <string name="notification_bell" tools:machine_translated="true">เสียงแจ้งเตือนจากเทอร์มินัล</string>
+  <string name="notification_session_detail" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="notification_event_time" tools:machine_translated="true">%1$s · %2$s</string>
+  <string name="notification_mark_seen" tools:machine_translated="true">รับทราบเหตุการณ์ล่าสุด</string>
+  <string name="notification_mute_bells" tools:machine_translated="true">ปิดเสียงแจ้งเตือน</string>
+  <string name="pref_connection_lost_notification_title" tools:machine_translated="true">การแจ้งเตือนเมื่อการเชื่อมต่อขาดหายไป</string>
+  <string name="pref_connection_lost_notification_summary" tools:machine_translated="true">แสดงข้อความแจ้งเตือนแบบป๊อปอัปโดยไม่มีเสียง เมื่อเซสชันที่คุณไม่ได้กำลังดูถูกตัดการเชื่อมต่อโดยไม่คาดคิด</string>
+  <plurals name="notification_connected_sessions" tools:machine_translated="true">
+		<item quantity="one">มีการเชื่อมต่อเซสชันแล้ว %d เซสชัน</item>
+		<item quantity="other">มีการเชื่อมต่อเซสชันทั้งหมด %d เซสชัน</item>
+	</plurals>
+  <plurals name="notification_attention_sessions" tools:machine_translated="true">
+		<item quantity="one">มี %d รายการที่ต้องได้รับการตรวจสอบ</item>
+		<item quantity="other">มี %d รายการที่ต้องได้รับการแก้ไข</item>
+	</plurals>
+  <plurals name="notification_more_sessions" tools:machine_translated="true">
+		<item quantity="one">มีเซสชันเพิ่มเติมอีก %d เซสชัน</item>
+		<item quantity="other">มีเซสชันเพิ่มเติมอีก %d เซสชัน</item>
+	</plurals>
+  <string name="pref_connection_alerts_title" tools:machine_translated="true">การแจ้งเตือนเมื่อมีการเชื่อมต่อขาดหายไป</string>
+  <string name="pref_connection_alerts_summary" tools:machine_translated="true">แสดงการแจ้งเตือนเมื่อมีการเชื่อมต่อขาดหายไป และแสดงสัญญาณเสียงเมื่อมีข้อความแจ้งเตือน</string>
+  <string name="pref_connection_alerts_disabled_summary" tools:machine_translated="true">ปิดการแจ้งเตือนเกี่ยวกับการเชื่อมต่อแล้ว แต่การรองรับการเชื่อมต่อในเบื้องหลังยังคงเปิดใช้งานอยู่</string>
+  <string name="pref_service_notification_visibility" tools:machine_translated="true">ระบบปฏิบัติการ Android จะควบคุมการแสดงผลของการแจ้งเตือนเกี่ยวกับการเชื่อมต่อที่ใช้งานอยู่ โดยไม่ขึ้นอยู่กับการแจ้งเตือนเกี่ยวกับการเชื่อมต่อแบบอื่น</string>
+  <string name="pref_notifications_blocked" tools:machine_translated="true">Android ได้ปิดกั้นการแจ้งเตือนสำหรับ ConnectBot แต่การเชื่อมต่อแบบเบื้องหลังยังคงเปิดใช้งานอยู่</string>
+  <string name="connection_alert_permission_title" tools:machine_translated="true">การแจ้งเตือนเมื่อมีการเชื่อมต่อ</string>
+  <string name="connection_alert_permission_message" tools:machine_translated="true">อนุญาตให้มีการส่งการแจ้งเตือน เพื่อให้คุณสามารถดูอุปกรณ์ที่เชื่อมต่อ และรับการแจ้งเตือนเมื่อมีการส่งสัญญาณเสียงหรือเมื่อการเชื่อมต่อขาดหายไป แม้ว่าจะไม่ได้อนุญาตนี้ การเชื่อมต่อก็ยังสามารถทำงานในเบื้องหลังได้</string>
+  <string name="connection_alert_permission_denied_title" tools:machine_translated="true">เปิดการแจ้งเตือน</string>
+  <string name="connection_alert_permission_denied_message" tools:machine_translated="true">เปิดใช้งานการแจ้งเตือนสำหรับ ConnectBot ในการตั้งค่า Android เพื่อดูรายการอุปกรณ์ที่เชื่อมต่อ และรับการแจ้งเตือนเมื่อมีการเชื่อมต่อหรือตัดการเชื่อมต่อ รวมถึงเสียงแจ้งเตือนจากเทอร์มินัล การรองรับการเชื่อมต่อในเบื้องหลังยังคงเปิดใช้งานอยู่</string>
+  <string name="profile_bold_as_bright" tools:machine_translated="true">ใช้สีสว่างสำหรับข้อความตัวหนา</string>
+  <string name="profile_bold_as_bright_summary" tools:machine_translated="true">ใช้สี ANSI แบบสว่างสำหรับข้อความตัวหนา มีผลกับเซสชันเทอร์มินัลใหม่</string>
+  <string name="known_hosts_title" tools:machine_translated="true">โฮสต์ที่รู้จัก</string>
+  <string name="hostpref_known_hosts_title" tools:machine_translated="true">คีย์สำหรับโฮสต์ที่รู้จัก</string>
+  <string name="hostpref_known_hosts_summary" tools:machine_translated="true">ดู นำเข้า หรือลบกุญแจที่เชื่อถือได้สำหรับโฮสต์นี้</string>
+  <string name="known_hosts_empty" tools:machine_translated="true">ไม่พบโฮสต์ที่รู้จัก</string>
+  <string name="known_host_algorithm" tools:machine_translated="true">อัลกอริทึม: %1$s</string>
+  <string name="known_host_delete" tools:machine_translated="true">ลบโฮสต์ที่รู้จัก</string>
+  <string name="known_host_delete_confirm" tools:machine_translated="true">ลบ</string>
+  <string name="known_host_delete_title" tools:machine_translated="true">ต้องการลบโฮสต์ที่รู้จักหรือไม่</string>
+  <string name="known_host_delete_message" tools:machine_translated="true">คีย์สำหรับ %1$s จะต้องได้รับการตรวจสอบอีกครั้งในการเชื่อมต่อครั้งถัดไป</string>
+  <string name="known_hosts_error" tools:machine_translated="true">ไม่สามารถอัปเดตรายการโฮสต์ที่รู้จักได้</string>
+  <string name="known_host_import" tools:machine_translated="true">นำเข้าคีย์โฮสต์</string>
+  <string name="known_host_import_title" tools:machine_translated="true">นำเข้าคีย์โฮสต์</string>
+  <string name="known_host_import_key_label" tools:machine_translated="true">คีย์สาธารณะของ OpenSSH</string>
+  <string name="known_host_import_help" tools:machine_translated="true">วางคีย์สาธารณะทั้งหมด เช่น “ssh-ed25519 AAAA…” การนำเข้าโดยใช้เพียงค่าแฮช (fingerprint) อย่างเดียวจะไม่สำเร็จ</string>
+  <string name="known_host_import_invalid" tools:machine_translated="true">กรุณากรอกคีย์สาธารณะ OpenSSH ที่ถูกต้อง อัลกอริทึมและคีย์ที่เข้ารหัสจะต้องตรงกัน</string>
+  <string name="known_host_import_confirm" tools:machine_translated="true">นำเข้า</string>
+  <string name="logs_exit_history" tools:machine_translated="true">บันทึกการสิ้นสุดกระบวนการล่าสุด</string>
+  <string name="logs_exit_history_empty" tools:machine_translated="true">ไม่มีข้อมูลการสิ้นสุดกระบวนการให้ใช้งาน</string>
+  <string name="logs_exit_history_unavailable" tools:machine_translated="true">ไม่สามารถแสดงประวัติการสิ้นสุดการทำงานของโปรแกรมได้</string>
+  <string name="logs_exit_description_unavailable" tools:machine_translated="true">ไม่มีคำอธิบาย</string>
+  <string name="logs_exit_details" tools:machine_translated="true">เวลา: %1$s\nกระบวนการ: %2$s (PID %3$d)\nสาเหตุ: %4$s (%5$d)\nสถานะ/สัญญาณ: %6$d\nคำอธิบาย: %7$s\nหน่วยความจำที่บันทึกครั้งล่าสุด: PSS %8$d kB, RSS %9$d kB</string>
+  <string name="save_tombstone" tools:machine_translated="true">บันทึกข้อมูลการเกิดข้อผิดพลาด</string>
+  <string name="tombstone_save_info" tools:machine_translated="true">บันทึกรายงานข้อผิดพลาดล่าสุดไปยังตำแหน่งที่คุณต้องการ</string>
+  <string name="tombstone_saved" tools:machine_translated="true">บันทึกข้อมูลการเกิดข้อผิดพลาดแล้ว</string>
+  <string name="tombstone_unavailable" tools:machine_translated="true">ไม่มีรายงานการขัดข้องของโค้ดเนทีฟให้ใช้งาน Android อาจลบรายงานนี้ไปแล้ว</string>
+  <string name="tombstone_save_failed" tools:machine_translated="true">ไม่สามารถบันทึกข้อมูลการเกิดข้อผิดพลาดได้</string>
+  <string name="pubkey_import_save_failed" tools:machine_translated="true">ไม่สามารถบันทึกคีย์ได้ โปรดลองใช้ชื่อเล่นอื่น หรือลองใหม่อีกครั้ง</string>
+  <string name="shortcut_create_failed" tools:machine_translated="true">ไม่สามารถสร้างทางลัดได้ โปรดลองใหม่อีกครั้ง</string>
+  <string name="terminal_jump_cycle" tools:machine_translated="true">เกิดข้อผิดพลาดเนื่องจากมีการวนซ้ำในลำดับการเชื่อมต่อผ่านโฮสต์ หากเกิดปัญหานี้ โปรดตรวจสอบการตั้งค่าโฮสต์ที่ใช้ในการเชื่อมต่อ</string>
+  <string name="terminal_jump_too_deep" tools:machine_translated="true">จำนวนโฮสต์ที่ใช้เชื่อมต่อกันเกินขีดจำกัดที่กำหนดไว้ (32 โฮสต์)</string>
+  <string name="telnet_echo_title" tools:machine_translated="true">แสดงผลการพิมพ์ในเครื่อง</string>
+  <string name="telnet_echo_summary" tools:machine_translated="true">เลือกว่าจะแสดงข้อความที่พิมพ์ในเครื่องหรือไม่ หากเปิดใช้งานอยู่ตลอดเวลา อาจทำให้ข้อความซ้ำเมื่อเซิร์ฟเวอร์ส่งกลับมา</string>
+  <string name="telnet_echo_auto" tools:machine_translated="true">อัตโนมัติ</string>
+  <string name="telnet_echo_on" tools:machine_translated="true">เปิดใช้งานเสมอ</string>
+  <string name="telnet_echo_off" tools:machine_translated="true">ปิดเสมอ</string>
+  <string name="telnet_negotiation_title" tools:machine_translated="true">เริ่มต้นการเจรจา</string>
+  <string name="telnet_negotiation_summary" tools:machine_translated="true">เมื่อเชื่อมต่อ ให้เจรจาต่อรองเกี่ยวกับคุณสมบัติของเทอร์มินัล หรือรอให้เซิร์ฟเวอร์ร้องขอคุณสมบัติเหล่านั้น</string>
+  <string name="telnet_negotiation_interactive" tools:machine_translated="true">เจรจาเมื่อเชื่อมต่อ</string>
+  <string name="telnet_negotiation_passive" tools:machine_translated="true">รอเซิร์ฟเวอร์</string>
+  <string name="telnet_nonbinary_title" tools:machine_translated="true">ข้อมูลที่ไม่ใช่แบบไบนารี</string>
+  <string name="telnet_nonbinary_summary" tools:machine_translated="true">หากเซิร์ฟเวอร์ไม่รองรับโหมดไบนารี ให้เลือกใช้รูปแบบข้อมูลแบบเก่าที่มี 8 บิต หรือบังคับให้ใช้ ASCII ทั้งสองฝั่งจะต้องใช้รูปแบบการเข้ารหัสเดียวกัน</string>
+  <string name="telnet_nonbinary_legacy" tools:machine_translated="true">อนุญาตให้ใช้ไบต์แบบ 8 บิตแบบเดิม</string>
+  <string name="telnet_nonbinary_ascii" tools:machine_translated="true">กำหนดให้ใช้ ASCII</string>
+  <string name="telnet_newline_title" tools:machine_translated="true">การจัดการการขึ้นบรรทัดใหม่ของข้อความที่คัดลอกมา</string>
+  <string name="telnet_newline_summary" tools:machine_translated="true">นอกเหนือจากโหมดไบนารี ให้แปลงอักขระขึ้นบรรทัดใหม่ (LF) ที่คัดลอกมาเป็น CRLF หรือคงไว้เป็น LF นอกจากนี้ ยังใช้กับข้อความที่ใช้ในการทำงานอัตโนมัติด้วย</string>
+  <string name="telnet_newline_crlf" tools:machine_translated="true">แปลง LF เป็น CRLF</string>
+  <string name="telnet_newline_lf" tools:machine_translated="true">เก็บรักษา LF ไว้</string>
+  <string name="telnet_ascii_input_rejected" tools:machine_translated="true">ไม่สามารถส่งข้อมูลได้ การเชื่อมต่อนี้จำเป็นต้องใช้รูปแบบ ASCII จนกว่าเซิร์ฟเวอร์จะเปิดใช้งานโหมดไบนารี</string>
+  <string name="telnet_input_rejected" tools:machine_translated="true">ไม่สามารถส่งข้อมูลไปยังเซิร์ฟเวอร์ Telnet นี้ได้</string>
+  <string name="terminal_connection_failed" tools:machine_translated="true">ไม่สามารถเชื่อมต่อได้</string>
+  <string name="terminal_connected" tools:machine_translated="true">เชื่อมต่อสำเร็จ</string>
+  <string name="terminal_auth_success" tools:machine_translated="true">การยืนยันตัวตนสำเร็จ</string>
+  <string name="terminal_session_failed" tools:machine_translated="true">ไม่สามารถเปิดเซสชัน SSH ได้</string>
+  <string name="terminal_pty_rejected" tools:machine_translated="true">เซิร์ฟเวอร์ SSH ปฏิเสธคำขอการเชื่อมต่อเทอร์มินัล</string>
+  <string name="terminal_shell_rejected" tools:machine_translated="true">เซิร์ฟเวอร์ SSH ปฏิเสธคำขอเปิดเชลล์</string>
+  <string name="console_menu_connection_info" tools:machine_translated="true">ข้อมูลการเชื่อมต่อ</string>
+  <string name="connection_info_protocol" tools:machine_translated="true">โปรโตคอล</string>
+  <string name="connection_info_host" tools:machine_translated="true">โฮสต์</string>
+  <string name="connection_info_port" tools:machine_translated="true">พอร์ต</string>
+  <string name="connection_info_ssh_port" tools:machine_translated="true">พอร์ต SSH</string>
+  <string name="connection_info_username" tools:machine_translated="true">ชื่อผู้ใช้</string>
+  <string name="connection_info_status" tools:machine_translated="true">สถานะ</string>
+  <string name="connection_info_connecting" tools:machine_translated="true">กำลังเชื่อมต่อ</string>
+  <string name="connection_info_connected" tools:machine_translated="true">เชื่อมต่อแล้ว</string>
+  <string name="connection_info_disconnected" tools:machine_translated="true">ตัดการเชื่อมต่อแล้ว</string>
+  <string name="connection_info_local_address" tools:machine_translated="true">ที่อยู่ภายในเครือข่าย</string>
+  <string name="connection_info_ssh_bootstrap" tools:machine_translated="true">รายละเอียดการเริ่มต้นใช้งาน SSH</string>
+  <string name="connection_info_ssh_negotiation" tools:machine_translated="true">รายละเอียดการเจรจาผ่านการเชื่อมต่อ SSH</string>
+  <string name="connection_info_unavailable" tools:machine_translated="true">ไม่มีข้อมูลรายละเอียดเกี่ยวกับการเจรจาเพื่อเชื่อมต่อ SSH</string>
+  <string name="connection_info_key_exchange" tools:machine_translated="true">การแลกเปลี่ยนคีย์</string>
+  <string name="connection_info_host_key" tools:machine_translated="true">คีย์โฮสต์ของเซิร์ฟเวอร์</string>
+  <string name="connection_info_cipher_outbound" tools:machine_translated="true">การเข้ารหัส: จากไคลเอนต์ไปยังเซิร์ฟเวอร์</string>
+  <string name="connection_info_cipher_inbound" tools:machine_translated="true">การเข้ารหัส: จากเซิร์ฟเวอร์ไปยังไคลเอนต์</string>
+  <string name="connection_info_mac_outbound" tools:machine_translated="true">ความสมบูรณ์: จากไคลเอนต์ไปยังเซิร์ฟเวอร์</string>
+  <string name="connection_info_mac_inbound" tools:machine_translated="true">ความสมบูรณ์: จากเซิร์ฟเวอร์ไปยังไคลเอนต์</string>
+  <string name="connection_info_integrated_mac" tools:machine_translated="true">รวมเข้ากับระบบการเข้ารหัส</string>
+  <string name="connection_info_post_quantum" tools:machine_translated="true">การแลกเปลี่ยนคีย์ที่รองรับระบบรักษาความปลอดภัยแบบโพสต์ควอนตัม</string>
+  <string name="connection_info_yes" tools:machine_translated="true">ใช่</string>
+  <string name="connection_info_no" tools:machine_translated="true">ไม่มี</string>
+  <string name="connection_info_port_forwards" tools:machine_translated="true">การส่งต่อพอร์ต</string>
+  <string name="connection_info_configured_source" tools:machine_translated="true">กำหนดค่าแหล่งที่มา</string>
+  <string name="connection_info_bound_port" tools:machine_translated="true">พอร์ตที่ถูกกำหนดให้ใช้งาน</string>
+  <string name="connection_info_not_bound" tools:machine_translated="true">ไม่ได้ผูกไว้</string>
+  <string name="connection_info_forward_status" tools:machine_translated="true">สถานะการส่งต่อพอร์ต</string>
+  <string name="connection_info_forward_active" tools:machine_translated="true">กำลังใช้งาน</string>
+  <string name="connection_info_forward_inactive" tools:machine_translated="true">ไม่ได้ใช้งาน</string>
+  <string name="connection_info_forward_destination" tools:machine_translated="true">ปลายทาง</string>
+  <string name="crypto_policy_title" tools:machine_translated="true">นโยบายด้านการเข้ารหัส</string>
+  <string name="crypto_policy_default" tools:machine_translated="true">ค่าเริ่มต้น</string>
+  <string name="crypto_policy_future" tools:machine_translated="true">อนาคต</string>
+  <string name="crypto_policy_legacy" tools:machine_translated="true">แบบเก่า</string>
+  <string name="crypto_policy_fips" tools:machine_translated="true">อัลกอริทึม FIPS</string>
+  <string name="crypto_policy_custom" tools:machine_translated="true">กำหนดเอง</string>
+  <string name="crypto_policy_default_subtitle" tools:machine_translated="true">อัลกอริทึมและขนาดคีย์ที่แนะนำ</string>
+  <string name="crypto_policy_future_subtitle" tools:machine_translated="true">กำหนดให้ใช้การแลกเปลี่ยนคีย์แบบโพสต์ควอนตัม</string>
+  <string name="crypto_policy_fips_subtitle" tools:machine_translated="true">จำกัดอัลกอริทึม ไม่ได้รับการรับรองตามมาตรฐาน FIPS</string>
+  <string name="crypto_policy_legacy_subtitle" tools:machine_translated="true">อนุญาตให้อัลกอริทึมรุ่นเก่าเพื่อรองรับการทำงานร่วมกัน</string>
+  <string name="crypto_policy_custom_subtitle" tools:machine_translated="true">เลือกอัลกอริทึมและขนาดคีย์ขั้นต่ำ</string>
+  <string name="crypto_policy_default_summary" tools:machine_translated="true">อัลกอริทึมและข้อกำหนดเกี่ยวกับขนาดคีย์ที่ทันสมัย ซึ่งได้รับการดูแลรักษาโดยไลบรารี SSH</string>
+  <string name="crypto_policy_future_summary" tools:machine_translated="true">จำเป็นต้องใช้ระบบแลกเปลี่ยนคีย์แบบผสมผสานที่รองรับการเข้ารหัสแบบโพสต์ควอนตัม, คีย์การเข้ารหัสขนาด 256 บิต และคีย์ RSA ที่มีความแข็งแกร่งมากขึ้น</string>
+  <string name="crypto_policy_fips_summary" tools:machine_translated="true">จำกัดตัวเลือกอัลกอริทึม ไม่ได้กำหนดมาตรฐานการตรวจสอบ FIPS</string>
+  <string name="crypto_policy_legacy_summary" tools:machine_translated="true">อนุญาตให้อัลกอริทึมรุ่นเก่าและคีย์ RSA และ DH ที่มีขนาดเล็กลง เพื่อให้สามารถใช้งานร่วมกับระบบเดิมได้ แต่อัลกอริทึมรุ่นใหม่ยังคงเป็นตัวเลือกที่แนะนำ</string>
+  <string name="crypto_policy_custom_summary" tools:machine_translated="true">ปรับแต่งค่าเริ่มต้น การเลือกอัลกอริทึมและขนาดคีย์ขั้นต่ำเป็นอิสระจากกัน</string>
+  <string name="crypto_minimum_rsa" tools:machine_translated="true">จำนวนบิตขั้นต่ำสำหรับ RSA</string>
+  <string name="crypto_minimum_dh" tools:machine_translated="true">จำนวนบิตขั้นต่ำสำหรับ DH</string>
+  <string name="crypto_inherit_bits" tools:machine_translated="true">ใช้ค่าเริ่มต้น (%1$d บิต)</string>
+  <string name="crypto_minimum_summary" tools:machine_translated="true">หากปล่อยว่างไว้ ระบบจะใช้ค่าเริ่มต้นตามปกติ ค่านี้จะใช้กับอัลกอริทึมที่เปิดใช้งานไว้อย่างชัดเจนด้วย</string>
+  <string name="crypto_minimum_invalid" tools:machine_translated="true">ป้อนค่าอย่างน้อย 1024 บิต ค่า DH ต้องไม่เกิน 8192 บิต</string>
+  <string name="crypto_category_kex" tools:machine_translated="true">อัลกอริทึมสำหรับการแลกเปลี่ยนคีย์</string>
+  <string name="crypto_category_cipher" tools:machine_translated="true">อัลกอริทึมการเข้ารหัส</string>
+  <string name="crypto_category_mac" tools:machine_translated="true">อัลกอริทึมสำหรับการตรวจสอบความถูกต้องของข้อความ</string>
+  <string name="crypto_category_hostkey" tools:machine_translated="true">อัลกอริทึมสำหรับคีย์โฮสต์</string>
+  <string name="crypto_category_pubkey" tools:machine_translated="true">อัลกอริทึมการยืนยันตัวตนด้วยคีย์สาธารณะ</string>
+  <string name="crypto_mode_title" tools:machine_translated="true">โหมดการเลือก</string>
+  <string name="crypto_mode_default" tools:machine_translated="true">ใช้ค่าเริ่มต้น</string>
+  <string name="crypto_mode_delta" tools:machine_translated="true">แก้ไขค่าเริ่มต้น</string>
+  <string name="crypto_mode_exact" tools:machine_translated="true">ใช้เฉพาะรายการเหล่านี้</string>
+  <string name="crypto_apply" tools:machine_translated="true">นำไปใช้</string>
+  <string name="crypto_expression" tools:machine_translated="true">นิพจน์ของอัลกอริทึม</string>
+  <string name="crypto_expression_help" tools:machine_translated="true">ชื่อที่คั่นด้วยเครื่องหมายจุลภาค ในส่วน \"แก้ไขค่าเริ่มต้น\" ให้ใส่เครื่องหมาย ^ (ไว้ด้านหน้า), + (ไว้ด้านท้าย) หรือ - (ยกเว้น) นำหน้าชื่อแต่ละรายการ</string>
+  <string name="crypto_expression_invalid" tools:machine_translated="true">ใช้ชื่อ SSH ที่ไม่ซ้ำกัน และเลือกใช้โหมดการเลือกเพียงโหมดเดียว รายการที่ระบุจะต้องไม่เป็นรายการว่างเปล่า</string>
+  <string name="crypto_effective_order" tools:machine_translated="true">ลำดับความสำคัญที่มีผลบังคับใช้</string>
+  <string name="crypto_algorithm_unavailable" tools:machine_translated="true">ไม่สามารถใช้งานได้บนอุปกรณ์นี้ แต่ยังคงอยู่ในค่ากำหนดของคุณ</string>
+  <string name="crypto_algorithm_filtered" tools:machine_translated="true">ถูกยกเว้นเนื่องจากขนาดคีย์ต่ำกว่าเกณฑ์ที่กำหนด</string>
+  <string name="crypto_algorithm_default" tools:machine_translated="true">เปิดใช้งานตามค่าเริ่มต้น</string>
+  <string name="crypto_algorithm_optional" tools:machine_translated="true">พร้อมใช้งาน แต่ไม่ได้เปิดใช้งานในค่าเริ่มต้น</string>
+  <string name="crypto_prepend" tools:machine_translated="true">เลือกอันแรก</string>
+  <string name="crypto_append" tools:machine_translated="true">เพิ่มต่อท้าย</string>
+  <string name="crypto_exclude" tools:machine_translated="true">ยกเว้น</string>
+  <string name="crypto_inherit" tools:machine_translated="true">ใช้ค่าเริ่มต้น</string>
+  <string name="crypto_reason_unsupported" tools:machine_translated="true">ไลบรารีนี้ยังไม่ได้ติดตั้งใช้งาน</string>
+  <string name="crypto_reason_unavailable" tools:machine_translated="true">ไม่สามารถใช้งานได้กับผู้ให้บริการเข้ารหัสที่ติดตั้งไว้</string>
+  <string name="crypto_reason_dh_small" tools:machine_translated="true">กลุ่ม DH มีขนาดเล็กกว่าค่าต่ำสุดที่กำหนดไว้</string>
+  <string name="crypto_reason_rsa_small" tools:machine_translated="true">คีย์หรือใบรับรองไม่เป็นไปตามข้อกำหนดของนโยบาย RSA หรือนโยบายใบรับรอง</string>
+  <string name="crypto_connection_warning" tools:machine_translated="true">คำเตือน — %1$s: %2$s: %3$s ถูกข้ามไป (%4$s)</string>
+  <string name="crypto_no_algorithms" tools:machine_translated="true">นโยบายการเข้ารหัสลับทำให้ไม่มีอัลกอริทึม %1$s ที่ใช้งานได้</string>
+  <string name="crypto_policy_failed" tools:machine_translated="true">นโยบายการเข้ารหัสสำหรับ %1$s ล้มเหลว: %2$s</string>
+  <string name="crypto_policy_host" tools:machine_translated="true">นโยบายด้านการเข้ารหัส — %1$s</string>
+  <string name="crypto_minimums" tools:machine_translated="true">ขนาดคีย์ขั้นต่ำ</string>
+  <string name="crypto_minimum_values" tools:machine_translated="true">RSA: %1$d บิต; DH แบบฟิลด์จำกัด: %2$d บิต</string>
+  <string name="crypto_show_effective_order" tools:machine_translated="true">แสดงลำดับความสำคัญที่มีประสิทธิภาพ</string>
+  <string name="crypto_hide_effective_order" tools:machine_translated="true">ซ่อนลำดับความสำคัญที่ใช้งานได้ผล</string>
+  <string name="crypto_change_algorithm_state" tools:machine_translated="true">เปลี่ยนสถานะสำหรับ %1$s</string>
+  <string name="crypto_states_help" tools:machine_translated="true">^ ให้ความสำคัญกับอันแรก · + เพิ่ม · ✓ ทำตามค่าเริ่มต้น · − ยกเว้น</string>
+  <string name="keyboard_key_ctrl" tools:machine_translated="true">ปุ่ม Ctrl</string>
+  <string name="keyboard_key_alt" tools:machine_translated="true">ปุ่ม Alt</string>
+  <string name="keyboard_key_shift" tools:machine_translated="true">ปุ่ม Shift</string>
+  <string name="keyboard_key_escape" tools:machine_translated="true">Esc</string>
+  <string name="keyboard_key_tab" tools:machine_translated="true">แท็บ</string>
+  <string name="keyboard_key_enter" tools:machine_translated="true">กด Enter</string>
+  <string name="keyboard_key_backspace" tools:machine_translated="true">ปุ่มลบอักขระ</string>
+  <string name="keyboard_key_delete" tools:machine_translated="true">ลบ</string>
+  <string name="keyboard_key_insert" tools:machine_translated="true">แทรก</string>
+  <string name="keyboard_key_arrow_up" tools:machine_translated="true">ลูกศรชี้ขึ้น</string>
+  <string name="keyboard_key_arrow_down" tools:machine_translated="true">ลูกศรชี้ลง</string>
+  <string name="keyboard_key_arrow_left" tools:machine_translated="true">ลูกศรชี้ไปทางซ้าย</string>
+  <string name="keyboard_key_arrow_right" tools:machine_translated="true">→</string>
+  <string name="keyboard_key_home" tools:machine_translated="true">หน้าหลัก</string>
+  <string name="keyboard_key_end" tools:machine_translated="true">สิ้นสุด</string>
+  <string name="keyboard_key_page_up" tools:machine_translated="true">เลื่อนหน้าขึ้น</string>
+  <string name="keyboard_key_page_down" tools:machine_translated="true">เลื่อนหน้าลง</string>
+  <string name="keyboard_key_text_input" tools:machine_translated="true">การป้อนข้อความ</string>
+  <string name="keyboard_key_toggle_compose" tools:machine_translated="true">สลับปุ่ม</string>
+  <string name="keyboard_key_toggle_ime" tools:machine_translated="true">แป้นพิมพ์</string>
+  <string name="keyboard_key_f1" tools:machine_translated="true">F1</string>
+  <string name="keyboard_key_f2" tools:machine_translated="true">F2</string>
+  <string name="keyboard_key_f3" tools:machine_translated="true">F3</string>
+  <string name="keyboard_key_f4" tools:machine_translated="true">F4</string>
+  <string name="keyboard_key_f5" tools:machine_translated="true">F5</string>
+  <string name="keyboard_key_f6" tools:machine_translated="true">F6</string>
+  <string name="keyboard_key_f7" tools:machine_translated="true">F7</string>
+  <string name="keyboard_key_f8" tools:machine_translated="true">F8</string>
+  <string name="keyboard_key_f9" tools:machine_translated="true">F9</string>
+  <string name="keyboard_key_f10" tools:machine_translated="true">F10</string>
+  <string name="keyboard_key_f11" tools:machine_translated="true">F11</string>
+  <string name="keyboard_key_f12" tools:machine_translated="true">F12</string>
+  <string name="keyboard_settings_title" tools:machine_translated="true">แป้นพิมพ์สำหรับเทอร์มินัล</string>
+  <string name="keyboard_layouts" tools:machine_translated="true">รูปแบบการจัดวางแป้นพิมพ์</string>
+  <string name="keyboard_macros" tools:machine_translated="true">มาโครที่ใช้ร่วมกัน</string>
+  <string name="keyboard_missing_macro" tools:machine_translated="true">ไม่มีมาโคร</string>
+  <string name="keyboard_unsupported" tools:machine_translated="true">การตั้งค่าไม่รองรับ</string>
+  <string name="keyboard_action_failed" tools:machine_translated="true">การทำงานของแป้นพิมพ์ล้มเหลว</string>
+  <string name="keyboard_move_up" tools:machine_translated="true">เลื่อนขึ้น</string>
+  <string name="keyboard_move_down" tools:machine_translated="true">เลื่อนลง</string>
+  <string name="keyboard_move_left" tools:machine_translated="true">เลื่อนไปทางซ้าย</string>
+  <string name="keyboard_move_right" tools:machine_translated="true">เลื่อนไปทางขวา</string>
+  <string name="keyboard_off" tools:machine_translated="true">ปิด</string>
+  <string name="keyboard_once" tools:machine_translated="true">ปุ่มถัดไป</string>
+  <string name="keyboard_locked" tools:machine_translated="true">ล็อคแล้ว</string>
+  <string name="keyboard_new_layout" tools:machine_translated="true">รูปแบบใหม่</string>
+  <string name="keyboard_new_macro" tools:machine_translated="true">สร้างมาโครใหม่</string>
+  <string name="keyboard_copy_suffix" tools:machine_translated="true">(คัดลอก)</string>
+  <string name="keyboard_back" tools:machine_translated="true">ย้อนกลับ</string>
+  <string name="keyboard_error" tools:machine_translated="true">ไม่สามารถบันทึกการเปลี่ยนแปลงได้: %1$s</string>
+  <string name="keyboard_add_layout" tools:machine_translated="true">เพิ่มรูปแบบการจัดวาง</string>
+  <string name="keyboard_add_macro" tools:machine_translated="true">เพิ่มมาโคร</string>
+  <string name="keyboard_edit" tools:machine_translated="true">แก้ไข</string>
+  <string name="keyboard_duplicate" tools:machine_translated="true">ซ้ำ</string>
+  <string name="keyboard_delete" tools:machine_translated="true">ลบ</string>
+  <string name="keyboard_default" tools:machine_translated="true">ใช้เป็นค่าเริ่มต้นของแอป</string>
+  <string name="keyboard_used_by" tools:machine_translated="true">ใช้ใน: %1$s</string>
+  <string name="keyboard_confirm" tools:machine_translated="true">ยืนยัน</string>
+  <string name="keyboard_confirm_message" tools:machine_translated="true">ต้องการใช้การเปลี่ยนแปลงที่อาจทำให้ข้อมูลสูญหายนี้หรือไม่ การแก้ไขรูปแบบที่บันทึกไว้ก่อนหน้านี้อาจถูกลบ หากรีเซ็ตรูปแบบ ระบบจะเก็บรักษามาโครที่แชร์ไว้</string>
+  <string name="keyboard_cancel" tools:machine_translated="true">ยกเลิก</string>
+  <string name="keyboard_name" tools:machine_translated="true">ชื่อ</string>
+  <string name="keyboard_width" tools:machine_translated="true">ความกว้างของปุ่ม (หน่วยเป็น dp, สำหรับปุ่มทั้งหมด)</string>
+  <string name="keyboard_height" tools:machine_translated="true">ความสูงของปุ่ม (หน่วยเป็น dp, สำหรับปุ่มทั้งหมด)</string>
+  <string name="keyboard_grid_help" tools:machine_translated="true">แตะที่ปุ่มเพื่อแก้ไข แตะค้างไว้แล้วลากเพื่อย้าย ลากระหว่างส่วนต่างๆ เพื่อตรึงหรือยกเลิกการตรึง ขนาดของปุ่มจะใช้กับทุกปุ่ม</string>
+  <string name="keyboard_drag_button" tools:machine_translated="true">ลากเพื่อจัดเรียงปุ่มใหม่</string>
+  <string name="keyboard_add_button" tools:machine_translated="true">เพิ่มปุ่ม</string>
+  <string name="keyboard_visible" tools:machine_translated="true">มองเห็นได้</string>
+  <string name="keyboard_row" tools:machine_translated="true">แถว (เริ่มต้นที่ 0)</string>
+  <string name="keyboard_column" tools:machine_translated="true">คอลัมน์ (เริ่มต้นที่ 0)</string>
+  <string name="keyboard_row_span" tools:machine_translated="true">จำนวนแถว</string>
+  <string name="keyboard_column_span" tools:machine_translated="true">จำนวนคอลัมน์</string>
+  <string name="keyboard_remove_button" tools:machine_translated="true">ลบปุ่ม</string>
+  <string name="keyboard_save" tools:machine_translated="true">บันทึก</string>
+  <string name="keyboard_reset" tools:machine_translated="true">คืนค่าเริ่มต้น</string>
+  <string name="keyboard_use_default" tools:machine_translated="true">ใช้ค่าเริ่มต้นของแอป</string>
+  <string name="keyboard_visual_editor" tools:machine_translated="true">ตัวแก้ไขด้วยภาพ</string>
+  <string name="keyboard_text_editor" tools:machine_translated="true">โปรแกรมแก้ไขข้อความ</string>
+  <string name="keyboard_macro_help" tools:machine_translated="true">ดำเนินการหนึ่งรายการต่อหนึ่งบรรทัด: key ctrl+b, text \"hello\", key enter, bytes 1b 5b 41. ข้อความจะใช้รูปแบบการหลีกเลี่ยงอักขระพิเศษแบบ JSON.</string>
+  <string name="keyboard_steps" tools:machine_translated="true">ขั้นตอนการทำงานของมาโคร</string>
+  <string name="keyboard_add_text" tools:machine_translated="true">เพิ่มข้อความ</string>
+  <string name="keyboard_add_key" tools:machine_translated="true">เพิ่มปุ่ม</string>
+  <string name="keyboard_add_bytes" tools:machine_translated="true">เพิ่มไบต์</string>
+  <string name="keyboard_text" tools:machine_translated="true">ข้อความที่จะส่ง</string>
+  <string name="keyboard_bytes" tools:machine_translated="true">ค่าไบต์ที่แน่นอน (เลขฐานสิบหก)</string>
+  <string name="keyboard_character" tools:machine_translated="true">ตัวอักษร</string>
+  <string name="terminal_key_space" tools:machine_translated="true">ช่องว่าง</string>
+  <string name="terminal_key_keypad" tools:machine_translated="true">ปุ่ม %1$s บนแป้นตัวเลข</string>
+  <string name="keyboard_button_label" tools:machine_translated="true">ข้อความบนปุ่ม</string>
+  <string name="keyboard_preset_citrus" tools:machine_translated="true">ซิตรัส</string>
+  <string name="keyboard_preset_citrus_subtitle" tools:machine_translated="true">ชุดคำสั่งควบคุมสำหรับอุปกรณ์ขนาดเล็ก</string>
+  <string name="keyboard_preset_last_stop" tools:machine_translated="true">ป้ายสุดท้าย</string>
+  <string name="keyboard_preset_last_stop_subtitle" tools:machine_translated="true">ส่วนควบคุมที่ใช้งานง่ายและมีพื้นที่กว้างขวาง</string>
+  <string name="keyboard_preset_claw" tools:machine_translated="true">คลอว์</string>
+  <string name="keyboard_preset_claw_subtitle" tools:machine_translated="true">ปรับแต่งให้เหมาะสมสำหรับ Claude Code</string>
+  <string name="keyboard_preset_scribe" tools:machine_translated="true">สไครบ์</string>
+  <string name="keyboard_preset_scribe_subtitle" tools:machine_translated="true">ปรับแต่งให้เหมาะสมสำหรับ Codex CLI</string>
+  <string name="keyboard_choose_preset" tools:machine_translated="true">เลือกรูปแบบแป้นพิมพ์</string>
+  <string name="keyboard_original_layout" tools:machine_translated="true">รูปแบบแป้นพิมพ์ ConnectBot แบบดั้งเดิม</string>
+  <string name="keyboard_fit_to_width" tools:machine_translated="true">ปรับขนาดให้พอดีกับความกว้าง</string>
+  <string name="keyboard_layer" tools:machine_translated="true">เลเยอร์ %1$d</string>
+  <string name="keyboard_layer_short" tools:machine_translated="true">เลเยอร์ %1$d</string>
+  <string name="keyboard_add_layer_switch" tools:machine_translated="true">สลับเลเยอร์</string>
+  <string name="keyboard_layer_destination" tools:machine_translated="true">ปลายทางของเลเยอร์</string>
+  <string name="keyboard_layer_next" tools:machine_translated="true">เลเยอร์ถัดไปที่ไม่ว่างเปล่า</string>
+  <string name="keyboard_fn" tools:machine_translated="true">FN</string>
+  <string name="keyboard_layer_empty" tools:machine_translated="true">เลเยอร์ปลายทางว่างเปล่า</string>
+  <string name="keyboard_action_stop" tools:machine_translated="true">หยุด</string>
+  <string name="keyboard_action_history" tools:machine_translated="true">ประวัติ (ย่อ)</string>
+  <string name="keyboard_action_mode" tools:machine_translated="true">โหมด</string>
+  <string name="keyboard_action_newline" tools:machine_translated="true">ขึ้นบรรทัดใหม่</string>
+  <string name="keyboard_action_log" tools:machine_translated="true">บันทึก</string>
+  <string name="keyboard_action_edit" tools:machine_translated="true">แก้ไข</string>
+  <string name="keyboard_action_copy" tools:machine_translated="true">คัดลอก</string>
+  <string name="keyboard_key_paste" tools:machine_translated="true">วาง</string>
+  <string name="keyboard_shortcut_description" tools:machine_translated="true">%1$s (%2$s)</string>
+  <string name="keyboard_action_stop_full" tools:machine_translated="true">หยุดชั่วคราว</string>
+  <string name="keyboard_action_history_full" tools:machine_translated="true">ค้นหาในประวัติคำสั่ง</string>
+  <string name="keyboard_action_mode_full" tools:machine_translated="true">สลับโหมดการอนุญาต</string>
+  <string name="keyboard_action_newline_full" tools:machine_translated="true">แทรกบรรทัดใหม่</string>
+  <string name="keyboard_action_log_full" tools:machine_translated="true">แสดง/ซ่อนบันทึกการสนทนา</string>
+  <string name="keyboard_action_edit_full" tools:machine_translated="true">เปิดโปรแกรมแก้ไขภายนอก</string>
+  <string name="keyboard_action_copy_full" tools:machine_translated="true">คัดลอกข้อความตอบกลับ</string>
+  <string name="macro_assign" tools:machine_translated="true">กำหนดมาโคร</string>
+  <string name="macro_import" tools:machine_translated="true">นำเข้ามาโคร</string>
+  <string name="macro_export" tools:machine_translated="true">ส่งออกแมโคร</string>
+  <string name="macro_none" tools:machine_translated="true">ไม่มีมาโครที่บันทึกไว้</string>
+  <string name="automation_run_macro" tools:machine_translated="true">เรียกใช้แมโคร</string>
+  <string name="macro_choose" tools:machine_translated="true">เลือกมาโคร</string>
+  <string name="macro_manage" tools:machine_translated="true">จัดการแมโคร</string>
+  <string name="keyboard_selected" tools:machine_translated="true">เลือกแล้ว</string>
+  <string name="keyboard_app_default" tools:machine_translated="true">ค่าเริ่มต้นของแอป</string>
+  <string name="keyboard_select" tools:machine_translated="true">ใช้สิ่งนี้</string>
+  <string name="keyboard_change" tools:machine_translated="true">เปลี่ยนรูปแบบ</string>
+  <string name="keyboard_customize" tools:machine_translated="true">ปรับแต่ง</string>
+  <string name="keyboard_edit_shared" tools:machine_translated="true">แก้ไขรูปแบบที่ใช้ร่วมกัน</string>
+  <string name="keyboard_make_default" tools:machine_translated="true">ใช้เป็นค่าเริ่มต้นของแอป</string>
+  <string name="keyboard_saving" tools:machine_translated="true">กำลังบันทึก…</string>
+  <string name="keyboard_context_name" tools:machine_translated="true">%1$s — %2$s</string>
+  <string name="keyboard_copy_name" tools:machine_translated="true">กำหนดเอง</string>
+  <string name="keyboard_reset_inherited" tools:machine_translated="true">ใช้คีย์บอร์ดที่สืบทอดมา</string>
+  <string name="keyboard_inherit_named" tools:machine_translated="true">%1$s — %2$s</string>
+  <string name="keyboard_from_profile" tools:machine_translated="true">จากโปรไฟล์ \"%1$s\"</string>
+  <string name="keyboard_advanced" tools:machine_translated="true">ขั้นสูง</string>
+  <string name="keyboard_usage_layout" tools:machine_translated="true">แป้นพิมพ์: %1$s</string>
+  <string name="keyboard_usage_automation" tools:machine_translated="true">ระบบอัตโนมัติหลังการลงชื่อเข้าใช้: %1$s</string>
+  <string name="keyboard_usage_profile" tools:machine_translated="true">โปรไฟล์: %1$s</string>
+  <string name="keyboard_usage_host" tools:machine_translated="true">โฮสต์: %1$s</string>
+  <string name="keyboard_delete_layout_title" tools:machine_translated="true">ต้องการลบรูปแบบ “%1$s” ใช่หรือไม่</string>
+  <string name="keyboard_delete_macro_title" tools:machine_translated="true">ลบมาโครชื่อ “%1$s” หรือไม่</string>
+  <string name="keyboard_delete_layout_message" tools:machine_translated="true">โฮสต์และโปรไฟล์ที่ใช้รูปแบบนี้ จะใช้รูปแบบแป้นพิมพ์เริ่มต้นแทน หากนี่คือรูปแบบเริ่มต้นของแอป รูปแบบอื่นจะกลายเป็นรูปแบบเริ่มต้นแทน</string>
+  <string name="keyboard_delete_macro_message" tools:machine_translated="true">การดำเนินการนี้จะลบมาโครออกจากคลังข้อมูลที่ใช้ร่วมกัน</string>
+  <string name="keyboard_reset_message" tools:machine_translated="true">ต้องการกู้คืนปุ่มและขนาดเดิมของการจัดวางนี้หรือไม่ หากต้องการ ให้บันทึกการเปลี่ยนแปลง แมโครที่แชร์ไว้จะยังคงอยู่</string>
+  <string name="macro_shared_title" tools:machine_translated="true">แก้ไขมาโครที่แชร์อยู่?</string>
+  <string name="macro_shared_message" tools:machine_translated="true">มาโครนี้ถูกนำไปใช้ในส่วนอื่น ๆ แล้ว โปรดสร้างสำเนาแยก หรือแก้ไขเวอร์ชันที่แชร์เพื่อให้ผู้ใช้ทุกคนสามารถใช้งานได้</string>
+  <string name="macro_make_copy" tools:machine_translated="true">สร้างสำเนา</string>
+  <string name="macro_edit_shared" tools:machine_translated="true">แก้ไขมาโครที่แชร์</string>
+  <string name="macro_global_save_notice" tools:machine_translated="true">กำลังบันทึกการเปลี่ยนแปลงไปยังมาโครนี้ในทุกที่ที่ใช้งาน แม้ว่าในภายหลังคุณจะลบส่วนประกอบอื่นๆ ที่เกี่ยวข้องออกไปก็ตาม</string>
+  <string name="macro_remove_uses_first" tools:machine_translated="true">ลบหรือกำหนดการใช้งานใหม่สำหรับรายการเหล่านี้ ก่อนที่จะลบมาโครนี้</string>
+  <string name="keyboard_session_only" tools:machine_translated="true">ในเซสชันนี้</string>
+  <string name="keyboard_read_only" tools:machine_translated="true">เครื่องนี้เป็นแบบอ่านได้อย่างเดียว ไม่สามารถเปลี่ยนแปลงการตั้งค่าแป้นพิมพ์ได้</string>
+  <string name="keyboard_manage_layouts" tools:machine_translated="true">จัดการรูปแบบ</string>
+  <string name="keyboard_done" tools:machine_translated="true">เสร็จแล้ว</string>
+  <string name="automation_draft_host" tools:machine_translated="true">ขั้นตอนเหล่านี้จะถูกบันทึกไว้พร้อมกับโฮสต์ใหม่</string>
+  <string name="automation_no_forwards_new_host" tools:machine_translated="true">บันทึกโฮสต์นี้และเพิ่มการตั้งค่าการส่งต่อพอร์ตก่อนที่จะใช้ฟังก์ชันการส่งต่อ</string>
+  <string name="keyboard_action_type" tools:machine_translated="true">การดำเนินการ</string>
+  <string name="keyboard_action_key" tools:machine_translated="true">ปุ่ม</string>
+  <string name="keyboard_action_macro" tools:machine_translated="true">มาโคร</string>
+  <string name="keyboard_action_modifier" tools:machine_translated="true">ตัวปรับเปลี่ยน</string>
+  <string name="keyboard_action_app" tools:machine_translated="true">การทำงานของแอป</string>
+  <string name="keyboard_action_layer" tools:machine_translated="true">เปลี่ยนเลเยอร์</string>
+  <string name="keyboard_usage_shared_layout" tools:machine_translated="true">รูปแบบที่ใช้ร่วมกัน: บันทึกการอัปเดตเพื่อให้ทุกคนที่ใช้งานสามารถเข้าถึงได้</string>
+  <string name="keyboard_layout_unavailable" tools:machine_translated="true">รูปแบบแป้นพิมพ์นี้ไม่สามารถใช้งานได้</string>
+  <string name="keyboard_grid_advanced_help" tools:machine_translated="true">แถวและคอลัมน์จะเริ่มต้นที่ 0 ในแต่ละส่วน ปุ่มแต่ละปุ่มจะสูงหนึ่งแถว การตั้งค่าจำนวนคอลัมน์ที่ปุ่มครอบคลุมจะกำหนดว่าปุ่มจะครอบคลุมเซลล์ทั้งหมดกี่เซลล์</string>
+  <string name="keyboard_appearance" tools:machine_translated="true">ลักษณะที่แสดงผล</string>
+  <string name="keyboard_background_color" tools:machine_translated="true">สีพื้นหลัง</string>
+  <string name="keyboard_text_color" tools:machine_translated="true">สีข้อความ</string>
+  <string name="keyboard_outline_color" tools:machine_translated="true">สีเส้นขอบ</string>
+  <string name="keyboard_color_value" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="keyboard_theme_color" tools:machine_translated="true">ธีมเริ่มต้น</string>
+  <string name="keyboard_background_opacity" tools:machine_translated="true">ความทึบของพื้นหลัง: %1$d%%</string>
+  <string name="keyboard_outlined" tools:machine_translated="true">มีเส้นขอบ</string>
+  <string name="keyboard_outline_thickness" tools:machine_translated="true">ความหนาของเส้นขอบ: %1$.1f dp</string>
+  <string name="keyboard_reset_appearance" tools:machine_translated="true">รีเซ็ตลักษณะที่แสดง</string>
+  <string name="keyboard_appearance_state_help" tools:machine_translated="true">ตัวปรับเปลี่ยนค่าที่ใช้งานอยู่และสวิตช์เลเยอร์จะใช้การเน้นสีตามธีม</string>
+  <string name="keyboard_behavior" tools:machine_translated="true">ลักษณะการทำงาน</string>
+  <string name="keyboard_repeat_on_hold" tools:machine_translated="true">ทำซ้ำขณะกดค้างไว้</string>
+  <string name="keyboard_repeat_default" tools:machine_translated="true">ใช้การตั้งค่าเริ่มต้นสำหรับการทำซ้ำ</string>
+  <string name="keyboard_haptics_app_setting" tools:machine_translated="true">การตั้งค่าแอปพลิเคชัน</string>
+  <string name="keyboard_haptics_on" tools:machine_translated="true">เปิดใช้งาน</string>
+  <string name="keyboard_haptics_off" tools:machine_translated="true">ปิด</string>
+  <string name="keyboard_haptics_value" tools:machine_translated="true">การตอบสนองแบบสัมผัส: %1$s</string>
+  <string name="keyboard_pinned_section" tools:machine_translated="true">ปุ่มที่ตรึงไว้</string>
+  <string name="keyboard_scrolling_section" tools:machine_translated="true">ปุ่มที่สามารถเลื่อนดูได้</string>
+  <string name="keyboard_drop_section" tools:machine_translated="true">ลากปุ่มมาวางที่นี่</string>
+  <string name="keyboard_pin_to_right" tools:machine_translated="true">ตรึงไว้ทางด้านขวา</string>
+  <string name="keyboard_navigation_summary" tools:machine_translated="true">เลือกรูปแบบ, กำหนดค่าปุ่ม และจัดการมาโคร</string>
+  <string name="keyboard_edit_layout_title" tools:machine_translated="true">แก้ไขรูปแบบ</string>
+  <string name="keyboard_edit_key_title" tools:machine_translated="true">แก้ไขชื่อปุ่ม</string>
+  <string name="keyboard_layout_settings" tools:machine_translated="true">การตั้งค่ารูปแบบการจัดวาง</string>
+  <string name="keyboard_mode_scrollable" tools:machine_translated="true">เลื่อนดูได้</string>
+  <string name="keyboard_mode_fit" tools:machine_translated="true">ปรับขนาดให้พอดีกับความกว้าง</string>
+  <string name="keyboard_dimensions_summary" tools:machine_translated="true">%1$s · %2$s × %3$s dp</string>
+  <string name="keyboard_canvas_title" tools:machine_translated="true">แป้นพิมพ์</string>
+  <string name="keyboard_canvas_hint" tools:machine_translated="true">แตะเพื่อแก้ไข · กดค้างแล้วลากเพื่อย้าย</string>
+  <string name="keyboard_pinned_hint" tools:machine_translated="true">ปุ่มที่ตรึงไว้จะอยู่ด้านบนของแป้นพิมพ์ (ด้านซ้ายในอินเทอร์เฟซที่อ่านจากขวาไปซ้าย)</string>
+  <string name="keyboard_scrolling_hint" tools:machine_translated="true">ลากปุ่มไปวางในส่วนของปุ่มที่ตรึงไว้ เพื่อให้ปุ่มนั้นอยู่ด้านล่างของแป้นพิมพ์ ลากปุ่มกลับไปยังส่วนของปุ่มที่สามารถเลื่อนได้ เพื่อยกเลิกการตรึง</string>
+  <string name="keyboard_group_expanded" tools:machine_translated="true">ขยายแล้ว</string>
+  <string name="keyboard_group_collapsed" tools:machine_translated="true">ยุบแล้ว</string>
+  <string name="keyboard_edit_copy" tools:machine_translated="true">แก้ไขสำเนา</string>
+  <string name="keyboard_continue_editing" tools:machine_translated="true">ดำเนินการแก้ไขต่อ</string>
+  <string name="keyboard_copy_help" tools:machine_translated="true">สร้างรูปแบบการจัดวางสำหรับ %1$s ผู้ใช้รายอื่นจะยังคงใช้รูปแบบการจัดวางเดิม</string>
+  <string name="keyboard_parent_save_hint" tools:machine_translated="true">การเปลี่ยนแปลงจะมีผลเมื่อคุณบันทึกโฮสต์หรือโปรไฟล์นี้</string>
+  <string name="keyboard_key_save_hint" tools:machine_translated="true">การบันทึกคีย์นี้จะอัปเดตแบบร่างการจัดวาง หากต้องการเก็บการเปลี่ยนแปลง ให้บันทึกการจัดวาง</string>
+  <string name="keyboard_placement" tools:machine_translated="true">ตำแหน่งที่วาง</string>
+  <string name="keyboard_show_key" tools:machine_translated="true">แสดงปุ่ม</string>
+  <string name="keyboard_pin_choice" tools:machine_translated="true">ตรึงไว้ที่ปลาย</string>
+  <string name="keyboard_change_shortcut" tools:machine_translated="true">เปลี่ยนทางลัด</string>
+  <string name="keyboard_action_help" tools:machine_translated="true">เลือกฟังก์ชันที่ปุ่มนี้จะทำงานเมื่อกด</string>
+  <string name="keyboard_appearance_summary" tools:machine_translated="true">พื้นหลัง ข้อความ และเส้นขอบ</string>
+  <string name="keyboard_behavior_summary" tools:machine_translated="true">%1$s · การตอบสนองต่อการสัมผัส: %2$s</string>
+  <string name="keyboard_repeat_off" tools:machine_translated="true">กดหนึ่งครั้ง</string>
+  <string name="keyboard_repeat_on" tools:machine_translated="true">เมื่อกดค้างไว้ จะมีการทำซ้ำ</string>
+  <string name="keyboard_advanced_summary" tools:machine_translated="true">แถว คอลัมน์ และความกว้างของปุ่ม</string>
+  <string name="keyboard_usage_count" tools:machine_translated="true">จำนวนตำแหน่งที่ใช้: %1$d</string>
+  <string name="keyboard_remove_key_message" tools:machine_translated="true">ลบปุ่มนี้ออกจากแบบร่างการจัดวางแผงปุ่มกดหรือไม่</string>
+  <string name="keyboard_key_discard_title" tools:machine_translated="true">ต้องการใช้การเปลี่ยนแปลงปุ่มหรือไม่</string>
+  <string name="keyboard_key_discard_message" tools:machine_translated="true">นำการเปลี่ยนแปลงเหล่านี้ไปใช้กับรูปแบบ หรือยกเลิกการเปลี่ยนแปลงเหล่านั้น</string>
+  <string name="keyboard_apply_key" tools:machine_translated="true">บันทึกการเปลี่ยนแปลง</string>
+  <string name="keyboard_library_edit" tools:machine_translated="true">แก้ไขรูปแบบ</string>
+  <string name="keyboard_key_type" tools:machine_translated="true">ปุ่มหรือทางลัด</string>
+  <string name="keyboard_preview_label" tools:machine_translated="true">ตัวอย่าง</string>
+  <string name="keyboard_own_layout" tools:machine_translated="true">เลือกเอง</string>
+  <string name="keyboard_inherited_selection" tools:machine_translated="true">ใช้รูปแบบที่สืบทอดมา</string>
+  <string name="keyboard_more_layout_actions" tools:machine_translated="true">การปรับเปลี่ยนรูปแบบ</string>
+  <string name="keyboard_outline_preview" tools:machine_translated="true">ตัวอย่างสี</string>
+  <string name="keyboard_empty_layer" tools:machine_translated="true">เพิ่มปุ่มเพื่อเริ่มใช้งานเลเยอร์นี้</string>
+  <string name="keyboard_immediate_hint" tools:machine_translated="true">การเปลี่ยนแปลงจะถูกนำไปใช้กับเทอร์มินัลนี้เมื่อคุณบันทึกรูปแบบ</string>
+  <string name="keyboard_shared_confirm" tools:machine_translated="true">การบันทึกรูปแบบนี้จะอัปเดตสำหรับผู้ใช้ทั้งหมด คุณสามารถแก้ไขสำเนาแทนได้</string>
+  <string name="keyboard_shared_title" tools:machine_translated="true">ต้องการแก้ไขรูปแบบแป้นพิมพ์ที่ใช้ร่วมกันหรือไม่</string>
+  <string name="keyboard_this_configuration" tools:machine_translated="true">การตั้งค่านี้</string>
+  <string name="keyboard_builtin_presets" tools:machine_translated="true">เทมเพลตเริ่มต้น</string>
+  <string name="keyboard_builtin_presets_help" tools:machine_translated="true">ค่าเริ่มต้นที่มีอยู่จะไม่เปลี่ยนแปลง การแก้ไขจะสร้างสำเนาส่วนตัวของคุณ</string>
+  <string name="keyboard_builtin_preset" tools:machine_translated="true">ค่าเริ่มต้นที่ตั้งไว้</string>
+  <string name="pref_zmodem_title" tools:machine_translated="true">เปิดใช้งานการถ่ายโอนไฟล์ด้วยโปรโตคอล Z-Modem</string>
+  <string name="pref_zmodem_summary" tools:machine_translated="true">ตรวจจับคำขอการอัปโหลดและดาวน์โหลดไฟล์จากระยะไกลผ่าน SSH และ Telnet</string>
+  <string name="zmodem_title" tools:machine_translated="true">กำลังถ่ายโอนไฟล์ด้วยโปรโตคอล Z-Modem</string>
+  <string name="zmodem_progress" tools:machine_translated="true">%1$s: จำนวนไบต์ที่ถ่ายโอน %2$d</string>
+  <string name="zmodem_cancel" tools:machine_translated="true">ยกเลิกการถ่ายโอน</string>
+  <string name="zmodem_select" tools:machine_translated="true">เลือกไฟล์หรือโฟลเดอร์สำหรับดาวน์โหลด</string>
+  <string name="zmodem_failed" tools:machine_translated="true">การถ่ายโอนไฟล์ล้มเหลว</string>
+  <string name="zmodem_dismiss" tools:machine_translated="true">ปิด</string>
+  <string name="zmodem_progress_total" tools:machine_translated="true">%1$s: %2$d / %3$d ไบต์</string>
+  <string name="zmodem_cancelling" tools:machine_translated="true">กำลังยกเลิกการถ่ายโอนข้อมูล…</string>
 </resources>

@@ -37,8 +37,6 @@
 	<string name="title_help">"Help"</string>
 	<!-- Window title for the license/EULA screen -->
 	<string name="title_eula">License</string>
-	<!-- Window title for color list editing screen -->
-	<string name="title_colors">"Colors"</string>
 	<!-- Dialog title for color picker dialog -->
 	<string name="title_color_picker">"Pick a color"</string>
 	<!-- Window title for the global applications settings activity. -->
@@ -119,9 +117,6 @@
 	<string name="pubkey_import_new_password">"New password"</string>
 	<!-- Label for the password confirmation field when setting a new password to encrypt the imported key. -->
 	<string name="pubkey_import_confirm_password">"Confirm password"</string>
-	<!-- Note that the '\n' just splits lines, so it's actually "create or import" -->
-	<string name="pubkey_list_empty">"Tap \"Menu\" to create"\n"or import key pairs."</string>
-	<string name="pubkey_unknown_format">"Unknown format"</string>
 	<!-- Context menu action to change the password protecting a private key -->
 	<string name="pubkey_change_password">"Change password"</string>
 	<!-- Context menu action to unlock an encrypted key for use in authentication -->
@@ -172,8 +167,6 @@
 	<!-- The body of the warning a user gets when the host key has changed. Note that this can be a very serious attack, so we try to be as "loud" to the user as possible. -->
 	<string name="host_verification_failure_warning">"IT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY!"\n"Someone could be eavesdropping on you right now (man-in-the-middle attack)!"\n"It is also possible that the host key has just been changed."</string>
 
-	<!-- Prompt user gets when the remote host has disconnected unexpectedly. -->
-	<string name="prompt_host_disconnected">"Host has disconnected."\n"Close session?"</string>
 	<!-- Prompt user must answer yes or no to when the remote host fails verification of encryption fingerprint -->
 	<string name="prompt_continue_connecting">"Are you sure you want to continue connecting?"</string>
 
@@ -224,6 +217,11 @@
 	<string name="pref_scrollback_title">"Scrollback size"</string>
 	<!-- Description of the scrollback size preference -->
 	<string name="pref_scrollback_summary">"Size of scrollback buffer to keep in memory for each console"</string>
+
+    <!-- Settings: heading above font import and management controls. -->
+    <string name="pref_fonts_category">Fonts</string>
+    <!-- Settings: explains where terminal fonts and their weight are selected. -->
+    <string name="pref_fonts_profile_guidance">Choose the terminal font and weight in profile settings.</string>
 
 	<!-- Name for the font family preference -->
 	<string name="pref_fontfamily_title">"Font"</string>
@@ -285,9 +283,6 @@
 	<!-- Theme option: always use the dark theme regardless of OS setting -->
 	<string name="pref_theme_dark">Dark</string>
 
-	<!-- Name for the rotation mode preference -->
-	<string name="pref_rotation_title">"Rotation mode"</string>
-
 	<!-- Name for the titlebar hide preference -->
 	<string name="pref_titlebarhide_title">"Autohide title bar"</string>
 	<!-- Summary for the titlebar hide preference -->
@@ -341,15 +336,34 @@
 	<!-- Summary for the volume keys control font size preference -->
 	<string name="pref_volumefont_summary">"Font size can also be changed in profile settings"</string>
 
+	<!-- Name for the preference of how long a USB-connected YubiKey is kept connected after it was used. While it is connected, the YubiKey remembers the PIN and other apps cannot use it. -->
+	<string name="pref_piv_session_idle_title">Keep YubiKey PIV connected after use</string>
+	<!-- Option for the YubiKey connection preference: disconnect immediately, so the PIN is asked for on every login. -->
+	<string name="pref_piv_session_idle_never">Not at all (ask for the PIN every time)</string>
+	<!-- Option for the YubiKey connection preference: stay connected for one minute after use. -->
+	<string name="pref_piv_session_idle_1_minute">1 minute</string>
+	<!-- Option for the YubiKey connection preference: stay connected for five minutes after use. -->
+	<string name="pref_piv_session_idle_5_minutes">5 minutes</string>
+	<!-- Option for the YubiKey connection preference: stay connected for fifteen minutes after use. -->
+	<string name="pref_piv_session_idle_15_minutes">15 minutes</string>
+	<!-- Option for the YubiKey connection preference: stay connected for one hour after use. -->
+	<string name="pref_piv_session_idle_1_hour">1 hour</string>
+
 	<!-- Name for the memorize keys preference -->
 	<string name="pref_memkeys_title">"Remember keys in memory"</string>
 	<!-- Summary for the memorize keys preference -->
 	<string name="pref_memkeys_summary">"Keep unlocked keys in memory until backend service is terminated"</string>
 
-	<!-- Title for the preference that keeps the background service running to prevent connection drops. -->
-	<string name="pref_conn_persist_title">"Stay connected in the background"</string>
-	<!-- Summary for the preference that keeps the background service running to prevent connection drops. -->
-	<string name="pref_conn_persist_summary">"Keep your sessions open even when you switch to other apps"</string>
+	<!-- Title for the switch controlling terminal bell and connection loss alerts. -->
+	<string name="pref_connection_alerts_title">Connection alerts</string>
+	<!-- Summary below the enabled connection alerts switch. -->
+	<string name="pref_connection_alerts_summary">Show terminal bell and connection loss alerts</string>
+	<!-- Summary below the disabled connection alerts switch; disabling alerts does not disable the foreground service. -->
+	<string name="pref_connection_alerts_disabled_summary">Connection alerts are off. Background connection support remains enabled.</string>
+	<!-- Explanation below the alerts switch; the service notification is required independently of optional alerts. -->
+	<string name="pref_service_notification_visibility">Android controls the visibility of the ongoing connection notification independently of connection alerts.</string>
+	<!-- Clickable Settings notice opening Android notification settings when notifications are blocked. -->
+	<string name="pref_notifications_blocked">Android has blocked notifications for ConnectBot. Background connection support remains enabled.</string>
 
 	<!-- Name for the keyboard shortcuts preference -->
 	<string name="pref_keymode_title">"Directory shortcuts"</string>
@@ -374,9 +388,9 @@
 	<string name="pref_wifilock_summary">"Prevent Wi-Fi from turning off when a session is active"</string>
 
 	<!-- Name for the haptic feedback (bumpy arrow) preference -->
-	<string name="pref_bumpyarrows_title">"Bumpy arrows"</string>
+	<string name="pref_bumpyarrows_title">"Keyboard haptics"</string>
 	<!-- Summary for the haptic feedback (bumpy arrow) preference -->
-	<string name="pref_bumpyarrows_summary">"Vibrate when sending arrow keys; useful for laggy connections"</string>
+	<string name="pref_bumpyarrows_summary">"Vibrate when pressing terminal keys. Individual keys can override this setting."</string>
 
 	<!-- Category title for the Terminal Bell preferences -->
 	<string name="pref_bell_category">"Terminal bell"</string>
@@ -396,8 +410,8 @@
 
 	<!-- Checkbox preference title for the receive notifications on terminal bell feature -->
 	<string name="pref_bell_notification_title">"Background notifications"</string>
-	<!-- Brief summary of the feature that is enabled when the checkbox preference for the receive notifications on terminal bell feature is checked -->
-	<string name="pref_bell_notification_summary">"Send notification when a terminal running in the background sounds a bell."</string>
+	<!-- Explains that bell notifications pop up without sound for any console other than the one being viewed. -->
+	<string name="pref_bell_notification_summary">"Show a soundless pop-up when a bell rings in a session you are not viewing."</string>
 
 	<!-- Preference selection to indicate use of right side of keyboard for special shortcuts. -->
 	<string name="list_keymode_right">"Use right-side keys"</string>
@@ -468,8 +482,6 @@
 
 	<!-- Host post-login automation preference title -->
 	<string name="hostpref_postlogin_title">"Post-login automation"</string>
-	<!-- Host post-login automation preference summary -->
-	<string name="hostpref_postlogin_summary">"Commands to run on remote server once authenticated"</string>
 
 	<!-- Host compression preference title -->
 	<string name="hostpref_compression_title">"Compression"</string>
@@ -523,6 +535,8 @@
 	<string name="hostpref_profile_summary">Select a profile to use its terminal settings</string>
 	<!-- Dropdown option shown when no profile is selected, indicating host-specific settings will be used instead -->
 	<string name="hostpref_profile_none">None (use host settings)</string>
+	<!-- Link below the host profile selector that opens the selected profile for editing -->
+	<string name="hostpref_profile_edit">Edit selected profile</string>
 	<!-- Message displayed when a setting is disabled because it's controlled by a profile instead of host settings -->
 	<string name="profile_controlled_setting">Controlled by profile</string>
 	<!-- Dropdown option to use the default font when configuring font family -->
@@ -533,6 +547,46 @@
 	<string name="pubkey_unknown">Unknown key</string>
 	<!-- Default name shown for the default color scheme when no specific scheme is selected -->
 	<string name="colorscheme_default">Default</string>
+
+	<!-- Telnet options -->
+	<!-- Telnet advanced connection setting: local display of typed input. -->
+	<string name="telnet_echo_title">Local echo</string>
+	<!-- Explains the Telnet local echo override. -->
+	<string name="telnet_echo_summary">Choose whether typed input is displayed locally. Always on may duplicate text when the server echoes.</string>
+	<!-- Telnet echo choice: follow the server’s negotiated echo mode. -->
+	<string name="telnet_echo_auto">Automatic</string>
+	<!-- Telnet echo choice: always display typed input locally. -->
+	<string name="telnet_echo_on">Always on</string>
+	<!-- Telnet echo choice: never display typed input locally. -->
+	<string name="telnet_echo_off">Always off</string>
+	<!-- Telnet advanced connection setting: when to request capabilities. -->
+	<string name="telnet_negotiation_title">Negotiation startup</string>
+	<!-- Explains Telnet interactive and passive startup. -->
+	<string name="telnet_negotiation_summary">Negotiate terminal capabilities on connect, or wait for the server to request them.</string>
+	<!-- Telnet startup choice: request BINARY and offer terminal capabilities. -->
+	<string name="telnet_negotiation_interactive">Negotiate on connect</string>
+	<!-- Telnet startup choice: respond to server requests without initiating negotiation. -->
+	<string name="telnet_negotiation_passive">Wait for server</string>
+	<!-- Telnet advanced connection setting for servers that refuse BINARY. -->
+	<string name="telnet_nonbinary_title">Nonbinary data</string>
+	<!-- Explains the Telnet nonbinary compatibility policy. -->
+	<string name="telnet_nonbinary_summary">If the server refuses binary mode, allow legacy eight-bit bytes or require ASCII. Both ends must use the same encoding.</string>
+	<!-- Telnet compatibility choice: permit non-ASCII bytes without BINARY. -->
+	<string name="telnet_nonbinary_legacy">Allow legacy eight-bit bytes</string>
+	<!-- Telnet compatibility choice: reject non-ASCII writes without BINARY. -->
+	<string name="telnet_nonbinary_ascii">Require ASCII</string>
+	<!-- Telnet advanced connection setting: LF handling for application text. -->
+	<string name="telnet_newline_title">Pasted line endings</string>
+	<!-- Explains the Telnet application newline policy. -->
+	<string name="telnet_newline_summary">Outside binary mode, convert pasted LF to CRLF or preserve LF. Also applies to automation text.</string>
+	<!-- Telnet newline choice: convert bare LF outside binary mode. -->
+	<string name="telnet_newline_crlf">Convert LF to CRLF</string>
+	<!-- Telnet newline choice: keep bare LF outside binary mode. -->
+	<string name="telnet_newline_lf">Preserve LF</string>
+	<!-- Console snackbar when strict Telnet ASCII policy rejects user input. -->
+	<string name="telnet_ascii_input_rejected">Input was not sent. This connection requires ASCII until the server enables binary mode.</string>
+	<!-- Console snackbar when the Telnet session rejects an unsupported input operation. -->
+	<string name="telnet_input_rejected">Input could not be sent to this Telnet server.</string>
 
 	<!-- Profile editor screen strings -->
 	<!-- Window title shown when creating a new profile -->
@@ -547,6 +601,10 @@
 	<string name="profile_editor_section_icon_color">Icon Color</string>
 	<!-- Section header for color scheme selection area -->
 	<string name="profile_editor_section_color_scheme">Color Scheme</string>
+	<!-- Profile editor switch for promoting bold low-intensity ANSI colors to the bright palette. -->
+	<string name="profile_bold_as_bright">Bold as bright</string>
+	<!-- Explanation below the bold-as-bright switch, including when changes take effect. -->
+	<string name="profile_bold_as_bright_summary">Use bright ANSI colors for bold text. Applies to new terminal sessions.</string>
 	<!-- Section header for font configuration area -->
 	<string name="profile_editor_section_font">Font</string>
 	<!-- Section header for terminal emulation settings area -->
@@ -599,6 +657,8 @@
 	<string name="profile_delete_cancel">Cancel</string>
 	<!-- Summary text showing font settings. First parameter is font name, second is font size in points. -->
 	<string name="profile_summary_font">Font: %1$s %2$dpt</string>
+    <!-- Profile list summary for a non-regular font weight: font name, size in points, and weight name. -->
+    <string name="profile_summary_font_with_weight">Font: %1$s %2$dpt, %3$s</string>
 	<!-- Summary text showing emulation setting. Parameter is the terminal emulation type. -->
 	<string name="profile_summary_emulation">Emulation: %s</string>
 
@@ -653,6 +713,38 @@
 
 	<!-- Menu item to open the pubkey management screen -->
 	<string name="list_menu_pubkeys">"Manage pubkeys"</string>
+	<!-- Title of the screen listing trusted SSH host keys -->
+	<string name="known_hosts_title">Known hosts</string>
+	<!-- Host editor action opening the trusted SSH host keys for the current host -->
+	<string name="hostpref_known_hosts_title">Known host keys</string>
+	<!-- Host editor explanation for managing trusted SSH host keys -->
+	<string name="hostpref_known_hosts_summary">View, import, or remove keys trusted for this host</string>
+	<!-- Empty-state message when no SSH host keys have been trusted yet -->
+	<string name="known_hosts_empty">No known hosts.</string>
+	<!-- Label identifying the SSH host key algorithm in the known-host list -->
+	<string name="known_host_algorithm">Algorithm: %1$s</string>
+	<!-- Accessible description for the button that deletes one trusted SSH host key -->
+	<string name="known_host_delete">Delete known host</string>
+	<!-- Confirmation button label for deleting one trusted SSH host key -->
+	<string name="known_host_delete_confirm">Delete</string>
+	<!-- Title of the confirmation dialog shown before deleting a trusted SSH host key -->
+	<string name="known_host_delete_title">Delete known host?</string>
+	<!-- Confirmation text shown before deleting a trusted SSH host key. The parameter is a hostname and port. -->
+	<string name="known_host_delete_message">The key for %1$s will need to be verified again the next time you connect.</string>
+	<!-- Generic error shown when a trusted SSH host key cannot be loaded or deleted -->
+	<string name="known_hosts_error">Unable to update known hosts</string>
+	<!-- Accessible description for the action that imports a trusted SSH host public key -->
+	<string name="known_host_import">Import host key</string>
+	<!-- Title of the dialog for importing a trusted SSH host public key -->
+	<string name="known_host_import_title">Import host key</string>
+	<!-- Label for the OpenSSH public-key text field in the trusted host-key import dialog -->
+	<string name="known_host_import_key_label">OpenSSH public key</string>
+	<!-- Help text for importing a complete trusted SSH host public key received out of band -->
+	<string name="known_host_import_help">Paste the complete public key, such as “ssh-ed25519 AAAA…”. A fingerprint alone cannot be imported.</string>
+	<!-- Validation error shown when pasted trusted SSH host public-key text is invalid -->
+	<string name="known_host_import_invalid">Enter a valid OpenSSH public key. The algorithm and encoded key must match.</string>
+	<!-- Confirmation button label for importing a trusted SSH host public key -->
+	<string name="known_host_import_confirm">Import</string>
 	<!-- Selection choice to sort hosts by color. -->
 	<string name="list_menu_sortcolor">"Sort by color"</string>
 	<!-- Selection choice to sort hosts by nickname. -->
@@ -674,15 +766,6 @@
 	<string name="list_host_duplicate">"Duplicate host"</string>
 	<!-- Context menu action to forget stored host keys for the selected host -->
 	<string name="list_host_forget_keys">"Forget host keys"</string>
-
-	<!-- Default screen rotation preference selection -->
-	<string name="list_rotation_default">"Default"</string>
-	<!-- Preference selection to force landscape orientation -->
-	<string name="list_rotation_land">"Force landscape"</string>
-	<!-- Preference selection to force portrait orientation -->
-	<string name="list_rotation_port">"Force portrait"</string>
-	<!-- Selection to indicate the rotation should be selected automatically based on the tilt sensor. -->
-	<string name="list_rotation_auto">"Automatic"</string>
 
 	<!-- Selection to indicate pressing the Camera button should send "Ctrl+A then Space". -->
 	<string name="list_camera_ctrlaspace">"Ctrl+A then Space"</string>
@@ -719,6 +802,10 @@
 	<string name="terminal_sucess">"Verified host '%1$s' key: %2$s"</string>
 	<!-- Error message shown in terminal when host key verification fails -->
 	<string name="terminal_failed">"Host key verification failed."</string>
+	<!-- Error message shown in terminal when an SSH connection attempt fails without a more specific message -->
+	<string name="terminal_connection_failed">"Connection failed."</string>
+	<!-- Message shown in terminal when an SSH connection succeeds -->
+	<string name="terminal_connected">"Connected."</string>
 
 	<!-- Displayed on the terminal describing the cryptographic algorithm names -->
 	<string name="terminal_using_s2c_algorithm">"Server-to-client algorithm: %1$s %2$s"</string>
@@ -734,6 +821,8 @@
 
 	<!-- Message shown in terminal when starting authentication process -->
 	<string name="terminal_auth">"Trying to authenticate"</string>
+	<!-- Message shown in the terminal after the SSH server confirms authentication succeeded. -->
+	<string name="terminal_auth_success">Authentication successful.</string>
 	<!-- Header shown before an SSH authentication banner in the terminal. Parameter is the host or jump host name. -->
 	<string name="terminal_auth_banner_header">"[%1$s] Authentication message:"</string>
 
@@ -756,6 +845,8 @@
 	<string name="terminal_auth_biometric">"Requesting biometric authentication for key '%1$s'"</string>
 	<!-- Message shown when a biometric key has been invalidated due to new fingerprint enrollment. Parameter is the key nickname. -->
 	<string name="terminal_auth_biometric_invalidated">"Biometric key '%1$s' has been invalidated. This can happen when new fingerprints are enrolled on the device. Please generate a new key."</string>
+	<!-- Message shown in terminal when requesting FIDO2 security key authentication. Parameter is the key nickname. -->
+	<string name="terminal_auth_fido2">"Requesting FIDO2 security key authentication for key '%1$s'"</string>
 	<!-- Message shown in terminal when public key authentication fails. Parameter is the key nickname. -->
 	<string name="terminal_auth_pubkey_fail">"Authentication method 'publickey' with key '%1$s' failed"</string>
 
@@ -767,6 +858,12 @@
 	<!-- Error message shown when server doesn't support any of the authentication methods we can use -->
 	<string name="terminal_auth_fail">"[Your host doesn't support 'password' or 'keyboard-interactive' authentication.]"</string>
 
+	<!-- Terminal diagnostic when the SSH server cannot open a session channel. -->
+	<string name="terminal_session_failed">Unable to open an SSH session.</string>
+	<!-- Terminal diagnostic when the SSH server rejects the requested terminal. -->
+	<string name="terminal_pty_rejected">The SSH server rejected the terminal request.</string>
+	<!-- Terminal diagnostic when the SSH server rejects starting an interactive shell. -->
+	<string name="terminal_shell_rejected">The SSH server rejected the shell request.</string>
 	<!-- Message shown in terminal when shell session is not started because user disabled it in host settings -->
 	<string name="terminal_no_session">"Session will not be started due to host preference."</string>
 	<!-- Message shown in terminal when a port forward is enabled. Parameter is the port forward description. -->
@@ -775,6 +872,52 @@
 	<!-- Error message shown when trying to open a local shell but it's not available on the device -->
 	<string name="local_shell_unavailable">"Failure! Local shell is unavailable on this phone."</string>
 
+	<!-- Mosh transport messages -->
+	<!-- Message shown in terminal when Mosh support is being prepared or downloaded before connecting. -->
+	<string name="terminal_mosh_installing">"Preparing Mosh support…"</string>
+	<!-- Message shown in terminal when starting Mosh connection -->
+	<string name="terminal_mosh_starting">"Starting Mosh connection…"</string>
+	<!-- Message shown in terminal when Mosh installation times out -->
+	<string name="terminal_mosh_install_timeout">"Warning: Mosh installation timed out"</string>
+	<!-- Message shown in terminal when launching mosh-server on remote host -->
+	<string name="terminal_mosh_launching_server">"Launching mosh-server on remote host…"</string>
+	<!-- Message shown in terminal when mosh-server fails to start -->
+	<string name="terminal_mosh_server_failed">"Failed to start mosh-server on remote host"</string>
+	<!-- Message shown in terminal when mosh-client fails to start -->
+	<string name="terminal_mosh_client_failed">"Failed to start mosh-client"</string>
+	<!-- Message shown in terminal when Mosh connection is established -->
+	<string name="terminal_mosh_connected">"Mosh connection established"</string>
+	<!-- Message shown in terminal when Mosh encounters an error. Parameter is the error message. -->
+	<string name="terminal_mosh_error">"Mosh error: %1$s"</string>
+
+	<!-- Mosh host editor fields -->
+	<!-- Title for the Mosh server command setting -->
+	<string name="hostpref_mosh_server_title">"Mosh server command"</string>
+	<!-- Summary for the Mosh server command setting -->
+	<string name="hostpref_mosh_server_summary">"Custom mosh-server path or command (leave blank for default)"</string>
+	<!-- Title for the Mosh UDP port setting -->
+	<string name="hostpref_mosh_port_title">"Mosh UDP port"</string>
+	<!-- Summary for the Mosh UDP port setting -->
+	<string name="hostpref_mosh_port_summary">"Fixed UDP port for mosh (0 for automatic 60000–61000 range)"</string>
+	<!-- Label for the server network timeout field in a Mosh host's advanced settings. -->
+	<string name="hostpref_mosh_network_timeout_title">Mosh network timeout (seconds)</string>
+	<!-- Help for Mosh timeout: blank respects the server setting or uses one week; zero disables expiry. -->
+	<string name="hostpref_mosh_network_timeout_summary">Time without client updates before the server exits. Leave blank for the server setting or one week; use 0 to disable expiry.</string>
+	<!-- Inline validation error for an invalid Mosh timeout in advanced host settings. -->
+	<string name="hostpref_mosh_network_timeout_error">Enter a whole number from 0 to 2147483647, or leave blank.</string>
+	<!-- Title for the Mosh locale setting -->
+	<string name="hostpref_locale_title">"Locale"</string>
+	<!-- Summary for the Mosh locale setting -->
+	<string name="hostpref_locale_summary">"Locale for mosh session (e.g., en_US.UTF-8)"</string>
+
+	<!-- Title of the dynamic feature module delivering Mosh support -->
+	<string name="mosh_feature_title">"Mosh"</string>
+
+	<!-- Link in About section to the release that supplied the Mosh client and its source archives. -->
+	<string name="pref_mosh_release_title">"Mosh release and source code"</string>
+	<!-- Mosh installation progress text. -->
+	<string name="pref_mosh_installing">"Preparing Mosh support…"</string>
+
 	<!-- Text sent to the user to alert them that a Terminal Bell is received in a background session -->
 	<string name="notification_text">"%1$s wants your attention."</string>
 
@@ -782,15 +925,6 @@
 	<string name="no">"No"</string>
 	<!-- Preference selection for SSH Authentication Agent to be able to use pubkeys -->
 	<string name="yes">"Yes"</string>
-
-	<!-- Selector title for the list of color schemes. -->
-	<string name="list_color_schemes">"Color schemes"</string>
-
-	<!-- Menu selection to reset colors to their defaults. -->
-	<string name="menu_colors_reset">"Reset"</string>
-
-	<!-- Button text to open color scheme manager -->
-	<string name="button_manage_schemes">"Manage Schemes"</string>
 
 	<!-- Window title for color scheme manager screen -->
 	<string name="title_scheme_manager">"Manage Color Schemes"</string>
@@ -801,17 +935,11 @@
 	<!-- Button text to duplicate a color scheme -->
 	<string name="button_duplicate_scheme">"Duplicate"</string>
 
-	<!-- Button text to rename a color scheme -->
-	<string name="button_rename_scheme">"Rename"</string>
-
 	<!-- Button text to delete a color scheme -->
 	<string name="button_delete_scheme">"Delete"</string>
 
 	<!-- Dialog title when creating a new color scheme -->
 	<string name="dialog_title_new_scheme">"New Color Scheme"</string>
-
-	<!-- Dialog title when renaming a color scheme -->
-	<string name="dialog_title_rename_scheme">"Rename Color Scheme"</string>
 
 	<!-- Label for scheme name input field -->
 	<string name="label_scheme_name">"Scheme Name"</string>
@@ -831,6 +959,15 @@
 	<!-- Button text for cancel action in dialogs -->
 	<string name="button_cancel">"Cancel"</string>
 
+	<!-- Title shown when leaving an item editor with unsaved changes. -->
+	<string name="editor_discard_changes_title">Discard changes?</string>
+	<!-- Message in the unsaved changes dialog shown by item editors. -->
+	<string name="editor_discard_changes_message">Your edits will be lost if you leave without saving.</string>
+	<!-- Button that leaves an item editor without saving changes. -->
+	<string name="editor_discard">Discard</string>
+	<!-- Button that saves changes from the unsaved changes dialog. -->
+	<string name="editor_save">Save</string>
+
 	<!-- Label indicating a scheme is built-in and cannot be deleted -->
 	<string name="label_built_in_scheme">"Built-in"</string>
 
@@ -839,9 +976,6 @@
 
 	<!-- Empty state message when no custom schemes exist -->
 	<string name="empty_custom_schemes">"No custom schemes. Tap \"New Scheme\" to create one."</string>
-
-	<!-- Button text to edit full color palette -->
-	<string name="button_edit_palette">"Edit Palette"</string>
 
 	<!-- Button text to export a color scheme to JSON file -->
 	<string name="button_export_scheme">"Export Scheme"</string>
@@ -898,12 +1032,6 @@
 	<!-- Label for the hex color input field where users can type a hex color code -->
 	<string name="label_hex_color">"Hex Color"</string>
 
-	<!-- Very short label indicating the number next to it is "foreground color" number. -->
-	<string name="colors_fg_label">"FG: %1$d"</string>
-
-	<!-- Very short label indicating the number next to it is "background color" number. -->
-	<string name="color_bg_label">"BG: %1$d"</string>
-
 	<!-- Section header for the foreground and background color selectors in the palette editor -->
 	<string name="section_fg_bg_colors">Foreground &amp; Background</string>
 	<!-- Label under the foreground color swatch in the palette editor -->
@@ -915,8 +1043,6 @@
 	<string name="label_base_scheme">Base scheme:</string>
 	<!-- Icon button in the profile list screen to open color scheme management -->
 	<string name="menu_manage_colors">Manage Color Schemes</string>
-	<!-- Note shown in palette editor for built-in schemes that cannot be edited -->
-	<string name="palette_editor_builtin_note">Built-in schemes are read-only. Duplicate to customize.</string>
 	<!-- Section header for the terminal color preview shown below the ANSI color grid -->
 	<string name="section_color_preview">Preview</string>
 
@@ -1077,12 +1203,6 @@
 	<string name="console_default_title">Console</string>
 
 	<!-- Host editor screen labels -->
-	<!-- Label for quick connect input field -->
-	<string name="host_editor_quick_connect_label">Quick connect</string>
-	<!-- Placeholder text showing format for quick connect field -->
-	<string name="host_editor_quick_connect_placeholder">user@hostname:port</string>
-	<!-- Supporting text showing example for quick connect field -->
-	<string name="host_editor_quick_connect_example">Example: root@192.168.1.1:22</string>
 	<!-- Text for button to show advanced host options -->
 	<string name="host_editor_show_advanced">Show advanced options</string>
 	<!-- Text for button to hide advanced host options -->
@@ -1111,6 +1231,8 @@
 	<string name="pubkey_encrypted_description">Encrypted</string>
 	<!-- Accessibility description for unencrypted key icon -->
 	<string name="pubkey_not_encrypted_description">Not encrypted</string>
+	<!-- Accessibility description for FIDO2 key icon -->
+	<string name="pubkey_fido2_description">FIDO2 hardware key</string>
 
 	<!-- Biometric authentication strings -->
 	<!-- Label for biometric protection toggle in key generation -->
@@ -1191,13 +1313,10 @@
 	<!-- Content description for the paste button in the import-from-clipboard dialog. -->
 	<string name="pubkey_paste_from_clipboard">Paste from clipboard</string>
 
-	<!-- Title for notification permission dialog shown when user first tries to connect to a host.
-	     Explains that notifications keep SSH connections alive. -->
-	<string name="notification_permission_title">"Stay connected in the background"</string>
-
-	<!-- Explanation message shown in permission dialog when user tries to connect to a host.
-	     Explains why notification permission is needed and what happens without it. -->
-	<string name="notification_permission_message">"ConnectBot needs notification permission to keep your connections active when you switch apps. Without it, the system may drop your connections to save battery."</string>
+	<!-- Title for the optional notification permission explanation shown on the first connection. -->
+	<string name="connection_alert_permission_title">Connection notifications</string>
+	<!-- Explains what notification permission enables, without implying it is required for foreground service protection. -->
+	<string name="connection_alert_permission_message">Allow notifications to see connected hosts and receive terminal bell and connection loss alerts. Connections can still run in the background without this permission.</string>
 
 	<!-- Button text to grant notification permission in the permission explanation dialog. -->
 	<string name="grant_permission">"Allow"</string>
@@ -1205,23 +1324,15 @@
 	<!-- Button text to proceed with connecting without granting notification permission. -->
 	<string name="connect_anyway">"Connect anyway"</string>
 
-	<!-- Title for dialog directing users to app settings when notification permission was denied.
-	     Shown when user tries to enable persist connections after denying permission. -->
-	<string name="notification_permission_denied_title">"Notification permission needed"</string>
-
-	<!-- Message explaining that user must enable notification permission in app settings.
-	     Shown when notification permission was previously denied and user tries to enable persist connections. -->
-	<string name="notification_permission_denied_message">"To keep your connections active in the background, please enable notifications for ConnectBot in the system settings."</string>
+	<!-- Title for the Settings dialog shown when notification permission was previously denied. -->
+	<string name="connection_alert_permission_denied_title">Enable notifications</string>
+	<!-- Explains how to enable optional connection notifications in Android settings. -->
+	<string name="connection_alert_permission_denied_message">Enable notifications for ConnectBot in Android settings to see connected hosts and receive terminal bell and connection loss alerts. Background connection support remains enabled.</string>
 
 	<!-- Button text to open ConnectBot app settings page where user can grant notification permission. -->
 	<string name="open_settings">"Open settings"</string>
 
-	<!-- Snackbar shown on host list when notification permission was denied.
-	     Informs user that connections will drop when app is backgrounded. -->
-	<string name="notification_permission_denied_snackbar">"Connections may drop without notification permission"</string>
 
-	<!-- Snackbar shown on console screen when notification permission is denied and persist connections is enabled. -->
-	<string name="notification_permission_console_warning">"Connection may drop in background"</string>
 
 	<!-- Message shown to user when they're trying to connect to a host on a local network but
 	     have not granted the permission yet. -->
@@ -1273,8 +1384,6 @@
 	<!-- IP Version selection for host connections -->
 	<!-- Title for IP version preference in host editor -->
 	<string name="hostpref_ipversion_title">IP version</string>
-	<!-- Summary text explaining what the IP version setting controls -->
-	<string name="hostpref_ipversion_summary">Select which IP address version to use when connecting</string>
 	<!-- Option for automatic IP version selection (try both IPv4 and IPv6) -->
 	<string name="ipversion_auto">Automatic</string>
 	<!-- Option to force IPv4-only connections -->
@@ -1316,6 +1425,26 @@
 	<string name="logs_bug_report_info">To report a bug, copy these logs and open a new issue at https://connectbot.org/bug</string>
 	<!-- Message shown when no logs are available -->
 	<string name="no_logs_available">No logs available</string>
+	<!-- Heading in View Logs for up to ten retained process exit records, newest first. -->
+	<string name="logs_exit_history">Recent process exits</string>
+	<!-- Message in View Logs when Android retains no process exit records. -->
+	<string name="logs_exit_history_empty">No process exit records available</string>
+	<!-- Message in View Logs when Android cannot provide the process exit history. -->
+	<string name="logs_exit_history_unavailable">Process exit history unavailable</string>
+	<!-- Fallback description for a process exit record with no system explanation. -->
+	<string name="logs_exit_description_unavailable">No description available</string>
+	<!-- Process exit diagnostic block: UTC time, process name, PID, Android reason name and code, exit status or signal, system description, and last sampled PSS/RSS memory in kB. Reason names are Android identifiers. -->
+	<string name="logs_exit_details">Time: %1$s\nProcess: %2$s (PID %3$d)\nReason: %4$s (%5$d)\nStatus/signal: %6$d\nDescription: %7$s\nLast sampled memory: PSS %8$d kB, RSS %9$d kB</string>
+	<!-- Button in View Logs opening the system file picker to save a native crash report. -->
+	<string name="save_tombstone">Save Tombstone</string>
+	<!-- Explanation of the optional native crash report export in View Logs. -->
+	<string name="tombstone_save_info">Save the most recent available native crash report to a location you choose.</string>
+	<!-- Confirmation after saving the raw native crash report to the chosen file. -->
+	<string name="tombstone_saved">Tombstone saved</string>
+	<!-- Message when Android no longer retains a native crash report for this app. -->
+	<string name="tombstone_unavailable">No native crash report is available. Android may have already removed it.</string>
+	<!-- Message when reading or saving the native crash report fails. -->
+	<string name="tombstone_save_failed">Could not save tombstone</string>
 
 	<!-- Section title for the "Help" screen showing information about the program itself. -->
 	<string name="help_section_about">About</string>
@@ -1383,12 +1512,6 @@
 	<string name="dialog_customterminal_title">Add Custom Terminal Type</string>
 	<!-- Label/hint for terminal type input field -->
 	<string name="dialog_customterminal_hint">Terminal type (e.g., rxvt-unicode)</string>
-	<!-- Dialog title for managing custom terminal types -->
-	<string name="dialog_manage_customterminal_title">Manage Custom Terminal Types</string>
-	<!-- Button to add a custom item -->
-	<string name="button_add_custom">Add custom…</string>
-	<!-- Button to manage custom items -->
-	<string name="button_manage_custom">Manage custom…</string>
 	<!-- Label for custom value input in list preference dialogs -->
 	<string name="dialog_custom_value_label">Enter custom value</string>
 	<!-- Summary description for Ctrl+A then Space camera button action -->
@@ -1419,8 +1542,10 @@
 	<string name="export_hosts_failed">Failed to export hosts: %s</string>
 	<!-- Error message when host import fails -->
 	<string name="import_hosts_failed">Failed to import hosts: %s</string>
-	<!-- Title for the export hosts file picker dialog -->
-	<string name="export_hosts_title">Export Hosts</string>
+	<!-- Error shown when an imported JSON file exceeds the safe size limit. -->
+	<string name="import_json_file_too_large">JSON file is too large to import (maximum 8 MB)</string>
+	<!-- Error shown when a selected import file cannot be opened. -->
+	<string name="import_file_unavailable">Cannot open selected file</string>
 
 	<!-- Shortcut customization dialog strings -->
 	<!-- Dialog title when customizing a shortcut icon -->
@@ -1457,4 +1582,1041 @@
 	<string name="auth_prompt_title">Unlock ConnectBot</string>
 	<!-- Subtitle shown in the biometric/device credential authentication prompt -->
 	<string name="auth_prompt_subtitle">Verify your identity to continue</string>
+
+  <!-- Inline images -->
+	<!-- Profile setting controlling Kitty and iTerm inline images. -->
+	<string name="profile_inline_images">InlineImages</string>
+	<!-- InlineImages choice: reject images without prompting. -->
+	<string name="inline_images_off">Off</string>
+	<!-- InlineImages choice: ask once per terminal session. -->
+	<string name="inline_images_ask">Ask</string>
+	<!-- InlineImages choice: allow images without prompting. -->
+	<string name="inline_images_on">On</string>
+	<!-- Title of the inline image permission prompt in a terminal session. -->
+	<string name="inline_images_prompt_title">Display inline images?</string>
+	<!-- Permission applies to all Kitty and iTerm images for this session only. -->
+	<string name="inline_images_prompt_message">Allow this host to display inline images for the rest of this session?</string>
+
+  <!-- Post-login automation -->
+	<!-- Automation editor load failure. -->
+	<string name="automation_load_failed">Could not load automation</string>
+	<!-- Automation editor save failure; draft is retained. -->
+	<string name="automation_save_failed">Could not save automation</string>
+	<!-- Action editor validation error. -->
+	<string name="automation_invalid_action">Check the text, pattern, duration, or selected port forward</string>
+	<!-- Generic automation execution failure; does not reveal sent text. -->
+	<string name="automation_action_failed">Action failed</string>
+	<!-- Wait-for-text timeout failure. -->
+	<string name="automation_timed_out">Timed out waiting for text</string>
+	<!-- Automation stops rather than silently dropping captured output. -->
+	<string name="automation_buffer_overflow">Too much output arrived before automation could process it</string>
+	<!-- Automation step requires a terminal session. -->
+	<string name="automation_no_session">This action requires an open terminal session</string>
+	<!-- Automation references a deleted or missing forward. -->
+	<string name="automation_forward_missing">Port forward is missing</string>
+	<!-- Port forward automation on a non-SSH connection. -->
+	<string name="automation_forward_unsupported">This connection does not support port forwarding</string>
+	<!-- Automation action type. -->
+	<string name="automation_wait_text">Wait for string</string>
+	<!-- Automation action type. -->
+	<string name="automation_send_text">Send string</string>
+	<!-- Automation action type. -->
+	<string name="automation_send_key">Send special key</string>
+	<!-- Automation action type. -->
+	<string name="automation_delay">Wait</string>
+	<!-- Automation action type. -->
+	<string name="automation_disconnect">Disconnect</string>
+	<!-- Automation action type. -->
+	<string name="automation_enable_forward">Enable port forward</string>
+	<!-- Automation action type. -->
+	<string name="automation_disable_forward">Disable port forward</string>
+	<!-- Small card at the end of the automation list. -->
+	<string name="automation_add">Add action</string>
+	<!-- Automation editor save FAB and confirmation action. -->
+	<string name="automation_save">Save</string>
+	<!-- Edit an automation action. -->
+	<string name="automation_edit">Edit</string>
+	<!-- Delete an automation action. -->
+	<string name="automation_delete">Delete</string>
+	<!-- Accessible reorder action. -->
+	<string name="automation_move_up">Move up</string>
+	<!-- Accessible reorder action. -->
+	<string name="automation_move_down">Move down</string>
+	<!-- Automation action drag handle accessibility description. -->
+	<string name="automation_drag">Drag to reorder</string>
+	<!-- Cancel automation or dismiss a dialog. -->
+	<string name="automation_cancel">Cancel</string>
+	<!-- Multiline action text input label. -->
+	<string name="automation_text">Text</string>
+	<!-- Match mode toggle label. -->
+	<string name="automation_regex">Regular expression</string>
+	<!-- RE2 regex limitations shown in the action editor. -->
+	<string name="automation_regex_help">Matches incoming text without ANSI formatting. Regex supports RE2 syntax; lookaround and backreferences are not supported.</string>
+	<!-- Action delay input label. -->
+	<string name="automation_duration">Duration (seconds)</string>
+	<!-- Wait-for-text timeout input label. -->
+	<string name="automation_timeout">Timeout (seconds)</string>
+	<!-- Special key picker label. -->
+	<string name="automation_key">Key</string>
+	<!-- Port forward selector label. -->
+	<string name="automation_forward">Port forward</string>
+	<!-- Failure policy selector label. -->
+	<string name="automation_failure">On failure</string>
+	<!-- Failure policy choice. -->
+	<string name="automation_stop">Stop automation</string>
+	<!-- Failure policy choice. -->
+	<string name="automation_continue">Continue</string>
+	<!-- Automation row for an unsaved host. -->
+	<string name="automation_save_host">Save host to configure automation</string>
+	<!-- Automation row summary; number of actions. -->
+	<plurals name="automation_count">
+		<item quantity="one">%1$d action</item>
+		<item quantity="other">%1$d actions</item>
+	</plurals>
+	<!-- Console automation status; current step and total. -->
+	<string name="automation_progress">Automation: %1$d / %2$d</string>
+	<!-- Console automation failure; step and reason. -->
+	<string name="automation_failure_step">Action %1$d: %2$s</string>
+	<!-- Console button to cancel automation while leaving connection open. -->
+	<string name="automation_cancel_run">Cancel automation</string>
+	<!-- Terminal key picker label for enter. -->
+	<string name="automation_key_enter">Enter</string>
+	<!-- Terminal key picker label for tab. -->
+	<string name="automation_key_tab">Tab</string>
+	<!-- Terminal key picker label for escape. -->
+	<string name="automation_key_escape">Escape</string>
+	<!-- Terminal key picker label for backspace. -->
+	<string name="automation_key_backspace">Backspace</string>
+	<!-- Terminal key picker label for delete. -->
+	<string name="automation_key_delete">Delete</string>
+	<!-- Terminal key picker label for up. -->
+	<string name="automation_key_up">Up arrow</string>
+	<!-- Terminal key picker label for down. -->
+	<string name="automation_key_down">Down arrow</string>
+	<!-- Terminal key picker label for left. -->
+	<string name="automation_key_left">Left arrow</string>
+	<!-- Terminal key picker label for right. -->
+	<string name="automation_key_right">Right arrow</string>
+	<!-- Terminal key picker label for home. -->
+	<string name="automation_key_home">Home</string>
+	<!-- Terminal key picker label for end. -->
+	<string name="automation_key_end">End</string>
+	<!-- Terminal key picker label for insert. -->
+	<string name="automation_key_insert">Insert</string>
+	<!-- Terminal key picker label for page_up. -->
+	<string name="automation_key_page_up">Page Up</string>
+	<!-- Terminal key picker label for page_down. -->
+	<string name="automation_key_page_down">Page Down</string>
+	<!-- Terminal key picker label for function. -->
+	<string name="automation_key_function">F%1$s</string>
+	<!-- Shift modifier toggle in the special-key editor and action summary. -->
+	<string name="automation_key_shift">Shift</string>
+	<!-- Action summary duration in seconds. -->
+	<string name="automation_seconds">%1$.3f s</string>
+	<!-- Host status badge and explanation dialog title when a disconnected console has unseen output. -->
+	<string name="host_status_unread_output">Unread output</string>
+	<!-- Explanation when tapping a disconnected host badge after a deliberate disconnect. -->
+	<string name="host_status_user_disconnected">You disconnected from this host.</string>
+	<!-- Explanation when the remote shell or command finishes. -->
+	<string name="host_status_session_exit">The remote session ended.</string>
+	<!-- Explanation when the server closes the connection. -->
+	<string name="host_status_remote_closed">The host closed the connection. You can reconnect.</string>
+	<!-- Explanation for a dropped connection that can be retried. -->
+	<string name="host_status_connection_lost">The connection was lost. You can reconnect.</string>
+	<!-- Explanation when a session loses its network connection. -->
+	<string name="host_status_network_lost">The network connection was lost. Reconnect when the network is available.</string>
+	<!-- Red status badge explanation and console message after authentication attempts are exhausted. -->
+	<string name="host_status_auth_failed">Authentication failed. Check your username, password, or key before reconnecting.</string>
+	<!-- Explanation for an ended connection when no specific reason is available. -->
+	<string name="host_status_connection_ended">The connection ended.</string>
+	<!-- Title of the red host status explanation dialog. -->
+	<string name="host_status_action_required">Connection needs attention</string>
+	<!-- Explanation for an amber host badge; the placeholder is the disconnect reason. -->
+	<string name="host_status_unread_explanation">%1$s Open the console to read the remaining output.</string>
+
+	<!-- Notification channel name for the quiet ongoing connection summary. -->
+	<string name="notification_channel_sessions">Active sessions</string>
+	<!-- Notification channel name for the normal-priority summary when sessions have pending alerts. -->
+	<string name="notification_channel_attention">Sessions needing attention</string>
+	<!-- Notification channel name for background terminal bell alerts. -->
+	<string name="notification_channel_bells">Terminal bells</string>
+	<!-- Notification channel name for unexpected connection failures. -->
+	<string name="notification_channel_connections">Lost connections</string>
+	<!-- Settings row below the background connection switch that opens ConnectBot's notification channels in Android settings. -->
+	<string name="pref_notification_channels_title">Manage notification channels in settings</string>
+	<!-- Ongoing notification count of live sessions, excluding connecting and disconnected sessions. -->
+	<plurals name="notification_connected_sessions">
+		<item quantity="one">%d session connected</item>
+		<item quantity="other">%d sessions connected</item>
+	</plurals>
+	<!-- Notification count of sessions with an unacknowledged bell or connection failure. -->
+	<plurals name="notification_attention_sessions">
+		<item quantity="one">%d needs attention</item>
+		<item quantity="other">%d need attention</item>
+	</plurals>
+	<!-- Combines two notification details: connected and attention counts (also on the lock screen), or a connection state and event in an expanded row. -->
+	<string name="notification_summary">%1$s · %2$s</string>
+	<!-- Status of a live session in the expanded notification summary. -->
+	<string name="notification_connected">Connected</string>
+	<!-- Status of a session still establishing its connection in the expanded notification. -->
+	<string name="notification_connecting">Connecting…</string>
+	<!-- Status of a disconnected session retained in the expanded notification. -->
+	<string name="notification_disconnected">Disconnected</string>
+	<!-- Description of a terminal bell event in a background session notification. -->
+	<string name="notification_bell">Terminal bell</string>
+	<!-- Expanded notification row: session nickname followed by its connection state or latest unseen event. -->
+	<string name="notification_session_detail">%1$s: %2$s</string>
+	<!-- Latest unseen event description followed by its local time in an expanded notification row. -->
+	<string name="notification_event_time">%1$s · %2$s</string>
+	<!-- Overflow count when more sessions exist than fit in an expanded notification. -->
+	<plurals name="notification_more_sessions">
+		<item quantity="one">+%d more session</item>
+		<item quantity="other">+%d more sessions</item>
+	</plurals>
+	<!-- Notification action acknowledging the latest event in a session. -->
+	<string name="notification_mark_seen">Mark seen</string>
+	<!-- Notification action suppressing further bell alerts until this connection ends. -->
+	<string name="notification_mute_bells">Mute bells</string>
+	<!-- Settings switch title for unexpected background disconnection alerts. -->
+	<string name="pref_connection_lost_notification_title">Lost connection notifications</string>
+	<!-- Settings switch summary explaining when connection failure alerts appear. -->
+	<string name="pref_connection_lost_notification_summary">Show a soundless pop-up when a session you are not viewing unexpectedly disconnects.</string>
+	<!-- Error below the imported key nickname field when saving fails; the key is kept so the user can retry. -->
+	<string name="pubkey_import_save_failed">Could not save the key. Try another nickname or try again.</string>
+	<!-- Error shown when the launcher shortcut could not be created. -->
+	<string name="shortcut_create_failed">Could not create the shortcut. Please try again.</string>
+	<!-- Terminal error when a jump host chain points back to a host already in the chain. -->
+	<string name="terminal_jump_cycle">Jump host chain contains a cycle. Check the jump host settings.</string>
+	<!-- Terminal error when a connection requires more than 32 jump hosts. -->
+	<string name="terminal_jump_too_deep">Jump host chain exceeds the limit of 32 hosts.</string>
+	<!-- Console overflow menu entry and title of the connection information dialog. -->
+	<string name="console_menu_connection_info">Connection info</string>
+	<!-- Connection information field showing SSH, Mosh, or another transport protocol. -->
+	<string name="connection_info_protocol">Protocol</string>
+	<!-- Connection information field showing the configured server hostname. -->
+	<string name="connection_info_host">Host</string>
+	<!-- Connection information field showing the server TCP port. -->
+	<string name="connection_info_port">Port</string>
+	<!-- Connection information field showing the TCP port used to start Mosh over SSH. -->
+	<string name="connection_info_ssh_port">SSH port</string>
+	<!-- Connection information field showing the remote login username. -->
+	<string name="connection_info_username">Username</string>
+	<!-- Connection information field showing the current connection state. -->
+	<string name="connection_info_status">Status</string>
+	<!-- Connection information status while a connection is being established. -->
+	<string name="connection_info_connecting">Connecting</string>
+	<!-- Connection information status for an established connection. -->
+	<string name="connection_info_connected">Connected</string>
+	<!-- Connection information status after a connection has closed. -->
+	<string name="connection_info_disconnected">Disconnected</string>
+	<!-- Connection information field showing the local network IP address. -->
+	<string name="connection_info_local_address">Local address</string>
+	<!-- Heading for the initial SSH negotiation used to launch Mosh, not the active Mosh connection. -->
+	<string name="connection_info_ssh_bootstrap">SSH bootstrap details</string>
+	<!-- Heading for the algorithms negotiated by the SSH connection. -->
+	<string name="connection_info_ssh_negotiation">SSH negotiation details</string>
+	<!-- Shown when no negotiated SSH connection information is available. -->
+	<string name="connection_info_unavailable">SSH negotiation details are not available.</string>
+	<!-- Connection information field showing the negotiated SSH key exchange algorithm. -->
+	<string name="connection_info_key_exchange">Key exchange</string>
+	<!-- Connection information field showing the SSH server host key algorithm. -->
+	<string name="connection_info_host_key">Server host key</string>
+	<!-- Connection information field showing the outbound SSH cipher. -->
+	<string name="connection_info_cipher_outbound">Encryption: client to server</string>
+	<!-- Connection information field showing the inbound SSH cipher. -->
+	<string name="connection_info_cipher_inbound">Encryption: server to client</string>
+	<!-- Connection information field showing the outbound SSH message authentication algorithm. -->
+	<string name="connection_info_mac_outbound">Integrity: client to server</string>
+	<!-- Connection information field showing the inbound SSH message authentication algorithm. -->
+	<string name="connection_info_mac_inbound">Integrity: server to client</string>
+	<!-- Displayed when an SSH authenticated encryption cipher needs no separate message authentication algorithm. -->
+	<string name="connection_info_integrated_mac">Integrated with encryption</string>
+	<!-- Connection information field indicating whether the negotiated SSH key exchange is post-quantum secure. -->
+	<string name="connection_info_post_quantum">Post-quantum key exchange</string>
+	<!-- Positive value for the post-quantum key exchange field in connection information. -->
+	<string name="connection_info_yes">Yes</string>
+	<!-- Negative value for the post-quantum key exchange field in connection information. -->
+	<string name="connection_info_no">No</string>
+	<!-- Section heading for forwarding details in the connection information panel. -->
+	<string name="connection_info_port_forwards">Port forwards</string>
+	<!-- Saved bind address and port for a port forward. -->
+	<string name="connection_info_configured_source">Configured source</string>
+	<!-- Actual port assigned to a forwarding listener by SSH or the operating system. -->
+	<string name="connection_info_bound_port">Bound port</string>
+	<!-- Shown when a port forward has no runtime listener. -->
+	<string name="connection_info_not_bound">Not bound</string>
+	<!-- Label for the current status of an individual port forward. -->
+	<string name="connection_info_forward_status">Forwarding status</string>
+	<!-- Shown when the SSH library reports a port forward as active. -->
+	<string name="connection_info_forward_active">Active</string>
+	<!-- Shown when a forward has stopped or the connection has disconnected. -->
+	<string name="connection_info_forward_inactive">Inactive</string>
+	<!-- Destination address and port of a local or remote forward. -->
+	<string name="connection_info_forward_destination">Destination</string>
+
+    <!-- Cryptographic policy editor: policy title. -->
+    <string name="crypto_policy_title">Cryptographic policy</string>
+    <!-- Name of the standard SSH cryptographic policy in the host editor and connection details. -->
+    <string name="crypto_policy_default">Default</string>
+    <!-- Name of the stronger SSH cryptographic policy in the host editor and connection details. -->
+    <string name="crypto_policy_future">Future</string>
+    <!-- Name of the compatibility SSH cryptographic policy in the host editor and connection details. -->
+    <string name="crypto_policy_legacy">Legacy</string>
+    <!-- Cryptographic policy editor: policy fips. -->
+    <string name="crypto_policy_fips">FIPS algorithms</string>
+    <!-- Cryptographic policy editor: policy custom. -->
+    <string name="crypto_policy_custom">Custom</string>
+    <!-- Subtitle beneath Default in the cryptographic policy picker. -->
+    <string name="crypto_policy_default_subtitle">Recommended algorithms and key sizes</string>
+    <!-- Subtitle beneath Future in the cryptographic policy picker. -->
+    <string name="crypto_policy_future_subtitle">Require post-quantum key exchange</string>
+    <!-- Subtitle beneath FIPS algorithms in the cryptographic policy picker; this is not a validation claim. -->
+    <string name="crypto_policy_fips_subtitle">Restrict algorithms; not FIPS validated</string>
+    <!-- Subtitle beneath Legacy in the cryptographic policy picker. -->
+    <string name="crypto_policy_legacy_subtitle">Allow older algorithms for compatibility</string>
+    <!-- Subtitle beneath Custom in the cryptographic policy picker. -->
+    <string name="crypto_policy_custom_subtitle">Choose algorithms and minimum key sizes</string>
+    <!-- Cryptographic policy editor: policy default summary. -->
+    <string name="crypto_policy_default_summary">Modern algorithms and key-size requirements maintained by the SSH library.</string>
+    <!-- Cryptographic policy editor: policy future summary. -->
+    <string name="crypto_policy_future_summary">Requires post-quantum hybrid key exchange, 256-bit encryption keys, and stronger RSA keys.</string>
+    <!-- Cryptographic policy editor: policy fips summary. -->
+    <string name="crypto_policy_fips_summary">Restricts algorithm choices; does not establish FIPS validation.</string>
+    <!-- Cryptographic policy editor: policy legacy summary. -->
+    <string name="crypto_policy_legacy_summary">Allows older algorithms and smaller RSA and DH keys for compatibility. Modern algorithms remain preferred.</string>
+    <!-- Cryptographic policy editor: policy custom summary. -->
+    <string name="crypto_policy_custom_summary">Customize Default. Algorithm selections and key-size minimums are independent.</string>
+    <!-- Cryptographic policy editor: minimum rsa. -->
+    <string name="crypto_minimum_rsa">Minimum RSA bits</string>
+    <!-- Cryptographic policy editor: minimum dh. -->
+    <string name="crypto_minimum_dh">Minimum DH bits</string>
+    <!-- Cryptographic policy editor: inherit bits. -->
+    <string name="crypto_inherit_bits">Inherit Default (%1$d bits)</string>
+    <!-- Cryptographic policy editor: minimum summary. -->
+    <string name="crypto_minimum_summary">Leave empty to follow Default. Applies even to explicitly enabled algorithms.</string>
+    <!-- Cryptographic policy editor: minimum invalid. -->
+    <string name="crypto_minimum_invalid">Enter at least 1024 bits. DH must not exceed 8192 bits.</string>
+    <!-- Cryptographic policy editor: category kex. -->
+    <string name="crypto_category_kex">Key exchange algorithms</string>
+    <!-- Cryptographic policy editor: category cipher. -->
+    <string name="crypto_category_cipher">Cipher algorithms</string>
+    <!-- Cryptographic policy editor: category mac. -->
+    <string name="crypto_category_mac">Message authentication algorithms</string>
+    <!-- Cryptographic policy editor: category hostkey. -->
+    <string name="crypto_category_hostkey">Host key algorithms</string>
+    <!-- Cryptographic policy editor: category pubkey. -->
+    <string name="crypto_category_pubkey">Public-key authentication algorithms</string>
+    <!-- Cryptographic policy editor: mode title. -->
+    <string name="crypto_mode_title">Selection mode</string>
+    <!-- Cryptographic policy editor: mode default. -->
+    <string name="crypto_mode_default">Inherit Default</string>
+    <!-- Cryptographic policy editor: mode delta. -->
+    <string name="crypto_mode_delta">Modify Default</string>
+    <!-- Cryptographic policy editor: mode exact. -->
+    <string name="crypto_mode_exact">Use only these</string>
+    <!-- Cryptographic policy editor: apply. -->
+    <string name="crypto_apply">Apply</string>
+    <!-- Cryptographic policy editor: expression. -->
+    <string name="crypto_expression">Algorithm expression</string>
+    <!-- Algorithm syntax help. All operators are prefixes before the algorithm name: ^name prioritizes it, +name appends it to the list, and -name excludes it. Never instruct users to put an operator after the name. -->
+    <string name="crypto_expression_help">Comma-separated names. In Modify Default, prefix every name with ^ (first), + (append), or - (exclude).</string>
+    <!-- Cryptographic policy editor: expression invalid. -->
+    <string name="crypto_expression_invalid">Use unique SSH names and one selection mode. Exact lists must not be empty.</string>
+    <!-- Cryptographic policy editor: effective order. -->
+    <string name="crypto_effective_order">Effective preference order</string>
+    <!-- Cryptographic policy editor: algorithm unavailable. -->
+    <string name="crypto_algorithm_unavailable">Unavailable on this device; retained in your configuration</string>
+    <!-- Cryptographic policy editor: algorithm filtered. -->
+    <string name="crypto_algorithm_filtered">Excluded by the key-size minimum</string>
+    <!-- Cryptographic policy editor: algorithm default. -->
+    <string name="crypto_algorithm_default">Enabled in Default</string>
+    <!-- Cryptographic policy editor: algorithm optional. -->
+    <string name="crypto_algorithm_optional">Available; not enabled in Default</string>
+    <!-- Cryptographic policy editor: prepend. -->
+    <string name="crypto_prepend">Prefer first</string>
+    <!-- Cryptographic policy editor: append. -->
+    <string name="crypto_append">Append</string>
+    <!-- Cryptographic policy editor: exclude. -->
+    <string name="crypto_exclude">Exclude</string>
+    <!-- Cryptographic policy editor: inherit. -->
+    <string name="crypto_inherit">Follow Default</string>
+    <!-- Cryptographic policy editor: reason unsupported. -->
+    <string name="crypto_reason_unsupported">not implemented by this library</string>
+    <!-- Cryptographic policy editor: reason unavailable. -->
+    <string name="crypto_reason_unavailable">unavailable with the installed crypto providers</string>
+    <!-- Cryptographic policy editor: reason dh small. -->
+    <string name="crypto_reason_dh_small">DH group is smaller than the configured minimum</string>
+    <!-- Cryptographic policy editor: reason rsa small. -->
+    <string name="crypto_reason_rsa_small">key or certificate does not satisfy the RSA or certificate policy</string>
+    <!-- Connection output and Connection Info warning. Arguments: host or hop name, algorithm category, algorithm name, localized reason. -->
+    <string name="crypto_connection_warning">Warning — %1$s: %2$s: %3$s skipped (%4$s).</string>
+    <!-- Cryptographic policy editor: no algorithms. -->
+    <string name="crypto_no_algorithms">Cryptographic policy leaves no usable %1$s.</string>
+    <!-- Cryptographic policy editor: policy failed. -->
+    <string name="crypto_policy_failed">Cryptographic policy failed for %1$s: %2$s</string>
+    <!-- Cryptographic policy editor: policy host. -->
+    <string name="crypto_policy_host">Cryptographic policy — %1$s</string>
+    <!-- Cryptographic policy editor: minimums. -->
+    <string name="crypto_minimums">Minimum key sizes</string>
+    <!-- Cryptographic policy editor: minimum values. -->
+    <string name="crypto_minimum_values">RSA: %1$d bits; finite-field DH: %2$d bits</string>
+    <!-- Button above the algorithm list that reveals the resolved algorithm preference order. -->
+    <string name="crypto_show_effective_order">Show effective preference order</string>
+    <!-- Button above the algorithm list that collapses the resolved algorithm preference order. -->
+    <string name="crypto_hide_effective_order">Hide effective preference order</string>
+    <!-- Accessibility label for the square that expands an algorithm row’s state choices. -->
+    <string name="crypto_change_algorithm_state">Change state for %1$s</string>
+    <!-- Algorithm operation legend. Preserve the symbols: ^ prioritizes an algorithm, + appends it, the check mark follows defaults, and the minus sign excludes it (does not select it). -->
+    <string name="crypto_states_help">^ Prefer first · + Append · ✓ Follow Default · − Exclude</string>
+
+	<!-- Terminal keyboard -->
+	<!-- Terminal keyboard configuration: key ctrl. -->
+	<string name="keyboard_key_ctrl">Ctrl</string>
+	<!-- Terminal keyboard configuration: key alt. -->
+	<string name="keyboard_key_alt">Alt</string>
+	<!-- Terminal keyboard configuration: key shift. -->
+	<string name="keyboard_key_shift">Shift</string>
+	<!-- Terminal keyboard configuration: key escape. -->
+	<string name="keyboard_key_escape">Esc</string>
+	<!-- Terminal keyboard configuration: key tab. -->
+	<string name="keyboard_key_tab">Tab</string>
+	<!-- Terminal keyboard configuration: key enter. -->
+	<string name="keyboard_key_enter">Enter</string>
+	<!-- Terminal keyboard configuration: key backspace. -->
+	<string name="keyboard_key_backspace">Backspace</string>
+	<!-- Terminal keyboard configuration: key delete. -->
+	<string name="keyboard_key_delete">Delete</string>
+	<!-- Terminal keyboard configuration: key insert. -->
+	<string name="keyboard_key_insert">Insert</string>
+	<!-- Compact label for the terminal up-arrow key. Preserve the arrow symbol; this is not a menu action. -->
+	<string name="keyboard_key_arrow_up">↑</string>
+	<!-- Terminal keyboard configuration: key arrow down. -->
+	<string name="keyboard_key_arrow_down">↓</string>
+	<!-- Terminal keyboard configuration: key arrow left. -->
+	<string name="keyboard_key_arrow_left">←</string>
+	<!-- Terminal keyboard configuration: key arrow right. -->
+	<string name="keyboard_key_arrow_right">→</string>
+	<!-- Terminal keyboard configuration: key home. -->
+	<string name="keyboard_key_home">Home</string>
+	<!-- Terminal keyboard configuration: key end. -->
+	<string name="keyboard_key_end">End</string>
+	<!-- Terminal keyboard configuration: key page up. -->
+	<string name="keyboard_key_page_up">PgUp</string>
+	<!-- Terminal keyboard configuration: key page down. -->
+	<string name="keyboard_key_page_down">PgDn</string>
+	<!-- Terminal keyboard configuration: key text input. -->
+	<string name="keyboard_key_text_input">Text input</string>
+	<!-- Terminal keyboard configuration: key toggle compose. -->
+	<string name="keyboard_key_toggle_compose">Compose</string>
+	<!-- Terminal keyboard configuration: key toggle ime. -->
+	<string name="keyboard_key_toggle_ime">Keyboard</string>
+	<!-- Terminal keyboard configuration: key f1. -->
+	<string name="keyboard_key_f1">F1</string>
+	<!-- Terminal keyboard configuration: key f2. -->
+	<string name="keyboard_key_f2">F2</string>
+	<!-- Terminal keyboard configuration: key f3. -->
+	<string name="keyboard_key_f3">F3</string>
+	<!-- Terminal keyboard configuration: key f4. -->
+	<string name="keyboard_key_f4">F4</string>
+	<!-- Terminal keyboard configuration: key f5. -->
+	<string name="keyboard_key_f5">F5</string>
+	<!-- Terminal keyboard configuration: key f6. -->
+	<string name="keyboard_key_f6">F6</string>
+	<!-- Terminal keyboard configuration: key f7. -->
+	<string name="keyboard_key_f7">F7</string>
+	<!-- Terminal keyboard configuration: key f8. -->
+	<string name="keyboard_key_f8">F8</string>
+	<!-- Terminal keyboard configuration: key f9. -->
+	<string name="keyboard_key_f9">F9</string>
+	<!-- Terminal keyboard configuration: key f10. -->
+	<string name="keyboard_key_f10">F10</string>
+	<!-- Terminal keyboard configuration: key f11. -->
+	<string name="keyboard_key_f11">F11</string>
+	<!-- Terminal keyboard configuration: key f12. -->
+	<string name="keyboard_key_f12">F12</string>
+	<!-- Terminal keyboard configuration: settings title. -->
+	<string name="keyboard_settings_title">Terminal keyboard</string>
+	<!-- Terminal keyboard configuration: layouts. -->
+	<string name="keyboard_layouts">Keyboard layouts</string>
+	<!-- Terminal keyboard configuration: macros. -->
+	<string name="keyboard_macros">Shared macros</string>
+	<!-- Terminal keyboard configuration: missing macro. -->
+	<string name="keyboard_missing_macro">Missing macro</string>
+	<!-- Terminal keyboard configuration: unsupported. -->
+	<string name="keyboard_unsupported">Unsupported configuration</string>
+	<!-- Terminal keyboard configuration: action failed. -->
+	<string name="keyboard_action_failed">Keyboard action failed</string>
+	<!-- Terminal keyboard configuration: move up. -->
+	<string name="keyboard_move_up">Move up</string>
+	<!-- Terminal keyboard configuration: move down. -->
+	<string name="keyboard_move_down">Move down</string>
+	<!-- Terminal keyboard configuration: move left. -->
+	<string name="keyboard_move_left">Move left</string>
+	<!-- Terminal keyboard configuration: move right. -->
+	<string name="keyboard_move_right">Move right</string>
+	<!-- Terminal keyboard configuration: off. -->
+	<string name="keyboard_off">Off</string>
+	<!-- Terminal keyboard configuration: once. -->
+	<string name="keyboard_once">Next key</string>
+	<!-- Terminal keyboard configuration: locked. -->
+	<string name="keyboard_locked">Locked</string>
+	<!-- Terminal keyboard configuration: new layout. -->
+	<string name="keyboard_new_layout">New layout</string>
+	<!-- Terminal keyboard configuration: new macro. -->
+	<string name="keyboard_new_macro">New macro</string>
+	<!-- Terminal keyboard configuration: copy suffix. -->
+	<string name="keyboard_copy_suffix"> (copy)</string>
+	<!-- Terminal keyboard configuration: back. -->
+	<string name="keyboard_back">Back</string>
+	<!-- Terminal keyboard configuration: error. -->
+	<string name="keyboard_error">Could not apply change: %1$s</string>
+	<!-- Terminal keyboard configuration: add layout. -->
+	<string name="keyboard_add_layout">Add layout</string>
+	<!-- Terminal keyboard configuration: add macro. -->
+	<string name="keyboard_add_macro">Add macro</string>
+	<!-- Terminal keyboard configuration: edit. -->
+	<string name="keyboard_edit">Edit</string>
+	<!-- Terminal keyboard configuration: duplicate. -->
+	<string name="keyboard_duplicate">Duplicate</string>
+	<!-- Terminal keyboard configuration: delete. -->
+	<string name="keyboard_delete">Delete</string>
+	<!-- Terminal keyboard configuration: default. -->
+	<string name="keyboard_default">Use as app default</string>
+	<!-- Terminal keyboard configuration: used by. -->
+	<string name="keyboard_used_by">Used in: %1$s</string>
+	<!-- Terminal keyboard configuration: confirm. -->
+	<string name="keyboard_confirm">Confirm</string>
+	<!-- Terminal keyboard configuration: confirm message. -->
+	<string name="keyboard_confirm_message">Apply this destructive change? Saved layout edits may be lost. Shared macros are kept when resetting a layout.</string>
+	<!-- Terminal keyboard configuration: cancel. -->
+	<string name="keyboard_cancel">Cancel</string>
+	<!-- Terminal keyboard configuration: name. -->
+	<string name="keyboard_name">Name</string>
+	<!-- Terminal keyboard configuration: width. -->
+	<string name="keyboard_width">Button width (dp, all buttons)</string>
+	<!-- Terminal keyboard configuration: height. -->
+	<string name="keyboard_height">Button height (dp, all buttons)</string>
+	<!-- Terminal keyboard configuration: grid help. -->
+	<string name="keyboard_grid_help">Tap a key to edit it. Touch and hold, then drag to move it. Drag between sections to pin or unpin. Button size applies to every key.</string>
+	<!-- Terminal keyboard configuration: drag handle for a button in the layout editor. -->
+	<string name="keyboard_drag_button">Drag to reorder button</string>
+	<!-- Terminal keyboard configuration: add button. -->
+	<string name="keyboard_add_button">Add key</string>
+	<!-- Terminal keyboard configuration: visible. -->
+	<string name="keyboard_visible">Visible</string>
+	<!-- Terminal keyboard configuration: row. -->
+	<string name="keyboard_row">Row (starting at 0)</string>
+	<!-- Terminal keyboard configuration: column. -->
+	<string name="keyboard_column">Column (starting at 0)</string>
+	<!-- Terminal keyboard configuration: row span. -->
+	<string name="keyboard_row_span">Row span</string>
+	<!-- Terminal keyboard configuration: column span. -->
+	<string name="keyboard_column_span">Column span</string>
+	<!-- Terminal keyboard configuration: remove button. -->
+	<string name="keyboard_remove_button">Remove key</string>
+	<!-- Terminal keyboard configuration: save. -->
+	<string name="keyboard_save">Save</string>
+	<!-- Terminal keyboard configuration: reset. -->
+	<string name="keyboard_reset">Restore defaults</string>
+	<!-- Terminal keyboard configuration: use default. -->
+	<string name="keyboard_use_default">Use app default</string>
+	<!-- Terminal keyboard configuration: visual editor. -->
+	<string name="keyboard_visual_editor">Visual editor</string>
+	<!-- Terminal keyboard configuration: text editor. -->
+	<string name="keyboard_text_editor">Text editor</string>
+	<!-- Macro syntax help. Keep the example commands, lowercase key identifiers, and JSON quotes literal; only translate the surrounding explanation. -->
+	<string name="keyboard_macro_help">One action per line: key ctrl+b, text \"hello\", key enter, or bytes 1b 5b 41. Text uses JSON string escaping.</string>
+	<!-- Terminal keyboard configuration: steps. -->
+	<string name="keyboard_steps">Macro steps</string>
+	<!-- Terminal keyboard configuration: add text. -->
+	<string name="keyboard_add_text">Add text</string>
+	<!-- Terminal keyboard configuration: add key. -->
+	<string name="keyboard_add_key">Add key</string>
+	<!-- Terminal keyboard configuration: add bytes. -->
+	<string name="keyboard_add_bytes">Add bytes</string>
+	<!-- Terminal keyboard configuration: text. -->
+	<string name="keyboard_text">Text to send</string>
+	<!-- Terminal keyboard configuration: bytes. -->
+	<string name="keyboard_bytes">Exact bytes (hexadecimal)</string>
+	<!-- Terminal keyboard configuration: character. -->
+	<string name="keyboard_character">Character</string>
+	<!-- Label for the space key in the shared automation and keyboard key picker. -->
+	<string name="terminal_key_space">Space</string>
+	<!-- Numeric keypad key name in the shared key picker; argument is the key's symbol or name. -->
+	<string name="terminal_key_keypad">Keypad %1$s</string>
+	<!-- Editable text shown on a configured terminal keyboard button. -->
+	<string name="keyboard_button_label">Button label</string>
+	<!-- Short name for the compact terminal keyboard preset. -->
+	<string name="keyboard_preset_citrus">Citrus</string>
+	<!-- Subtitle for the Citrus keyboard preset. -->
+	<string name="keyboard_preset_citrus_subtitle">Compact terminal controls</string>
+	<!-- Short playful name for the roomy terminal keyboard preset. -->
+	<string name="keyboard_preset_last_stop">Last Stop</string>
+	<!-- Subtitle for the Last Stop keyboard preset. -->
+	<string name="keyboard_preset_last_stop_subtitle">Roomy terminal controls</string>
+	<!-- Short playful name for the Claude Code keyboard preset. -->
+	<string name="keyboard_preset_claw">Claw</string>
+	<!-- Subtitle identifying the CLI targeted by the Claw preset. -->
+	<string name="keyboard_preset_claw_subtitle">Optimized for Claude Code</string>
+	<!-- Short name for the Codex CLI keyboard preset. -->
+	<string name="keyboard_preset_scribe">Scribe</string>
+	<!-- Subtitle identifying the CLI targeted by the Scribe preset. -->
+	<string name="keyboard_preset_scribe_subtitle">Optimized for Codex CLI</string>
+	<!-- Title of the preset picker opened when adding a layout. -->
+	<string name="keyboard_choose_preset">Choose a keyboard preset</string>
+	<!-- Name of the original ConnectBot keyboard layout in the preset picker. -->
+	<string name="keyboard_original_layout">Classic CB</string>
+	<!-- Checkbox to fit all keyboard columns within the screen without scrolling. -->
+	<string name="keyboard_fit_to_width">Fit to width</string>
+	<!-- Layer tab or destination name, numbered from zero to four. -->
+	<string name="keyboard_layer">Layer %1$d</string>
+	<!-- Compact label on a button that selects a numbered keyboard layer. -->
+	<string name="keyboard_layer_short">L%1$d</string>
+	<!-- Button type in the keyboard editor for changing keyboard layers. -->
+	<string name="keyboard_add_layer_switch">Layer switch</string>
+	<!-- Label above the destination picker of a layer-switch button. -->
+	<string name="keyboard_layer_destination">Layer destination</string>
+	<!-- Destination option that cycles through keyboard layers containing keys, skipping empty layers. Preserve the non-empty meaning. -->
+	<string name="keyboard_layer_next">Next non-empty layer</string>
+	<!-- Compact label on a keyboard button that cycles through non-empty layers. -->
+	<string name="keyboard_fn">FN</string>
+	<!-- Accessibility state of a layer button whose target has no visible content keys. -->
+	<string name="keyboard_layer_empty">Destination layer is empty</string>
+	<!-- Short label for the Control+C interrupt shortcut. -->
+	<string name="keyboard_action_stop">Stop</string>
+	<!-- Abbreviated History label for the Control+R shortcut; keep short. -->
+	<string name="keyboard_action_history">Hist</string>
+	<!-- Short label for the Shift+Tab permission mode shortcut. -->
+	<string name="keyboard_action_mode">Mode</string>
+	<!-- Abbreviated Newline label for Control+J; keep short. -->
+	<string name="keyboard_action_newline">Newln</string>
+	<!-- Short label for the Control+O transcript shortcut. -->
+	<string name="keyboard_action_log">Log</string>
+	<!-- Short label for the Control+G external editor shortcut. -->
+	<string name="keyboard_action_edit">Edit</string>
+	<!-- Short label for the Control+O copy-response shortcut. -->
+	<string name="keyboard_action_copy">Copy</string>
+	<!-- Keyboard app action that pastes the Android clipboard into the terminal. -->
+	<string name="keyboard_key_paste">Paste</string>
+	<!-- Accessibility description: the button action label followed by its full key combination. -->
+	<string name="keyboard_shortcut_description">%1$s (%2$s)</string>
+	<!-- Full accessible action name for the abbreviated stop keyboard shortcut. -->
+	<string name="keyboard_action_stop_full">Interrupt</string>
+	<!-- Accessible action name for Control+R: search through command history. Search is a verb here, not a list of previous searches or browser history. -->
+	<string name="keyboard_action_history_full">Search history</string>
+	<!-- Full accessible action name for the abbreviated mode keyboard shortcut. -->
+	<string name="keyboard_action_mode_full">Cycle permission modes</string>
+	<!-- Full accessible action name for the abbreviated newline keyboard shortcut. -->
+	<string name="keyboard_action_newline_full">Insert newline</string>
+	<!-- Accessible action name for Control+O: show or hide the conversation transcript. This refers to a text record of the conversation, not subtitles or video captions. -->
+	<string name="keyboard_action_log_full">Toggle transcript</string>
+	<!-- Full accessible action name for the abbreviated edit keyboard shortcut. -->
+	<string name="keyboard_action_edit_full">Open external editor</string>
+	<!-- Full accessible action name for the abbreviated copy keyboard shortcut. -->
+	<string name="keyboard_action_copy_full">Copy response</string>
+    <!-- Action in a key editor to choose an existing shared macro. -->
+    <string name="macro_assign">Assign macro</string>
+    <!-- Button to import a shared macro from a JSON or JSON5 file. -->
+    <string name="macro_import">Import macro</string>
+    <!-- Button to export one shared macro as a JSON file. -->
+    <string name="macro_export">Export macro</string>
+    <!-- Empty shared macro picker. -->
+    <string name="macro_none">No saved macros</string>
+    <!-- Post-login action that executes a macro from the shared library. -->
+    <string name="automation_run_macro">Run macro</string>
+    <!-- Shared macro picker placeholder. -->
+    <string name="macro_choose">Choose macro</string>
+    <!-- Opens the shared macro library from post-login automation. -->
+    <string name="macro_manage">Manage macros</string>
+    <!-- Terminal keyboard and automation workflow: keyboard selected. -->
+    <string name="keyboard_selected">Selected</string>
+    <!-- Terminal keyboard and automation workflow: keyboard app default. -->
+    <string name="keyboard_app_default">App default</string>
+    <!-- Terminal keyboard and automation workflow: keyboard select. -->
+    <string name="keyboard_select">Use this</string>
+    <!-- Terminal keyboard and automation workflow: keyboard change. -->
+    <string name="keyboard_change">Change layout</string>
+    <!-- Terminal keyboard and automation workflow: keyboard customize. -->
+    <string name="keyboard_customize">Customize</string>
+    <!-- Terminal keyboard and automation workflow: keyboard edit shared. -->
+    <string name="keyboard_edit_shared">Edit shared layout</string>
+    <!-- Menu action that makes the selected keyboard layout the default layout for this app. -->
+    <string name="keyboard_make_default">Use as app default</string>
+    <!-- Terminal keyboard and automation workflow: keyboard saving. -->
+    <string name="keyboard_saving">Saving…</string>
+    <!-- Terminal keyboard and automation workflow: keyboard context name. -->
+    <string name="keyboard_context_name">%1$s — %2$s</string>
+    <!-- Terminal keyboard and automation workflow: keyboard copy name. -->
+    <string name="keyboard_copy_name">Custom</string>
+    <!-- Terminal keyboard and automation workflow: keyboard reset inherited. -->
+    <string name="keyboard_reset_inherited">Use inherited keyboard</string>
+    <!-- Terminal keyboard and automation workflow: keyboard inherit named. -->
+    <string name="keyboard_inherit_named">%1$s — %2$s</string>
+    <!-- Terminal keyboard and automation workflow: keyboard from profile. -->
+    <string name="keyboard_from_profile">From profile “%1$s”</string>
+    <!-- Terminal keyboard and automation workflow: keyboard advanced. -->
+    <string name="keyboard_advanced">Advanced</string>
+    <!-- Terminal keyboard and automation workflow: keyboard usage layout. -->
+    <string name="keyboard_usage_layout">Keyboard: %1$s</string>
+    <!-- Terminal keyboard and automation workflow: keyboard usage automation. -->
+    <string name="keyboard_usage_automation">Post-login automation: %1$s</string>
+    <!-- Terminal keyboard and automation workflow: keyboard usage profile. -->
+    <string name="keyboard_usage_profile">Profile: %1$s</string>
+    <!-- Terminal keyboard and automation workflow: keyboard usage host. -->
+    <string name="keyboard_usage_host">Host: %1$s</string>
+    <!-- Terminal keyboard and automation workflow: keyboard delete layout title. -->
+    <string name="keyboard_delete_layout_title">Delete layout “%1$s”?</string>
+    <!-- Terminal keyboard and automation workflow: keyboard delete macro title. -->
+    <string name="keyboard_delete_macro_title">Delete macro “%1$s”?</string>
+    <!-- Terminal keyboard and automation workflow: keyboard delete layout message. -->
+    <string name="keyboard_delete_layout_message">Hosts and profiles using this layout will use their inherited keyboard instead. If this is the app default, another layout becomes the default.</string>
+    <!-- Terminal keyboard and automation workflow: keyboard delete macro message. -->
+    <string name="keyboard_delete_macro_message">This removes the macro from the shared library.</string>
+    <!-- Terminal keyboard and automation workflow: keyboard reset message. -->
+    <string name="keyboard_reset_message">Restore this layout’s original keys and dimensions? Changes apply when you save. Shared macros are kept.</string>
+    <!-- Terminal keyboard and automation workflow: macro shared title. -->
+    <string name="macro_shared_title">Edit a shared macro?</string>
+    <!-- Terminal keyboard and automation workflow: macro shared message. -->
+    <string name="macro_shared_message">This macro is used elsewhere. Make a separate copy, or edit the shared version for all its users.</string>
+    <!-- Terminal keyboard and automation workflow: macro make copy. -->
+    <string name="macro_make_copy">Make a copy</string>
+    <!-- Terminal keyboard and automation workflow: macro edit shared. -->
+    <string name="macro_edit_shared">Edit shared macro</string>
+    <!-- Terminal keyboard and automation workflow: macro global save notice. -->
+    <string name="macro_global_save_notice">Saving updates this macro everywhere it is used, even if you later discard the surrounding editor.</string>
+    <!-- Terminal keyboard and automation workflow: macro remove uses first. -->
+    <string name="macro_remove_uses_first">Remove or reassign these uses before deleting this macro.</string>
+    <!-- Terminal keyboard and automation workflow: keyboard session only. -->
+    <string name="keyboard_session_only">This session</string>
+    <!-- Terminal keyboard and automation workflow: keyboard read only. -->
+    <string name="keyboard_read_only">This host is read-only. Its keyboard cannot be changed.</string>
+    <!-- Terminal keyboard and automation workflow: keyboard manage layouts. -->
+    <string name="keyboard_manage_layouts">Manage layouts</string>
+    <!-- Terminal keyboard and automation workflow: keyboard done. -->
+    <string name="keyboard_done">Done</string>
+    <!-- Terminal keyboard and automation workflow: automation draft host. -->
+    <string name="automation_draft_host">These steps will be saved with the new host.</string>
+    <!-- Terminal keyboard and automation workflow: automation no forwards new host. -->
+    <string name="automation_no_forwards_new_host">Save this host and add port forwards before using forwarding actions.</string>
+    <!-- Terminal keyboard and automation workflow: keyboard action type. -->
+    <string name="keyboard_action_type">Action</string>
+    <!-- Terminal keyboard and automation workflow: keyboard action key. -->
+    <string name="keyboard_action_key">Key</string>
+    <!-- Terminal keyboard and automation workflow: keyboard action macro. -->
+    <string name="keyboard_action_macro">Macro</string>
+    <!-- Terminal keyboard and automation workflow: keyboard action modifier. -->
+    <string name="keyboard_action_modifier">Modifier</string>
+    <!-- Terminal keyboard and automation workflow: keyboard action app. -->
+    <string name="keyboard_action_app">App action</string>
+    <!-- Terminal keyboard and automation workflow: keyboard action layer. -->
+    <string name="keyboard_action_layer">Switch layer</string>
+    <!-- Terminal keyboard and automation workflow: keyboard usage shared layout. -->
+    <string name="keyboard_usage_shared_layout">Shared layout: saving updates everyone using it.</string>
+    <!-- A linked keyboard layout is loading or has been deleted. -->
+    <string name="keyboard_layout_unavailable">This keyboard layout is unavailable.</string>
+    <!-- Help above exact-placement fields in the expanded Advanced section of a keyboard key editor. -->
+    <string name="keyboard_grid_advanced_help">Rows and columns start at 0 within each section. Keys are one row tall. Column span sets how many cells a key occupies.</string>
+    <!-- Expandable appearance section in keyboard key editor. -->
+    <string name="keyboard_appearance">Appearance</string>
+    <!-- Key appearance RGB picker label. -->
+    <string name="keyboard_background_color">Background color</string>
+    <!-- Key appearance text and icon color picker label. -->
+    <string name="keyboard_text_color">Text color</string>
+    <!-- Key appearance border color picker label. -->
+    <string name="keyboard_outline_color">Outline color</string>
+    <!-- Color selector label with color name and hex value or theme default. -->
+    <string name="keyboard_color_value">%1$s: %2$s</string>
+    <!-- Color follows the current application theme. -->
+    <string name="keyboard_theme_color">Theme default</string>
+    <!-- Keyboard key background opacity percentage: 0% is fully transparent and 100% is fully opaque. Translate opacity, not transparency; the displayed value is alpha times 100. -->
+    <string name="keyboard_background_opacity">Background opacity: %1$d%%</string>
+    <!-- Checkbox to enable a keyboard key outline. -->
+    <string name="keyboard_outlined">Outlined</string>
+    <!-- Keyboard key outline thickness in density independent pixels. -->
+    <string name="keyboard_outline_thickness">Outline thickness: %1$.1f dp</string>
+    <!-- Restore all appearance overrides on one keyboard key. -->
+    <string name="keyboard_reset_appearance">Reset appearance</string>
+    <!-- Explain why an active key uses a state highlight. -->
+    <string name="keyboard_appearance_state_help">Active modifiers and layer switches use the theme highlight.</string>
+    <!-- Expandable behavior section in the keyboard key editor. -->
+    <string name="keyboard_behavior">Behavior</string>
+    <!-- Checkbox for repeating a terminal key or macro while it is held down. -->
+    <string name="keyboard_repeat_on_hold">Repeat while held</string>
+    <!-- Restore default hold behavior: arrows repeat and other keys do not. -->
+    <string name="keyboard_repeat_default">Use default repeat behavior</string>
+    <!-- Per-key haptics selection follows the application setting. -->
+    <string name="keyboard_haptics_app_setting">App setting</string>
+    <!-- Always enable haptics for this terminal key, subject to Android settings. -->
+    <string name="keyboard_haptics_on">On</string>
+    <!-- Disable haptics for this terminal key. -->
+    <string name="keyboard_haptics_off">Off</string>
+    <!-- Per-key haptics selector with the current app setting, on, or off choice. -->
+    <string name="keyboard_haptics_value">Haptic feedback: %1$s</string>
+    <!-- Header above the pinned section of the single reorderable keyboard editor grid. -->
+    <string name="keyboard_pinned_section">Pinned keys</string>
+    <!-- Header above the scrolling section of the single reorderable keyboard editor grid. -->
+    <string name="keyboard_scrolling_section">Scrollable keys</string>
+    <!-- Empty drop target for transferring a key into a keyboard editor section. -->
+    <string name="keyboard_drop_section">Drag keys here</string>
+    <!-- Key editor checkbox to keep a key fixed to the right of the scrolling region. -->
+    <string name="keyboard_pin_to_right">Pin to right</string>
+    <!-- Terminal keyboard redesign: navigation summary. -->
+    <string name="keyboard_navigation_summary">Choose layouts, customize keys, and manage macros</string>
+    <!-- Terminal keyboard redesign: edit layout title. -->
+    <string name="keyboard_edit_layout_title">Edit layout</string>
+    <!-- Terminal keyboard redesign: edit key title. -->
+    <string name="keyboard_edit_key_title">Edit key</string>
+    <!-- Terminal keyboard redesign: layout settings. -->
+    <string name="keyboard_layout_settings">Layout settings</string>
+    <!-- Terminal keyboard redesign: mode scrollable. -->
+    <string name="keyboard_mode_scrollable">Scrollable</string>
+    <!-- Terminal keyboard redesign: mode fit. -->
+    <string name="keyboard_mode_fit">Fit to width</string>
+    <!-- Keyboard layout dimensions in density-independent pixels. Preserve the unit dp. -->
+    <string name="keyboard_dimensions_summary">%1$s · %2$s × %3$s dp</string>
+    <!-- Terminal keyboard redesign: canvas title. -->
+    <string name="keyboard_canvas_title">Keyboard</string>
+    <!-- Terminal keyboard redesign: canvas hint. -->
+    <string name="keyboard_canvas_hint">Tap to edit · Hold and drag to move</string>
+    <!-- Terminal keyboard redesign: pinned hint. -->
+    <string name="keyboard_pinned_hint">Pinned keys stay at the end of the keyboard (left in right-to-left interfaces).</string>
+    <!-- Terminal keyboard redesign: scrolling hint. -->
+    <string name="keyboard_scrolling_hint">Drag a key into Pinned keys to keep it at the end of the keyboard. Drag it back into Scrollable keys to unpin it.</string>
+    <!-- Terminal keyboard redesign: group expanded. -->
+    <string name="keyboard_group_expanded">Expanded</string>
+    <!-- Terminal keyboard redesign: group collapsed. -->
+    <string name="keyboard_group_collapsed">Collapsed</string>
+    <!-- Terminal keyboard redesign: edit copy. -->
+    <string name="keyboard_edit_copy">Edit a copy</string>
+    <!-- Terminal keyboard redesign: continue editing. -->
+    <string name="keyboard_continue_editing">Continue editing</string>
+    <!-- Terminal keyboard redesign: copy help. -->
+    <string name="keyboard_copy_help">Creates a layout for %1$s. Other users keep their current layout.</string>
+    <!-- Terminal keyboard redesign: parent save hint. -->
+    <string name="keyboard_parent_save_hint">Changes apply when you save this host or profile.</string>
+    <!-- Terminal keyboard redesign: key save hint. -->
+    <string name="keyboard_key_save_hint">Saving this key updates the layout draft. Save the layout to keep your changes.</string>
+    <!-- Terminal keyboard redesign: placement. -->
+    <string name="keyboard_placement">Placement</string>
+    <!-- Terminal keyboard redesign: show key. -->
+    <string name="keyboard_show_key">Show key</string>
+    <!-- Terminal keyboard redesign: pin choice. -->
+    <string name="keyboard_pin_choice">Pinned at end</string>
+    <!-- Terminal keyboard redesign: change shortcut. -->
+    <string name="keyboard_change_shortcut">Change shortcut</string>
+    <!-- Terminal keyboard redesign: action help. -->
+    <string name="keyboard_action_help">Choose what this key does when pressed.</string>
+    <!-- Terminal keyboard redesign: appearance summary. -->
+    <string name="keyboard_appearance_summary">Background, text, and outline</string>
+    <!-- Terminal keyboard redesign: behavior summary. -->
+    <string name="keyboard_behavior_summary">%1$s · Haptics: %2$s</string>
+    <!-- Terminal keyboard redesign: repeat off. -->
+    <string name="keyboard_repeat_off">Press once</string>
+    <!-- Terminal keyboard redesign: repeat on. -->
+    <string name="keyboard_repeat_on">Repeats while held</string>
+    <!-- Terminal keyboard redesign: advanced summary. -->
+    <string name="keyboard_advanced_summary">Row, column, and key width</string>
+    <!-- Number of places using a layout or macro: hosts, profiles, keyboard keys, or automation actions. This counts references, not people or user accounts. -->
+    <string name="keyboard_usage_count">Used by %1$d</string>
+    <!-- Terminal keyboard redesign: remove key message. -->
+    <string name="keyboard_remove_key_message">Remove this key from the layout draft?</string>
+    <!-- Terminal keyboard redesign: key discard title. -->
+    <string name="keyboard_key_discard_title">Apply key changes?</string>
+    <!-- Terminal keyboard redesign: key discard message. -->
+    <string name="keyboard_key_discard_message">Apply these changes to the layout, or discard them.</string>
+    <!-- Terminal keyboard redesign: apply key. -->
+    <string name="keyboard_apply_key">Apply changes</string>
+    <!-- Terminal keyboard redesign: library edit. -->
+    <string name="keyboard_library_edit">Edit layout</string>
+    <!-- Terminal keyboard redesign: key type. -->
+    <string name="keyboard_key_type">Key or shortcut</string>
+    <!-- Terminal keyboard redesign: preview label. -->
+    <string name="keyboard_preview_label">Preview</string>
+    <!-- Terminal keyboard redesign: own layout. -->
+    <string name="keyboard_own_layout">Custom selection</string>
+    <!-- Terminal keyboard redesign: inherited selection. -->
+    <string name="keyboard_inherited_selection">Use inherited layout</string>
+    <!-- Terminal keyboard redesign: more layout actions. -->
+    <string name="keyboard_more_layout_actions">Layout actions</string>
+    <!-- Terminal keyboard redesign: outline preview. -->
+    <string name="keyboard_outline_preview">Color preview</string>
+    <!-- Terminal keyboard redesign: empty layer. -->
+    <string name="keyboard_empty_layer">Add a key to start this layer.</string>
+    <!-- Contextual keyboard editor: console selections apply immediately. -->
+    <string name="keyboard_immediate_hint">Changes apply to this terminal when you save the layout.</string>
+    <!-- Explanation before editing a shared keyboard layout. -->
+    <string name="keyboard_shared_confirm">Saving this layout updates all its users. You can edit a copy instead.</string>
+    <!-- Title of confirmation before changing a shared terminal keyboard layout. -->
+    <string name="keyboard_shared_title">Edit shared layout?</string>
+    <!-- Fallback owner description for a contextual keyboard copy. -->
+    <string name="keyboard_this_configuration">this configuration</string>
+    <!-- Heading for built-in templates shown alongside saved keyboard layouts. -->
+    <string name="keyboard_builtin_presets">Built-in presets</string>
+    <!-- Explain that editing a built-in keyboard template creates a private copy. -->
+    <string name="keyboard_builtin_presets_help">Built-in presets stay unchanged. Editing creates your own copy.</string>
+    <!-- Badge distinguishing an immutable keyboard template from a saved layout. -->
+    <string name="keyboard_builtin_preset">Built-in preset</string>
+    <!-- Profile editor: dropdown for the base weight of all terminal text. -->
+    <string name="profile_font_weight">Font weight</string>
+    <!-- Profile editor: base terminal font weight, standard 400 weight. -->
+    <string name="profile_font_weight_normal">Regular</string>
+    <!-- Profile editor: base terminal font weight, medium 500 weight. -->
+    <string name="profile_font_weight_medium">Medium</string>
+    <!-- Profile editor: base terminal font weight, semibold 600 weight. -->
+    <string name="profile_font_weight_semibold">Semibold</string>
+    <!-- Profile editor: base terminal font weight, bold 700 weight. -->
+    <string name="profile_font_weight_bold">Bold</string>
+    <!-- Profile editor: explanation beneath the font weight dropdown. -->
+    <string name="profile_font_weight_summary">Sets the default thickness of terminal text.</string>
+    <!-- Console overlay: compact font size, terminal columns, and terminal rows. -->
+    <string name="console_font_size_dimensions">Size %1$d · %2$d × %3$d</string>
+    <!-- Screen reader description of the font size and terminal columns and rows. -->
+    <string name="console_font_size_dimensions_description">Font size %1$d; %2$d columns by %3$d rows</string>
+    <!-- Console overlay: compact font size when terminal dimensions are unavailable. -->
+    <string name="console_font_size_current">Size %1$d</string>
+    <!-- Screen reader description of the current terminal font size. -->
+    <string name="console_font_size_current_description">Font size %1$d</string>
+    <!-- Console: the size is temporary, and saving affects hosts using the profile. -->
+    <string name="console_font_size_shared_profile">Session only · save for profile hosts</string>
+    <!-- Console: shown when the session's profile is temporarily unavailable. -->
+    <string name="console_font_size_profile_unavailable">Session only; profile unavailable.</string>
+    <!-- Console overlay: compact button that saves the current font size. -->
+    <string name="console_font_size_save">Save</string>
+    <!-- Screen reader description of the console overlay save button and its shared-profile effect. -->
+    <string name="console_font_size_save_description">Save font size to profile; affects all hosts using it</string>
+    <!-- Console: shown when the font size could not be saved to the profile. -->
+    <string name="console_font_size_save_error">Could not save font size to the profile.</string>
+    <!-- Global setting enabling automatic Z-Modem file transfers over SSH and Telnet. -->
+    <string name="pref_zmodem_title">Enable Z-Modem transfers</string>
+    <!-- Explanation below the Z-Modem switch in settings. -->
+    <string name="pref_zmodem_summary">Detect remote file upload and download requests over SSH and Telnet</string>
+    <!-- Title of the console file transfer progress dialog. -->
+    <string name="zmodem_title">Z-Modem file transfer</string>
+    <!-- File transfer progress: filename followed by transferred byte count. -->
+    <string name="zmodem_progress">%1$s: %2$d bytes</string>
+    <!-- Button to cancel the current file transfer while keeping the terminal connected. -->
+    <string name="zmodem_cancel">Cancel transfer</string>
+    <!-- File selection or preparation is in progress. -->
+    <string name="zmodem_select">Select files or a download folder</string>
+    <!-- Error shown when a Z-Modem file transfer fails. -->
+    <string name="zmodem_failed">The file transfer failed.</string>
+    <!-- Dismisses the file transfer error dialog. -->
+    <string name="zmodem_dismiss">Dismiss</string>
+    <!-- Transfer progress when the complete file size is known: filename, transferred bytes, total bytes. -->
+    <string name="zmodem_progress_total">%1$s: %2$d / %3$d bytes</string>
+    <!-- Status displayed while the Z-Modem abort sequence is being sent. -->
+    <string name="zmodem_cancelling">Cancelling transfer…</string>
+	<!-- FIDO2 Security Key strings -->
+	<!-- FIDO2 Security Key strings -->
+	<!-- Title for FIDO2 connect prompt asking user to connect their security key -->
+	<string name="fido2_connect_title">Connect Security Key</string>
+	<!-- Message instructing user to connect their FIDO2 security key via USB or NFC -->
+	<string name="fido2_connect_message">Connect your security key via USB or tap it on the back of your device (NFC) to authenticate with \'%1$s\'</string>
+	<!-- Title for FIDO2 PIN prompt asking user to enter their security key PIN -->
+	<string name="fido2_pin_title">Security Key PIN</string>
+	<!-- Message for FIDO2 PIN prompt -->
+	<string name="fido2_pin_message">Enter the PIN for your security key to authenticate with \'%1$s\'</string>
+	<!-- Message for FIDO2 PIN prompt when retries remaining is shown -->
+	<string name="fido2_pin_message_retries">Enter the PIN for your security key (%1$d attempts remaining)</string>
+	<!-- Hint for FIDO2 PIN input field -->
+	<string name="fido2_pin_hint">Security key PIN</string>
+	<!-- Button to cancel FIDO2 authentication -->
+	<string name="fido2_cancel">Cancel</string>
+	<!-- Description for FIDO2 security key icon in pubkey list -->
+	<string name="pubkey_fido2_description_icon">FIDO2 security key</string>
+	<!-- Menu item to import a FIDO2 security key -->
+	<string name="pubkey_import_fido2">Import from security key</string>
+	<!-- Title for FIDO2 import screen -->
+	<string name="fido2_import_title">Import Security Key</string>
+	<!-- Status message when scanning for FIDO2 credentials -->
+	<string name="fido2_scanning">Scanning for SSH credentials…</string>
+	<!-- Status message when waiting for FIDO2 device connection -->
+	<string name="fido2_waiting_connection">Waiting for security key connection…</string>
+	<!-- Status message when FIDO2 device is connected -->
+	<string name="fido2_connected">Security key connected</string>
+	<!-- Error message when no SSH credentials found on security key -->
+	<string name="fido2_no_credentials">No SSH credentials found on security key</string>
+	<!-- Label for credential user name in FIDO2 import list -->
+	<string name="fido2_credential_user">User: %s</string>
+	<!-- Button to import selected FIDO2 credential -->
+	<string name="fido2_import_credential">Import</string>
+	<!-- Title shown when waiting for NFC tap after PIN entry -->
+	<string name="fido2_tap_and_hold">Tap and hold your security key</string>
+	<!-- Hint shown below tap and hold title -->
+	<string name="fido2_tap_and_hold_hint">Hold your phone against the key until the operation completes</string>
+	<!-- Title for NFC tap prompt during SSH signing -->
+	<string name="fido2_nfc_tap_title">Tap and Hold Security Key</string>
+	<!-- Message for NFC tap prompt during SSH signing -->
+	<string name="fido2_nfc_tap_message">Tap your NFC security key and hold until signing completes</string>
+	<!-- Label for transport selection -->
+	<string name="fido2_transport_label">Connection method</string>
+	<!-- USB transport option -->
+	<string name="fido2_transport_usb">USB</string>
+	<!-- NFC transport option -->
+	<string name="fido2_transport_nfc">NFC</string>
+	<!-- Title for transport selection screen -->
+	<string name="fido2_select_transport_title">Select Connection Method</string>
+	<!-- Hint for transport selection screen -->
+	<string name="fido2_select_transport_hint">Choose how you\'ll connect your security key</string>
+	<!-- Instruction to connect USB security key -->
+	<string name="fido2_connect_usb">Connect your USB security key</string>
+	<!-- Continue button -->
+	<string name="fido2_continue">Continue</string>
+    <!-- NFC signing overlay: asks the user to retry after the security key connection drops. -->
+    <string name="fido2_nfc_tag_lost_retry">Connection to the security key was lost. Remove the key, then tap and hold it against the phone again until signing completes.</string>
+    <!-- Prominent heading above the persistent authentication failure details in the terminal. -->
+    <string name="console_authentication_failed_title">Authentication failed</string>
+    <!-- Authentication error when a USB security key is missing or USB access was revoked. -->
+    <string name="fido2_usb_unavailable">USB security key is unavailable. Reconnect it, allow USB access, and try again.</string>
+
+    <!-- Action and title for registering a public SSH identity from a YubiKey. -->
+    <string name="pubkey_piv_add">Add YubiKey PIV</string>
+    <!-- Key algorithm and hardware storage label. %1$s is the key algorithm, such as "EC P-256" or "RSA 2048". %2$s is the two-digit hexadecimal PIV slot. -->
+    <string name="pubkey_piv_type">%1$s · YubiKey PIV (slot %2$s)</string>
+    <!-- Default nickname for a newly registered YubiKey key. %1$s is the two-digit hexadecimal PIV slot. %2$s is a short fingerprint that tells apart keys in the same slot of different YubiKeys. -->
+    <string name="pubkey_piv_nickname">YubiKey PIV slot %1$s (%2$s)</string>
+    <!-- Accessibility label for a PIV key whose private key is on a YubiKey. -->
+    <string name="pubkey_piv_hardware">YubiKey PIV hardware key</string>
+    <!-- Input label for a hexadecimal slot identifier. -->
+    <string name="pubkey_piv_slot">PIV slot</string>
+    <!-- Supported PIV slot identifiers, shown below the slot field. -->
+    <string name="pubkey_piv_slot_help">9A is Authentication. Other slots are 9C, 9D, 9E, and 82–95 (hex).</string>
+    <!-- Button that starts waiting for a key and reads its public key. -->
+    <string name="pubkey_piv_read">Read public key</string>
+    <!-- Title of the SSH authentication prompt. %1$s is the key nickname. -->
+    <string name="pubkey_piv_sign">Sign with %1$s</string>
+    <!-- SSH authentication destination. %1$s is the account and host. -->
+    <string name="pubkey_piv_destination">SSH login to %1$s</string>
+    <!-- Label for the PIN input in the YubiKey signing dialog. -->
+    <string name="pubkey_piv_pin">YubiKey PIV PIN</string>
+    <!-- Button that starts waiting for a YubiKey to sign. -->
+    <string name="pubkey_piv_continue">Continue</string>
+    <!-- Instructions while the app waits for a YubiKey to read or sign. -->
+    <string name="pubkey_piv_connect">Plug in your YubiKey or hold it against the NFC reader. If it blinks over USB, touch the key.</string>
+    <!-- Hint in the YubiKey dialog when the phone's NFC is switched off. The key is picked up automatically once NFC is on; USB keeps working either way. -->
+    <string name="pubkey_piv_nfc_off">NFC is turned off. Turn it on to use your YubiKey over NFC.</string>
+    <!-- Button in the YubiKey dialog that opens the system NFC settings. -->
+    <string name="pubkey_piv_nfc_settings">NFC settings</string>
+    <!-- Error shown when the app cannot open a YubiKey reader. -->
+    <string name="pubkey_piv_unavailable">YubiKey access is unavailable here.</string>
+    <!-- Error for an invalid PIN length, before any PIN is sent to the key. -->
+    <string name="pubkey_piv_pin_length">Enter a PIV PIN of 6 to 8 bytes.</string>
+    <!-- Error for incorrect PIV PIN. %1$d is the number of attempts remaining. -->
+    <string name="pubkey_piv_pin_wrong">Incorrect PIV PIN. Attempts remaining: %1$d.</string>
+    <!-- Error shown after the YubiKey has blocked PIN verification. -->
+    <string name="pubkey_piv_pin_blocked">The YubiKey PIV PIN is blocked.</string>
+    <!-- Error when using a key requires verification of the PIV application PIN and no PIN was entered. -->
+    <string name="pubkey_piv_pin_required">Enter the PIV PIN to use this key.</string>
+    <!-- Error when discovery or touch confirmation times out. -->
+    <string name="pubkey_piv_timeout">The YubiKey did not respond in time.</string>
+    <!-- Error when the YubiKey is too old to describe the key in a PIV slot. -->
+    <string name="pubkey_piv_unsupported_firmware">This YubiKey cannot report details about its PIV keys. ConnectBot needs firmware 5.3 or later.</string>
+    <!-- Error when the key in a PIV slot is of a type that cannot be used for SSH here. %1$s is the key type, such as "RSA 1024". -->
+    <string name="pubkey_piv_unsupported_algorithm">The key in this slot is %1$s, which ConnectBot cannot use for SSH. Supported are EC P-256, EC P-384, RSA 2048, 3072 and 4096, and Ed25519.</string>
+    <!-- Error when the chosen PIV slot does not contain a key. -->
+    <string name="pubkey_piv_empty_slot">This PIV slot is empty.</string>
+    <!-- Error when the connected token does not match the saved SSH public key. -->
+    <string name="pubkey_piv_wrong_key">This PIV slot does not match the saved SSH key. Connect the registered YubiKey.</string>
+    <!-- Error when the reader cannot use the PIV slot or hardware touch is not confirmed. -->
+    <string name="pubkey_piv_failed">Could not use the PIV slot. Check that PIV is enabled, the slot contains a key, and any required touch was confirmed.</string>
 </resources>

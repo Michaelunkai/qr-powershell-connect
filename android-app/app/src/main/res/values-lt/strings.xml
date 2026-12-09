@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <resources xmlns:tools="http://schemas.android.com/tools">
   <string name="title_help">Pagalba</string>
-  <string name="title_colors">Spalvos</string>
   <string name="app_desc" tools:machine_translated="true">Paprastas, galingas, atvirojo kodo SSH klientas.</string>
   <string name="service_desc" tools:machine_translated="true">Palaiko SSH ryšius ir įkeltus viešuosius raktus.</string>
   <string name="app_copyright" tools:machine_translated="true">Autorių teisės © Kenny Root</string>
@@ -46,8 +45,6 @@
   <string name="pubkey_import_reuse_password" tools:machine_translated="true">Naudokite tą patį slaptažodį šifravimui</string>
   <string name="pubkey_import_new_password" tools:machine_translated="true">Naujas slaptažodis</string>
   <string name="pubkey_import_confirm_password" tools:machine_translated="true">Patvirtinkite slaptažodį.</string>
-  <string name="pubkey_list_empty" tools:machine_translated="true">Palieskite „Meniu“, kad sukurtumėte arba įkeltumėte raktų poras.</string>
-  <string name="pubkey_unknown_format" tools:machine_translated="true">Nežinomas formatas</string>
   <string name="pubkey_change_password" tools:machine_translated="true">Pakeisti slaptažodį</string>
   <string name="pubkey_unlock" tools:machine_translated="true">Atrakinti raktą</string>
   <string name="pubkey_unlock_message" tools:machine_translated="true">Įveskite slaptažodį, kad atrakintumėte šifruotą raktą „%1$s“.</string>
@@ -70,7 +67,6 @@
   <string name="prompt_allow_agent_to_use_key" tools:machine_translated="true">Ar leisti nuotoliniam kompiuteriui naudoti raktą „%1$s“?</string>
   <string name="host_verification_failure_warning_header" tools:machine_translated="true">ĮSPĖJIMAS: NUOTOLINIO SERVERIO IDENTIFIKATORIUS PASIKEITĖ!</string>
   <string name="host_verification_failure_warning" tools:machine_translated="true">ĮMANOMA, KAD KAS NORS DARO KĄ NORS BLOGO!\nGalbūt kažkas šiuo metu stebi jūsų veiklą (atlieka „perimto ryšio“ ataką)!\nTaip pat įmanoma, kad host rakto duomenys ką tik buvo pakeisti.</string>
-  <string name="prompt_host_disconnected" tools:machine_translated="true">Nuotolinis serveris atjungtas.\nAr uždaryti sesiją?</string>
   <string name="prompt_continue_connecting" tools:machine_translated="true">Ar esate tikri, kad norite tęsti ryšį?</string>
   <string name="host_authenticity_warning" tools:machine_translated="true">Negalima patvirtinti serverio „%1$s“ autentiskumo.</string>
   <string name="host_fingerprint" tools:machine_translated="true">Šeimininko %1$s rakto pirštų atspaudas yra %2$s.</string>
@@ -117,7 +113,6 @@
   <string name="pref_theme_system" tools:machine_translated="true">Sistemos numatytasis nustatymas</string>
   <string name="pref_theme_light" tools:machine_translated="true">Šviesi tema</string>
   <string name="pref_theme_dark" tools:machine_translated="true">Tamsi</string>
-  <string name="pref_rotation_title" tools:machine_translated="true">Pasukimo režimas</string>
   <string name="pref_titlebarhide_title" tools:machine_translated="true">Automatiškai paslėpti pavadinimų juostą</string>
   <string name="pref_titlebarhide_summary" tools:machine_translated="true">Palieskite konsolę, kad būtų rodoma pavadinimų juosta ir būtų galima pasiekti meniu.</string>
   <string name="pref_alwaysvisible_title" tools:machine_translated="true">Visada matomi specialieji klavišai.</string>
@@ -132,19 +127,17 @@
   <string name="pref_ctrlfkeys_summary" tools:machine_translated="true">Programinėje klaviatūroje skaičių klavišai, paspausti kartu su „Ctrl“, siunčia signalus F1–F10.</string>
   <string name="pref_volumefont_title" tools:machine_translated="true">Garsumo mygtukai keičia šrifto dydį.</string>
   <string name="pref_volumefont_summary" tools:machine_translated="true">Šrifto dydį taip pat galima pakeisti profilio nustatymuose.</string>
-  <string name="pref_memkeys_title" tools:machine_translated="true">Įsiminti klavišus atmintyje</string>
+  <string name="pref_memkeys_title" tools:machine_translated="true">Laikyti raktus atmintyje</string>
   <string name="pref_memkeys_summary" tools:machine_translated="true">Laikykite atrakintus raktus atmintyje, kol bus nutrauktas pagrindinio proceso veikimas.</string>
-  <string name="pref_conn_persist_title" tools:machine_translated="true">Palaikykite ryšį, net jei programa veikia fone.</string>
-  <string name="pref_conn_persist_summary" tools:machine_translated="true">Leiskite, kad jūsų sesijos būtų aktyvios, net kai perjungiate į kitas programas.</string>
   <string name="pref_keymode_title" tools:machine_translated="true">Spartieji klavišai, skirti aplankams</string>
-  <string name="pref_stickymodifiers_title" tools:machine_translated="true">Pavyzdiniai modifikatoriai</string>
+  <string name="pref_stickymodifiers_title" tools:machine_translated="true">Fiksuojami modifikavimo klavišai</string>
   <string name="only_alt" tools:machine_translated="true">Tik „Alt“ klavišas</string>
   <string name="pref_camera_title" tools:machine_translated="true">Fotoaparato spartusis klavišas</string>
   <string name="pref_keepalive_title" tools:machine_translated="true">Įjunkite ekrano palaikymą įjungtos būsenos.</string>
   <string name="pref_keepalive_summary" tools:machine_translated="true">Apsaugokite, kad ekranas neišsijungtų, kai dirbate konsolėje.</string>
   <string name="pref_wifilock_title" tools:machine_translated="true">Palikite „Wi-Fi“ įjungtą.</string>
   <string name="pref_wifilock_summary" tools:machine_translated="true">Užtikrinkite, kad „Wi-Fi“ ryšys neatsijungtų, kai vyksta sesija.</string>
-  <string name="pref_bumpyarrows_title" tools:machine_translated="true">Reljefiniai rodyklės ženklai</string>
+  <string name="pref_bumpyarrows_title" tools:machine_translated="true">Vibracija spaudžiant rodykles</string>
   <string name="pref_bumpyarrows_summary" tools:machine_translated="true">Įjunkite vibraciją, kai naudojate rodyklės klavišus; tai naudinga, jei ryšys yra nestabilus.</string>
   <string name="pref_bell_category" tools:machine_translated="true">Terminalo garsinis signalas</string>
   <string name="pref_bell_title" tools:machine_translated="true">Girdimas signalas</string>
@@ -153,7 +146,7 @@
   <string name="pref_bell_vibrate_title" tools:machine_translated="true">Įjunkite vibraciją, kai skamba signalas.</string>
   <string name="pref_bell_vibrate_summary" tools:machine_translated="true">Įjunkite vibraciją, kai įvyksta įvykis, dėl kurio paprastai pasigirstų įspėjamasis signalas.</string>
   <string name="pref_bell_notification_title" tools:machine_translated="true">Fono pranešimai</string>
-  <string name="pref_bell_notification_summary" tools:machine_translated="true">Siųskite pranešimą, kai foniniu režimu veikiantis terminalas skleidžia garsą.</string>
+  <string name="pref_bell_notification_summary" tools:machine_translated="true">Rodyti begarsį iššokantį pranešimą, kai suskamba signalas seanse, kurio nežiūrite</string>
   <string name="list_keymode_right" tools:machine_translated="true">Naudokite klaviatūros dešinės pusės klavišus.</string>
   <string name="list_keymode_left" tools:machine_translated="true">Naudokite klaviatūro kairės pusės klavišus.</string>
   <string name="list_keymode_none" tools:machine_translated="true">Išjungti</string>
@@ -169,10 +162,10 @@
   <string name="color_blue" tools:machine_translated="true">Mėlyna</string>
   <string name="color_light_blue" tools:machine_translated="true">Šviesiai mėlyna</string>
   <string name="color_cyan" tools:machine_translated="true">Žydra spalva</string>
-  <string name="color_teal" tools:machine_translated="true">Žaliosios spalvos atspalvis</string>
+  <string name="color_teal" tools:machine_translated="true">Melsvai žalia</string>
   <string name="color_green" tools:machine_translated="true">Žalias</string>
   <string name="color_light_green" tools:machine_translated="true">Šviesiai žalias</string>
-  <string name="color_lime" tools:machine_translated="true">Žalios spalvos atspalvis (žalias, panašus į kalkes)</string>
+  <string name="color_lime" tools:machine_translated="true">Gelsvai žalia</string>
   <string name="color_yellow" tools:machine_translated="true">Geltona</string>
   <string name="color_amber" tools:machine_translated="true">Gintaro spalva</string>
   <string name="color_orange" tools:machine_translated="true">Oranžinė</string>
@@ -183,7 +176,6 @@
   <string name="hostpref_pubkeyid_title" tools:machine_translated="true">Naudokite viešojo rakto autentifikaciją.</string>
   <string name="hostpref_authagent_title" tools:machine_translated="true">Naudokite SSH autentifikavimo agentą.</string>
   <string name="hostpref_postlogin_title" tools:machine_translated="true">Automatizuotos užduotys po prisijungimo</string>
-  <string name="hostpref_postlogin_summary" tools:machine_translated="true">Komandos, kurias reikia vykdyti nuotoliniame serveryje, kai vartotojas prisijungia.</string>
   <string name="hostpref_compression_title" tools:machine_translated="true">Suspaudimas</string>
   <string name="hostpref_compression_summary" tools:machine_translated="true">Tai gali padėti, jei tinklas veikia lėčiau.</string>
   <string name="hostpref_wantsession_title" tools:machine_translated="true">Paleisti komandų interpretatoriaus sesiją</string>
@@ -270,10 +262,6 @@
   <string name="list_host_delete" tools:machine_translated="true">Ištrinti kompiuterį</string>
   <string name="list_host_duplicate" tools:machine_translated="true">Duplikuoti pasirinktą įrenginį.</string>
   <string name="list_host_forget_keys" tools:machine_translated="true">Pamirškite saugomus pagrindinio kompiuterio raktus.</string>
-  <string name="list_rotation_default" tools:machine_translated="true">Numatytasis</string>
-  <string name="list_rotation_land" tools:machine_translated="true">Nustatyti kraštovaizdinį režimą.</string>
-  <string name="list_rotation_port" tools:machine_translated="true">Nustatyti portreto režimą</string>
-  <string name="list_rotation_auto" tools:machine_translated="true">Automatinis</string>
   <string name="list_camera_ctrlaspace" tools:machine_translated="true">„Ctrl+A“, tada tarpo klavišas.</string>
   <string name="list_camera_ctrla" tools:machine_translated="true">Ctrl+A</string>
   <string name="list_camera_esc" tools:machine_translated="true">Esc</string>
@@ -313,16 +301,11 @@
   <string name="notification_text" tools:machine_translated="true">%1$s nori, kad atkreiptumėte dėmesį.</string>
   <string name="no" tools:machine_translated="true">Ne</string>
   <string name="yes" tools:machine_translated="true">Taip</string>
-  <string name="list_color_schemes" tools:machine_translated="true">Spalvų schemos</string>
-  <string name="menu_colors_reset" tools:machine_translated="true">Atkurti numatytuosius nustatymus.</string>
-  <string name="button_manage_schemes" tools:machine_translated="true">Tvarkyti spalvų schemas</string>
   <string name="title_scheme_manager" tools:machine_translated="true">Tvarkyti spalvų schemas</string>
   <string name="button_new_scheme" tools:machine_translated="true">Nauja spalvų schema</string>
   <string name="button_duplicate_scheme" tools:machine_translated="true">Duplikuoti</string>
-  <string name="button_rename_scheme" tools:machine_translated="true">Pervardykite</string>
   <string name="button_delete_scheme" tools:machine_translated="true">Ištrinti</string>
   <string name="dialog_title_new_scheme" tools:machine_translated="true">Nauja spalvų schema</string>
-  <string name="dialog_title_rename_scheme" tools:machine_translated="true">Pervardykite spalvų schemą</string>
   <string name="label_scheme_name" tools:machine_translated="true">Schemos pavadinimas</string>
   <string name="label_scheme_description" tools:machine_translated="true">Aprašymas (neprivaloma)</string>
   <string name="dialog_title_delete_scheme" tools:machine_translated="true">Ar ištrinti schemą?</string>
@@ -332,7 +315,6 @@
   <string name="label_built_in_scheme" tools:machine_translated="true">Įdiegtas sistemoje</string>
   <string name="label_custom_scheme" tools:machine_translated="true">Pritaikytas / Sukurtas naudotojo</string>
   <string name="empty_custom_schemes" tools:machine_translated="true">Nėra sukurtų pasirinktinių schemų. Norėdami sukurti naują schemą, palieskite mygtuką „Nauja schema“.</string>
-  <string name="button_edit_palette" tools:machine_translated="true">Redaguoti paletę</string>
   <string name="button_export_scheme" tools:machine_translated="true">Eksportuoti schemą</string>
   <string name="button_import_scheme" tools:machine_translated="true">Importuoti schemą</string>
   <string name="message_export_success" tools:machine_translated="true">%1$s sėkmingai eksportuotas.</string>
@@ -351,19 +333,16 @@
   <string name="label_green" tools:machine_translated="true">Žalias</string>
   <string name="label_blue" tools:machine_translated="true">Mėlyna</string>
   <string name="label_hex_color" tools:machine_translated="true">Šešioliktainis spalvos kodas</string>
-  <string name="colors_fg_label" tools:machine_translated="true">FG: %1$d</string>
-  <string name="color_bg_label" tools:machine_translated="true">Fonas: %1$d</string>
   <string name="section_fg_bg_colors" tools:machine_translated="true">Pirmo plano ir fono spalvos</string>
   <string name="label_foreground_color" tools:machine_translated="true">Pirmaplanas</string>
   <string name="label_background_color" tools:machine_translated="true">Fonas</string>
   <string name="label_base_scheme" tools:machine_translated="true">Pagrindinė schema:</string>
   <string name="menu_manage_colors" tools:machine_translated="true">Tvarkyti spalvų schemas</string>
-  <string name="palette_editor_builtin_note" tools:machine_translated="true">Įdiegtos schemos yra skirtos tik peržiūrai. Norėdami jas pritaikyti, sukopijuokite.</string>
   <string name="section_color_preview" tools:machine_translated="true">Peržiūra</string>
   <string name="image_description_connected" tools:machine_translated="true">Prisijungta.</string>
   <string name="image_description_disconnected" tools:machine_translated="true">Atjungtas.</string>
   <string name="image_description_toggle_control_character" tools:machine_translated="true">Perjungti valdymo simbolį.</string>
-  <string name="image_description_send_escape_character" tools:machine_translated="true">Siųsti specialųjį simbolį.</string>
+  <string name="image_description_send_escape_character" tools:machine_translated="true">Siųsti ESC simbolį.</string>
   <string name="image_description_send_tab_character" tools:machine_translated="true">Siųsti TAB simbolį.</string>
   <string name="image_description_hide_keyboard" tools:machine_translated="true">Paslėpti klaviatūrą.</string>
   <string name="image_description_show_keyboard" tools:machine_translated="true">Rodyti klaviatūrą.</string>
@@ -373,8 +352,8 @@
   <string name="image_description_right" tools:machine_translated="true">Rodyklė į dešinę</string>
   <string name="button_key_esc" tools:machine_translated="true">Esc</string>
   <string name="button_key_ctrl" tools:machine_translated="true">Ctrl</string>
-  <string name="button_key_home" tools:machine_translated="true">Pagrindinis</string>
-  <string name="button_key_end" tools:machine_translated="true">Baigti</string>
+  <string name="button_key_home" tools:machine_translated="true">Home</string>
+  <string name="button_key_end" tools:machine_translated="true">End</string>
   <string name="button_key_pgup" tools:machine_translated="true">Puslapis aukštyn</string>
   <string name="button_key_pgdn" tools:machine_translated="true">Page Down</string>
   <string name="button_key_f1" tools:machine_translated="true">F1</string>
@@ -413,9 +392,6 @@
   <string name="empty_port_forwards_message" tools:machine_translated="true">Nėra nustatytų prievadų nukreipimų.</string>
   <string name="empty_urls_message" tools:machine_translated="true">Terminalo buferyje nerasta jokių URL adresų.</string>
   <string name="console_default_title" tools:machine_translated="true">Konsolė</string>
-  <string name="host_editor_quick_connect_label" tools:machine_translated="true">Greitas prisijungimas</string>
-  <string name="host_editor_quick_connect_placeholder" tools:machine_translated="true">vartotojas\@serverioadresas:portas</string>
-  <string name="host_editor_quick_connect_example" tools:machine_translated="true">Pavyzdys: root\@192.168.1.1:22</string>
   <string name="host_editor_show_advanced" tools:machine_translated="true">Rodyti papildomas parinktis.</string>
   <string name="host_editor_hide_advanced" tools:machine_translated="true">Slėpti papildomas parinktis.</string>
   <string name="resize_width_label" tools:machine_translated="true">Plotis (stulpeliai)</string>
@@ -463,15 +439,9 @@
   <string name="pubkey_import_from_clipboard" tools:machine_translated="true">Įkelti iš iškarpinės</string>
   <string name="pubkey_import_clipboard_key_label" tools:machine_translated="true">Privataus rakto turinys</string>
   <string name="pubkey_paste_from_clipboard" tools:machine_translated="true">Įklijuoti iš iškarpinės</string>
-  <string name="notification_permission_title" tools:machine_translated="true">Išlaikykite ryšį, net jei programa veikia fone.</string>
-  <string name="notification_permission_message" tools:machine_translated="true">„ConnectBot“ reikia pranešimų leidimo, kad jūsų prisijungimai būtų aktyvūs, kai perjungiate programas. Be šio leidimo, sistema gali nutraukti jūsų prisijungimus, kad taupytų baterijos energiją.</string>
   <string name="grant_permission" tools:machine_translated="true">Leisti</string>
   <string name="connect_anyway" tools:machine_translated="true">Vis tiek prijungti</string>
-  <string name="notification_permission_denied_title" tools:machine_translated="true">Reikalingas pranešimų leidimas</string>
-  <string name="notification_permission_denied_message" tools:machine_translated="true">Norėdami, kad jūsų ryšiai veiktų foniniu režimu, įjunkite pranešimus programai „ConnectBot“ sistemos nustatymuose.</string>
   <string name="open_settings" tools:machine_translated="true">Atidaryti nustatymus</string>
-  <string name="notification_permission_denied_snackbar" tools:machine_translated="true">Ryšiai gali nutrūkti, jei nebus suteiktas leidimas gauti pranešimus.</string>
-  <string name="notification_permission_console_warning" tools:machine_translated="true">Fonas veikiant, ryšys gali nutrūkti.</string>
   <string name="terminal_no_route" tools:machine_translated="true">Ar bandote prisijungti prie vietinio tinklo kompiuterio? Suteikite leidimus vietiniam tinklui.</string>
   <string name="loading_message" tools:machine_translated="true">Įkeliama…</string>
   <string name="migration_checking" tools:machine_translated="true">Tikrinama duomenų bazė…</string>
@@ -494,7 +464,6 @@
   <string name="forget_host_keys_confirm" tools:machine_translated="true">Ar tikrai norite ištrinti išsaugotus šio kompiuterio (host) raktus, susietus su adresu „%1$s“? Kitą kartą prisijungdami, būsite paprašyti patvirtinti šio kompiuterio raktą.</string>
   <string name="list_pubkey_edit" tools:machine_translated="true">Redaguoti viešąjį raktą</string>
   <string name="hostpref_ipversion_title" tools:machine_translated="true">IP versija</string>
-  <string name="hostpref_ipversion_summary" tools:machine_translated="true">Pasirinkite, kokią IP adresų versiją naudoti jungiantis.</string>
   <string name="ipversion_auto" tools:machine_translated="true">Automatinis</string>
   <string name="ipversion_ipv4" tools:machine_translated="true">Tik IPv4</string>
   <string name="ipversion_ipv6" tools:machine_translated="true">Tik IPv6</string>
@@ -539,9 +508,6 @@
   <string name="pref_customterminal_summary" tools:machine_translated="true">Pridėkite pasirinktinių „TERM“ reikšmių nuotoliniams serveriams.</string>
   <string name="dialog_customterminal_title" tools:machine_translated="true">Pridėti pasirinktinį terminalo tipą</string>
   <string name="dialog_customterminal_hint" tools:machine_translated="true">Terminalo tipas (pvz., rxvt-unicode)</string>
-  <string name="dialog_manage_customterminal_title" tools:machine_translated="true">Tvarkykite pasirinktinius terminalo tipus.</string>
-  <string name="button_add_custom" tools:machine_translated="true">Pridėti pasirinktinį…</string>
-  <string name="button_manage_custom" tools:machine_translated="true">Tvarkyti pasirinktinius…</string>
   <string name="dialog_custom_value_label" tools:machine_translated="true">Įveskite pasirinktinę reikšmę.</string>
   <string name="list_camera_ctrlaspace_description" tools:machine_translated="true">Paspauskite „Ctrl+A“, o paskui – tarpo klavišą.</string>
   <string name="list_camera_ctrla_description" tools:machine_translated="true">Ctrl+A</string>
@@ -555,7 +521,6 @@
   <string name="import_hosts_success" tools:machine_translated="true">Įkelta %1$d įrenginių (praleista %2$d), %3$d profilių (praleista %4$d).</string>
   <string name="export_hosts_failed" tools:machine_translated="true">Nepavyko eksportuoti hostų: %s</string>
   <string name="import_hosts_failed" tools:machine_translated="true">Nepavyko importuoti hostų: %s</string>
-  <string name="export_hosts_title" tools:machine_translated="true">Eksportuoti serverių sąrašą</string>
   <string name="shortcut_customize_title" tools:machine_translated="true">Pritaikykite spartųjį klavišą</string>
   <string name="shortcut_icon_color" tools:machine_translated="true">Piktogramos spalva</string>
   <string name="shortcut_icon_style" tools:machine_translated="true">Piktogramos stilius</string>
@@ -574,4 +539,566 @@
   <string name="auth_prompt_subtitle" tools:machine_translated="true">Patvirtinkite savo tapatybę, kad galėtumėte tęsti.</string>
   <string name="auth_banner_title" tools:machine_translated="true">Autentifikavimo pranešimas iš %1$s</string>
   <string name="terminal_auth_banner_header" tools:machine_translated="true">[%1$s] Autentifikacijos pranešimas:</string>
+  <string name="pref_imetogglekey_title" tools:machine_translated="true">Rodyti IME perjungimo klavišą</string>
+  <string name="pref_imetogglekey_summary" tools:machine_translated="true">Į specialiųjų klavišų eilutę įterkite IME mygtuką, kuris įjungia arba išjungia simbolių įvedimo režimą kalboms, kurioms reikalingas simbolių įvedimo buferis (pvz., japonų, kinų, korėjiečių ir kt.).</string>
+  <string name="pref_ime_shortcut_mode_title" tools:machine_translated="true">Viso IME klavišų kombinacijų „Ctrl“/„Alt“ nustatymai</string>
+  <string name="pref_ime_shortcut_mode_disabled" tools:machine_translated="true">Nenaudoti apėjimo</string>
+  <string name="pref_ime_shortcut_mode_type_null" tools:machine_translated="true">Neapdoroti klavišų įvykiai</string>
+  <string name="pref_ime_shortcut_mode_force_ascii" tools:machine_translated="true">Priverstinė ASCII klaviatūra (rekomenduojama)</string>
+  <string name="pref_swipe_sessions_title" tools:machine_translated="true">Perbraukite, kad perjungtumėte sesijas.</string>
+  <string name="pref_swipe_sessions_summary" tools:machine_translated="true">Įjunkite horizontalius gestus, kad galėtumėte perjungti terminalo sesijas. Numatytoji būsena – išjungta, kad būtų užtikrintas prieinamumas.</string>
+  <string name="console_switch_session" tools:machine_translated="true">Perjunkite sesiją.</string>
+  <string name="console_previous_session" tools:machine_translated="true">Ankstesnė sesija</string>
+  <string name="console_next_session" tools:machine_translated="true">Kitas seansas</string>
+  <string name="button_key_alt" tools:machine_translated="true">Alt</string>
+  <string name="image_description_toggle_alt_key" tools:machine_translated="true">Perjunkite „Alt“ klavišą.</string>
+  <string name="button_key_ime" tools:machine_translated="true">IME</string>
+  <string name="image_description_toggle_compose_mode" tools:machine_translated="true">Perjunkite įvesties metodų rengimo režimą.</string>
+  <string name="console_menu_compose_mode" tools:machine_translated="true">Rašymo režimas (IME)</string>
+  <string name="hostpref_profile_edit" tools:machine_translated="true">Redaguoti pasirinktą profilį</string>
+  <string name="terminal_mosh_installing" tools:machine_translated="true">Ruošiamas „Mosh“ palaikymas…</string>
+  <string name="terminal_mosh_starting" tools:machine_translated="true">Pradedamas „Mosh“ ryšio užmezgimas…</string>
+  <string name="terminal_mosh_install_timeout" tools:machine_translated="true">Įspėjimas: „Mosh“ įdiegimo laikas baigėsi.</string>
+  <string name="terminal_mosh_launching_server" tools:machine_translated="true">Paleidžiamas „mosh-server“ nuotoliniame kompiuteryje…</string>
+  <string name="terminal_mosh_server_failed" tools:machine_translated="true">Nepavyko paleisti „mosh-server“ nuotoliniame kompiuteryje.</string>
+  <string name="terminal_mosh_client_failed" tools:machine_translated="true">Nepavyko paleisti „mosh“ kliento.</string>
+  <string name="terminal_mosh_connected" tools:machine_translated="true">„Mosh“ ryšys užmegztas.</string>
+  <string name="terminal_mosh_error" tools:machine_translated="true">„Mosh“ klaida: %1$s</string>
+  <string name="hostpref_mosh_server_title" tools:machine_translated="true">„Mosh“ serverio komanda</string>
+  <string name="hostpref_mosh_server_summary" tools:machine_translated="true">Nurodykite pasirinktinį „mosh-server“ kelio arba komandos nustatymą (palikite laukelį tuščia, jei norite naudoti numatytąjį).</string>
+  <string name="hostpref_mosh_port_title" tools:machine_translated="true">„Mosh“ UDP prievadas</string>
+  <string name="hostpref_mosh_port_summary" tools:machine_translated="true">Nustatytas UDP portas, skirtas „mosh“ programai (jei nurodyta 0, naudojamas automatiškai parinktas portas iš intervalo 60000–61000).</string>
+  <string name="hostpref_locale_title" tools:machine_translated="true">Regionas / Kalbos nustatymai</string>
+  <string name="hostpref_locale_summary" tools:machine_translated="true">„Mosh“ sesijos lokalė (pvz., „en_US.UTF-8“)</string>
+  <string name="mosh_feature_title" tools:machine_translated="true">Mosh</string>
+  <string name="pref_mosh_release_title" tools:machine_translated="true">„Mosh“ versija ir šaltinio kodas</string>
+  <string name="pref_mosh_installing" tools:machine_translated="true">Ruošiamasi įdiegti „Mosh“ palaikymą…</string>
+  <string name="editor_discard_changes_title" tools:machine_translated="true">Ar atsisakyti pakeitimų?</string>
+  <string name="editor_discard_changes_message" tools:machine_translated="true">Jūsų atlikti pakeitimai bus prarasti, jei išeisite neįrašę jų.</string>
+  <string name="editor_discard" tools:machine_translated="true">Atšaukti</string>
+  <string name="editor_save" tools:machine_translated="true">Įrašyti</string>
+  <string name="import_json_file_too_large" tools:machine_translated="true">Importuojamo JSON failo dydis viršija leistiną ribą (maksimalus dydis – 8 MB).</string>
+  <string name="import_file_unavailable" tools:machine_translated="true">Nepavyko atidaryti pasirinkto failo.</string>
+  <string name="profile_inline_images" tools:machine_translated="true">Eilutėje rodomi paveikslėliai</string>
+  <string name="inline_images_off" tools:machine_translated="true">Išjungta.</string>
+  <string name="inline_images_ask" tools:machine_translated="true">Klauskite.</string>
+  <string name="inline_images_on" tools:machine_translated="true">Įjungta</string>
+  <string name="inline_images_prompt_title" tools:machine_translated="true">Ar rodyti paveikslėlius tiesiogiai tekste?</string>
+  <string name="inline_images_prompt_message" tools:machine_translated="true">Ar leisti šiam kompiuteriui rodyti paveikslėlius tiesiogiai tekste visos likusios sesijos metu?</string>
+  <string name="automation_load_failed" tools:machine_translated="true">Nepavyko įkelti automatizavimo nustatymų.</string>
+  <string name="automation_save_failed" tools:machine_translated="true">Nepavyko išsaugoti automatizavimo nustatymų.</string>
+  <string name="automation_invalid_action" tools:machine_translated="true">Patikrinkite tekstą, šabloną, trukmę arba pasirinktą prievado nukreipimą.</string>
+  <string name="automation_action_failed" tools:machine_translated="true">Veiksmas nepavyko.</string>
+  <string name="automation_timed_out" tools:machine_translated="true">Nurodytas laikas, per kurį turėjo būti gautas tekstas, baigėsi.</string>
+  <string name="automation_buffer_overflow" tools:machine_translated="true">Per daug duomenų buvo gauta iki tol, kol automatizavimo sistema spėjo juos apdoroti.</string>
+  <string name="automation_no_session" tools:machine_translated="true">Šiam veiksmui reikia atidarytos komandų eilutės sesijos.</string>
+  <string name="automation_forward_missing" tools:machine_translated="true">Nustatytas prievado perdavimas neberastas.</string>
+  <string name="automation_forward_unsupported" tools:machine_translated="true">Šis ryšys nepalaiko prievadų nukreipimo.</string>
+  <string name="automation_wait_text" tools:machine_translated="true">Laukite, kol bus gautas tekstas.</string>
+  <string name="automation_send_text" tools:machine_translated="true">Siųsti tekstą.</string>
+  <string name="automation_send_key" tools:machine_translated="true">Siųsti specialų klavišą.</string>
+  <string name="automation_delay" tools:machine_translated="true">Palaukite.</string>
+  <string name="automation_disconnect" tools:machine_translated="true">Atjunkite.</string>
+  <string name="automation_enable_forward" tools:machine_translated="true">Įjunkite prievado nukreipimą.</string>
+  <string name="automation_disable_forward" tools:machine_translated="true">Išjunkite prievado nukreipimą.</string>
+  <string name="automation_add" tools:machine_translated="true">Pridėti veiksmą</string>
+  <string name="automation_save" tools:machine_translated="true">Išsaugoti</string>
+  <string name="automation_edit" tools:machine_translated="true">Redaguoti</string>
+  <string name="automation_delete" tools:machine_translated="true">Ištrinti</string>
+  <string name="automation_move_up" tools:machine_translated="true">Perkelti aukštyn.</string>
+  <string name="automation_move_down" tools:machine_translated="true">Perkelkite žemyn.</string>
+  <string name="automation_drag" tools:machine_translated="true">Perkelkite, kad pakeistumėte tvarką.</string>
+  <string name="automation_cancel" tools:machine_translated="true">Atšaukti</string>
+  <string name="automation_text" tools:machine_translated="true">Tekstas</string>
+  <string name="automation_regex" tools:machine_translated="true">Reguliarioji išraiška</string>
+  <string name="automation_regex_help" tools:machine_translated="true">Atitinka gaunamą tekstą be ANSI formatavimo. Reguliariosios išraiškos palaiko RE2 sintaksę; atgalinės nuorodos ir „lookaround“ funkcijos nepalaikomos.</string>
+  <string name="automation_duration" tools:machine_translated="true">Trukmė (sekundėmis)</string>
+  <string name="automation_timeout" tools:machine_translated="true">Maksimalus laukimo laikas (sekundėmis).</string>
+  <string name="automation_key" tools:machine_translated="true">Klavišas</string>
+  <string name="automation_forward" tools:machine_translated="true">Uostų nukreipimas</string>
+  <string name="automation_failure" tools:machine_translated="true">Esant gedimui</string>
+  <string name="automation_stop" tools:machine_translated="true">Sustabdyti automatizavimą.</string>
+  <string name="automation_continue" tools:machine_translated="true">Tęsti</string>
+  <string name="automation_save_host" tools:machine_translated="true">Išsaugokite įrenginį, kad galėtumėte nustatyti automatizavimo parametrus.</string>
+  <string name="automation_progress" tools:machine_translated="true">Automatizavimas: %1$d iš %2$d</string>
+  <string name="automation_failure_step" tools:machine_translated="true">Veiksmas Nr. %1$d: %2$s</string>
+  <string name="automation_cancel_run" tools:machine_translated="true">Atšaukti automatizavimą.</string>
+  <string name="automation_key_enter" tools:machine_translated="true">Enter</string>
+  <string name="automation_key_tab" tools:machine_translated="true">Tab</string>
+  <string name="automation_key_escape" tools:machine_translated="true">Esc</string>
+  <string name="automation_key_backspace" tools:machine_translated="true">„Backspace“ klavišas (trinimo klavišas)</string>
+  <string name="automation_key_delete" tools:machine_translated="true">Ištrinti</string>
+  <string name="automation_key_up" tools:machine_translated="true">Rodyklė į viršų</string>
+  <string name="automation_key_down" tools:machine_translated="true">Žemyn nukreipta rodyklė</string>
+  <string name="automation_key_left" tools:machine_translated="true">Rodyklė į kairę</string>
+  <string name="automation_key_right" tools:machine_translated="true">Dešinioji rodyklė</string>
+  <string name="automation_key_home" tools:machine_translated="true">Home</string>
+  <string name="automation_key_end" tools:machine_translated="true">Pabaiga</string>
+  <string name="automation_key_insert" tools:machine_translated="true">Įterpti</string>
+  <string name="automation_key_page_up" tools:machine_translated="true">Perkelti puslapį aukštyn</string>
+  <string name="automation_key_page_down" tools:machine_translated="true">„Page Down“ (perkelkite puslapį žemyn)</string>
+  <string name="automation_key_function" tools:machine_translated="true">F %1$s</string>
+  <string name="automation_key_shift" tools:machine_translated="true">„Shift“ klavišas</string>
+  <string name="automation_seconds" tools:machine_translated="true">%.3f sekundės</string>
+  <plurals name="automation_count" tools:machine_translated="true">
+    <item quantity="one">%1$d veiksmas</item>
+    <item quantity="few">%1$d veiksmai</item>
+    <item quantity="many">%1$d veiksmo</item>
+    <item quantity="other">%1$d veiksmų</item>
+  </plurals>
+  <string name="host_status_unread_output" tools:machine_translated="true">Neskaitomi pranešimai</string>
+  <string name="host_status_user_disconnected" tools:machine_translated="true">Atsijungėte nuo šio įrenginio.</string>
+  <string name="host_status_session_exit" tools:machine_translated="true">Nuotolinė sesija baigėsi.</string>
+  <string name="host_status_remote_closed" tools:machine_translated="true">Serveris nutraukė ryšį. Galite vėl prisijungti.</string>
+  <string name="host_status_connection_lost" tools:machine_translated="true">Ryšys nutrūko. Galite bandyti prisijungti iš naujo.</string>
+  <string name="host_status_network_lost" tools:machine_translated="true">Prarastas ryšys su tinklu. Kai tinklas vėl bus prieinamas, atkurkite ryšį.</string>
+  <string name="host_status_auth_failed" tools:machine_translated="true">Autentifikacija nepavyko. Prieš vėl prisijungdami, patikrinkite savo vartotojo vardą, slaptažodį arba raktą.</string>
+  <string name="host_status_connection_ended" tools:machine_translated="true">Ryšys nutrūko.</string>
+  <string name="host_status_action_required" tools:machine_translated="true">Reikia patikrinti ryšį.</string>
+  <string name="host_status_unread_explanation" tools:machine_translated="true">%1$s Atidarykite konsolę, kad peržiūrėtumėte likusį išvesties turinį.</string>
+  <string name="hostpref_mosh_network_timeout_title" tools:machine_translated="true">„Mosh“ tinklo laiko limitas (sekundėmis)</string>
+  <string name="hostpref_mosh_network_timeout_summary" tools:machine_translated="true">Laikas, per kurį negalima atnaujinti kliento duomenų prieš uždarant serverį. Palikite lauką tuščią, kad būtų naudojamas serverio nustatymas arba viena savaitė; naudokite 0, kad išjungtumėte galiojimo terminą.</string>
+  <string name="hostpref_mosh_network_timeout_error" tools:machine_translated="true">Įveskite sveikąjį skaičių nuo 0 iki 2147483647 arba palikite lauką tuščią.</string>
+  <string name="notification_channel_sessions" tools:machine_translated="true">Aktyvios sesijos</string>
+  <string name="notification_channel_attention" tools:machine_translated="true">Sesijos, kurioms reikia skirti dėmesio.</string>
+  <string name="notification_channel_bells" tools:machine_translated="true">Terminalo garsiniai signalai</string>
+  <string name="notification_channel_connections" tools:machine_translated="true">Dingę ryšiai</string>
+  <string name="pref_notification_channels_title" tools:machine_translated="true">Tvarkykite pranešimų kanalus nustatymų meniu.</string>
+  <string name="notification_summary" tools:machine_translated="true">%1$s · %2$s</string>
+  <string name="notification_connected" tools:machine_translated="true">Prisijungta</string>
+  <string name="notification_connecting" tools:machine_translated="true">Pradedama užmegzti ryšį…</string>
+  <string name="notification_disconnected" tools:machine_translated="true">Atsijungta</string>
+  <string name="notification_bell" tools:machine_translated="true">Terminalo garsinis signalas</string>
+  <string name="notification_session_detail" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="notification_event_time" tools:machine_translated="true">%1$s · %2$s</string>
+  <string name="notification_mark_seen" tools:machine_translated="true">Žymėti kaip peržiūrėtą</string>
+  <string name="notification_mute_bells" tools:machine_translated="true">Išjungti garsinius signalus.</string>
+  <string name="pref_connection_lost_notification_title" tools:machine_translated="true">Pranešimai apie prarastą ryšį</string>
+  <string name="pref_connection_lost_notification_summary" tools:machine_translated="true">Rodykite be garso pranešimą, kai neaktyvus seansas netikėtai nutrūksta.</string>
+  <plurals name="notification_connected_sessions" tools:machine_translated="true">
+    <item quantity="one">%d seansas prijungtas</item>
+    <item quantity="few">%d seansai prijungti</item>
+    <item quantity="many">%d seanso prijungta</item>
+    <item quantity="other">%d seansų prijungta</item>
+  </plurals>
+  <plurals name="notification_attention_sessions" tools:machine_translated="true">
+    <item quantity="one">%d reikalauja dėmesio</item>
+    <item quantity="few">%d reikalauja dėmesio</item>
+    <item quantity="many">%d reikalauja dėmesio</item>
+    <item quantity="other">%d reikalauja dėmesio</item>
+  </plurals>
+  <plurals name="notification_more_sessions" tools:machine_translated="true">
+    <item quantity="one">Dar %d seansas</item>
+    <item quantity="few">Dar %d seansai</item>
+    <item quantity="many">Dar %d seanso</item>
+    <item quantity="other">Dar %d seansų</item>
+  </plurals>
+  <string name="pref_connection_alerts_title" tools:machine_translated="true">Pranešimai apie ryšio būseną</string>
+  <string name="pref_connection_alerts_summary" tools:machine_translated="true">Rodyti terminalo garsinį signalą ir pranešimus apie ryšio nutrūkimą.</string>
+  <string name="pref_connection_alerts_disabled_summary" tools:machine_translated="true">Pranešimai apie ryšį yra išjungti. Fono ryšio palaikymas lieka įjungtas.</string>
+  <string name="pref_service_notification_visibility" tools:machine_translated="true">„Android“ valdo, ar rodomas pranešimas apie vykstantį ryšį, nepriklausomai nuo ryšio įspėjimų.</string>
+  <string name="pref_notifications_blocked" tools:machine_translated="true">„Android“ užblokavo „ConnectBot“ pranešimus. Fono ryšio palaikymas vis dar įjungtas.</string>
+  <string name="connection_alert_permission_title" tools:machine_translated="true">Pranešimai apie ryšį</string>
+  <string name="connection_alert_permission_message" tools:machine_translated="true">Leiskite gauti pranešimus, kad matytumėte prijungtus įrenginius ir gautumėte įspėjimus apie garsinį signalą bei ryšio nutrūkimą. Net jei šis leidimas neįgalintas, ryšiai vis tiek gali veikti fone.</string>
+  <string name="connection_alert_permission_denied_title" tools:machine_translated="true">Įjunkite pranešimus.</string>
+  <string name="connection_alert_permission_denied_message" tools:machine_translated="true">Įjunkite „ConnectBot“ pranešimus „Android“ nustatymuose, kad matytumėte prijungtus įrenginius ir gautumėte terminalo signalo bei ryšio nutrūkimo pranešimus. Fono ryšio palaikymas lieka įjungtas.</string>
+  <string name="profile_bold_as_bright" tools:machine_translated="true">Ryškios spalvos paryškintam tekstui</string>
+  <string name="profile_bold_as_bright_summary" tools:machine_translated="true">Naudokite ryškias ANSI spalvas paryškintam tekstui. Taikoma naujoms terminalo sesijoms.</string>
+  <string name="known_hosts_title" tools:machine_translated="true">Patikimi serveriai</string>
+  <string name="hostpref_known_hosts_title" tools:machine_translated="true">Žinomi hosto raktai</string>
+  <string name="hostpref_known_hosts_summary" tools:machine_translated="true">Peržiūrėkite, importuokite arba pašalinkite šiam kompiuteriui patikimus SSH raktus.</string>
+  <string name="known_hosts_empty" tools:machine_translated="true">Nėra žinomų hostų.</string>
+  <string name="known_host_algorithm" tools:machine_translated="true">Algoritmas: %1$s</string>
+  <string name="known_host_delete" tools:machine_translated="true">Ištrinti žinomą hostą.</string>
+  <string name="known_host_delete_confirm" tools:machine_translated="true">Ištrinti</string>
+  <string name="known_host_delete_title" tools:machine_translated="true">Ar norite ištrinti žinomą hostą?</string>
+  <string name="known_host_delete_message" tools:machine_translated="true">Kitą kartą prisijungdami turėsite dar kartą patvirtinti %1$s rakto galiojimą.</string>
+  <string name="known_hosts_error" tools:machine_translated="true">Nepavyko atnaujinti žinomų hostų sąrašo.</string>
+  <string name="known_host_import" tools:machine_translated="true">Įkelti serverio raktą.</string>
+  <string name="known_host_import_title" tools:machine_translated="true">Įkelti serverio raktą.</string>
+  <string name="known_host_import_key_label" tools:machine_translated="true">„OpenSSH“ viešasis raktas</string>
+  <string name="known_host_import_help" tools:machine_translated="true">Įklijuokite visą viešąjį raktą, pavyzdžiui, „ssh-ed25519 AAAA…“. Atskiro pirštų atspaudo importuoti negalima.</string>
+  <string name="known_host_import_invalid" tools:machine_translated="true">Įveskite galiojantį „OpenSSH“ viešąjį raktą. Algoritmas ir užkoduotas raktas turi atitikti vienas kitą.</string>
+  <string name="known_host_import_confirm" tools:machine_translated="true">Importuoti</string>
+  <string name="logs_exit_history" tools:machine_translated="true">Naujausi proceso užbaigimo įrašai</string>
+  <string name="logs_exit_history_empty" tools:machine_translated="true">Nėra duomenų apie proceso užbaigimą.</string>
+  <string name="logs_exit_history_unavailable" tools:machine_translated="true">Proceso užbaigimo istorija negali būti pateikta.</string>
+  <string name="logs_exit_description_unavailable" tools:machine_translated="true">Aprašas nepateiktas.</string>
+  <string name="logs_exit_details" tools:machine_translated="true">Laikas: %1$s\nProcesas: %2$s (PID %3$d)\nPriežastis: %4$s (%5$d)\nBūsena/signalas: %6$d\nAprašymas: %7$s\nPaskutinis atminties naudojimo matavimas: PSS %8$d kB, RSS %9$d kB</string>
+  <string name="save_tombstone" tools:machine_translated="true">Įrašyti informaciją apie gedimą</string>
+  <string name="tombstone_save_info" tools:machine_translated="true">Išsaugokite naujausią prieinamą savojo kodo strigties ataskaitą pasirinktoje vietoje.</string>
+  <string name="tombstone_saved" tools:machine_translated="true">Informacija apie gedimą išsaugota.</string>
+  <string name="tombstone_unavailable" tools:machine_translated="true">Nėra prieinamos savojo kodo strigties ataskaitos. „Android“ galėjo ją jau pašalinti.</string>
+  <string name="tombstone_save_failed" tools:machine_translated="true">Nepavyko išsaugoti informacijos apie programos gedimą.</string>
+  <string name="pubkey_import_save_failed" tools:machine_translated="true">Nepavyko išsaugoti rakto. Pabandykite naudoti kitą slapyvardį arba pakartokite.</string>
+  <string name="shortcut_create_failed" tools:machine_translated="true">Nepavyko sukurti nuorodos. Pabandykite dar kartą.</string>
+  <string name="terminal_jump_cycle" tools:machine_translated="true">Šuolių serverių grandinėje yra ciklas. Patikrinkite šuolių serverių nustatymus.</string>
+  <string name="terminal_jump_too_deep" tools:machine_translated="true">Prisijungimo grandinė, sudaryta iš tarpinių serverių, viršija 32 serverių limitą.</string>
+  <string name="telnet_echo_title" tools:machine_translated="true">Vietinis atvaizdavimas.</string>
+  <string name="telnet_echo_summary" tools:machine_translated="true">Pasirinkite, ar įvestas tekstas turi būti rodomas vietiniame įrenginyje. Jei nuolat įjungta ši funkcija, tekstas gali būti rodomas du kartus, kai serveris jį atsiunčia.</string>
+  <string name="telnet_echo_auto" tools:machine_translated="true">Automatinis</string>
+  <string name="telnet_echo_on" tools:machine_translated="true">Visada įjungta.</string>
+  <string name="telnet_echo_off" tools:machine_translated="true">Visada išjungta.</string>
+  <string name="telnet_negotiation_title" tools:machine_translated="true">Pradėti derybas.</string>
+  <string name="telnet_negotiation_summary" tools:machine_translated="true">Pradedant ryšį, derinkite terminalo galimybes arba palaukite, kol serveris jų paprašys.</string>
+  <string name="telnet_negotiation_interactive" tools:machine_translated="true">Derėkitės prisijungiant.</string>
+  <string name="telnet_negotiation_passive" tools:machine_translated="true">Laukite, kol prisijungs serveris.</string>
+  <string name="telnet_nonbinary_title" tools:machine_translated="true">Dvejetainiai duomenys</string>
+  <string name="telnet_nonbinary_summary" tools:machine_translated="true">Jei serveris atmeta dvejetainį režimą, leiskite naudoti senesnius aštuonių bitų duomenų blokus arba reikalaukite ASCII formato. Abiejose pusėse turi būti naudojamas vienodas kodavimas.</string>
+  <string name="telnet_nonbinary_legacy" tools:machine_translated="true">Leiskite naudoti senesnius aštuonių bitų simbolius.</string>
+  <string name="telnet_nonbinary_ascii" tools:machine_translated="true">Reikalauti ASCII formato.</string>
+  <string name="telnet_newline_title" tools:machine_translated="true">Įklijuotų eilučių pabaigos</string>
+  <string name="telnet_newline_summary" tools:machine_translated="true">Kai naudojamas kitas nei dvejetainis režimas, įklijuotą eilutės posūkio simbolį (LF) konvertuokite į simbolių porą (CRLF) arba palikite jį kaip LF. Taip pat taikoma automatizuoto teksto atveju.</string>
+  <string name="telnet_newline_crlf" tools:machine_translated="true">Pakeiskite LF į CRLF.</string>
+  <string name="telnet_newline_lf" tools:machine_translated="true">Išsaugokite LF.</string>
+  <string name="telnet_ascii_input_rejected" tools:machine_translated="true">Įvestis nebuvo išsiųsta. Šiam ryšiui reikalingas ASCII kodavimas, kol serveris įjungia dvejetainį režimą.</string>
+  <string name="telnet_input_rejected" tools:machine_translated="true">Nepavyko nusiųsti duomenų į šį „Telnet“ serverį.</string>
+  <string name="terminal_connection_failed" tools:machine_translated="true">Ryšys nepavyko užmegzti.</string>
+  <string name="terminal_connected" tools:machine_translated="true">Prisijungta.</string>
+  <string name="terminal_auth_success" tools:machine_translated="true">Autentifikacija sėkminga.</string>
+  <string name="terminal_session_failed" tools:machine_translated="true">Nepavyko užmegzti SSH sesijos.</string>
+  <string name="terminal_pty_rejected" tools:machine_translated="true">SSH serveris atmetė terminalo užklausą.</string>
+  <string name="terminal_shell_rejected" tools:machine_translated="true">SSH serveris atmetė prašymą paleisti interaktyviąją sesiją.</string>
+  <string name="console_menu_connection_info" tools:machine_translated="true">Ryšio informacija</string>
+  <string name="connection_info_protocol" tools:machine_translated="true">Protokolas</string>
+  <string name="connection_info_host" tools:machine_translated="true">Serveris</string>
+  <string name="connection_info_port" tools:machine_translated="true">Prievadas</string>
+  <string name="connection_info_ssh_port" tools:machine_translated="true">SSH prievadas</string>
+  <string name="connection_info_username" tools:machine_translated="true">Vartotojo vardas</string>
+  <string name="connection_info_status" tools:machine_translated="true">Būsena</string>
+  <string name="connection_info_connecting" tools:machine_translated="true">Pradedamas ryšys.</string>
+  <string name="connection_info_connected" tools:machine_translated="true">Prisijungta.</string>
+  <string name="connection_info_disconnected" tools:machine_translated="true">Ryšys nutrauktas.</string>
+  <string name="connection_info_local_address" tools:machine_translated="true">Vietinis adresas</string>
+  <string name="connection_info_ssh_bootstrap" tools:machine_translated="true">Pradinės SSH derybos, naudojamos Mosh paleidimui, informacija (ne esamos Mosh sesijos).</string>
+  <string name="connection_info_ssh_negotiation" tools:machine_translated="true">SSH ryčio derybų detalės.</string>
+  <string name="connection_info_unavailable" tools:machine_translated="true">Nėra prieinamos informacijos apie SSH ryšio nustatymo detales.</string>
+  <string name="connection_info_key_exchange" tools:machine_translated="true">Rakto mainymo algoritmas.</string>
+  <string name="connection_info_host_key" tools:machine_translated="true">Serverio pagrindinis raktas</string>
+  <string name="connection_info_cipher_outbound" tools:machine_translated="true">Šifravimas: nuo kliento iki serverio.</string>
+  <string name="connection_info_cipher_inbound" tools:machine_translated="true">Šifravimas: nuo serverio iki kliento.</string>
+  <string name="connection_info_mac_outbound" tools:machine_translated="true">Duomenų vientisumas: nuo kliento iki serverio.</string>
+  <string name="connection_info_mac_inbound" tools:machine_translated="true">Duomenų vientisumas: nuo serverio iki kliento.</string>
+  <string name="connection_info_integrated_mac" tools:machine_translated="true">Integruota su šifravimu.</string>
+  <string name="connection_info_post_quantum" tools:machine_translated="true">Po kvantinės erų raktų mainų protokolas</string>
+  <string name="connection_info_yes" tools:machine_translated="true">Taip.</string>
+  <string name="connection_info_no" tools:machine_translated="true">Ne</string>
+  <string name="connection_info_port_forwards" tools:machine_translated="true">Peradresuoti prievadus</string>
+  <string name="connection_info_configured_source" tools:machine_translated="true">Nustatytas šaltinis.</string>
+  <string name="connection_info_bound_port" tools:machine_translated="true">Paskirtas prievadas</string>
+  <string name="connection_info_not_bound" tools:machine_translated="true">Nesusietas</string>
+  <string name="connection_info_forward_status" tools:machine_translated="true">Porto perdavimo būsena</string>
+  <string name="connection_info_forward_active" tools:machine_translated="true">Veikia.</string>
+  <string name="connection_info_forward_inactive" tools:machine_translated="true">Neaktyvus</string>
+  <string name="connection_info_forward_destination" tools:machine_translated="true">Galinis adresas</string>
+  <string name="crypto_policy_title" tools:machine_translated="true">Kriptografinės politikos nustatymai.</string>
+  <string name="crypto_policy_default" tools:machine_translated="true">Numatytasis</string>
+  <string name="crypto_policy_future" tools:machine_translated="true">Ateitis</string>
+  <string name="crypto_policy_legacy" tools:machine_translated="true">Senesnė versija.</string>
+  <string name="crypto_policy_fips" tools:machine_translated="true">FIPS algoritmai</string>
+  <string name="crypto_policy_custom" tools:machine_translated="true">Pritaikytas</string>
+  <string name="crypto_policy_default_subtitle" tools:machine_translated="true">Rekomenduojami algoritmai ir raktų dydžiai.</string>
+  <string name="crypto_policy_future_subtitle" tools:machine_translated="true">Reikalauti, kad būtų naudojamas po kvantinės eros šifravimo raktų mainų metodas.</string>
+  <string name="crypto_policy_fips_subtitle" tools:machine_translated="true">Apriboti algoritmus; nepatvirtinta pagal FIPS standartą.</string>
+  <string name="crypto_policy_legacy_subtitle" tools:machine_translated="true">Leiskite naudoti senesnius algoritmus, kad būtų užtikrintas suderinamumas.</string>
+  <string name="crypto_policy_custom_subtitle" tools:machine_translated="true">Pasirinkite algoritmus ir minimalų raktų dydį.</string>
+  <string name="crypto_policy_default_summary" tools:machine_translated="true">Šiuolaikiniai algoritmai ir SSH bibliotekos palaikomi minimalūs raktų dydžio reikalavimai.</string>
+  <string name="crypto_policy_future_summary" tools:machine_translated="true">Reikalauja hibridinio postkvantinio raktų maino, 256 bitų ilgio šifravimo raktų ir stipresnių RSA raktų.</string>
+  <string name="crypto_policy_fips_summary" tools:machine_translated="true">Apriboja galimų algoritmų pasirinkimą; nenumato FIPS patvirtinimo proceso.</string>
+  <string name="crypto_policy_legacy_summary" tools:machine_translated="true">Leidžia naudoti senesnius algoritmus ir mažesnius RSA bei DH raktus, kad būtų užtikrintas suderinamumas. Vis dėlto, modernūs algoritmai vis tiek yra pageidaujami.</string>
+  <string name="crypto_policy_custom_summary" tools:machine_translated="true">Pritaikykite numatytuosius nustatymus. Algoritmų pasirinkimas ir minimalus rakto dydis yra nepriklausomi vienas nuo kito.</string>
+  <string name="crypto_minimum_rsa" tools:machine_translated="true">Minimalus RSA bitų skaičius.</string>
+  <string name="crypto_minimum_dh" tools:machine_translated="true">Mažiausias DH bitų skaičius.</string>
+  <string name="crypto_inherit_bits" tools:machine_translated="true">Panaudoti numatytuosius nustatymus (%1$d bitų)</string>
+  <string name="crypto_minimum_summary" tools:machine_translated="true">Palikite lauką tuščią, kad būtų taikomos numatytosios nuostatos. Taikoma net ir tada, kai algoritmai yra aiškiai įjungti.</string>
+  <string name="crypto_minimum_invalid" tools:machine_translated="true">Įveskite bent 1024 bitus. DH negali viršyti 8192 bitų.</string>
+  <string name="crypto_category_kex" tools:machine_translated="true">Rakto mainymo algoritmai</string>
+  <string name="crypto_category_cipher" tools:machine_translated="true">Šifravimo algoritmai</string>
+  <string name="crypto_category_mac" tools:machine_translated="true">Pranešimų autentifikavimo algoritmai</string>
+  <string name="crypto_category_hostkey" tools:machine_translated="true">Šeimininko rakto algoritmai</string>
+  <string name="crypto_category_pubkey" tools:machine_translated="true">Viešojo rakto autentifikavimo algoritmai</string>
+  <string name="crypto_mode_title" tools:machine_translated="true">Pasirinkimo režimas</string>
+  <string name="crypto_mode_default" tools:machine_translated="true">Panaudoti numatytuosius nustatymus.</string>
+  <string name="crypto_mode_delta" tools:machine_translated="true">Pakeisti numatytuosius nustatymus.</string>
+  <string name="crypto_mode_exact" tools:machine_translated="true">Naudokite tik šiuos.</string>
+  <string name="crypto_apply" tools:machine_translated="true">Pritaikyti</string>
+  <string name="crypto_expression" tools:machine_translated="true">Algoritmo išraiška.</string>
+  <string name="crypto_expression_help" tools:machine_translated="true">Komon simboliu atskirtų pavadinimų sąrašas. Skiltyje „Redaguoti numatytuosius nustatymus“ prie kiekvieno pavadinimo pridėkite simbolį ^ (pradžioje), + (pabaigoje) arba - (išskirkite).</string>
+  <string name="crypto_expression_invalid" tools:machine_translated="true">Naudokite unikalius SSH pavadinimus ir vieną pasirinkimo režimą. Sąrašai turi būti užpildyti, negali būti tušti.</string>
+  <string name="crypto_effective_order" tools:machine_translated="true">Galiojantis prioritetų eilės tvarka.</string>
+  <string name="crypto_algorithm_unavailable" tools:machine_translated="true">Neprieinama šiame įrenginyje; išsaugota jūsų konfigūracijoje.</string>
+  <string name="crypto_algorithm_filtered" tools:machine_translated="true">Išskirtas dėl minimalaus rakto dydžio.</string>
+  <string name="crypto_algorithm_default" tools:machine_translated="true">Įjungta pagal numatytuosius nustatymus.</string>
+  <string name="crypto_algorithm_optional" tools:machine_translated="true">Pasiekiamas; numatytuosiuose nustatymuose neįjungtas.</string>
+  <string name="crypto_prepend" tools:machine_translated="true">Pirmenybę teikite pirmam variantui.</string>
+  <string name="crypto_append" tools:machine_translated="true">Pridėti</string>
+  <string name="crypto_exclude" tools:machine_translated="true">Neįtraukti</string>
+  <string name="crypto_inherit" tools:machine_translated="true">Naudoti numatytuosius nustatymus.</string>
+  <string name="crypto_reason_unsupported" tools:machine_translated="true">šioje bibliotekoje neįgyvendinta.</string>
+  <string name="crypto_reason_unavailable" tools:machine_translated="true">neprieinama, nes įdiegti kriptografiniai paslaugų teikėjai.</string>
+  <string name="crypto_reason_dh_small" tools:machine_translated="true">DH grupė yra mažesnė už nustatytą minimalų dydį.</string>
+  <string name="crypto_reason_rsa_small" tools:machine_translated="true">raktas arba sertifikatas neatitinka RSA arba sertifikatų politikos reikalavimų.</string>
+  <string name="crypto_connection_warning" tools:machine_translated="true">Įspėjimas – %1$s: %2$s: %3$s praleistas (%4$s).</string>
+  <string name="crypto_no_algorithms" tools:machine_translated="true">Kriptografinės politikos nustatymai neleidžia naudoti jokių %1$s.</string>
+  <string name="crypto_policy_failed" tools:machine_translated="true">Kriptografinės politikos taikymas %1$s nepavyko: %2$s</string>
+  <string name="crypto_policy_host" tools:machine_translated="true">Kriptografinė politika – %1$s</string>
+  <string name="crypto_minimums" tools:machine_translated="true">Minimalūs rakto dydžiai.</string>
+  <string name="crypto_minimum_values" tools:machine_translated="true">RSA: %1$d bitų; riboto lauko DH: %2$d bitų.</string>
+  <string name="crypto_show_effective_order" tools:machine_translated="true">Rodyti efektyvų pageidavimų tvarkos sąrašą.</string>
+  <string name="crypto_hide_effective_order" tools:machine_translated="true">Paslėpti veiksmingą pageidaujamų algoritmų tvarką.</string>
+  <string name="crypto_change_algorithm_state" tools:machine_translated="true">Pakeiskite būseną elementui %1$s.</string>
+  <string name="crypto_states_help" tools:machine_translated="true">^ Pirmenybė teikiama pirmam variantui · + Pridėti · ✓ Laikytis numatytųjų nustatymų · − Neįtraukti</string>
+  <string name="keyboard_key_ctrl" tools:machine_translated="true">Ctrl</string>
+  <string name="keyboard_key_alt" tools:machine_translated="true">Alt</string>
+  <string name="keyboard_key_shift" tools:machine_translated="true">„Shift“ klavišas.</string>
+  <string name="keyboard_key_escape" tools:machine_translated="true">Esc</string>
+  <string name="keyboard_key_tab" tools:machine_translated="true">Tabuliatorius</string>
+  <string name="keyboard_key_enter" tools:machine_translated="true">Paspauskite „Enter“</string>
+  <string name="keyboard_key_backspace" tools:machine_translated="true">„Backspace“ klavišas.</string>
+  <string name="keyboard_key_delete" tools:machine_translated="true">Ištrinti</string>
+  <string name="keyboard_key_insert" tools:machine_translated="true">Įterpti</string>
+  <string name="keyboard_key_arrow_up" tools:machine_translated="true">↑</string>
+  <string name="keyboard_key_arrow_down" tools:machine_translated="true">↓</string>
+  <string name="keyboard_key_arrow_left" tools:machine_translated="true">←</string>
+  <string name="keyboard_key_arrow_right" tools:machine_translated="true">→</string>
+  <string name="keyboard_key_home" tools:machine_translated="true">Pagrindinis puslapis</string>
+  <string name="keyboard_key_end" tools:machine_translated="true">Pabaiga</string>
+  <string name="keyboard_key_page_up" tools:machine_translated="true">PgUp</string>
+  <string name="keyboard_key_page_down" tools:machine_translated="true">PgDn</string>
+  <string name="keyboard_key_text_input" tools:machine_translated="true">Teksto įvedimas</string>
+  <string name="keyboard_key_toggle_compose" tools:machine_translated="true">Sudaryti (tekstą)</string>
+  <string name="keyboard_key_toggle_ime" tools:machine_translated="true">Klavišų klaviatūra</string>
+  <string name="keyboard_key_f1" tools:machine_translated="true">F1</string>
+  <string name="keyboard_key_f2" tools:machine_translated="true">F2</string>
+  <string name="keyboard_key_f3" tools:machine_translated="true">F3</string>
+  <string name="keyboard_key_f4" tools:machine_translated="true">F4</string>
+  <string name="keyboard_key_f5" tools:machine_translated="true">F5</string>
+  <string name="keyboard_key_f6" tools:machine_translated="true">F6</string>
+  <string name="keyboard_key_f7" tools:machine_translated="true">F7</string>
+  <string name="keyboard_key_f8" tools:machine_translated="true">F8</string>
+  <string name="keyboard_key_f9" tools:machine_translated="true">F9</string>
+  <string name="keyboard_key_f10" tools:machine_translated="true">F10</string>
+  <string name="keyboard_key_f11" tools:machine_translated="true">F11</string>
+  <string name="keyboard_key_f12" tools:machine_translated="true">F12</string>
+  <string name="keyboard_settings_title" tools:machine_translated="true">Terminalo klaviatūra</string>
+  <string name="keyboard_layouts" tools:machine_translated="true">Klavišų išdėstymo schemos</string>
+  <string name="keyboard_macros" tools:machine_translated="true">Bendrinami makrokomandos.</string>
+  <string name="keyboard_missing_macro" tools:machine_translated="true">Trūksta makrokomandos.</string>
+  <string name="keyboard_unsupported" tools:machine_translated="true">Nepalaikoma konfigūracija.</string>
+  <string name="keyboard_action_failed" tools:machine_translated="true">Veiksmas, atliekamas naudojant klaviatūrą, nepavyko.</string>
+  <string name="keyboard_move_up" tools:machine_translated="true">Perkelkite aukštyn.</string>
+  <string name="keyboard_move_down" tools:machine_translated="true">Perkelkite žemyn.</string>
+  <string name="keyboard_move_left" tools:machine_translated="true">Perkelkite į kairę.</string>
+  <string name="keyboard_move_right" tools:machine_translated="true">Perkelkite dešinėn.</string>
+  <string name="keyboard_off" tools:machine_translated="true">Išjungta.</string>
+  <string name="keyboard_once" tools:machine_translated="true">Kitas klavišas</string>
+  <string name="keyboard_locked" tools:machine_translated="true">Užrakinta.</string>
+  <string name="keyboard_new_layout" tools:machine_translated="true">Naujas išdėstymas.</string>
+  <string name="keyboard_new_macro" tools:machine_translated="true">Naujas makrokomandas rinkinys.</string>
+  <string name="keyboard_copy_suffix" tools:machine_translated="true">(kopijuoti)</string>
+  <string name="keyboard_back" tools:machine_translated="true">Atgal</string>
+  <string name="keyboard_error" tools:machine_translated="true">Nepavyko pritaikyti pakeitimo: %1$s</string>
+  <string name="keyboard_add_layout" tools:machine_translated="true">Pridėti klaviatūros išdėstymą.</string>
+  <string name="keyboard_add_macro" tools:machine_translated="true">Pridėti makrokomandą.</string>
+  <string name="keyboard_edit" tools:machine_translated="true">Redaguoti</string>
+  <string name="keyboard_duplicate" tools:machine_translated="true">Dublikatas</string>
+  <string name="keyboard_delete" tools:machine_translated="true">Ištrinti</string>
+  <string name="keyboard_default" tools:machine_translated="true">Naudoti kaip numatytąją programos konfigūraciją.</string>
+  <string name="keyboard_used_by" tools:machine_translated="true">Naudojama: %1$s</string>
+  <string name="keyboard_confirm" tools:machine_translated="true">Patvirtinkite.</string>
+  <string name="keyboard_confirm_message" tools:machine_translated="true">Ar taikyti šį pakeitimą, kuris gali sugadinti duomenis? Išsaugoti išdėstymo pakeitimai gali būti prarasti. Bendrinami makrokomandos išlieka, kai išdėstymas atkuriamas į pradinę būseną.</string>
+  <string name="keyboard_cancel" tools:machine_translated="true">Atšaukti.</string>
+  <string name="keyboard_name" tools:machine_translated="true">Pavadinimas</string>
+  <string name="keyboard_width" tools:machine_translated="true">Mygtuko plotis (dp, visi mygtukai)</string>
+  <string name="keyboard_height" tools:machine_translated="true">Mygtuko aukštis (dp, visi mygtukai)</string>
+  <string name="keyboard_grid_help" tools:machine_translated="true">Bakstelėkite klavišą, kad jį redaguotumėte. Palieskite ir palaikykite, tada vilkite, kad jį perkeltumėte. Vilkite tarp skirsnių, kad pritvirtintumėte arba atkabintumėte. Mygtuko dydis taikomas kiekvienam klavišui.</string>
+  <string name="keyboard_drag_button" tools:machine_translated="true">Perkelkite, kad pakeistumėte mygtuko padėtį.</string>
+  <string name="keyboard_add_button" tools:machine_translated="true">Pridėti klavišą</string>
+  <string name="keyboard_visible" tools:machine_translated="true">Matomas.</string>
+  <string name="keyboard_row" tools:machine_translated="true">Eilė (pradedant nuo 0)</string>
+  <string name="keyboard_column" tools:machine_translated="true">Stulpelis (numeravimas prasideda nuo 0)</string>
+  <string name="keyboard_row_span" tools:machine_translated="true">Eilučių apimtis.</string>
+  <string name="keyboard_column_span" tools:machine_translated="true">Stulpelių plotis</string>
+  <string name="keyboard_remove_button" tools:machine_translated="true">Šalinti mygtuką</string>
+  <string name="keyboard_save" tools:machine_translated="true">Išsaugoti</string>
+  <string name="keyboard_reset" tools:machine_translated="true">Atkurti numatytuosius nustatymus.</string>
+  <string name="keyboard_use_default" tools:machine_translated="true">Naudokite numatytąją programos konfigūraciją.</string>
+  <string name="keyboard_visual_editor" tools:machine_translated="true">Vizualinis redaktorius</string>
+  <string name="keyboard_text_editor" tools:machine_translated="true">Teksto rengyklė</string>
+  <string name="keyboard_macro_help" tools:machine_translated="true">Viena komanda vienoje eilutėje: key ctrl+b, text \"hello\", key enter, bytes 1b 5b 41. Tekste naudojamos JSON eilutės kaitos sekos.</string>
+  <string name="keyboard_steps" tools:machine_translated="true">Makrokomandų žingsniai.</string>
+  <string name="keyboard_add_text" tools:machine_translated="true">Įveskite tekstą.</string>
+  <string name="keyboard_add_key" tools:machine_translated="true">Pridėti klavišą.</string>
+  <string name="keyboard_add_bytes" tools:machine_translated="true">Pridėti baitus.</string>
+  <string name="keyboard_text" tools:machine_translated="true">Siunčiamas tekstas</string>
+  <string name="keyboard_bytes" tools:machine_translated="true">Tikslios baitų reikšmės (šešioliktainės)</string>
+  <string name="keyboard_character" tools:machine_translated="true">Simbolis</string>
+  <string name="terminal_key_space" tools:machine_translated="true">Tarpo klavišas</string>
+  <string name="terminal_key_keypad" tools:machine_translated="true">Skaitmenų klaviatūros klavišas %1$s</string>
+  <string name="keyboard_button_label" tools:machine_translated="true">Mygtuko užrašas</string>
+  <string name="keyboard_preset_citrus" tools:machine_translated="true">Citrusinis</string>
+  <string name="keyboard_preset_citrus_subtitle" tools:machine_translated="true">Kompaktiški terminalo valdikliai.</string>
+  <string name="keyboard_preset_last_stop" tools:machine_translated="true">Paskutinė stotelė</string>
+  <string name="keyboard_preset_last_stop_subtitle" tools:machine_translated="true">Erdvūs terminalo valdikliai.</string>
+  <string name="keyboard_preset_claw" tools:machine_translated="true">Claw</string>
+  <string name="keyboard_preset_claw_subtitle" tools:machine_translated="true">Optimizuota „Claude Code“ aplinkai.</string>
+  <string name="keyboard_preset_scribe" tools:machine_translated="true">Scribe</string>
+  <string name="keyboard_preset_scribe_subtitle" tools:machine_translated="true">Optimizuota „Codex“ komandų sąsajos įrankiui.</string>
+  <string name="keyboard_choose_preset" tools:machine_translated="true">Pasirinkite klaviatūros išankstinę konfiguraciją.</string>
+  <string name="keyboard_original_layout" tools:machine_translated="true">Klasikinė „CB“ klaviatūros išdėstymas</string>
+  <string name="keyboard_fit_to_width" tools:machine_translated="true">Priderinkite prie ekrano plotį.</string>
+  <string name="keyboard_layer" tools:machine_translated="true">Sluoksnis %1$d</string>
+  <string name="keyboard_layer_short" tools:machine_translated="true">L%1$d</string>
+  <string name="keyboard_add_layer_switch" tools:machine_translated="true">Klavišų išdėstymo perjungiklis.</string>
+  <string name="keyboard_layer_destination" tools:machine_translated="true">Sluoksnio paskirties vieta</string>
+  <string name="keyboard_layer_next" tools:machine_translated="true">Kitas ne tuščias klavišų išdėstymo lygis.</string>
+  <string name="keyboard_fn" tools:machine_translated="true">FN</string>
+  <string name="keyboard_layer_empty" tools:machine_translated="true">Paskirties sluoksnis yra tuščias.</string>
+  <string name="keyboard_action_stop" tools:machine_translated="true">Sustabdyti</string>
+  <string name="keyboard_action_history" tools:machine_translated="true">Istorija</string>
+  <string name="keyboard_action_mode" tools:machine_translated="true">Režimas</string>
+  <string name="keyboard_action_newline" tools:machine_translated="true">Nauja eilutė</string>
+  <string name="keyboard_action_log" tools:machine_translated="true">Įrašas</string>
+  <string name="keyboard_action_edit" tools:machine_translated="true">Redaguoti</string>
+  <string name="keyboard_action_copy" tools:machine_translated="true">Kopijuoti</string>
+  <string name="keyboard_key_paste" tools:machine_translated="true">Įklijuoti</string>
+  <string name="keyboard_shortcut_description" tools:machine_translated="true">%1$s (%2$s)</string>
+  <string name="keyboard_action_stop_full" tools:machine_translated="true">Pertraukti</string>
+  <string name="keyboard_action_history_full" tools:machine_translated="true">Ieškoti komandų istorijoje</string>
+  <string name="keyboard_action_mode_full" tools:machine_translated="true">Perjungti leidimų režimus</string>
+  <string name="keyboard_action_newline_full" tools:machine_translated="true">Įterpti naują eilutę</string>
+  <string name="keyboard_action_log_full" tools:machine_translated="true">Perjungti transkriptą</string>
+  <string name="keyboard_action_edit_full" tools:machine_translated="true">Atidaryti išorinį rengyklę.</string>
+  <string name="keyboard_action_copy_full" tools:machine_translated="true">Kopijuoti atsakymą</string>
+  <string name="macro_assign" tools:machine_translated="true">Priskirti makrokomandą</string>
+  <string name="macro_import" tools:machine_translated="true">Importuoti makrokomandą</string>
+  <string name="macro_export" tools:machine_translated="true">Eksportuoti makrokomandą</string>
+  <string name="macro_none" tools:machine_translated="true">Nėra išsaugotų makrokomandų.</string>
+  <string name="automation_run_macro" tools:machine_translated="true">Paleisti makrokomandą.</string>
+  <string name="macro_choose" tools:machine_translated="true">Pasirinkite makrokomandą.</string>
+  <string name="macro_manage" tools:machine_translated="true">Tvarkyti makrokomandas</string>
+  <string name="keyboard_selected" tools:machine_translated="true">Pasirinkta</string>
+  <string name="keyboard_app_default" tools:machine_translated="true">Programos numatytasis nustatymas.</string>
+  <string name="keyboard_select" tools:machine_translated="true">Naudokite tai.</string>
+  <string name="keyboard_change" tools:machine_translated="true">Pakeisti klaviatūros išdėstymą.</string>
+  <string name="keyboard_customize" tools:machine_translated="true">Pritaikykite pagal savo poreikius.</string>
+  <string name="keyboard_edit_shared" tools:machine_translated="true">Redaguoti bendrą išdėstymą.</string>
+  <string name="keyboard_make_default" tools:machine_translated="true">Naudoti kaip numatytąją programos konfigūraciją.</string>
+  <string name="keyboard_saving" tools:machine_translated="true">Įrašoma…</string>
+  <string name="keyboard_context_name" tools:machine_translated="true">%1$s – %2$s</string>
+  <string name="keyboard_copy_name" tools:machine_translated="true">Pritaikytas</string>
+  <string name="keyboard_reset_inherited" tools:machine_translated="true">Naudokite paveldėtą klaviatūrą.</string>
+  <string name="keyboard_inherit_named" tools:machine_translated="true">%1$s – %2$s</string>
+  <string name="keyboard_from_profile" tools:machine_translated="true">Iš profilio „%1$s“</string>
+  <string name="keyboard_advanced" tools:machine_translated="true">Patobulintas</string>
+  <string name="keyboard_usage_layout" tools:machine_translated="true">Klavišų išdėstymas: %1$s</string>
+  <string name="keyboard_usage_automation" tools:machine_translated="true">Automatizuoti veiksmai po prisijungimo: %1$s</string>
+  <string name="keyboard_usage_profile" tools:machine_translated="true">Profilis: %1$s</string>
+  <string name="keyboard_usage_host" tools:machine_translated="true">Šeimininkas: %1$s</string>
+  <string name="keyboard_delete_layout_title" tools:machine_translated="true">Ar ištrinti išdėstymą „%1$s“?</string>
+  <string name="keyboard_delete_macro_title" tools:machine_translated="true">Ar ištrinti makrokomandą „%1$s“?</string>
+  <string name="keyboard_delete_layout_message" tools:machine_translated="true">Šioje konfigūracijoje naudojami kompiuteriai ir profiliai naudos numatytą klaviatūros išdėstymą. Jei tai yra programos numatytasis išdėstymas, kitas išdėstymas tampa numatytuoju.</string>
+  <string name="keyboard_delete_macro_message" tools:machine_translated="true">Tai pašalina makrokomandą iš bendros bibliotekos.</string>
+  <string name="keyboard_reset_message" tools:machine_translated="true">Ar norite atkurti šio išdėstymo pradinę klavišų ir matmenų konfigūraciją? Pakeitimai įsigalios, kai išsaugoosite. Bendrinami makrokomandos išliks.</string>
+  <string name="macro_shared_title" tools:machine_translated="true">Ar norite redaguoti bendrinamą makrokomandą?</string>
+  <string name="macro_shared_message" tools:machine_translated="true">Šis makrokomandas jau naudoja kitos sistemos. Sukurkite atskirą kopiją arba redaguokite bendrąją versiją, kad ji būtų prieinama visiems vartotojams.</string>
+  <string name="macro_make_copy" tools:machine_translated="true">Pagal makrokomandą sukurkite kopiją.</string>
+  <string name="macro_edit_shared" tools:machine_translated="true">Redaguoti bendrinamą makrokomandą</string>
+  <string name="macro_global_save_notice" tools:machine_translated="true">Įrašant atnaujinimus, ši makrokomanda bus išsaugota visuose jos naudojimo vietose, net jei vėliau pašalinsite aplinkinį redaktorių.</string>
+  <string name="macro_remove_uses_first" tools:machine_translated="true">Prieš ištrindami šį makrokomandą, pašalinkite arba priskirkite šias funkcijas kitoms makrokomandoms.</string>
+  <string name="keyboard_session_only" tools:machine_translated="true">Ši sesija</string>
+  <string name="keyboard_read_only" tools:machine_translated="true">Šis įrenginys yra skirtas tik skaitymui. Jo klaviatūros negalima keisti.</string>
+  <string name="keyboard_manage_layouts" tools:machine_translated="true">Tvarkyti išdėstymus.</string>
+  <string name="keyboard_done" tools:machine_translated="true">Atlikta.</string>
+  <string name="automation_draft_host" tools:machine_translated="true">Šie veiksmai bus išsaugoti kartu su naujuoju serveriu.</string>
+  <string name="automation_no_forwards_new_host" tools:machine_translated="true">Išsaugokite šį serverį ir nustatykite prievadų nukreipimą prieš pradėdami naudoti nukreipimo funkcijas.</string>
+  <string name="keyboard_action_type" tools:machine_translated="true">Veiksmas</string>
+  <string name="keyboard_action_key" tools:machine_translated="true">Klavišas</string>
+  <string name="keyboard_action_macro" tools:machine_translated="true">Makrokomanda</string>
+  <string name="keyboard_action_modifier" tools:machine_translated="true">Modifikatorius</string>
+  <string name="keyboard_action_app" tools:machine_translated="true">Programos veiksmas</string>
+  <string name="keyboard_action_layer" tools:machine_translated="true">Perjunkite klavišų išdėstymą.</string>
+  <string name="keyboard_usage_shared_layout" tools:machine_translated="true">Bendras išdėstymas: atnaujinimai įrašomi, kad jais galėtų naudotis visi.</string>
+  <string name="keyboard_layout_unavailable" tools:machine_translated="true">Šis klaviatūros išdėstymas negalimas.</string>
+  <string name="keyboard_grid_advanced_help" tools:machine_translated="true">Eilės ir stulpeliai kiekvienoje skiltyje prasideda nuo 0. Kiekvieno klavišo aukštis yra viena eilė. Stulpelių plotis nurodo, kiek langelių užima klavišas.</string>
+  <string name="keyboard_appearance" tools:machine_translated="true">Išvaizda</string>
+  <string name="keyboard_background_color" tools:machine_translated="true">Fono spalva</string>
+  <string name="keyboard_text_color" tools:machine_translated="true">Teksto spalva</string>
+  <string name="keyboard_outline_color" tools:machine_translated="true">Kontūro spalva</string>
+  <string name="keyboard_color_value" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="keyboard_theme_color" tools:machine_translated="true">Numatytoji tema</string>
+  <string name="keyboard_background_opacity" tools:machine_translated="true">Fono nepermatomumas: %1$d %%</string>
+  <string name="keyboard_outlined" tools:machine_translated="true">Paryškinta kontūrais.</string>
+  <string name="keyboard_outline_thickness" tools:machine_translated="true">Kontūro storis: %1$.1f dp</string>
+  <string name="keyboard_reset_appearance" tools:machine_translated="true">Atkurti išvaizdą</string>
+  <string name="keyboard_appearance_state_help" tools:machine_translated="true">Aktyvūs modifikatoriai ir perjungikliai naudoja teminį akcentą.</string>
+  <string name="keyboard_behavior" tools:machine_translated="true">Elgsena</string>
+  <string name="keyboard_repeat_on_hold" tools:machine_translated="true">Pakartoti, kol mygtukas yra paspaustas.</string>
+  <string name="keyboard_repeat_default" tools:machine_translated="true">Naudokite numatytąjį kartojimo režimą.</string>
+  <string name="keyboard_haptics_app_setting" tools:machine_translated="true">Programos nustatymas</string>
+  <string name="keyboard_haptics_on" tools:machine_translated="true">Įjungta</string>
+  <string name="keyboard_haptics_off" tools:machine_translated="true">Išjungti.</string>
+  <string name="keyboard_haptics_value" tools:machine_translated="true">Haptinė vibracija: %1$s</string>
+  <string name="keyboard_pinned_section" tools:machine_translated="true">Įtvirtinti klavišai</string>
+  <string name="keyboard_scrolling_section" tools:machine_translated="true">Perkeliamos klavišai</string>
+  <string name="keyboard_drop_section" tools:machine_translated="true">Perkelkite klavišus čia.</string>
+  <string name="keyboard_pin_to_right" tools:machine_translated="true">Įtvirtinti dešinėje pusėje.</string>
+  <string name="keyboard_navigation_summary" tools:machine_translated="true">Pasirinkite išdėstymus, pritaikykite klavišus ir tvarkykite makrokomandas.</string>
+  <string name="keyboard_edit_layout_title" tools:machine_translated="true">Redaguoti išdėstymą</string>
+  <string name="keyboard_edit_key_title" tools:machine_translated="true">Redaguoti klavišą</string>
+  <string name="keyboard_layout_settings" tools:machine_translated="true">Išdėstymo nustatymai</string>
+  <string name="keyboard_mode_scrollable" tools:machine_translated="true">Perkeliama.</string>
+  <string name="keyboard_mode_fit" tools:machine_translated="true">Priderinkite prie plotį.</string>
+  <string name="keyboard_dimensions_summary" tools:machine_translated="true">%1$s · %2$s × %3$s dp</string>
+  <string name="keyboard_canvas_title" tools:machine_translated="true">Klavišų klaviatūra</string>
+  <string name="keyboard_canvas_hint" tools:machine_translated="true">Bakstelėkite, kad redaguotumėte · Paspauskite ir vilkite, kad perkeltumėte.</string>
+  <string name="keyboard_pinned_hint" tools:machine_translated="true">„Prisegti“ klavišai išlieka klaviatūros gale (iš kairės į dešinę, kai naudojama kairės į dešinę sąsaja).</string>
+  <string name="keyboard_scrolling_hint" tools:machine_translated="true">Perkelkite klavišą į „Prisegti klavišai“ skiltį, kad jis visada būtų klaviatūros gale. Perkelkite jį atgal į „Klavišai, kuriuos galima peržiūrėti“, kad pašalintumėte prisegimą.</string>
+  <string name="keyboard_group_expanded" tools:machine_translated="true">Išplėstas</string>
+  <string name="keyboard_group_collapsed" tools:machine_translated="true">Suskleista.</string>
+  <string name="keyboard_edit_copy" tools:machine_translated="true">Redaguokite tekstą.</string>
+  <string name="keyboard_continue_editing" tools:machine_translated="true">Tęskite redagavimą.</string>
+  <string name="keyboard_copy_help" tools:machine_translated="true">Sukuria išdėstymą %1$s. Kiti naudotojai naudoja esamą išdėstymą.</string>
+  <string name="keyboard_parent_save_hint" tools:machine_translated="true">Pakeitimai įsigalios, kai išsaugoosite šį įrenginį arba profilį.</string>
+  <string name="keyboard_key_save_hint" tools:machine_translated="true">Išsaugant šį klavišą, atnaujinamas maketo projektas. Išsaugokite maketą, kad jūsų pakeitimai būtų įrašyti.</string>
+  <string name="keyboard_placement" tools:machine_translated="true">Išdėstymas.</string>
+  <string name="keyboard_show_key" tools:machine_translated="true">Rodyti klavišą.</string>
+  <string name="keyboard_pin_choice" tools:machine_translated="true">Įtvirtinta gale.</string>
+  <string name="keyboard_change_shortcut" tools:machine_translated="true">Pakeisti klavišų kombinaciją</string>
+  <string name="keyboard_action_help" tools:machine_translated="true">Pasirinkite, kokią funkciją atliks šis klavišas, kai bus paspaustas.</string>
+  <string name="keyboard_appearance_summary" tools:machine_translated="true">Fonas, tekstas ir kontūras.</string>
+  <string name="keyboard_behavior_summary" tools:machine_translated="true">%1$s · Haptinė sąsaja: %2$s</string>
+  <string name="keyboard_repeat_off" tools:machine_translated="true">Paspauskite vieną kartą.</string>
+  <string name="keyboard_repeat_on" tools:machine_translated="true">Kartojasi, kol mygtukas yra paspaustas.</string>
+  <string name="keyboard_advanced_summary" tools:machine_translated="true">Eilė, stulpelis ir klavišo plotis.</string>
+  <string name="keyboard_usage_count" tools:machine_translated="true">Naudoja %1$d.</string>
+  <string name="keyboard_remove_key_message" tools:machine_translated="true">Ar norite pašalinti šį klavišą iš maketo projekto?</string>
+  <string name="keyboard_key_discard_title" tools:machine_translated="true">Ar taikyti klavišų pakeitimus?</string>
+  <string name="keyboard_key_discard_message" tools:machine_translated="true">Pritaikykite šiuos pakeitimus išdėstymui arba atmeskite juos.</string>
+  <string name="keyboard_apply_key" tools:machine_translated="true">Pritaikyti pakeitimus.</string>
+  <string name="keyboard_library_edit" tools:machine_translated="true">Redaguoti išdėstymą.</string>
+  <string name="keyboard_key_type" tools:machine_translated="true">Mygtukas arba klavišų derinys</string>
+  <string name="keyboard_preview_label" tools:machine_translated="true">Peržiūra</string>
+  <string name="keyboard_own_layout" tools:machine_translated="true">Individualus pasirinkimas</string>
+  <string name="keyboard_inherited_selection" tools:machine_translated="true">Naudokite pavirtą išdėstymą.</string>
+  <string name="keyboard_more_layout_actions" tools:machine_translated="true">Išdėstymo veiksmai</string>
+  <string name="keyboard_outline_preview" tools:machine_translated="true">Spalvų peržiūra</string>
+  <string name="keyboard_empty_layer" tools:machine_translated="true">Pridėkite klavišą, kuriuo būtų galima paleisti šį sluoksnį.</string>
+  <string name="keyboard_immediate_hint" tools:machine_translated="true">Pakeitimai bus taikomi šiam terminalui, kai išsaugoosite išdėstymą.</string>
+  <string name="keyboard_shared_confirm" tools:machine_translated="true">Įrašant šį išdėstymą, atnaujinama informacija visiems jo naudotojams. Vietoj to galite redaguoti jo kopiją.</string>
+  <string name="keyboard_shared_title" tools:machine_translated="true">Ar norite redaguoti bendrą klaviatūros išdėstymą?</string>
+  <string name="keyboard_this_configuration" tools:machine_translated="true">ši konfigūracija</string>
+  <string name="keyboard_builtin_presets" tools:machine_translated="true">Įdiegtieji išankstiniai nustatymai</string>
+  <string name="keyboard_builtin_presets_help" tools:machine_translated="true">Įdiegtieji išankstiniai nustatymai lieka nepakeisti. Redaguodami sukuriate savo asmeninę kopiją.</string>
+  <string name="keyboard_builtin_preset" tools:machine_translated="true">Įdiegtas numatytasis nustatymas.</string>
+  <string name="pref_zmodem_title" tools:machine_translated="true">Įjunkite Z-Modem failų perdavimą.</string>
+  <string name="pref_zmodem_summary" tools:machine_translated="true">Aptikite nuotolinius failų įkėlimo ir atsisiuntimo užklausas, siunčiamas per SSH ir Telnet protokolus.</string>
+  <string name="zmodem_title" tools:machine_translated="true">Z-Modem protokolu naudojamas failų perdavimas.</string>
+  <string name="zmodem_progress" tools:machine_translated="true">%1$s: %2$d baitų</string>
+  <string name="zmodem_cancel" tools:machine_translated="true">Atšaukti perdavimą</string>
+  <string name="zmodem_select" tools:machine_translated="true">Pasirinkite failus arba aplanką atsisiunčiamiems failams.</string>
+  <string name="zmodem_failed" tools:machine_translated="true">Failo perdavimas nepavyko.</string>
+  <string name="zmodem_dismiss" tools:machine_translated="true">Uždaryti</string>
+  <string name="zmodem_progress_total" tools:machine_translated="true">%1$s: %2$d / %3$d baitų</string>
+  <string name="zmodem_cancelling" tools:machine_translated="true">Perkeliamosios operacijos atšaukimas…</string>
 </resources>

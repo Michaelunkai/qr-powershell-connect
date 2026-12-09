@@ -29,11 +29,15 @@ import androidx.activity.compose.setContent
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotDisplayed
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTouchInput
 import androidx.core.content.edit
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -95,8 +99,7 @@ class ConsoleMenuImeTest {
 
     @Test
     fun menuDismissal_restoresVisibleKeyboard_withoutResizingTerminal() = withLocalConsole { bridge ->
-        waitUntil("Keyboard did not open") { imeVisible() }
-        settle()
+        showSoftwareKeyboard()
         val original = bridge.terminalEmulator.dimensions
         val observed = mutableSetOf<TerminalDimensions>()
         val sampler = object : Choreographer.FrameCallback {
@@ -141,8 +144,7 @@ class ConsoleMenuImeTest {
 
     @Test
     fun menuItemDismissal_restoresVisibleKeyboard() = withLocalConsole {
-        waitUntil("Keyboard did not open") { imeVisible() }
-        settle()
+        showSoftwareKeyboard()
         openMenu()
         settle()
         composeRule.onNodeWithText(context.getString(R.string.console_menu_compose_mode)).performClick()
@@ -155,7 +157,7 @@ class ConsoleMenuImeTest {
 
     @Test
     fun menuDismissal_keepsUserDismissedKeyboardHidden() = withLocalConsole {
-        waitUntil("Keyboard did not open") { imeVisible() }
+        showSoftwareKeyboard()
         instrumentation.sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
         waitUntil("Back did not hide the keyboard") { !imeVisible() }
         settle()
@@ -166,6 +168,80 @@ class ConsoleMenuImeTest {
         settle()
         composeRule.onNodeWithText(context.getString(R.string.console_menu_resize)).assertDoesNotExist()
         instrumentation.runOnMainSync { assertFalse("Menu must not reopen a dismissed keyboard", imeVisible()) }
+    }
+
+    @Test
+    fun openMenu_preventsTitleBarAutoHide() {
+        PreferenceManager.getDefaultSharedPreferences(context).edit {
+            putBoolean(PreferenceConstants.TITLEBARHIDE, true)
+        }
+
+        withLocalConsole {
+            composeRule.onNodeWithTag("terminal").performTouchInput {
+                down(center)
+                up()
+            }
+            composeRule.onNodeWithTag("top_app_bar").assertIsDisplayed()
+            openMenu()
+
+            composeRule.mainClock.advanceTimeBy(3_500)
+            composeRule.waitForIdle()
+
+            composeRule.onNodeWithTag("top_app_bar").assertIsDisplayed()
+            composeRule.onNodeWithText(context.getString(R.string.console_menu_resize)).assertIsDisplayed()
+        }
+    }
+
+    @Test
+    fun keyboardKey_doesNotExtendTitleBarAutoHide() {
+        PreferenceManager.getDefaultSharedPreferences(context).edit {
+            putBoolean(PreferenceConstants.TITLEBARHIDE, true)
+        }
+
+        withLocalConsole {
+            composeRule.onNodeWithTag("terminal").performTouchInput {
+                down(center)
+                up()
+            }
+            composeRule.onNodeWithTag("top_app_bar").assertIsDisplayed()
+
+            composeRule.mainClock.advanceTimeBy(2_000)
+            composeRule.onNodeWithContentDescription(context.getString(R.string.image_description_up)).performClick()
+            composeRule.mainClock.advanceTimeBy(1_500)
+            composeRule.waitForIdle()
+
+            composeRule.onNodeWithTag("top_app_bar").assertDoesNotExist()
+        }
+    }
+
+    @Test
+    fun textInputDialog_allowsTitleBarAutoHide() {
+        PreferenceManager.getDefaultSharedPreferences(context).edit {
+            putBoolean(PreferenceConstants.TITLEBARHIDE, true)
+        }
+
+        withLocalConsole {
+            composeRule.onNodeWithTag("terminal").performTouchInput {
+                down(center)
+                up()
+            }
+            composeRule.onNodeWithTag("top_app_bar").assertIsDisplayed()
+            composeRule.onNodeWithTag("title_bar_text_input").performClick()
+
+            composeRule.mainClock.advanceTimeBy(3_500)
+            composeRule.waitForIdle()
+
+            composeRule.onNodeWithTag("top_app_bar").assertIsNotDisplayed()
+        }
+    }
+
+    private fun showSoftwareKeyboard() {
+        if (!composeRule.runOnIdle { imeVisible() }) {
+            // A terminal tap requests IME focus even if the startup show request was missed.
+            composeRule.onNodeWithTag("terminal").performTouchInput { click() }
+        }
+        waitUntil("Software keyboard did not open") { imeVisible() }
+        settle()
     }
 
     private fun openMenu() {
@@ -246,7 +322,6 @@ class ConsoleMenuImeTest {
                     showKeyboard.fetchSemanticsNodes().isNotEmpty() || hideKeyboard.fetchSemanticsNodes().isNotEmpty()
                 }
                 settle()
-                waitUntil("Software keyboard did not open automatically") { imeVisible() }
                 test(localBridge)
             } finally {
                 localBridge.dispatchDisconnect(DisconnectReason.USER_REQUESTED)

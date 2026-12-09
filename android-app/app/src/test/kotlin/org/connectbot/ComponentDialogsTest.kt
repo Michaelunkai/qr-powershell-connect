@@ -17,35 +17,45 @@
 
 package org.connectbot
 
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.assertIsEnabled
-import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
+import org.connectbot.data.EntityIds
 import org.connectbot.service.AuthBanner
 import org.connectbot.ui.components.AuthBannerDialog
 import org.connectbot.ui.components.AuthBannerDialogContent
 import org.connectbot.ui.components.DisconnectAllDialog
+import org.connectbot.ui.components.FocusableAlertDialog
 import org.connectbot.ui.components.FontDownloadProgressDialog
+import org.connectbot.ui.components.TextInputAlertDialog
 import org.connectbot.ui.components.UrlScanDialog
 import org.connectbot.ui.screens.console.ConsoleTestTags
-import org.connectbot.ui.screens.portforwardlist.PortForwardEditorDialog
-import org.connectbot.ui.screens.portforwardlist.PortForwardEditorTestTags
-import org.connectbot.ui.screens.portforwardlist.SourceAddressOption
 import org.connectbot.ui.theme.ConnectBotTheme
-import org.connectbot.util.HostConstants
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import java.util.UUID
 
 @HiltAndroidTest
 @RunWith(AndroidJUnit4::class)
@@ -59,160 +69,6 @@ class ComponentDialogsTest {
     @Before
     fun setUp() {
         hiltRule.inject()
-    }
-
-    @Test
-    fun sourceAddressOption_mapsSshValues() {
-        assertEquals(SourceAddressOption.LOCALHOST, SourceAddressOption.fromSshValue("localhost"))
-        assertEquals(SourceAddressOption.LOCALHOST_IPV4, SourceAddressOption.fromSshValue("127.0.0.1"))
-        assertEquals(SourceAddressOption.LOCALHOST_IPV6, SourceAddressOption.fromSshValue("::1"))
-        assertEquals(SourceAddressOption.ALL, SourceAddressOption.fromSshValue(""))
-        assertEquals(SourceAddressOption.ALL_IPV4, SourceAddressOption.fromSshValue("0.0.0.0"))
-        assertEquals(SourceAddressOption.ALL_IPV6, SourceAddressOption.fromSshValue("::"))
-        assertEquals(SourceAddressOption.LOCALHOST, SourceAddressOption.fromSshValue(null))
-        assertEquals(SourceAddressOption.SPECIFIC, SourceAddressOption.fromSshValue("192.168.1.10"))
-    }
-
-    @Test
-    fun portForwardEditorDialog_savesDefaultLocalForwardValues() {
-        var saved: SavedPortForward? = null
-
-        composeTestRule.setContent {
-            ConnectBotTheme {
-                PortForwardEditorDialog(
-                    onDismiss = {},
-                    onSave = { nickname, type, sourcePort, sourceAddr, destination ->
-                        saved = SavedPortForward(nickname, type, sourcePort, sourceAddr, destination)
-                    },
-                )
-            }
-        }
-
-        composeTestRule
-            .onNodeWithText(composeTestRule.activity.getString(R.string.portforward_edit))
-            .assertIsDisplayed()
-        composeTestRule
-            .onNodeWithText(composeTestRule.activity.getString(R.string.portforward_pos))
-            .assertIsEnabled()
-            .performClick()
-
-        assertEquals(
-            SavedPortForward(
-                nickname = "",
-                type = HostConstants.PORTFORWARD_LOCAL,
-                sourcePort = "8080",
-                sourceAddr = "localhost",
-                destination = "localhost:80",
-            ),
-            saved,
-        )
-    }
-
-    @Test
-    fun portForwardEditorDialog_disablesSaveForInvalidPortAndDestination() {
-        composeTestRule.setContent {
-            ConnectBotTheme {
-                PortForwardEditorDialog(
-                    onDismiss = {},
-                    onSave = { _, _, _, _, _ -> },
-                    initialSourcePort = "0",
-                    initialDestination = "missing-port",
-                )
-            }
-        }
-
-        composeTestRule
-            .onNodeWithText(composeTestRule.activity.getString(R.string.portforward_port_range_error))
-            .assertIsDisplayed()
-        composeTestRule
-            .onNodeWithText(composeTestRule.activity.getString(R.string.portforward_destination_format_error))
-            .assertIsDisplayed()
-        composeTestRule
-            .onNodeWithText(composeTestRule.activity.getString(R.string.portforward_pos))
-            .assertIsNotEnabled()
-    }
-
-    @Test
-    fun portForwardEditorDialog_savesRemoteSpecificAddress() {
-        var saved: SavedPortForward? = null
-
-        composeTestRule.setContent {
-            ConnectBotTheme {
-                PortForwardEditorDialog(
-                    onDismiss = {},
-                    onSave = { nickname, type, sourcePort, sourceAddr, destination ->
-                        saved = SavedPortForward(nickname, type, sourcePort, sourceAddr, destination)
-                    },
-                    initialNickname = "admin",
-                    initialType = HostConstants.PORTFORWARD_REMOTE,
-                    initialSourcePort = "2200",
-                    initialSourceAddr = "192.168.1.10",
-                    initialDestination = "server.example:22",
-                    isEditing = true,
-                )
-            }
-        }
-
-        composeTestRule
-            .onNodeWithText(composeTestRule.activity.getString(R.string.portforward_source_addr_specific))
-            .assertIsDisplayed()
-        composeTestRule
-            .onNodeWithText("192.168.1.10")
-            .assertIsDisplayed()
-        composeTestRule
-            .onNodeWithText(composeTestRule.activity.getString(R.string.portforward_save))
-            .performClick()
-
-        assertEquals(
-            SavedPortForward(
-                nickname = "admin",
-                type = HostConstants.PORTFORWARD_REMOTE,
-                sourcePort = "2200",
-                sourceAddr = "192.168.1.10",
-                destination = "server.example:22",
-            ),
-            saved,
-        )
-    }
-
-    @Test
-    fun portForwardEditorDialog_acceptsTypedForwardValues() {
-        var saved: SavedPortForward? = null
-
-        composeTestRule.setContent {
-            ConnectBotTheme {
-                PortForwardEditorDialog(
-                    onDismiss = {},
-                    onSave = { nickname, type, sourcePort, sourceAddr, destination ->
-                        saved = SavedPortForward(nickname, type, sourcePort, sourceAddr, destination)
-                    },
-                )
-            }
-        }
-
-        composeTestRule
-            .onNodeWithTag(PortForwardEditorTestTags.NICKNAME_FIELD)
-            .performTextInput("web")
-        composeTestRule
-            .onNodeWithTag(PortForwardEditorTestTags.SOURCE_PORT_FIELD)
-            .performTextInput("8081")
-        composeTestRule
-            .onNodeWithTag(PortForwardEditorTestTags.DESTINATION_FIELD)
-            .performTextInput("example.com:443")
-        composeTestRule
-            .onNodeWithText(composeTestRule.activity.getString(R.string.portforward_pos))
-            .performClick()
-
-        assertEquals(
-            SavedPortForward(
-                nickname = "web",
-                type = HostConstants.PORTFORWARD_LOCAL,
-                sourcePort = "8081",
-                sourceAddr = "localhost",
-                destination = "example.com:443",
-            ),
-            saved,
-        )
     }
 
     @Test
@@ -421,11 +277,93 @@ class ComponentDialogsTest {
             .assertIsDisplayed()
     }
 
-    private data class SavedPortForward(
-        val nickname: String,
-        val type: String,
-        val sourcePort: String,
-        val sourceAddr: String,
-        val destination: String,
-    )
+    @Test
+    fun textInputAlertDialog_focusesAndHandlesActions() {
+        var confirmedValue: String? = null
+        var dismissed = false
+
+        composeTestRule.setContent {
+            ConnectBotTheme {
+                var text by remember { mutableStateOf("") }
+                TextInputAlertDialog(
+                    onDismissRequest = { dismissed = true },
+                    onConfirm = { confirmedValue = text },
+                    value = text,
+                    onValueChange = { text = it },
+                    title = { Text("Dialog Title") },
+                    message = { Text("Dialog Message") },
+                    label = { Text("Input Label") },
+                    confirmButtonText = "Confirm",
+                    dismissButtonText = "Cancel",
+                    confirmButtonTestTag = "confirm_btn",
+                    dismissButtonTestTag = "dismiss_btn",
+                    textFieldModifier = Modifier.testTag("text_input"),
+                )
+            }
+        }
+
+        composeTestRule.onNodeWithText("Dialog Title").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Dialog Message").assertIsDisplayed()
+        composeTestRule
+            .onNodeWithTag("text_input")
+            .assertIsDisplayed()
+            .assertIsFocused()
+            .performTextInput("typed text")
+
+        composeTestRule.onNodeWithTag("confirm_btn").performClick()
+        assertEquals("typed text", confirmedValue)
+
+        composeTestRule.onNodeWithTag("dismiss_btn").performClick()
+        assertTrue(dismissed)
+    }
+
+    @Test
+    fun textInputAlertDialog_imeDoneTriggersConfirm() {
+        var confirmedValue: String? = null
+
+        composeTestRule.setContent {
+            ConnectBotTheme {
+                var text by remember { mutableStateOf("") }
+                TextInputAlertDialog(
+                    onDismissRequest = {},
+                    onConfirm = { confirmedValue = text },
+                    value = text,
+                    onValueChange = { text = it },
+                    textFieldModifier = Modifier.testTag("text_input"),
+                )
+            }
+        }
+
+        val inputNode = composeTestRule.onNodeWithTag("text_input")
+        inputNode.performTextInput("submitted via ime")
+        inputNode.performImeAction()
+
+        assertEquals("submitted via ime", confirmedValue)
+    }
+
+    @Test
+    fun focusableAlertDialog_providesFocusRequester() {
+        composeTestRule.setContent {
+            ConnectBotTheme {
+                var text by remember { mutableStateOf("") }
+                FocusableAlertDialog(
+                    onDismissRequest = {},
+                    confirmButton = { TextButton(onClick = {}) { Text("OK") } },
+                ) { focusRequester ->
+                    OutlinedTextField(
+                        value = text,
+                        onValueChange = { text = it },
+                        modifier = Modifier
+                            .testTag("focused_field")
+                            .focusRequester(focusRequester),
+                    )
+                }
+            }
+        }
+
+        composeTestRule
+            .onNodeWithTag("focused_field")
+            .assertIsDisplayed()
+            .assertIsFocused()
+    }
 }

@@ -24,31 +24,32 @@ import android.net.Uri
 import android.provider.OpenableColumns
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.trilead.ssh2.crypto.Base64
-import com.trilead.ssh2.crypto.OpenSSHKeyEncoder
-import com.trilead.ssh2.crypto.PEMDecoder
-import com.trilead.ssh2.crypto.PEMEncoder
-import com.trilead.ssh2.crypto.PublicKeyUtils
+import com.yubico.yubikit.piv.Slot
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.connectbot.R
 import org.connectbot.data.PubkeyRepository
+import org.connectbot.data.entity.KeyStorageType
 import org.connectbot.data.entity.Pubkey
 import org.connectbot.di.CoroutineDispatchers
+import org.connectbot.piv.YubiKeyPiv
 import org.connectbot.service.TerminalManager
+import org.connectbot.sshlib.SshKeys
+import org.connectbot.sshlib.SshSigning
 import org.connectbot.util.BiometricKeyManager
 import org.connectbot.util.PubkeyUtils
 import org.connectbot.util.SshKeyType
 import timber.log.Timber
-import java.io.BufferedReader
-import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
-import java.io.InputStreamReader
+import java.security.PublicKey
+import java.util.UUID
 import javax.inject.Inject
 
 enum class ExportFormat {
@@ -82,6 +83,15 @@ sealed class ImportResult {
     object Failed : ImportResult()
 }
 
+data class PubkeyListItemUiState(
+    val pubkey: Pubkey,
+    private val loaded: Boolean,
+) {
+    val canToggleLoaded: Boolean get() = pubkey.canLoadIntoMemory
+    val canExportPrivateKey: Boolean get() = pubkey.canExportPrivateKey
+    val isLoaded: Boolean get() = canToggleLoaded && loaded
+}
+
 data class PubkeyListUiState(
     val pubkeys: List<Pubkey> = emptyList(),
     val isLoading: Boolean = false,
@@ -97,7 +107,12 @@ data class PubkeyListUiState(
     val pendingImport: PendingImport? = null,
     // Successfully parsed key awaiting nickname confirmation before saving
     val pendingNicknameConfirmation: Pubkey? = null,
-)
+    val isSavingImportNickname: Boolean = false,
+    val importNicknameError: String? = null,
+) {
+    val items: List<PubkeyListItemUiState>
+        get() = pubkeys.map { PubkeyListItemUiState(it, it.nickname in loadedKeyNicknames) }
+}
 
 @HiltViewModel
 class PubkeyListViewModel @Inject constructor(
@@ -160,6 +175,7 @@ class PubkeyListViewModel @Inject constructor(
     }
 
     fun toggleKeyLoaded(pubkey: Pubkey, onPasswordRequired: (Pubkey, (String) -> Unit) -> Unit) {
+        if (!pubkey.canLoadIntoMemory) return
         val isLoaded = terminalManager?.isKeyLoaded(pubkey.nickname) == true
 
         if (isLoaded) {
@@ -277,18 +293,37 @@ class PubkeyListViewModel @Inject constructor(
         }
     }
 
+    private fun publicKeyForExport(pubkey: Pubkey): String {
+        // Check if this is an imported key
+        val isImported = pubkey.type == "IMPORTED"
+        if (isImported) {
+            throw IllegalArgumentException("Cannot export public key from imported key")
+        }
+
+        // For FIDO2 keys, the public key is already in SSH wire format
+        return if (pubkey.isFido2) {
+            val base64Key = android.util.Base64.encodeToString(
+                pubkey.publicKey,
+                android.util.Base64.NO_WRAP,
+            )
+            // Use the correct SSH key type string for authorized_keys format
+            val sshKeyType = when (pubkey.type) {
+                "SK-Ed25519" -> "sk-ssh-ed25519@openssh.com"
+                "SK-ECDSA" -> "sk-ecdsa-sha2-nistp256@openssh.com"
+                else -> pubkey.type
+            }
+            "$sshKeyType $base64Key ${pubkey.nickname}"
+        } else {
+            val pk = PubkeyUtils.decodePublic(pubkey.publicKey, pubkey.type)
+            toAuthorizedKeysFormat(pk, pubkey.nickname)
+        }
+    }
+
     fun copyPublicKey(pubkey: Pubkey) {
         viewModelScope.launch {
             try {
                 val publicKeyString = withContext(dispatchers.default) {
-                    // Check if this is an imported key
-                    val isImported = pubkey.type == "IMPORTED"
-                    if (isImported) {
-                        throw IllegalArgumentException("Cannot export public key from imported key")
-                    }
-
-                    val pk = PubkeyUtils.decodePublic(pubkey.publicKey, pubkey.type)
-                    PublicKeyUtils.toAuthorizedKeysFormat(pk, pubkey.nickname)
+                    publicKeyForExport(pubkey)
                 }
 
                 val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
@@ -304,6 +339,7 @@ class PubkeyListViewModel @Inject constructor(
     }
 
     fun copyPrivateKeyOpenSSH(pubkey: Pubkey, onPasswordRequired: (Pubkey, (String) -> Unit) -> Unit) {
+        if (!pubkey.canExportPrivateKey) return
         val isImported = pubkey.type == "IMPORTED"
 
         if (pubkey.encrypted && !isImported) {
@@ -331,7 +367,7 @@ class PubkeyListViewModel @Inject constructor(
                         val privateKeyBytes = pubkey.privateKey ?: throw Exception("No private key data")
                         val pk = PubkeyUtils.decodePrivate(privateKeyBytes, pubkey.type, password)
                         val pub = PubkeyUtils.decodePublic(pubkey.publicKey, pubkey.type)
-                        pk?.let { OpenSSHKeyEncoder.exportOpenSSH(it, pub, pubkey.nickname) }
+                        pk?.let { SshKeys.encodeOpenSshPrivateKey(java.security.KeyPair(pub, it)) }
                     }
                 }
 
@@ -355,6 +391,7 @@ class PubkeyListViewModel @Inject constructor(
      * Copy private key in PKCS#8 PEM format.
      */
     fun copyPrivateKeyPem(pubkey: Pubkey, onPasswordRequired: (Pubkey, (String) -> Unit) -> Unit) {
+        if (!pubkey.canExportPrivateKey) return
         val isImported = pubkey.type == "IMPORTED"
 
         if (pubkey.encrypted && !isImported) {
@@ -381,7 +418,8 @@ class PubkeyListViewModel @Inject constructor(
                         // For all non-imported keys, export as PKCS#8 PEM
                         val privateKeyBytes = pubkey.privateKey ?: throw Exception("No private key data")
                         val pk = PubkeyUtils.decodePrivate(privateKeyBytes, pubkey.type, password)
-                        pk?.let { PEMEncoder.encodePrivateKey(it, null) }
+                        val pub = PubkeyUtils.decodePublic(pubkey.publicKey, pubkey.type)
+                        pk?.let { SshKeys.encodePemPrivateKey(java.security.KeyPair(pub, it)) }
                     }
                 }
 
@@ -410,6 +448,7 @@ class PubkeyListViewModel @Inject constructor(
         onPasswordRequired: (Pubkey, (String) -> Unit) -> Unit,
         onExportPassphraseRequired: (Pubkey, (String) -> Unit) -> Unit,
     ) {
+        if (!pubkey.canExportPrivateKey) return
         val isImported = pubkey.type == "IMPORTED"
 
         if (pubkey.encrypted && !isImported) {
@@ -435,7 +474,7 @@ class PubkeyListViewModel @Inject constructor(
                     val privateKeyBytes = pubkey.privateKey ?: throw Exception("No private key data")
                     val pk = PubkeyUtils.decodePrivate(privateKeyBytes, pubkey.type, password)
                     val pub = PubkeyUtils.decodePublic(pubkey.publicKey, pubkey.type)
-                    pk?.let { OpenSSHKeyEncoder.exportOpenSSH(it, pub, pubkey.nickname, exportPassphrase) }
+                    pk?.let { SshKeys.encodeOpenSshPrivateKey(java.security.KeyPair(pub, it), exportPassphrase) }
                 }
 
                 val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
@@ -459,6 +498,7 @@ class PubkeyListViewModel @Inject constructor(
      * This sets the pending export state, which triggers the file picker in the UI.
      */
     fun requestExportPrivateKeyOpenSSH(pubkey: Pubkey, onPasswordRequired: (Pubkey, (String) -> Unit) -> Unit) {
+        if (!pubkey.canExportPrivateKey) return
         val isImported = pubkey.type == "IMPORTED"
 
         if (pubkey.encrypted && !isImported) {
@@ -481,6 +521,7 @@ class PubkeyListViewModel @Inject constructor(
      * This sets the pending export state, which triggers the file picker in the UI.
      */
     fun requestExportPrivateKeyPem(pubkey: Pubkey, onPasswordRequired: (Pubkey, (String) -> Unit) -> Unit) {
+        if (!pubkey.canExportPrivateKey) return
         val isImported = pubkey.type == "IMPORTED"
 
         if (pubkey.encrypted && !isImported) {
@@ -511,6 +552,7 @@ class PubkeyListViewModel @Inject constructor(
         onPasswordRequired: (Pubkey, (String) -> Unit) -> Unit,
         onExportPassphraseRequired: (Pubkey, (String) -> Unit) -> Unit,
     ) {
+        if (!pubkey.canExportPrivateKey) return
         val isImported = pubkey.type == "IMPORTED"
 
         if (pubkey.encrypted && !isImported) {
@@ -606,8 +648,7 @@ class PubkeyListViewModel @Inject constructor(
                 }
 
                 val publicKeyString = withContext(dispatchers.default) {
-                    val pk = PubkeyUtils.decodePublic(pubkey.publicKey, pubkey.type)
-                    PublicKeyUtils.toAuthorizedKeysFormat(pk, pubkey.nickname)
+                    publicKeyForExport(pubkey)
                 }
 
                 withContext(dispatchers.io) {
@@ -664,12 +705,13 @@ class PubkeyListViewModel @Inject constructor(
                             ExportFormat.OPENSSH -> {
                                 val pk = PubkeyUtils.decodePrivate(privateKeyBytes, pubkey.type, password)
                                 val pub = PubkeyUtils.decodePublic(pubkey.publicKey, pubkey.type)
-                                pk?.let { OpenSSHKeyEncoder.exportOpenSSH(it, pub, pubkey.nickname, exportPassphrase) }
+                                pk?.let { SshKeys.encodeOpenSshPrivateKey(java.security.KeyPair(pub, it), exportPassphrase) }
                             }
 
                             ExportFormat.PEM -> {
                                 val pk = PubkeyUtils.decodePrivate(privateKeyBytes, pubkey.type, password)
-                                pk?.let { PEMEncoder.encodePrivateKey(it, null) }
+                                val pub = PubkeyUtils.decodePublic(pubkey.publicKey, pubkey.type)
+                                pk?.let { SshKeys.encodePemPrivateKey(java.security.KeyPair(pub, it)) }
                             }
                         }
                     }
@@ -709,6 +751,23 @@ class PubkeyListViewModel @Inject constructor(
                 }
             }
         }
+    }
+
+    fun registerYubiKey(slot: Slot, publicKey: PublicKey) {
+        val pubkey = Pubkey(
+            nickname = context.getString(R.string.pubkey_piv_nickname, slot.stringAlias.uppercase(), YubiKeyPiv.shortFingerprint(publicKey)),
+            type = YubiKeyPiv.storedType(publicKey),
+            storageType = KeyStorageType.PIV,
+            pivSlot = YubiKeyPiv.slotId(slot),
+            privateKey = null,
+            publicKey = publicKey.encoded,
+            encrypted = false,
+            startup = false,
+            confirmation = false,
+            createdDate = System.currentTimeMillis(),
+            allowBackup = false,
+        )
+        handleImportResult(ImportResult.Success(pubkey), "")
     }
 
     fun importKeyFromUri(uri: Uri) {
@@ -773,14 +832,27 @@ class PubkeyListViewModel @Inject constructor(
 
     fun confirmImportNickname(nickname: String) {
         val pubkey = _uiState.value.pendingNicknameConfirmation ?: return
+        if (_uiState.value.isSavingImportNickname) return
+        _uiState.update { it.copy(isSavingImportNickname = true, importNicknameError = null, error = null) }
         viewModelScope.launch {
-            repository.save(pubkey.copy(nickname = nickname))
-            _uiState.update { it.copy(pendingNicknameConfirmation = null) }
+            try {
+                withContext(dispatchers.io) { repository.save(pubkey.copy(nickname = nickname)) }
+                _uiState.update { it.copy(pendingNicknameConfirmation = null) }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Timber.e(e, "Failed to save imported key")
+                val message = context.getString(R.string.pubkey_import_save_failed)
+                _uiState.update { it.copy(error = message, importNicknameError = message) }
+            } finally {
+                _uiState.update { it.copy(isSavingImportNickname = false) }
+            }
         }
     }
 
     fun cancelImportNickname() {
-        _uiState.update { it.copy(pendingNicknameConfirmation = null) }
+        if (_uiState.value.isSavingImportNickname) return
+        _uiState.update { it.copy(pendingNicknameConfirmation = null, importNicknameError = null) }
     }
 
     /**
@@ -842,7 +914,7 @@ class PubkeyListViewModel @Inject constructor(
 
         try {
             // Use PEMDecoder to decrypt the key
-            val kp = PEMDecoder.decode(keyString.toCharArray(), decryptPassword)
+            val kp = SshKeys.decodePemPrivateKey(keyString, decryptPassword)
             val algorithm = convertAlgorithmName(kp.private.algorithm)
 
             // Optionally re-encrypt the private key with the specified password
@@ -853,7 +925,7 @@ class PubkeyListViewModel @Inject constructor(
             }
 
             return Pubkey(
-                id = 0,
+                id = UUID.randomUUID(),
                 nickname = nickname,
                 type = algorithm,
                 encrypted = encrypt,
@@ -906,96 +978,40 @@ class PubkeyListViewModel @Inject constructor(
     private fun parseKeyBytes(keyData: ByteArray, nickname: String): ImportResult {
         val keyString = String(keyData)
 
-        // Try to parse using PEMDecoder first (handles OpenSSH, traditional PEM formats)
+        // Try to decode using SshKeys (handles PEM, PKCS#8, and OpenSSH formats)
         try {
-            val struct = PEMDecoder.parsePEM(keyString.toCharArray())
-            val encrypted = PEMDecoder.isPEMEncrypted(struct)
-
-            if (!encrypted) {
-                // Unencrypted PEM - decode and convert to internal format
-                val kp = PEMDecoder.decode(struct, null)
-                val algorithm = convertAlgorithmName(kp.private.algorithm)
-                return ImportResult.Success(
-                    Pubkey(
-                        id = 0,
-                        nickname = nickname,
-                        type = algorithm,
-                        encrypted = false,
-                        startup = false,
-                        confirmation = false,
-                        createdDate = System.currentTimeMillis(),
-                        privateKey = kp.private.encoded,
-                        publicKey = kp.public.encoded,
-                    ),
-                )
-            } else {
-                // Encrypted key - need password to decrypt
-                val keyType = PublicKeyUtils.detectKeyType(keyString) ?: "IMPORTED"
-                return ImportResult.NeedsPassword(keyData, nickname, keyType)
-            }
-        } catch (e: Exception) {
-            Timber.d(e, "PEMDecoder failed, trying PKCS#8")
-        }
-
-        // Fallback: Try to parse as PKCS#8 format (-----BEGIN PRIVATE KEY-----)
-        // Note: This only supports RSA, DSA, and EC keys, not Ed25519
-        val keyPair = parsePKCS8Key(keyData)
-        if (keyPair != null) {
-            val algorithm = convertAlgorithmName(keyPair.private.algorithm)
+            val kp = SshKeys.decodePemPrivateKey(keyString)
+            val algorithm = convertAlgorithmName(kp.private.algorithm)
             return ImportResult.Success(
                 Pubkey(
-                    id = 0,
+                    id = UUID.randomUUID(),
                     nickname = nickname,
                     type = algorithm,
                     encrypted = false,
                     startup = false,
                     confirmation = false,
                     createdDate = System.currentTimeMillis(),
-                    privateKey = keyPair.private.encoded,
-                    publicKey = keyPair.public.encoded,
+                    privateKey = kp.private.encoded,
+                    publicKey = kp.public.encoded,
                 ),
             )
+        } catch (e: Exception) {
+            Timber.d(e, "Unencrypted decode failed, checking if key is encrypted")
+        }
+
+        // If the key looks like a PEM/OpenSSH key, it's probably encrypted
+        if (keyString.contains("-----BEGIN ")) {
+            return ImportResult.NeedsPassword(keyData, nickname, "IMPORTED")
         }
 
         Timber.e("Failed to parse key in any supported format")
         return ImportResult.Failed
     }
 
-    /**
-     * Parse a PKCS#8 format key (-----BEGIN PRIVATE KEY-----) using PubkeyUtils.
-     * This handles the PEM armor stripping and Base64 decoding.
-     *
-     * Note: PubkeyUtils.recoverKeyPair() only supports RSA, DSA, and EC keys.
-     * Ed25519 keys are not supported via PKCS#8 format.
-     * This is used as a fallback after PEMDecoder fails.
-     */
-    private fun parsePKCS8Key(keyData: ByteArray): java.security.KeyPair? {
-        val reader = BufferedReader(InputStreamReader(ByteArrayInputStream(keyData)))
-
-        try {
-            val keyBytes = ByteArrayOutputStream()
-            var line: String?
-            var inKey = false
-
-            // Strip PEM armor and collect Base64 data
-            while (reader.readLine().also { line = it } != null) {
-                when {
-                    line == PubkeyUtils.PKCS8_START -> inKey = true
-                    line == PubkeyUtils.PKCS8_END -> break
-                    inKey -> keyBytes.write(line!!.toByteArray(Charsets.US_ASCII))
-                }
-            }
-
-            if (keyBytes.size() > 0) {
-                // Decode Base64 and use PubkeyUtils to recover the KeyPair
-                val decoded = Base64.decode(keyBytes.toString().toCharArray())
-                return OpenSSHKeyEncoder.recoverKeyPair(decoded)
-            }
-        } catch (e: Exception) {
-            Timber.e(e, "Failed to parse PKCS#8 key")
-        }
-
-        return null
+    private fun toAuthorizedKeysFormat(publicKey: java.security.PublicKey, comment: String): String {
+        val authKey = SshSigning.encodePublicKey(java.security.KeyPair(publicKey, null))
+        val base64Blob = android.util.Base64.encodeToString(authKey.publicKeyBlob, android.util.Base64.NO_WRAP)
+        return "${authKey.algorithmName} $base64Blob $comment"
     }
 
     /**

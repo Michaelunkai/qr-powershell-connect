@@ -7,7 +7,6 @@
   <string name="title_port_forwards_list">Redirecció de Ports</string>
   <string name="title_help">Ajuda</string>
   <string name="title_eula">Llicència</string>
-  <string name="title_colors">Colors</string>
   <string name="title_color_picker">Trieu un color</string>
   <string name="title_settings">Configuració</string>
   <string name="title_pubkey_generate">Genera</string>
@@ -46,8 +45,6 @@
   <string name="pubkey_import_reuse_password">Feu servir la mateixa contrasenya per al xifrat</string>
   <string name="pubkey_import_new_password">Nova contrasenya</string>
   <string name="pubkey_import_confirm_password">Confirmeu la contrasenya</string>
-  <string name="pubkey_list_empty">Toqueu \"Menú\" per crear o importar parells de claus.</string>
-  <string name="pubkey_unknown_format">Format desconegut</string>
   <string name="pubkey_change_password">Canvia la contrasenya</string>
   <string name="pubkey_unlock">Desbloqueja clau</string>
   <string name="pubkey_unlock_message">Introduïu la contrasenya per desbloquejar la clau \'%1$s\'</string>
@@ -70,9 +67,8 @@
   <string name="prompt_allow_agent_to_use_key">Permet al servidor remot\nutilitzar la clau \'%1$s\'?</string>
   <string name="host_verification_failure_warning_header">ALERTA: LA IDENTIFICACIÓ DEL SERVIDOR REMOT HA CANVIAT!</string>
   <string name="host_verification_failure_warning">ES POSSIBLE QUE ALGÚ ESTIGUI FENT ALGUNA COSA LLETGA!\nAlgú pot estar escoltant la teva comunicació (atac home-al-mig)!\nTambé és possible que simplement el servidor hagi canviat la clau.</string>
-  <string name="prompt_host_disconnected">Servidor desconnectat.\nTancar sessió?</string>
   <string name="prompt_continue_connecting">Estàs segur que vols\ncontinuar connectant?</string>
-  <string name="host_authenticity_warning">La autenticació amb el servidor \'%1$s\' no es pot establir.</string>
+  <string name="host_authenticity_warning">No es pot verificar l\'autenticitat del servidor \'%1$s\'.</string>
   <string name="host_fingerprint">Servidor %1$s empremta de la clau és %2$s</string>
   <string name="host_key_verification_title">Verificació de la clau de l\'amfitrió</string>
   <string name="fingerprint_format_header">Format de la petjada digital</string>
@@ -82,11 +78,11 @@
   <string name="alert_wrong_password_msg">La contrasenya no és correcta.</string>
   <string name="button_resize">Redimensiona</string>
   <string name="alert_disconnect_msg">Connexió perduda</string>
-  <string name="network_lost_grace_period">S\'ha perdut la connexió de xarxa, s\'està esperant per tornar a connectar-se...</string>
-  <string name="network_grace_period_expired">La xarxa no s\'ha restablert, desconnectant...</string>
+  <string name="network_lost_grace_period">S\'ha perdut la connexió de xarxa, s\'està esperant per tornar a connectar-se…</string>
+  <string name="network_grace_period_expired">La xarxa no s\'ha restablert, desconnectant…</string>
   <string name="network_restored_same_ip">La xarxa s\'ha restablert, la connexió s\'ha mantingut.</string>
-  <string name="network_restored_ip_changed">La xarxa s\'ha restablert, però l\'adreça IP ha canviat, tornant a connectar...</string>
-  <string name="network_restored_no_previous_state">La xarxa s\'ha restablert, s\'està verificant la connexió...</string>
+  <string name="network_restored_ip_changed">La xarxa s\'ha restablert, però l\'adreça IP ha canviat, tornant a connectar…</string>
+  <string name="network_restored_no_previous_state">La xarxa s\'ha restablert, s\'està verificant la connexió…</string>
   <string name="pref_emulation_category">Emulador del terminal</string>
   <string name="pref_emulation_title">Mode d\'emulació</string>
   <string name="pref_scrollback_title">Tamany de la història</string>
@@ -105,9 +101,9 @@
   <string name="dialog_localfont_title">Importa el tipus de lletra</string>
   <string name="dialog_localfont_hint">Nom per visualitzar de la font</string>
   <string name="button_import">Importa</string>
-  <string name="font_importing">S\'està carregant el tipus de lletra...</string>
+  <string name="font_importing">S\'està carregant el tipus de lletra…</string>
   <string name="pref_backupkeys_title">Còpia de seguretat de claus públiques</string>
-  <string name="pref_backupkeys_summary">Crea una còpia de seguretat de les claus públiques mitjançant el mecanisme de còpia d\'Android</string>
+  <string name="pref_backupkeys_summary">Crea una còpia de seguretat de les claus privades mitjançant el mecanisme de còpia d\'Android</string>
   <string name="pref_ui_category">Interfície d\'usuari</string>
   <string name="pref_language_title">Idioma</string>
   <string name="pref_language_system_default">Configuració per defecte del sistema</string>
@@ -115,7 +111,6 @@
   <string name="pref_theme_system">Configuració per defecte del sistema</string>
   <string name="pref_theme_light">Llum</string>
   <string name="pref_theme_dark">Fosc</string>
-  <string name="pref_rotation_title">Mode de rotació</string>
   <string name="pref_titlebarhide_title">Amaga automàticament la barra de títol</string>
   <string name="pref_titlebarhide_summary">Toqueu la consola per mostrar la barra de títol i el menú d\'accés</string>
   <string name="pref_alwaysvisible_title">Tecles especials sempre visibles</string>
@@ -132,8 +127,6 @@
   <string name="pref_volumefont_summary">Es pot canviar la mida de la font a les opcions de cada equip remot</string>
   <string name="pref_memkeys_title">Recorda les claus en memòria</string>
   <string name="pref_memkeys_summary">Manté les claus descarregadesen memòria fins que el servei finalitzi</string>
-  <string name="pref_conn_persist_title">Manteniu-vos connectat en segon pla</string>
-  <string name="pref_conn_persist_summary">Manteniu les vostres sessions actives fins i tot quan canvieu a altres aplicacions</string>
   <string name="pref_keymode_title">Drecera de carpetes</string>
   <string name="pref_stickymodifiers_title">Modificadors enganxosos</string>
   <string name="only_alt">Només Alt</string>
@@ -181,7 +174,6 @@
   <string name="hostpref_pubkeyid_title">Usa autenticació de claus públiques</string>
   <string name="hostpref_authagent_title">Usa agent d\'autenticació SSH</string>
   <string name="hostpref_postlogin_title">Automatització post-entrada</string>
-  <string name="hostpref_postlogin_summary">Comandes a executar en el servidor remot un cop autenticat.</string>
   <string name="hostpref_compression_title">Compressió</string>
   <string name="hostpref_compression_summary">Això pot ajudar per xarxes lentes</string>
   <string name="hostpref_wantsession_title">Inicia una sessió de shell</string>
@@ -268,10 +260,6 @@
   <string name="list_host_delete">Elimina servidors</string>
   <string name="list_host_duplicate">Amfitrió duplicat</string>
   <string name="list_host_forget_keys">Omet les claus d\'amfitrió</string>
-  <string name="list_rotation_default">Per defecte</string>
-  <string name="list_rotation_land">Força horitzontal</string>
-  <string name="list_rotation_port">Força vertical</string>
-  <string name="list_rotation_auto">Automàtic</string>
   <string name="list_camera_ctrlaspace">Ctrl+A llavors Espai</string>
   <string name="list_camera_ctrla">Ctrl+A</string>
   <string name="list_camera_esc">Esc</string>
@@ -311,16 +299,11 @@
   <string name="notification_text">%1$s necessita la teva atenció.</string>
   <string name="no">No</string>
   <string name="yes">Sí</string>
-  <string name="list_color_schemes">Esquemes de colors</string>
-  <string name="menu_colors_reset">Reinicia</string>
-  <string name="button_manage_schemes">Gestiona els esquemes</string>
   <string name="title_scheme_manager">Gestiona els esquemes de colors</string>
   <string name="button_new_scheme">Nou esquema</string>
   <string name="button_duplicate_scheme">Duplicat</string>
-  <string name="button_rename_scheme">Canvia el nom</string>
   <string name="button_delete_scheme">Suprimeix</string>
   <string name="dialog_title_new_scheme">Nou esquema de colors</string>
-  <string name="dialog_title_rename_scheme">Canviar el nom del esquema de colors</string>
   <string name="label_scheme_name">Nom de l\'esquema</string>
   <string name="label_scheme_description">Descripció (opcional)</string>
   <string name="dialog_title_delete_scheme">Vols eliminar l\'esquema?</string>
@@ -330,7 +313,6 @@
   <string name="label_built_in_scheme">Integrat</string>
   <string name="label_custom_scheme">Personalitzat</string>
   <string name="empty_custom_schemes">No hi ha esquemes personalitzats. Toqueu \"Nou esquema\" per crear-ne un.</string>
-  <string name="button_edit_palette">Edita la paleta</string>
   <string name="button_export_scheme">Exporta l\'esquema</string>
   <string name="button_import_scheme">Importa l\'esquema</string>
   <string name="message_export_success">S\'ha exportat %1$s</string>
@@ -349,14 +331,11 @@
   <string name="label_green">Verd</string>
   <string name="label_blue">Blau</string>
   <string name="label_hex_color">Color hexadecimal</string>
-  <string name="colors_fg_label">Principal: %1$d</string>
-  <string name="color_bg_label">Fons: %1$d</string>
   <string name="section_fg_bg_colors">Primer pla i segon pla</string>
   <string name="label_foreground_color">Primer pla</string>
   <string name="label_background_color">Informació general</string>
   <string name="label_base_scheme">Esquema bàsic:</string>
   <string name="menu_manage_colors">Gestiona els esquemes de colors</string>
-  <string name="palette_editor_builtin_note">Els esquemes integrats són de només lectura. Dupliqueu-los per personalitzar-los.</string>
   <string name="section_color_preview">Visualització prèvia</string>
   <string name="image_description_connected">Connectat.</string>
   <string name="image_description_disconnected">Desconnectat.</string>
@@ -411,9 +390,6 @@
   <string name="empty_port_forwards_message">No s\'han configurat reenviaments de ports.</string>
   <string name="empty_urls_message">No s\'han trobat URL a la memòria intermèdia del terminal.</string>
   <string name="console_default_title">Consola</string>
-  <string name="host_editor_quick_connect_label">Connexió ràpida</string>
-  <string name="host_editor_quick_connect_placeholder">usuari\@nomdelservidor:port</string>
-  <string name="host_editor_quick_connect_example">Exemple: root\@192.168.1.1:22</string>
   <string name="host_editor_show_advanced">Mostra les opcions avançades</string>
   <string name="host_editor_hide_advanced">Amaga les opcions avançades</string>
   <string name="resize_width_label">Amplada (columnes)</string>
@@ -449,17 +425,11 @@
   <string name="hostpref_save_host">Desa l\'equip remot</string>
   <string name="hostpref_setting_title">Configuració de l\'amfitrió</string>
   <string name="pubkey_import_existing">Importa una clau pública existent</string>
-  <string name="notification_permission_title">Manteniu-vos connectat en segon pla</string>
-  <string name="notification_permission_message">ConnectBot necessita permís per enviar notificacions per tal de mantenir les connexions actives quan canvieu d\'aplicació. Sense aquest permís, el sistema pot tallar les connexions per estalviar bateria.</string>
   <string name="grant_permission">Permetre</string>
   <string name="connect_anyway">Connecta de totes maneres</string>
-  <string name="notification_permission_denied_title">Es necessari el permís de notificacions</string>
-  <string name="notification_permission_denied_message">Per mantenir les connexions actives en segon pla, activeu les notificacions de ConnectBot a la configuració del sistema.</string>
   <string name="open_settings">Obriu la configuració</string>
-  <string name="notification_permission_denied_snackbar">És possible que les connexions es tallin sense que es demani permís</string>
-  <string name="notification_permission_console_warning">La connexió pot tallar-se quan l\'aplicació està en segon pla</string>
   <string name="terminal_no_route">Intenteu accedir a un host local? Doneu permís a la xarxa local.</string>
-  <string name="loading_message">S\'està carregant...</string>
+  <string name="loading_message">S\'està carregant…</string>
   <string name="migration_checking">S\'està comprovant la base de dades…</string>
   <string name="migration_title">Migrant la base de dades</string>
   <string name="migration_warning">Si us plau, no tanqueu l\'aplicació durant la migració.</string>
@@ -480,7 +450,6 @@
   <string name="forget_host_keys_confirm">Estàs segur que vols oblidar les claus d\'amfitrió emmagatzemades per a \'%1$s\'? Se\'t demanarà que verifiquis la clau d\'amfitrió la propera vegada que et connectis.</string>
   <string name="list_pubkey_edit">Edita la clau pública</string>
   <string name="hostpref_ipversion_title">Versió IP</string>
-  <string name="hostpref_ipversion_summary">Seleccioneu la versió d\'adreça IP que voleu utilitzar quan us connecteu</string>
   <string name="ipversion_auto">Automàtic</string>
   <string name="ipversion_ipv4">Només IPv4</string>
   <string name="ipversion_ipv6">Només IPv6</string>
@@ -525,9 +494,6 @@
   <string name="pref_customterminal_summary">Afegeix valors TERM personalitzats per als servidors remots</string>
   <string name="dialog_customterminal_title">Afegeix un tipus de terminal personalitzat</string>
   <string name="dialog_customterminal_hint">Tipus de terminal (per exemple, rxvt-unicode)</string>
-  <string name="dialog_manage_customterminal_title">Gestiona els tipus de terminal personalitzats</string>
-  <string name="button_add_custom">Afegeix personalitzat…</string>
-  <string name="button_manage_custom">Gestiona els perfils personalitzats…</string>
   <string name="dialog_custom_value_label">Introduïu un valor personalitzat</string>
   <string name="list_camera_ctrlaspace_description">Ctrl+A i després la barra espaiadora</string>
   <string name="list_camera_ctrla_description">Ctrl+A</string>
@@ -541,7 +507,6 @@
   <string name="import_hosts_success">S\'han importat %1$d hosts (%2$d ignorats) i %3$d perfils (%4$d ignorats).</string>
   <string name="export_hosts_failed">No s\'han pogut exportar els hostes: %s</string>
   <string name="import_hosts_failed">No s\'han pogut importar els hostals: %s</string>
-  <string name="export_hosts_title">Exporta els hostes</string>
   <string name="shortcut_customize_title">Personalitza la dreçana d\'accés ràpid</string>
   <string name="shortcut_icon_color">Color de la icona</string>
   <string name="shortcut_icon_style">Estil de la icona</string>
@@ -574,4 +539,562 @@
   <string name="pubkey_paste_from_clipboard" tools:machine_translated="true">Enganxa des del porta-retalls</string>
   <string name="auth_banner_title" tools:machine_translated="true">Missatge d’autenticació de %1$s</string>
   <string name="terminal_auth_banner_header" tools:machine_translated="true">[%1$s] Missatge d’autenticació:</string>
+  <string name="pref_imetogglekey_title" tools:machine_translated="true">Mostra la tecla d\'activació/desactivació de l\'IME.</string>
+  <string name="pref_imetogglekey_summary" tools:machine_translated="true">Afegeix un botó d’IME a la fila de tecles especials que permeti activar o desactivar el mode de composició per als idiomes que requereixen un buffer de composició (japonès, xinès, coreà, etc.).</string>
+  <string name="pref_ime_shortcut_mode_title" tools:machine_translated="true">Dreceres de teclat Ctrl/Alt per a l’IME complet</string>
+  <string name="pref_ime_shortcut_mode_disabled" tools:machine_translated="true">No utilitzis cap solució alternativa</string>
+  <string name="pref_ime_shortcut_mode_type_null" tools:machine_translated="true">Esdeveniments de teclat sense processar.</string>
+  <string name="pref_ime_shortcut_mode_force_ascii" tools:machine_translated="true">Força l’ús de teclat ASCII (recomanat)</string>
+  <string name="pref_swipe_sessions_title" tools:machine_translated="true">Llisca per canviar de sessió</string>
+  <string name="pref_swipe_sessions_summary" tools:machine_translated="true">Activeu el gest d’arrossegar horitzontalment per canviar entre les sessions del terminal. Per defecte, aquesta funció està desactivada per facilitar-ne l’ús a persones amb discapacitat.</string>
+  <string name="console_switch_session" tools:machine_translated="true">Canvia de sessió</string>
+  <string name="console_previous_session" tools:machine_translated="true">Sessió anterior</string>
+  <string name="console_next_session" tools:machine_translated="true">Següent sessió</string>
+  <string name="button_key_alt" tools:machine_translated="true">Alt</string>
+  <string name="image_description_toggle_alt_key" tools:machine_translated="true">Activa/desactiva la tecla Alt.</string>
+  <string name="button_key_ime" tools:machine_translated="true">IME</string>
+  <string name="image_description_toggle_compose_mode" tools:machine_translated="true">Activa/desactiva el mode de composició per a la introducció de text mitjançant l’IME.</string>
+  <string name="console_menu_compose_mode" tools:machine_translated="true">Mode de composició (IME)</string>
+  <string name="hostpref_profile_edit" tools:machine_translated="true">Edita el perfil seleccionat.</string>
+  <string name="terminal_mosh_installing" tools:machine_translated="true">S’està preparant el suport per a Mosh…</string>
+  <string name="terminal_mosh_starting" tools:machine_translated="true">S’està establint la connexió Mosh…</string>
+  <string name="terminal_mosh_install_timeout" tools:machine_translated="true">Avís: s’ha superat el temps màxim per a la instal·lació de Mosh.</string>
+  <string name="terminal_mosh_launching_server" tools:machine_translated="true">S’està iniciant el servidor mosh a l’ordinador remot…</string>
+  <string name="terminal_mosh_server_failed" tools:machine_translated="true">No s’ha pogut iniciar mosh-server a l’ordinador remot.</string>
+  <string name="terminal_mosh_client_failed" tools:machine_translated="true">No s’ha pogut iniciar mosh-client.</string>
+  <string name="terminal_mosh_connected" tools:machine_translated="true">S’ha establert la connexió Mosh.</string>
+  <string name="terminal_mosh_error" tools:machine_translated="true">Error de Mosh: %1$s</string>
+  <string name="hostpref_mosh_server_title" tools:machine_translated="true">Ordre del servidor Mosh</string>
+  <string name="hostpref_mosh_server_summary" tools:machine_translated="true">Ruta o ordre personalitzada per al servidor Mosh (deixeu-ho en blanc per utilitzar la configuració per defecte).</string>
+  <string name="hostpref_mosh_port_title" tools:machine_translated="true">Port UDP de Mosh</string>
+  <string name="hostpref_mosh_port_summary" tools:machine_translated="true">Port UDP fix per a mosh (0 per a l’assignació automàtica en el rang 60000–61000)</string>
+  <string name="hostpref_locale_title" tools:machine_translated="true">Configuració regional</string>
+  <string name="hostpref_locale_summary" tools:machine_translated="true">Configuració regional per a la sessió de Mosh (per exemple, en_US.UTF-8)</string>
+  <string name="mosh_feature_title" tools:machine_translated="true">Mosh</string>
+  <string name="pref_mosh_release_title" tools:machine_translated="true">Versió de Mosh i codi font.</string>
+  <string name="pref_mosh_installing" tools:machine_translated="true">S’està preparant el suport per a Mosh…</string>
+  <string name="editor_discard_changes_title" tools:machine_translated="true">Desfer els canvis?</string>
+  <string name="editor_discard_changes_message" tools:machine_translated="true">Les modificacions que heu fet es perdran si sortiu sense desar.</string>
+  <string name="editor_discard" tools:machine_translated="true">Descarta</string>
+  <string name="editor_save" tools:machine_translated="true">Desa</string>
+  <string name="import_json_file_too_large" tools:machine_translated="true">El fitxer JSON és massa gran per importar-lo (el límit màxim és de 8 MB).</string>
+  <string name="import_file_unavailable" tools:machine_translated="true">No s’ha pogut obrir el fitxer seleccionat.</string>
+  <string name="profile_inline_images" tools:machine_translated="true">Imatges en línia</string>
+  <string name="inline_images_off" tools:machine_translated="true">Desactivat</string>
+  <string name="inline_images_ask" tools:machine_translated="true">Pregunta.</string>
+  <string name="inline_images_on" tools:machine_translated="true">Activat</string>
+  <string name="inline_images_prompt_title" tools:machine_translated="true">Mostrar les imatges en línia?</string>
+  <string name="inline_images_prompt_message" tools:machine_translated="true">Permetre que aquest servidor mostri imatges en línia durant la resta d’aquesta sessió?</string>
+  <string name="automation_load_failed" tools:machine_translated="true">No s’ha pogut carregar l’automatització.</string>
+  <string name="automation_save_failed" tools:machine_translated="true">No s’ha pogut desar l’automatització.</string>
+  <string name="automation_invalid_action" tools:machine_translated="true">Comproveu el text, el patró, la durada o el reenviament de port seleccionat</string>
+  <string name="automation_action_failed" tools:machine_translated="true">L’acció ha fallat.</string>
+  <string name="automation_timed_out" tools:machine_translated="true">S’ha superat el temps d’espera per rebre el text.</string>
+  <string name="automation_buffer_overflow" tools:machine_translated="true">Es va generar massa informació abans que l’automatització pogués processar-la.</string>
+  <string name="automation_no_session" tools:machine_translated="true">Aquesta acció requereix una sessió de terminal activa.</string>
+  <string name="automation_forward_missing" tools:machine_translated="true">Falta el reenviament de port</string>
+  <string name="automation_forward_unsupported" tools:machine_translated="true">Aquesta connexió no admet la redirecció de ports.</string>
+  <string name="automation_wait_text" tools:machine_translated="true">Espera la cadena.</string>
+  <string name="automation_send_text" tools:machine_translated="true">Envia la cadena.</string>
+  <string name="automation_send_key" tools:machine_translated="true">Envia una tecla especial.</string>
+  <string name="automation_delay" tools:machine_translated="true">Espera</string>
+  <string name="automation_disconnect" tools:machine_translated="true">Desconnectar</string>
+  <string name="automation_enable_forward" tools:machine_translated="true">Activa el reenviament de port</string>
+  <string name="automation_disable_forward" tools:machine_translated="true">Desactiva el reenviament de port</string>
+  <string name="automation_add" tools:machine_translated="true">Afegeix una acció</string>
+  <string name="automation_save" tools:machine_translated="true">Desa</string>
+  <string name="automation_edit" tools:machine_translated="true">Edita</string>
+  <string name="automation_delete" tools:machine_translated="true">Suprimeix</string>
+  <string name="automation_move_up" tools:machine_translated="true">Pugeu-ho.</string>
+  <string name="automation_move_down" tools:machine_translated="true">Mou-ho cap avall.</string>
+  <string name="automation_drag" tools:machine_translated="true">Arrossegueu per reordenar.</string>
+  <string name="automation_cancel" tools:machine_translated="true">Cancel·la</string>
+  <string name="automation_text" tools:machine_translated="true">Text</string>
+  <string name="automation_regex" tools:machine_translated="true">Expressió regular</string>
+  <string name="automation_regex_help" tools:machine_translated="true">Compara el text entrant sense format ANSI. Les expressions regulars admeten la sintaxi RE2; no s’admeten les assercions d’anticipació i retrospecció (lookaround) ni les referències enrere.</string>
+  <string name="automation_duration" tools:machine_translated="true">Durada (segons)</string>
+  <string name="automation_timeout" tools:machine_translated="true">Temps màxim d\'espera (segons)</string>
+  <string name="automation_key" tools:machine_translated="true">Tecla</string>
+  <string name="automation_forward" tools:machine_translated="true">Reenviament de port</string>
+  <string name="automation_failure" tools:machine_translated="true">En cas d’error.</string>
+  <string name="automation_stop" tools:machine_translated="true">Atura l\'automatització.</string>
+  <string name="automation_continue" tools:machine_translated="true">Continua</string>
+  <string name="automation_save_host" tools:machine_translated="true">Guarda l’amfitrió per configurar l’automatització.</string>
+  <string name="automation_progress" tools:machine_translated="true">Automatització: %1$d / %2$d</string>
+  <string name="automation_failure_step" tools:machine_translated="true">Acció número %1$d: %2$s</string>
+  <string name="automation_cancel_run" tools:machine_translated="true">Cancel·la l\'automatització</string>
+  <string name="automation_key_enter" tools:machine_translated="true">Enter</string>
+  <string name="automation_key_tab" tools:machine_translated="true">Tab</string>
+  <string name="automation_key_escape" tools:machine_translated="true">Esc</string>
+  <string name="automation_key_backspace" tools:machine_translated="true">Tecla de retrocess.</string>
+  <string name="automation_key_delete" tools:machine_translated="true">Suprimeix</string>
+  <string name="automation_key_up" tools:machine_translated="true">Fletxa cap amunt</string>
+  <string name="automation_key_down" tools:machine_translated="true">Fletxa cap avall</string>
+  <string name="automation_key_left" tools:machine_translated="true">Fletxa esquerra</string>
+  <string name="automation_key_right" tools:machine_translated="true">Fletxa cap a la dreta</string>
+  <string name="automation_key_home" tools:machine_translated="true">Inici</string>
+  <string name="automation_key_end" tools:machine_translated="true">Final</string>
+  <string name="automation_key_insert" tools:machine_translated="true">Insereix</string>
+  <string name="automation_key_page_up" tools:machine_translated="true">Page Up</string>
+  <string name="automation_key_page_down" tools:machine_translated="true">Pàgina següent</string>
+  <string name="automation_key_function" tools:machine_translated="true">F%1$s</string>
+  <string name="automation_key_shift" tools:machine_translated="true">Tecla Shift</string>
+  <string name="automation_seconds" tools:machine_translated="true">%1$.3f seg.</string>
+  <plurals name="automation_count" tools:machine_translated="true">
+    <item quantity="one">%1$d acció</item>
+    <item quantity="many">%1$d accions</item>
+    <item quantity="other">%1$d accions</item>
+  </plurals>
+  <string name="host_status_unread_output" tools:machine_translated="true">Sortida no llegida</string>
+  <string name="host_status_user_disconnected" tools:machine_translated="true">S\'ha desconnectat d\'aquest servidor.</string>
+  <string name="host_status_session_exit" tools:machine_translated="true">La sessió remota ha finalitzat.</string>
+  <string name="host_status_remote_closed" tools:machine_translated="true">El servidor ha tancat la connexió. Podeu tornar a connectar-vos.</string>
+  <string name="host_status_connection_lost" tools:machine_translated="true">La connexió s’ha perdut. Podeu tornar-vos a connectar.</string>
+  <string name="host_status_network_lost" tools:machine_translated="true">S’ha perdut la connexió de xarxa. Torneu a connectar-vos quan la xarxa estigui disponible.</string>
+  <string name="host_status_auth_failed" tools:machine_translated="true">L\'autenticació ha fallat. Comproveu el vostre nom d\'usuari, contrasenya o clau abans de tornar-vos a connectar.</string>
+  <string name="host_status_connection_ended" tools:machine_translated="true">La connexió s’ha finalitzat.</string>
+  <string name="host_status_action_required" tools:machine_translated="true">La connexió requereix atenció.</string>
+  <string name="host_status_unread_explanation" tools:machine_translated="true">%1$s Obriu la consola per veure la resta de la informació.</string>
+  <string name="hostpref_mosh_network_timeout_title" tools:machine_translated="true">Temps màxim de connexió de la xarxa de Mosh (segons)</string>
+  <string name="hostpref_mosh_network_timeout_summary" tools:machine_translated="true">Temps sense actualitzacions del client abans que el servidor es tanqui. Deixeu el camp en blanc per utilitzar la configuració del servidor o una setmana; utilitzeu 0 per desactivar la data de caducitat.</string>
+  <string name="hostpref_mosh_network_timeout_error" tools:machine_translated="true">Introduïu un nombre enter entre 0 i 2147483647, o deixeu el camp en blanc.</string>
+  <string name="notification_channel_sessions" tools:machine_translated="true">Sessions actives</string>
+  <string name="notification_channel_attention" tools:machine_translated="true">Sessions que requereixen atenció.</string>
+  <string name="notification_channel_bells" tools:machine_translated="true">Senyals acústics del terminal</string>
+  <string name="notification_channel_connections" tools:machine_translated="true">Connexions perdudes</string>
+  <string name="pref_notification_channels_title" tools:machine_translated="true">Gestiona els canals de notificació a la secció de configuració.</string>
+  <string name="notification_summary" tools:machine_translated="true">%1$s · %2$s</string>
+  <string name="notification_connected" tools:machine_translated="true">Connectat</string>
+  <string name="notification_connecting" tools:machine_translated="true">S’està establint la connexió…</string>
+  <string name="notification_disconnected" tools:machine_translated="true">Desconnectat</string>
+  <string name="notification_bell" tools:machine_translated="true">So de terminal</string>
+  <string name="notification_session_detail" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="notification_event_time" tools:machine_translated="true">%1$s · %2$s</string>
+  <string name="notification_mark_seen" tools:machine_translated="true">Marca com a llegit.</string>
+  <string name="notification_mute_bells" tools:machine_translated="true">Silenciar els avisos acústics.</string>
+  <string name="pref_connection_lost_notification_title" tools:machine_translated="true">Notificacions de pèrdua de connexió.</string>
+  <string name="pref_connection_lost_notification_summary" tools:machine_translated="true">Mostra una finestra emergent sense so quan una sessió que no esteu visualitzant es desconnecta de manera inesperada.</string>
+  <plurals name="notification_connected_sessions" tools:machine_translated="true">
+    <item quantity="one">%d sessió connectada</item>
+    <item quantity="other">%d sessions connectades</item>
+    <item quantity="many">%d sessions connectades</item>
+  </plurals>
+  <plurals name="notification_attention_sessions" tools:machine_translated="true">
+    <item quantity="one">%d requereix atenció.</item>
+    <item quantity="other">%d requereixen atenció</item>
+    <item quantity="many">%d requereixen atenció</item>
+  </plurals>
+  <plurals name="notification_more_sessions" tools:machine_translated="true">
+    <item quantity="one">+%d sessió més</item>
+    <item quantity="other">+%d sessions més</item>
+    <item quantity="many">+%d sessions més</item>
+  </plurals>
+  <string name="pref_connection_alerts_title" tools:machine_translated="true">Alertes de connexió</string>
+  <string name="pref_connection_alerts_summary" tools:machine_translated="true">Mostra els avisos d’alerta de pèrdua de connexió i el senyal acústic del terminal.</string>
+  <string name="pref_connection_alerts_disabled_summary" tools:machine_translated="true">Les alertes de connexió estan desactivades. El suport per a la connexió en segon pla continua activat.</string>
+  <string name="pref_service_notification_visibility" tools:machine_translated="true">Android controla la visibilitat de la notificació de la connexió activa, de manera independent de les alertes de connexió.</string>
+  <string name="pref_notifications_blocked" tools:machine_translated="true">Android ha bloquejat les notificacions de ConnectBot. El suport per a la connexió en segon pla continua activat.</string>
+  <string name="connection_alert_permission_title" tools:machine_translated="true">Notificacions de connexió</string>
+  <string name="connection_alert_permission_message" tools:machine_translated="true">Permetre les notificacions per veure els hostes connectats i rebre alertes sobre el so del terminal i la pèrdua de connexió. Les connexions encara poden funcionar en segon pla sense aquest permís.</string>
+  <string name="connection_alert_permission_denied_title" tools:machine_translated="true">Activa les notificacions</string>
+  <string name="connection_alert_permission_denied_message" tools:machine_translated="true">Activeu les notificacions per a ConnectBot a la configuració d\'Android per veure els hostes connectats i rebre alertes sobre el so del terminal i la pèrdua de connexió. El suport per a la connexió en segon pla continua activat.</string>
+  <string name="profile_bold_as_bright" tools:machine_translated="true">Colors brillants per al text en negreta</string>
+  <string name="profile_bold_as_bright_summary" tools:machine_translated="true">Utilitzeu colors ANSI vius per al text en negreta. S’aplica a les noves sessions de terminal.</string>
+  <string name="known_hosts_title" tools:machine_translated="true">Hosts coneguts</string>
+  <string name="hostpref_known_hosts_title" tools:machine_translated="true">Claus públiques dels hosts coneguts.</string>
+  <string name="hostpref_known_hosts_summary" tools:machine_translated="true">Visualitza, importa o elimina les claus de confiança per a aquest servidor.</string>
+  <string name="known_hosts_empty" tools:machine_translated="true">No s\'han trobat amfitrions coneguts.</string>
+  <string name="known_host_algorithm" tools:machine_translated="true">Algoritme: %1$s</string>
+  <string name="known_host_delete" tools:machine_translated="true">Elimina l’amfitrió conegut.</string>
+  <string name="known_host_delete_confirm" tools:machine_translated="true">Elimina</string>
+  <string name="known_host_delete_title" tools:machine_translated="true">Eliminar l’amfitrió conegut?</string>
+  <string name="known_host_delete_message" tools:machine_translated="true">La clau per a %1$s haurà de ser verificada de nou la pròxima vegada que us connecteu.</string>
+  <string name="known_hosts_error" tools:machine_translated="true">No s’ha pogut actualitzar la llista d’hosts coneguts.</string>
+  <string name="known_host_import" tools:machine_translated="true">Importa la clau de l\'amfitrió.</string>
+  <string name="known_host_import_title" tools:machine_translated="true">Importa la clau de l\'amfitrió.</string>
+  <string name="known_host_import_key_label" tools:machine_translated="true">Clau pública d\'OpenSSH</string>
+  <string name="known_host_import_help" tools:machine_translated="true">Enganxeu la clau pública completa, per exemple, «ssh-ed25519 AAAA…». No es pot importar només l’empremta.</string>
+  <string name="known_host_import_invalid" tools:machine_translated="true">Introduïu una clau pública OpenSSH vàlida. L’algoritme i la clau codificada han de coincidir.</string>
+  <string name="known_host_import_confirm" tools:machine_translated="true">Importa</string>
+  <string name="logs_exit_history" tools:machine_translated="true">Sortides de procés recents</string>
+  <string name="logs_exit_history_empty" tools:machine_translated="true">No hi ha registres disponibles sobre la finalització de processos.</string>
+  <string name="logs_exit_history_unavailable" tools:machine_translated="true">Historial de sortida del procés no disponible.</string>
+  <string name="logs_exit_description_unavailable" tools:machine_translated="true">No hi ha cap descripció disponible.</string>
+  <string name="logs_exit_details" tools:machine_translated="true">Hora: %1$s\nProcés: %2$s (PID %3$d)\nMotiu: %4$s (%5$d)\nEstat/senyal: %6$d\nDescripció: %7$s\nÚltima memòria mostrejada: PSS %8$d kB, RSS %9$d kB</string>
+  <string name="save_tombstone" tools:machine_translated="true">Desa l’informe de fallada.</string>
+  <string name="tombstone_save_info" tools:machine_translated="true">Guarda l’informe més recent disponible sobre errors natius en la ubicació que triïs.</string>
+  <string name="tombstone_saved" tools:machine_translated="true">S’ha desat el registre de l’error.</string>
+  <string name="tombstone_unavailable" tools:machine_translated="true">No hi ha disponible cap informe d’error natiu. És possible que Android ja l’hagi eliminat.</string>
+  <string name="tombstone_save_failed" tools:machine_translated="true">No s’ha pogut desar el registre d’errors.</string>
+  <string name="pubkey_import_save_failed" tools:machine_translated="true">No s’ha pogut desar la clau. Proveu amb un altre sobrenom o torneu-ho a intentar.</string>
+  <string name="shortcut_create_failed" tools:machine_translated="true">No s’ha pogut crear l’enllaç ràpid. Si us plau, torneu-ho a provar.</string>
+  <string name="terminal_jump_cycle" tools:machine_translated="true">La cadena d’hosts intermedis conté un cicle. Reviseu la configuració dels hosts intermedis.</string>
+  <string name="terminal_jump_too_deep" tools:machine_translated="true">La cadena d’amfitrions intermedis supera el límit de 32 amfitrions.</string>
+  <string name="telnet_echo_title" tools:machine_translated="true">Visualització local de la entrada.</string>
+  <string name="telnet_echo_summary" tools:machine_translated="true">Trieu si voleu que el text que introduïu es mostri localment. Si l’opció està sempre activada, pot ser que el text es dupliqui quan el servidor el repeteix.</string>
+  <string name="telnet_echo_auto" tools:machine_translated="true">Automàtic</string>
+  <string name="telnet_echo_on" tools:machine_translated="true">Sempre activat.</string>
+  <string name="telnet_echo_off" tools:machine_translated="true">Sempre desactivat.</string>
+  <string name="telnet_negotiation_title" tools:machine_translated="true">Inici de la negociació.</string>
+  <string name="telnet_negotiation_summary" tools:machine_translated="true">Negocia les capacitats del terminal en establir la connexió o espera que el servidor les sol·liciti.</string>
+  <string name="telnet_negotiation_interactive" tools:machine_translated="true">Negocia en establir la connexió.</string>
+  <string name="telnet_negotiation_passive" tools:machine_translated="true">Espera el servidor.</string>
+  <string name="telnet_nonbinary_title" tools:machine_translated="true">Dades no binàries</string>
+  <string name="telnet_nonbinary_summary" tools:machine_translated="true">Si el servidor rebutja el mode binari, permeteu l’ús de bytes de vuit bits o exigeix l’ús de codi ASCII. Ambdues parts han d’utilitzar la mateixa codificació.</string>
+  <string name="telnet_nonbinary_legacy" tools:machine_translated="true">Permetre els bytes de vuit bits antics.</string>
+  <string name="telnet_nonbinary_ascii" tools:machine_translated="true">Cal ASCII.</string>
+  <string name="telnet_newline_title" tools:machine_translated="true">Finals de línia copiades</string>
+  <string name="telnet_newline_summary" tools:machine_translated="true">Fora del mode binari, convertiu els salts de línia (LF) copiats a CRLF o conserveu-los com a LF. Això també s’aplica al text d’automatització.</string>
+  <string name="telnet_newline_crlf" tools:machine_translated="true">Converteix LF a CRLF.</string>
+  <string name="telnet_newline_lf" tools:machine_translated="true">Conserva LF.</string>
+  <string name="telnet_ascii_input_rejected" tools:machine_translated="true">No s\'ha enviat la informació. Aquesta connexió requereix el format ASCII fins que el servidor habiliti el mode binari.</string>
+  <string name="telnet_input_rejected" tools:machine_translated="true">No s’ha pogut enviar la informació a aquest servidor Telnet.</string>
+  <string name="terminal_connection_failed" tools:machine_translated="true">La connexió ha fallat.</string>
+  <string name="terminal_connected" tools:machine_translated="true">Connexió establerta.</string>
+  <string name="terminal_auth_success" tools:machine_translated="true">L’autenticació ha tingut èxit.</string>
+  <string name="terminal_session_failed" tools:machine_translated="true">No s’ha pogut obrir una sessió SSH.</string>
+  <string name="terminal_pty_rejected" tools:machine_translated="true">El servidor SSH ha rebutjat la sol·licitud de terminal.</string>
+  <string name="terminal_shell_rejected" tools:machine_translated="true">El servidor SSH ha rebutjat la sol·licitud d’obertura de l’intèrpret d’ordres.</string>
+  <string name="console_menu_connection_info" tools:machine_translated="true">Informació de la connexió</string>
+  <string name="connection_info_protocol" tools:machine_translated="true">Protocol</string>
+  <string name="connection_info_host" tools:machine_translated="true">Servidor</string>
+  <string name="connection_info_port" tools:machine_translated="true">Port</string>
+  <string name="connection_info_ssh_port" tools:machine_translated="true">Port SSH</string>
+  <string name="connection_info_username" tools:machine_translated="true">Nom d’usuari</string>
+  <string name="connection_info_status" tools:machine_translated="true">Estat</string>
+  <string name="connection_info_connecting" tools:machine_translated="true">S\'establint la connexió.</string>
+  <string name="connection_info_connected" tools:machine_translated="true">Connectat</string>
+  <string name="connection_info_disconnected" tools:machine_translated="true">Desconnectat</string>
+  <string name="connection_info_local_address" tools:machine_translated="true">Adreça local</string>
+  <string name="connection_info_ssh_bootstrap" tools:machine_translated="true">Detalls de la inicialització SSH</string>
+  <string name="connection_info_ssh_negotiation" tools:machine_translated="true">Detalls de la negociació SSH.</string>
+  <string name="connection_info_unavailable" tools:machine_translated="true">No hi ha informació disponible sobre la negociació SSH.</string>
+  <string name="connection_info_key_exchange" tools:machine_translated="true">Intercanvi de claus</string>
+  <string name="connection_info_host_key" tools:machine_translated="true">Clau de l\'amfitrió del servidor</string>
+  <string name="connection_info_cipher_outbound" tools:machine_translated="true">Xifrat: del client al servidor.</string>
+  <string name="connection_info_cipher_inbound" tools:machine_translated="true">Xifrat: del servidor al client.</string>
+  <string name="connection_info_mac_outbound" tools:machine_translated="true">Integritat: del client al servidor.</string>
+  <string name="connection_info_mac_inbound" tools:machine_translated="true">Integritat: del servidor al client.</string>
+  <string name="connection_info_integrated_mac" tools:machine_translated="true">Integrat amb el xifratge.</string>
+  <string name="connection_info_post_quantum" tools:machine_translated="true">Intercanvi de claus postquàntic</string>
+  <string name="connection_info_yes" tools:machine_translated="true">Sí.</string>
+  <string name="connection_info_no" tools:machine_translated="true">No.</string>
+  <string name="connection_info_port_forwards" tools:machine_translated="true">Reenviaments de ports</string>
+  <string name="connection_info_configured_source" tools:machine_translated="true">S\'ha configurat l\'origen.</string>
+  <string name="connection_info_bound_port" tools:machine_translated="true">Port assignat</string>
+  <string name="connection_info_not_bound" tools:machine_translated="true">No està enllaçat.</string>
+  <string name="connection_info_forward_status" tools:machine_translated="true">Estat del reenviaments</string>
+  <string name="connection_info_forward_active" tools:machine_translated="true">Actiu</string>
+  <string name="connection_info_forward_inactive" tools:machine_translated="true">Inactiu</string>
+  <string name="connection_info_forward_destination" tools:machine_translated="true">Destí</string>
+  <string name="crypto_policy_title" tools:machine_translated="true">Política criptogràfica</string>
+  <string name="crypto_policy_default" tools:machine_translated="true">Per defecte</string>
+  <string name="crypto_policy_future" tools:machine_translated="true">Futur</string>
+  <string name="crypto_policy_legacy" tools:machine_translated="true">Herència</string>
+  <string name="crypto_policy_fips" tools:machine_translated="true">Algorismes FIPS</string>
+  <string name="crypto_policy_custom" tools:machine_translated="true">Personalitzat</string>
+  <string name="crypto_policy_default_subtitle" tools:machine_translated="true">Algoritmes i mides de clau recomanades.</string>
+  <string name="crypto_policy_future_subtitle" tools:machine_translated="true">Exigeix l’ús d’un intercanvi de claus postquàntic.</string>
+  <string name="crypto_policy_fips_subtitle" tools:machine_translated="true">Restringir els algoritmes; no validats per FIPS.</string>
+  <string name="crypto_policy_legacy_subtitle" tools:machine_translated="true">Permet l’ús d’algoritmes més antics per garantir la compatibilitat.</string>
+  <string name="crypto_policy_custom_subtitle" tools:machine_translated="true">Trieu els algoritmes i les mides mínimes de les claus.</string>
+  <string name="crypto_policy_default_summary" tools:machine_translated="true">Algoritmes moderns i requisits de mida de clau que manté la biblioteca SSH.</string>
+  <string name="crypto_policy_future_summary" tools:machine_translated="true">Requereix un intercanvi de claus híbrid postquàntic, claus de xifrat de 256 bits i claus RSA més robustes.</string>
+  <string name="crypto_policy_fips_summary" tools:machine_translated="true">Limita les opcions d’algorismes; no estableix la validació FIPS.</string>
+  <string name="crypto_policy_legacy_summary" tools:machine_translated="true">Permet l’ús d’algorismes més antics i de claus RSA i DH més petites per garantir la compatibilitat. Els algorismes moderns continuen sent els preferits.</string>
+  <string name="crypto_policy_custom_summary" tools:machine_translated="true">Personalitza els valors per defecte. Les seleccions d’algoritmes i els valors mínims de la mida de la clau són independents.</string>
+  <string name="crypto_minimum_rsa" tools:machine_translated="true">Nombre mínim de bits RSA.</string>
+  <string name="crypto_minimum_dh" tools:machine_translated="true">Nombre mínim de bits DH.</string>
+  <string name="crypto_inherit_bits" tools:machine_translated="true">Hereta els valors per defecte (%1$d bits)</string>
+  <string name="crypto_minimum_summary" tools:machine_translated="true">Deixeu-ho en blanc per utilitzar la configuració per defecte. S’aplica fins i tot als algoritmes que s’han habilitat explícitament.</string>
+  <string name="crypto_minimum_invalid" tools:machine_translated="true">Introduïu com a mínim 1024 bits. DH no pot superar els 8192 bits.</string>
+  <string name="crypto_category_kex" tools:machine_translated="true">Algoritmes d’intercanvi de claus</string>
+  <string name="crypto_category_cipher" tools:machine_translated="true">Algorismes de xifratge</string>
+  <string name="crypto_category_mac" tools:machine_translated="true">Algoritmes d’autenticació de missatges</string>
+  <string name="crypto_category_hostkey" tools:machine_translated="true">Algoritmes de clau d’amfitrió</string>
+  <string name="crypto_category_pubkey" tools:machine_translated="true">Algoritmes d’autenticació de clau pública</string>
+  <string name="crypto_mode_title" tools:machine_translated="true">Mode de selecció</string>
+  <string name="crypto_mode_default" tools:machine_translated="true">Hereta la configuració per defecte.</string>
+  <string name="crypto_mode_delta" tools:machine_translated="true">Modifica el valor per defecte.</string>
+  <string name="crypto_mode_exact" tools:machine_translated="true">Feu servir només aquests.</string>
+  <string name="crypto_apply" tools:machine_translated="true">Aplica</string>
+  <string name="crypto_expression" tools:machine_translated="true">Expressió de l’algoritme</string>
+  <string name="crypto_expression_help" tools:machine_translated="true">Noms separats per comes. A «Modifica els valors per defecte», afegeix el prefix ^ (al principi), + (al final) o - (exclou) a cada nom.</string>
+  <string name="crypto_expression_invalid" tools:machine_translated="true">Feu servir noms SSH únics i un sol mode de selecció. Les llistes exactes no poden estar buides.</string>
+  <string name="crypto_effective_order" tools:machine_translated="true">Ordre de preferències efectiu.</string>
+  <string name="crypto_algorithm_unavailable" tools:machine_translated="true">No disponible en aquest dispositiu; s’ha conservat a la vostra configuració.</string>
+  <string name="crypto_algorithm_filtered" tools:machine_translated="true">Exclòs per la mida mínima de la clau.</string>
+  <string name="crypto_algorithm_default" tools:machine_translated="true">Activat per defecte.</string>
+  <string name="crypto_algorithm_optional" tools:machine_translated="true">Disponible; no està habilitat per defecte.</string>
+  <string name="crypto_prepend" tools:machine_translated="true">Prioritza el primer.</string>
+  <string name="crypto_append" tools:machine_translated="true">Afegeix</string>
+  <string name="crypto_exclude" tools:machine_translated="true">Exclou</string>
+  <string name="crypto_inherit" tools:machine_translated="true">Segueix la configuració per defecte.</string>
+  <string name="crypto_reason_unsupported" tools:machine_translated="true">no implementat per aquesta biblioteca.</string>
+  <string name="crypto_reason_unavailable" tools:machine_translated="true">no disponible amb els proveïdors de xifrat instal·lats.</string>
+  <string name="crypto_reason_dh_small" tools:machine_translated="true">El grup DH és més petit que el mínim configurat.</string>
+  <string name="crypto_reason_rsa_small" tools:machine_translated="true">la clau o el certificat no compleixen els requisits de la política RSA o de certificats.</string>
+  <string name="crypto_connection_warning" tools:machine_translated="true">Avís: %1$s: %2$s: %3$s s’ha ometut (%4$s).</string>
+  <string name="crypto_no_algorithms" tools:machine_translated="true">La política criptogràfica no deixa cap %1$s que es pugui utilitzar.</string>
+  <string name="crypto_policy_failed" tools:machine_translated="true">La política de xifratge ha fallat per a %1$s: %2$s</string>
+  <string name="crypto_policy_host" tools:machine_translated="true">Política de xifrat — %1$s</string>
+  <string name="crypto_minimums" tools:machine_translated="true">Mides mínimes de les claus.</string>
+  <string name="crypto_minimum_values" tools:machine_translated="true">RSA: %1$d bits; DH de camp finit: %2$d bits</string>
+  <string name="crypto_show_effective_order" tools:machine_translated="true">Mostra l’ordre de preferències efectiu.</string>
+  <string name="crypto_hide_effective_order" tools:machine_translated="true">Oculta l’ordre de preferències que ha donat bons resultats.</string>
+  <string name="crypto_change_algorithm_state" tools:machine_translated="true">Canvia l’estat de %1$s.</string>
+  <string name="crypto_states_help" tools:machine_translated="true">^ Prioritzar el primer · + Afegir · ✓ Seguir la configuració per defecte · − Excloure</string>
+  <string name="keyboard_key_ctrl" tools:machine_translated="true">Ctrl</string>
+  <string name="keyboard_key_alt" tools:machine_translated="true">Alt</string>
+  <string name="keyboard_key_shift" tools:machine_translated="true">Majúscules</string>
+  <string name="keyboard_key_escape" tools:machine_translated="true">Esc</string>
+  <string name="keyboard_key_tab" tools:machine_translated="true">Tabulador</string>
+  <string name="keyboard_key_enter" tools:machine_translated="true">Introdueix</string>
+  <string name="keyboard_key_backspace" tools:machine_translated="true">Tecla de retrocessió.</string>
+  <string name="keyboard_key_delete" tools:machine_translated="true">Suprimeix</string>
+  <string name="keyboard_key_insert" tools:machine_translated="true">Insereix</string>
+  <string name="keyboard_key_arrow_up" tools:machine_translated="true">↑</string>
+  <string name="keyboard_key_arrow_down" tools:machine_translated="true">↓</string>
+  <string name="keyboard_key_arrow_left" tools:machine_translated="true">←</string>
+  <string name="keyboard_key_arrow_right" tools:machine_translated="true">→</string>
+  <string name="keyboard_key_home" tools:machine_translated="true">Inici</string>
+  <string name="keyboard_key_end" tools:machine_translated="true">Final</string>
+  <string name="keyboard_key_page_up" tools:machine_translated="true">Pàg. Sup.</string>
+  <string name="keyboard_key_page_down" tools:machine_translated="true">Pàg. Av.</string>
+  <string name="keyboard_key_text_input" tools:machine_translated="true">Introducció de text</string>
+  <string name="keyboard_key_toggle_compose" tools:machine_translated="true">Activa/desactiva la tecla de composició.</string>
+  <string name="keyboard_key_toggle_ime" tools:machine_translated="true">Teclat</string>
+  <string name="keyboard_key_f1" tools:machine_translated="true">F1</string>
+  <string name="keyboard_key_f2" tools:machine_translated="true">F2</string>
+  <string name="keyboard_key_f3" tools:machine_translated="true">F3</string>
+  <string name="keyboard_key_f4" tools:machine_translated="true">F4</string>
+  <string name="keyboard_key_f5" tools:machine_translated="true">F5</string>
+  <string name="keyboard_key_f6" tools:machine_translated="true">F6</string>
+  <string name="keyboard_key_f7" tools:machine_translated="true">F7</string>
+  <string name="keyboard_key_f8" tools:machine_translated="true">F8</string>
+  <string name="keyboard_key_f9" tools:machine_translated="true">F9</string>
+  <string name="keyboard_key_f10" tools:machine_translated="true">F10</string>
+  <string name="keyboard_key_f11" tools:machine_translated="true">F11</string>
+  <string name="keyboard_key_f12" tools:machine_translated="true">F12</string>
+  <string name="keyboard_settings_title" tools:machine_translated="true">Teclat del terminal</string>
+  <string name="keyboard_layouts" tools:machine_translated="true">Distribució del teclat</string>
+  <string name="keyboard_macros" tools:machine_translated="true">Macros compartides</string>
+  <string name="keyboard_missing_macro" tools:machine_translated="true">Macro absent.</string>
+  <string name="keyboard_unsupported" tools:machine_translated="true">Configuració no admesa.</string>
+  <string name="keyboard_action_failed" tools:machine_translated="true">L’acció del teclat ha fallat.</string>
+  <string name="keyboard_move_up" tools:machine_translated="true">Mou-se cap amunt.</string>
+  <string name="keyboard_move_down" tools:machine_translated="true">Desplaça\'t cap avall.</string>
+  <string name="keyboard_move_left" tools:machine_translated="true">Mou-te cap a l’esquerra.</string>
+  <string name="keyboard_move_right" tools:machine_translated="true">Mou-se cap a la dreta.</string>
+  <string name="keyboard_off" tools:machine_translated="true">Desactivat</string>
+  <string name="keyboard_once" tools:machine_translated="true">Tecla següent</string>
+  <string name="keyboard_locked" tools:machine_translated="true">Bloquejat</string>
+  <string name="keyboard_new_layout" tools:machine_translated="true">Nou esquema</string>
+  <string name="keyboard_new_macro" tools:machine_translated="true">Nova macro.</string>
+  <string name="keyboard_copy_suffix" tools:machine_translated="true">(copia)</string>
+  <string name="keyboard_back" tools:machine_translated="true">Enrere</string>
+  <string name="keyboard_error" tools:machine_translated="true">No s’ha pogut aplicar el canvi: %1$s</string>
+  <string name="keyboard_add_layout" tools:machine_translated="true">Afegeix el disseny.</string>
+  <string name="keyboard_add_macro" tools:machine_translated="true">Afegeix una macro.</string>
+  <string name="keyboard_edit" tools:machine_translated="true">Edita</string>
+  <string name="keyboard_duplicate" tools:machine_translated="true">Duplicat</string>
+  <string name="keyboard_delete" tools:machine_translated="true">Suprimeix</string>
+  <string name="keyboard_default" tools:machine_translated="true">Utilitza-ho com a configuració per defecte de l’aplicació.</string>
+  <string name="keyboard_used_by" tools:machine_translated="true">S’utilitza a: %1$s</string>
+  <string name="keyboard_confirm" tools:machine_translated="true">Confirmeu.</string>
+  <string name="keyboard_confirm_message" tools:machine_translated="true">Aplicar aquest canvi destructiu? Les modificacions guardades del disseny es poden perdre. Les macros compartides es conserven quan es restableix un disseny.</string>
+  <string name="keyboard_cancel" tools:machine_translated="true">Cancel·lar</string>
+  <string name="keyboard_name" tools:machine_translated="true">Nom</string>
+  <string name="keyboard_width" tools:machine_translated="true">Amplada del botó (dp, per a tots els botons)</string>
+  <string name="keyboard_height" tools:machine_translated="true">Alçada del botó (dp, per a tots els botons)</string>
+  <string name="keyboard_grid_help" tools:machine_translated="true">Toqueu una tecla per editar-la. Manteniu premuda i arrossegueu per moure-la. Arrossegueu entre les seccions per fixar-la o desfixar-la. La mida del botó s’aplica a totes les tecles.</string>
+  <string name="keyboard_drag_button" tools:machine_translated="true">Arrossegueu per reordenar el botó.</string>
+  <string name="keyboard_add_button" tools:machine_translated="true">Afegeix la tecla</string>
+  <string name="keyboard_visible" tools:machine_translated="true">Visible</string>
+  <string name="keyboard_row" tools:machine_translated="true">Fila (començant per 0)</string>
+  <string name="keyboard_column" tools:machine_translated="true">Columna (comença al 0)</string>
+  <string name="keyboard_row_span" tools:machine_translated="true">Ample de fila</string>
+  <string name="keyboard_column_span" tools:machine_translated="true">Ample de columna</string>
+  <string name="keyboard_remove_button" tools:machine_translated="true">Elimina la tecla</string>
+  <string name="keyboard_save" tools:machine_translated="true">Desa</string>
+  <string name="keyboard_reset" tools:machine_translated="true">Restaura la configuració per defecte.</string>
+  <string name="keyboard_use_default" tools:machine_translated="true">Utilitza la configuració per defecte de l’aplicació.</string>
+  <string name="keyboard_visual_editor" tools:machine_translated="true">Editor visual</string>
+  <string name="keyboard_text_editor" tools:machine_translated="true">Editor de text</string>
+  <string name="keyboard_macro_help" tools:machine_translated="true">Una acció per línia: key ctrl+b, text \"hello\", key enter, bytes 1b 5b 41. El text utilitza l’escapament de cadenes JSON.</string>
+  <string name="keyboard_steps" tools:machine_translated="true">Passos de la macro.</string>
+  <string name="keyboard_add_text" tools:machine_translated="true">Afegeix text</string>
+  <string name="keyboard_add_key" tools:machine_translated="true">Afegeix la tecla</string>
+  <string name="keyboard_add_bytes" tools:machine_translated="true">Afegeix bytes.</string>
+  <string name="keyboard_text" tools:machine_translated="true">Text a enviar.</string>
+  <string name="keyboard_bytes" tools:machine_translated="true">Bytes exactes (en format hexadecimal)</string>
+  <string name="keyboard_character" tools:machine_translated="true">Caràcter</string>
+  <string name="terminal_key_space" tools:machine_translated="true">Espai</string>
+  <string name="terminal_key_keypad" tools:machine_translated="true">Tecla del teclat numèric %1$s</string>
+  <string name="keyboard_button_label" tools:machine_translated="true">Etiqueta del botó</string>
+  <string name="keyboard_preset_citrus" tools:machine_translated="true">Cítrics</string>
+  <string name="keyboard_preset_citrus_subtitle" tools:machine_translated="true">Controls compactes per a la terminal</string>
+  <string name="keyboard_preset_last_stop" tools:machine_translated="true">Última parada.</string>
+  <string name="keyboard_preset_last_stop_subtitle" tools:machine_translated="true">Controls de terminal amb espai ampli.</string>
+  <string name="keyboard_preset_claw" tools:machine_translated="true">Unga</string>
+  <string name="keyboard_preset_claw_subtitle" tools:machine_translated="true">Optimitzat per a Claude Code.</string>
+  <string name="keyboard_preset_scribe" tools:machine_translated="true">Scribe</string>
+  <string name="keyboard_preset_scribe_subtitle" tools:machine_translated="true">Optimitzat per a la interfície de línia de comandaments (CLI) de Codex.</string>
+  <string name="keyboard_choose_preset" tools:machine_translated="true">Trieu una configuració predefinida del teclat.</string>
+  <string name="keyboard_original_layout" tools:machine_translated="true">CB clàssic</string>
+  <string name="keyboard_fit_to_width" tools:machine_translated="true">Ajusta a l’amplada.</string>
+  <string name="keyboard_layer" tools:machine_translated="true">Capa %1$d</string>
+  <string name="keyboard_layer_short" tools:machine_translated="true">Capa %1$d</string>
+  <string name="keyboard_add_layer_switch" tools:machine_translated="true">Canvi de capa</string>
+  <string name="keyboard_layer_destination" tools:machine_translated="true">Destinació de la capa</string>
+  <string name="keyboard_layer_next" tools:machine_translated="true">Següent capa no buida.</string>
+  <string name="keyboard_fn" tools:machine_translated="true">FN</string>
+  <string name="keyboard_layer_empty" tools:machine_translated="true">La capa de destinació està buida.</string>
+  <string name="keyboard_action_stop" tools:machine_translated="true">Atura</string>
+  <string name="keyboard_action_history" tools:machine_translated="true">Historial (abreujat)</string>
+  <string name="keyboard_action_mode" tools:machine_translated="true">Mode</string>
+  <string name="keyboard_action_newline" tools:machine_translated="true">Salt de línia</string>
+  <string name="keyboard_action_log" tools:machine_translated="true">Registre</string>
+  <string name="keyboard_action_edit" tools:machine_translated="true">Edita</string>
+  <string name="keyboard_action_copy" tools:machine_translated="true">Copia</string>
+  <string name="keyboard_key_paste" tools:machine_translated="true">Enganxar</string>
+  <string name="keyboard_shortcut_description" tools:machine_translated="true">%1$s (%2$s)</string>
+  <string name="keyboard_action_stop_full" tools:machine_translated="true">Atura</string>
+  <string name="keyboard_action_history_full" tools:machine_translated="true">Cerca a l’historial d’ordres</string>
+  <string name="keyboard_action_mode_full" tools:machine_translated="true">Canvia els modes de permís.</string>
+  <string name="keyboard_action_newline_full" tools:machine_translated="true">Insereix un salt de línia.</string>
+  <string name="keyboard_action_log_full" tools:machine_translated="true">Activa/desactiva la transcripció.</string>
+  <string name="keyboard_action_edit_full" tools:machine_translated="true">Obre l’editor extern.</string>
+  <string name="keyboard_action_copy_full" tools:machine_translated="true">Copia la resposta</string>
+  <string name="macro_assign" tools:machine_translated="true">Assigna la macro.</string>
+  <string name="macro_import" tools:machine_translated="true">Importa la macro</string>
+  <string name="macro_export" tools:machine_translated="true">Exporta la macro.</string>
+  <string name="macro_none" tools:machine_translated="true">No hi ha macros desades.</string>
+  <string name="automation_run_macro" tools:machine_translated="true">Executa la macro.</string>
+  <string name="macro_choose" tools:machine_translated="true">Seleccioneu una macro.</string>
+  <string name="macro_manage" tools:machine_translated="true">Gestiona les macros.</string>
+  <string name="keyboard_selected" tools:machine_translated="true">Seleccionat</string>
+  <string name="keyboard_app_default" tools:machine_translated="true">Configuració per defecte de l’aplicació</string>
+  <string name="keyboard_select" tools:machine_translated="true">Feu servir això.</string>
+  <string name="keyboard_change" tools:machine_translated="true">Canvia la distribució.</string>
+  <string name="keyboard_customize" tools:machine_translated="true">Personalitza</string>
+  <string name="keyboard_edit_shared" tools:machine_translated="true">Edita el disseny compartit.</string>
+  <string name="keyboard_make_default" tools:machine_translated="true">Utilitza-ho com a configuració per defecte de l’aplicació.</string>
+  <string name="keyboard_saving" tools:machine_translated="true">S’està desant…</string>
+  <string name="keyboard_context_name" tools:machine_translated="true">%1$s — %2$s</string>
+  <string name="keyboard_copy_name" tools:machine_translated="true">Personalitzat</string>
+  <string name="keyboard_reset_inherited" tools:machine_translated="true">Utilitza el teclat heretat.</string>
+  <string name="keyboard_inherit_named" tools:machine_translated="true">%1$s — %2$s</string>
+  <string name="keyboard_from_profile" tools:machine_translated="true">Des del perfil «%1$s»</string>
+  <string name="keyboard_advanced" tools:machine_translated="true">Avançat</string>
+  <string name="keyboard_usage_layout" tools:machine_translated="true">Teclat: %1$s</string>
+  <string name="keyboard_usage_automation" tools:machine_translated="true">Automatització després de l’inici de sessió: %1$s</string>
+  <string name="keyboard_usage_profile" tools:machine_translated="true">Perfil: %1$s</string>
+  <string name="keyboard_usage_host" tools:machine_translated="true">Amfitrió: %1$s</string>
+  <string name="keyboard_delete_layout_title" tools:machine_translated="true">Eliminar el disseny «%1$s»?</string>
+  <string name="keyboard_delete_macro_title" tools:machine_translated="true">Voleu eliminar la macro «%1$s»?</string>
+  <string name="keyboard_delete_layout_message" tools:machine_translated="true">Els host i els perfils que utilitzen aquest disseny faran servir el teclat predeterminat. Si aquest és el disseny predeterminat de l’aplicació, un altre disseny passarà a ser el predeterminat.</string>
+  <string name="keyboard_delete_macro_message" tools:machine_translated="true">Això elimina la macro de la biblioteca compartida.</string>
+  <string name="keyboard_reset_message" tools:machine_translated="true">Restaurar les tecles i les dimensions originals d’aquest esquema? Els canvis s’aplicaran quan deseu. Les macros compartides es conservaran.</string>
+  <string name="macro_shared_title" tools:machine_translated="true">Voleu editar una macro compartida?</string>
+  <string name="macro_shared_message" tools:machine_translated="true">Aquesta macro ja s’utilitza en altres llocs. Feu-ne una còpia separada o editeu la versió compartida perquè la puguin fer servir tots els usuaris.</string>
+  <string name="macro_make_copy" tools:machine_translated="true">Fes una còpia.</string>
+  <string name="macro_edit_shared" tools:machine_translated="true">Edita la macro compartida.</string>
+  <string name="macro_global_save_notice" tools:machine_translated="true">En desar les actualitzacions, aquesta macro es guardarà a tot arreu on s’utilitzi, fins i tot si posteriorment descarta l’editor que l’envolta.</string>
+  <string name="macro_remove_uses_first" tools:machine_translated="true">Elimineu o reassigneu aquests usos abans d’esborrar aquesta macro.</string>
+  <string name="keyboard_session_only" tools:machine_translated="true">Aquesta sessió</string>
+  <string name="keyboard_read_only" tools:machine_translated="true">Aquest servidor és de només lectura. No es pot canviar el seu teclat.</string>
+  <string name="keyboard_manage_layouts" tools:machine_translated="true">Gestiona els dissenys.</string>
+  <string name="keyboard_done" tools:machine_translated="true">Fet.</string>
+  <string name="automation_draft_host" tools:machine_translated="true">Aquests passos es guardaran amb el nou servidor.</string>
+  <string name="automation_no_forwards_new_host" tools:machine_translated="true">Guarda aquest host i afegeix les redireccions de port abans d’utilitzar les accions de reenviament.</string>
+  <string name="keyboard_action_type" tools:machine_translated="true">Acció</string>
+  <string name="keyboard_action_key" tools:machine_translated="true">Tecla</string>
+  <string name="keyboard_action_macro" tools:machine_translated="true">Macro</string>
+  <string name="keyboard_action_modifier" tools:machine_translated="true">Modificador</string>
+  <string name="keyboard_action_app" tools:machine_translated="true">Acció de l’aplicació</string>
+  <string name="keyboard_action_layer" tools:machine_translated="true">Canvia de capa.</string>
+  <string name="keyboard_usage_shared_layout" tools:machine_translated="true">Distribució compartida: guardar les actualitzacions per a tots els usuaris.</string>
+  <string name="keyboard_layout_unavailable" tools:machine_translated="true">Aquest esquema de teclat no està disponible.</string>
+  <string name="keyboard_grid_advanced_help" tools:machine_translated="true">Les files i les columnes comencen al 0 dins de cada secció. Les tecles tenen una sola fila d’alçada. L’amplitud de la columna determina quantes cel·les ocupa una tecla.</string>
+  <string name="keyboard_appearance" tools:machine_translated="true">Aspecte</string>
+  <string name="keyboard_background_color" tools:machine_translated="true">Color de fons</string>
+  <string name="keyboard_text_color" tools:machine_translated="true">Color del text</string>
+  <string name="keyboard_outline_color" tools:machine_translated="true">Color del contorn</string>
+  <string name="keyboard_color_value" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="keyboard_theme_color" tools:machine_translated="true">Tema per defecte</string>
+  <string name="keyboard_background_opacity" tools:machine_translated="true">Opacitat del fons: %1$d%%</string>
+  <string name="keyboard_outlined" tools:machine_translated="true">Amb contorn</string>
+  <string name="keyboard_outline_thickness" tools:machine_translated="true">Gruix del contorn: %1$.1f dp</string>
+  <string name="keyboard_reset_appearance" tools:machine_translated="true">Restaura l’aparença.</string>
+  <string name="keyboard_appearance_state_help" tools:machine_translated="true">Els modificadors actius i els canvis de capa utilitzen el color de ressaltat del tema.</string>
+  <string name="keyboard_behavior" tools:machine_translated="true">Comportament</string>
+  <string name="keyboard_repeat_on_hold" tools:machine_translated="true">Repeteix mentre es manté premut.</string>
+  <string name="keyboard_repeat_default" tools:machine_translated="true">Utilitza el comportament de repetició predeterminat.</string>
+  <string name="keyboard_haptics_app_setting" tools:machine_translated="true">Configuració de l’aplicació</string>
+  <string name="keyboard_haptics_on" tools:machine_translated="true">Activat</string>
+  <string name="keyboard_haptics_off" tools:machine_translated="true">Desactivat</string>
+  <string name="keyboard_haptics_value" tools:machine_translated="true">Resposta tàctil: %1$s</string>
+  <string name="keyboard_pinned_section" tools:machine_translated="true">Tecles fixades</string>
+  <string name="keyboard_scrolling_section" tools:machine_translated="true">Tecles que es poden desplaçar.</string>
+  <string name="keyboard_drop_section" tools:machine_translated="true">Arrossegueu les tecles aquí.</string>
+  <string name="keyboard_pin_to_right" tools:machine_translated="true">Fixa a la dreta</string>
+  <string name="keyboard_navigation_summary" tools:machine_translated="true">Trieu les distribucions, personalitzeu les tecles i gestioneu les macros.</string>
+  <string name="keyboard_edit_layout_title" tools:machine_translated="true">Edita el disseny</string>
+  <string name="keyboard_edit_key_title" tools:machine_translated="true">Edita el títol de la tecla.</string>
+  <string name="keyboard_layout_settings" tools:machine_translated="true">Configuració del disseny</string>
+  <string name="keyboard_mode_scrollable" tools:machine_translated="true">Desplaçable</string>
+  <string name="keyboard_mode_fit" tools:machine_translated="true">Ajusta a l’amplada.</string>
+  <string name="keyboard_dimensions_summary" tools:machine_translated="true">%1$s · %2$s × %3$s dp</string>
+  <string name="keyboard_canvas_title" tools:machine_translated="true">Teclat</string>
+  <string name="keyboard_canvas_hint" tools:machine_translated="true">Toqueu per editar · Manteniu premut i arrossegueu per moure.</string>
+  <string name="keyboard_pinned_hint" tools:machine_translated="true">Les tecles fixades es mantenen a la part final del teclat (a l’esquerra en les interfícies d’esquerra a dreta).</string>
+  <string name="keyboard_scrolling_hint" tools:machine_translated="true">Arrossegueu una tecla a la secció «Tecles fixades» per mantenir-la al final del teclat. Arrossegueu-la de nou a la secció «Tecles desplaçables» per deixar de fixar-la.</string>
+  <string name="keyboard_group_expanded" tools:machine_translated="true">Ampliat</string>
+  <string name="keyboard_group_collapsed" tools:machine_translated="true">Col·lapsat</string>
+  <string name="keyboard_edit_copy" tools:machine_translated="true">Edita una còpia.</string>
+  <string name="keyboard_continue_editing" tools:machine_translated="true">Continueu editant.</string>
+  <string name="keyboard_copy_help" tools:machine_translated="true">Crea una distribució per a %1$s. La resta d’usuaris conserven la distribució actual.</string>
+  <string name="keyboard_parent_save_hint" tools:machine_translated="true">Els canvis s’aplicaran quan guardeu aquest host o perfil.</string>
+  <string name="keyboard_key_save_hint" tools:machine_translated="true">Desar en aquesta tecla actualitza l’esborrany de la configuració. Desa la configuració per conservar els canvis.</string>
+  <string name="keyboard_placement" tools:machine_translated="true">Ubicació.</string>
+  <string name="keyboard_show_key" tools:machine_translated="true">Mostra la tecla.</string>
+  <string name="keyboard_pin_choice" tools:machine_translated="true">Fixat al final</string>
+  <string name="keyboard_change_shortcut" tools:machine_translated="true">Canvia la combinació de tecles.</string>
+  <string name="keyboard_action_help" tools:machine_translated="true">Seleccioneu quina acció ha de realitzar aquesta tecla quan es prem.</string>
+  <string name="keyboard_appearance_summary" tools:machine_translated="true">Fons, text i contorn.</string>
+  <string name="keyboard_behavior_summary" tools:machine_translated="true">%1$s · Retroalimentació tàctil: %2$s</string>
+  <string name="keyboard_repeat_off" tools:machine_translated="true">Premeu una vegada.</string>
+  <string name="keyboard_repeat_on" tools:machine_translated="true">Es repeteix mentre es manté premut.</string>
+  <string name="keyboard_advanced_summary" tools:machine_translated="true">Fila, columna i amplada de la tecla.</string>
+  <string name="keyboard_usage_count" tools:machine_translated="true">Utilitzat per %1$d</string>
+  <string name="keyboard_remove_key_message" tools:machine_translated="true">Eliminar aquesta tecla de l’esquema provisional?</string>
+  <string name="keyboard_key_discard_title" tools:machine_translated="true">Aplicar els canvis a les tecles?</string>
+  <string name="keyboard_key_discard_message" tools:machine_translated="true">Aplica aquests canvis a la disposició o descarta’ls.</string>
+  <string name="keyboard_apply_key" tools:machine_translated="true">Aplica els canvis.</string>
+  <string name="keyboard_library_edit" tools:machine_translated="true">Edita el disseny.</string>
+  <string name="keyboard_key_type" tools:machine_translated="true">Tecla o combinació de tecles</string>
+  <string name="keyboard_preview_label" tools:machine_translated="true">Previsualització</string>
+  <string name="keyboard_own_layout" tools:machine_translated="true">Selecció personalitzada</string>
+  <string name="keyboard_inherited_selection" tools:machine_translated="true">Utilitza el disseny per defecte.</string>
+  <string name="keyboard_more_layout_actions" tools:machine_translated="true">Accions de disseny</string>
+  <string name="keyboard_outline_preview" tools:machine_translated="true">Previsualització del color</string>
+  <string name="keyboard_empty_layer" tools:machine_translated="true">Afegeix una tecla per iniciar aquesta capa.</string>
+  <string name="keyboard_immediate_hint" tools:machine_translated="true">Els canvis s’aplicaran a aquest terminal quan deseu la configuració.</string>
+  <string name="keyboard_shared_confirm" tools:machine_translated="true">En desar aquest disseny, s’actualitza per a tots els usuaris. Podeu editar una còpia en lloc d’això.</string>
+  <string name="keyboard_shared_title" tools:machine_translated="true">Voleu editar la configuració compartida?</string>
+  <string name="keyboard_this_configuration" tools:machine_translated="true">aquesta configuració</string>
+  <string name="keyboard_builtin_presets" tools:machine_translated="true">Plantilles predefinides.</string>
+  <string name="keyboard_builtin_presets_help" tools:machine_translated="true">Els paràmetres predefinits integrats no es modifiquen. Editar-los crea una còpia personal.</string>
+  <string name="keyboard_builtin_preset" tools:machine_translated="true">Configuració predeterminada integrada</string>
+  <string name="pref_zmodem_title" tools:machine_translated="true">Activa les transferències Z-Modem.</string>
+  <string name="pref_zmodem_summary" tools:machine_translated="true">Detecta les sol·licituds d’enviament i descàrrega de fitxers remots a través de SSH i Telnet.</string>
+  <string name="zmodem_title" tools:machine_translated="true">Transferència de fitxers Z-Modem</string>
+  <string name="zmodem_progress" tools:machine_translated="true">%1$s: %2$d bytes</string>
+  <string name="zmodem_cancel" tools:machine_translated="true">Cancel·la la transferència</string>
+  <string name="zmodem_select" tools:machine_translated="true">Seleccioneu fitxers o una carpeta de descàrrega.</string>
+  <string name="zmodem_failed" tools:machine_translated="true">La transferència del fitxer ha fallat.</string>
+  <string name="zmodem_dismiss" tools:machine_translated="true">Tanca</string>
+  <string name="zmodem_progress_total" tools:machine_translated="true">%1$s: %2$d / %3$d bytes</string>
+  <string name="zmodem_cancelling" tools:machine_translated="true">S’està cancel·lant la transferència…</string>
 </resources>

@@ -5,7 +5,6 @@
   <string name="title_pubkey_list">Pubkeys</string>
   <string name="title_port_forwards_list">Port maglumaty</string>
   <string name="title_help">Kömek</string>
-  <string name="title_colors">Reñkler</string>
   <string name="title_color_picker">Renk saýlañ</string>
   <string name="title_settings">Sazlamalar</string>
   <string name="title_pubkey_generate">Dörediň</string>
@@ -46,8 +45,6 @@
   <string name="pubkey_import_reuse_password" tools:machine_translated="true">Şifrelemek üçin şol bir parol ulanyň.</string>
   <string name="pubkey_import_new_password" tools:machine_translated="true">Jaňy parol</string>
   <string name="pubkey_import_confirm_password" tools:machine_translated="true">Paroly tassyklaň</string>
-  <string name="pubkey_list_empty" tools:machine_translated="true">\"Menýu\" düwmä basyp, açar jübüri ýasap bilersiňiz ýa-da ony import edip bilersiňiz.</string>
-  <string name="pubkey_unknown_format" tools:machine_translated="true">Bilnmäýän format</string>
   <string name="pubkey_change_password" tools:machine_translated="true">Paroly üýtget</string>
   <string name="pubkey_unlock" tools:machine_translated="true">Guralan açary açyň.</string>
   <string name="pubkey_unlock_message" tools:machine_translated="true">Şifrelenen açary açmak üçin parol giriziň: \'%1$s\'</string>
@@ -68,9 +65,8 @@
   <string name="prompt_bits" tools:machine_translated="true">Bit:</string>
   <string name="prompt_pubkey_password" tools:machine_translated="true">\'%1$s\' açary üçin parol</string>
   <string name="prompt_allow_agent_to_use_key" tools:machine_translated="true">Daşky serweri \'%1$s\' açaryny ulanmaga rugsat bering?</string>
-  <string name="host_verification_failure_warning_header" tools:machine_translated="true">ESGERI: DAŞKY SERVERIŇ IDENTIFIKASIÝASY ÜZGÄRDI!</string>
-  <string name="host_verification_failure_warning" tools:machine_translated="true">ŞOL, KIMDIR BIR ZAT EDÝÄR DÜŞÜP BILÝÄR!\nŞahsy maglumatlaryňyz şu wagtda ýapyşyp bilinýär (aralykda duran şahsy hüjüm)!\nŞeýle-de, mümkin, serwer açary täze üýtgedildi.</string>
-  <string name="prompt_host_disconnected" tools:machine_translated="true">Serwer baglanyşygyny kesdi.\nGirişi ýapmak isleýäňizmi?</string>
+  <string name="host_verification_failure_warning_header" tools:machine_translated="true">DUÝDURYŞ: UZAKDAKY HOSTUŇ ŞAHSYÝET MAGLUMATY ÜÝTGEDI!</string>
+  <string name="host_verification_failure_warning" tools:machine_translated="true">KIMDIR BIRI ZYÝANLY HEREKET EDÝÄN BOLUP BILER!\nKimdir biri şu wagt aragatnaşygyňyzy diňleýän bolup biler (ortadaky adam hüjümi)!\nŞeýle hem hostuň açary ýaňy üýtgedilen bolup biler.</string>
   <string name="prompt_continue_connecting" tools:machine_translated="true">Ähli zady ýaly, baglanyşygy dowam etdirjekdigiňize göz ýetirýäňizmi?</string>
   <string name="host_authenticity_warning" tools:machine_translated="true">\'%1$s\' serweriniň dogrulygy anyklap bilinýär.</string>
   <string name="host_fingerprint" tools:machine_translated="true">%1$s host-yň açarynyň unikal sanawy %2$s.</string>
@@ -106,7 +102,7 @@
   <string name="dialog_localfont_hint" tools:machine_translated="true">Şriftiň görnüşiniň ady</string>
   <string name="button_import" tools:machine_translated="true">Import etmek</string>
   <string name="font_importing" tools:machine_translated="true">Şrift yüklenilýär…</string>
-  <string name="pref_backupkeys_title" tools:machine_translated="true">Jemgyýýet açarlaryny saklamak üçin ýardam berýän ýa-da ýardam bermejek ýaly edilýän saýlama</string>
+  <string name="pref_backupkeys_title" tools:machine_translated="true">Açyk açarlaryň ätiýaçlyk nusgasyny saklamak</string>
   <string name="pref_backupkeys_summary" tools:machine_translated="true">Android-iň ýadygörlük ulgamyny ulgalamak arkaly hususy açarlaryň ýadygörlük nusgalaryny saklaň.</string>
   <string name="pref_ui_category" tools:machine_translated="true">Ulanyjyň interfeýsi</string>
   <string name="pref_language_title" tools:machine_translated="true">Dil</string>
@@ -116,8 +112,7 @@
   <string name="pref_theme_title" tools:machine_translated="true">Tema</string>
   <string name="pref_theme_system" tools:machine_translated="true">Sistem tarapyndan bellenen standart görnüş</string>
   <string name="pref_theme_light" tools:machine_translated="true">Ýagty</string>
-  <string name="pref_theme_dark" tools:machine_translated="true">Gara</string>
-  <string name="pref_rotation_title" tools:machine_translated="true">Aýlanyş režimi</string>
+  <string name="pref_theme_dark" tools:machine_translated="true">Garaňky</string>
   <string name="pref_titlebarhide_title" tools:machine_translated="true">Awomatik saklanylýan başlyk çyşgyry</string>
   <string name="pref_titlebarhide_summary" tools:machine_translated="true">Baş sarpawyň üstiňe dokunyň, şonuň öňünde baş sarpawy göräzip we menýuga geçiň.</string>
   <string name="pref_alwaysvisible_title" tools:machine_translated="true">Aýratyn düwmeler daş-daşdan görünýär.</string>
@@ -132,10 +127,8 @@
   <string name="pref_ctrlfkeys_summary" tools:machine_translated="true">Programma üsti klawiaturalarda, san düwmeleri Ctrl düwmesi bilen birlikde F1-F10 düwmelerini ugratýar.</string>
   <string name="pref_volumefont_title" tools:machine_translated="true">Ses ulaldyp/azaldylýan düwmeler şriftiň ululygyny üýtgedýär.</string>
   <string name="pref_volumefont_summary" tools:machine_translated="true">Şriftiň ululygy profiliň sazlama bölümlerinde hem üýtgedilip bilner.</string>
-  <string name="pref_memkeys_title" tools:machine_translated="true">Ýadyňda saklaýan düwmeler</string>
+  <string name="pref_memkeys_title" tools:machine_translated="true">Açarlary ýatda sakla</string>
   <string name="pref_memkeys_summary" tools:machine_translated="true">Açyk galan açarlary, serwer hyzmaty togtadylana çenli, ýadyňyzda saklaň.</string>
-  <string name="pref_conn_persist_title" tools:machine_translated="true">Arka planda baglanyşygy saklaň.</string>
-  <string name="pref_conn_persist_summary" tools:machine_translated="true">Başga programmalara geçseñiz hem, sesýalaryňyzy açyk saklaň.</string>
   <string name="pref_keymode_title" tools:machine_translated="true">Kataloga giden gysga ýollar</string>
   <string name="pref_stickymodifiers_title" tools:machine_translated="true">Özgerdişli täsir ediji amiller</string>
   <string name="only_alt" tools:machine_translated="true">Diňe Alt</string>
@@ -144,7 +137,7 @@
   <string name="pref_keepalive_summary" tools:machine_translated="true">Konsolda işleýärkä, ekranyň öçülmeginiň öňüni al.</string>
   <string name="pref_wifilock_title" tools:machine_translated="true">Wi-Fi-ni işleýär ýagdaýda saklaň.</string>
   <string name="pref_wifilock_summary" tools:machine_translated="true">Wi-Fi ulgamynyň işli sesýa wagtynda awtomatiki öçülmeginiň öňüni al.</string>
-  <string name="pref_bumpyarrows_title" tools:machine_translated="true">Tizgiler bilen görnüşli oklar</string>
+  <string name="pref_bumpyarrows_title" tools:machine_translated="true">Ok düwmelerinde titreme</string>
   <string name="pref_bumpyarrows_summary" tools:machine_translated="true">Ugurlary ugratylanda titräň; ulgamda ýuwaş hereket edýän ýagdaýlarda peýdaly.</string>
   <string name="pref_bell_category" tools:machine_translated="true">Terminal ýaňy</string>
   <string name="pref_bell_title" tools:machine_translated="true">Sesli signal</string>
@@ -153,26 +146,26 @@
   <string name="pref_bell_vibrate_title" tools:machine_translated="true">Terminaldaky sesde ýygyryň</string>
   <string name="pref_bell_vibrate_summary" tools:machine_translated="true">Terminalda ýüze çykanda telefon titräsin.</string>
   <string name="pref_bell_notification_title" tools:machine_translated="true">Fona salynan habarlar</string>
-  <string name="pref_bell_notification_summary" tools:machine_translated="true">Terminalda fon reżiminde işleýän wagty ses berilende habarny iberiň.</string>
+  <string name="pref_bell_notification_summary" tools:machine_translated="true">Seretmeýän sessiýaňyzda jaň çalnanda sessiz açylýan bildiriş görkeziň</string>
   <string name="list_keymode_right" tools:machine_translated="true">Sağ tarapdaky düwmeleri ulanýaň.</string>
   <string name="list_keymode_left" tools:machine_translated="true">Klawiaturanyň çep tarapyndaky dükmeleri ulan</string>
   <string name="list_keymode_none" tools:machine_translated="true">Öçürmek</string>
-  <string name="list_pubkeyids_none" tools:machine_translated="true">Açarlary ulgalamagyň.</string>
-  <string name="list_pubkeyids_any" tools:machine_translated="true">Her bir açylan açary ulanýaň.</string>
+  <string name="list_pubkeyids_none" tools:machine_translated="true">Açarlary ulanma</string>
+  <string name="list_pubkeyids_any" tools:machine_translated="true">Islendik gulpy açylan açary ulan</string>
   <string name="hostpref_nickname_title" tools:machine_translated="true">Lakap</string>
   <string name="hostpref_color_title" tools:machine_translated="true">Reňk kategoriýasy</string>
   <string name="color_red" tools:machine_translated="true">Gyrmyzy</string>
   <string name="color_pink" tools:machine_translated="true">Çyryş reňk</string>
   <string name="color_purple" tools:machine_translated="true">Mor reňk</string>
   <string name="color_deep_purple" tools:machine_translated="true">Göýçügül mor reňk</string>
-  <string name="color_indigo" tools:machine_translated="true">Indigo (çeper öwren ýa-da gök reňk)</string>
+  <string name="color_indigo" tools:machine_translated="true">Indigo</string>
   <string name="color_blue" tools:machine_translated="true">Göý</string>
   <string name="color_light_blue" tools:machine_translated="true">Açyk gök</string>
-  <string name="color_cyan" tools:machine_translated="true">Göý reňk</string>
+  <string name="color_cyan" tools:machine_translated="true">Mawy</string>
   <string name="color_teal" tools:machine_translated="true">Ýaşyl-göge bakýan reňk</string>
   <string name="color_green" tools:machine_translated="true">Ýaşyl</string>
   <string name="color_light_green" tools:machine_translated="true">Açyk ýaşyl</string>
-  <string name="color_lime" tools:machine_translated="true">Aşyk reňk</string>
+  <string name="color_lime" tools:machine_translated="true">Açyk ýaşyl</string>
   <string name="color_yellow" tools:machine_translated="true">Sary</string>
   <string name="color_amber" tools:machine_translated="true">Gyzyl-sary reňk</string>
   <string name="color_orange" tools:machine_translated="true">Gyzyl-sary</string>
@@ -183,7 +176,6 @@
   <string name="hostpref_pubkeyid_title" tools:machine_translated="true">Açaryň ulanylmagy boýunça tassyklaýyş usulyny ulan.</string>
   <string name="hostpref_authagent_title" tools:machine_translated="true">SSH awtentifikasiýa agentini ulanýň.</string>
   <string name="hostpref_postlogin_title" tools:machine_translated="true">Girizilenden soňky awtomatlaşdyrylan işlem.</string>
-  <string name="hostpref_postlogin_summary" tools:machine_translated="true">Awtorizasiýadan soň uzak serwerde ýerine ýetiriljek buýruklar.</string>
   <string name="hostpref_compression_title" tools:machine_translated="true">Sykyltmak</string>
   <string name="hostpref_compression_summary" tools:machine_translated="true">Bu, ýuwaş internet ulgamlarında peýdaly bolup biler.</string>
   <string name="hostpref_wantsession_title" tools:machine_translated="true">Serwer bilen baglanyşyk saklanylanda, täze sesýa açylmaly</string>
@@ -219,9 +211,9 @@
   <string name="profile_editor_section_terminal" tools:machine_translated="true">Terminal</string>
   <string name="profile_editor_font_family_title" tools:machine_translated="true">Şrift maşynasy</string>
   <string name="profile_editor_font_size_title" tools:machine_translated="true">Şriftiň ululygy: %d</string>
-  <string name="profile_editor_force_size_title" tools:machine_translated="true">Gözegçilik ululygy</string>
+  <string name="profile_editor_force_size_title" tools:machine_translated="true">Kesgitlenen ölçeg</string>
   <string name="profile_editor_force_size_summary" tools:machine_translated="true">Terminaliň ululygyny kesgitli görnüşde (sütler x hatarlar) düzmek üçin, ekranyň ululygyna laýyk otomatiki ulaldyryp-kiçeldilmegiň ýerine, şol ululyga görä düzmek isleýärsiňiz.</string>
-  <string name="profile_editor_force_size_enable" tools:machine_translated="true">Ölçegleri zorla ulgamak</string>
+  <string name="profile_editor_force_size_enable" tools:machine_translated="true">Kesgitlenen ölçegi işjeňleşdir</string>
   <string name="profile_editor_force_size_columns" tools:machine_translated="true">Sütunlar</string>
   <string name="profile_editor_force_size_rows" tools:machine_translated="true">Hatlar</string>
   <string name="profile_icon_color_none" tools:machine_translated="true">Hiç biri (serweriň öwüşgini ulan)</string>
@@ -270,10 +262,6 @@
   <string name="list_host_delete" tools:machine_translated="true">Saýlanan serweri ýok etmek</string>
   <string name="list_host_duplicate" tools:machine_translated="true">Saýlanan serweri kopyalamak</string>
   <string name="list_host_forget_keys" tools:machine_translated="true">Saýlanan serwer üçin saklanan açarlary unutmak</string>
-  <string name="list_rotation_default" tools:machine_translated="true">Standart</string>
-  <string name="list_rotation_land" tools:machine_translated="true">Gorizontal görnüşi talap etmek</string>
-  <string name="list_rotation_port" tools:machine_translated="true">Dik görnüşi talap etmek</string>
-  <string name="list_rotation_auto" tools:machine_translated="true">Awomatiki</string>
   <string name="list_camera_ctrlaspace" tools:machine_translated="true">Ctrl+A, soňra boşluk düwmesi</string>
   <string name="list_camera_ctrla" tools:machine_translated="true">Ctrl+A</string>
   <string name="list_camera_esc" tools:machine_translated="true">Esc</string>
@@ -313,16 +301,11 @@
   <string name="notification_text" tools:machine_translated="true">%1$s-iň size üns bermegini isleýär.</string>
   <string name="no" tools:machine_translated="true">Ýok</string>
   <string name="yes" tools:machine_translated="true">Hawa</string>
-  <string name="list_color_schemes" tools:machine_translated="true">Reňk paletralary</string>
-  <string name="menu_colors_reset" tools:machine_translated="true">Düzgün görnüşe getir</string>
-  <string name="button_manage_schemes" tools:machine_translated="true">Reň şemalaryny dolandyryň</string>
   <string name="title_scheme_manager" tools:machine_translated="true">Reň şemalaryny dolandyryň</string>
   <string name="button_new_scheme" tools:machine_translated="true">Jaňy paletra</string>
   <string name="button_duplicate_scheme" tools:machine_translated="true">Kopýala</string>
-  <string name="button_rename_scheme" tools:machine_translated="true">Adyny üýtgetmek</string>
   <string name="button_delete_scheme" tools:machine_translated="true">Aýyrmak</string>
   <string name="dialog_title_new_scheme" tools:machine_translated="true">Täze reňler paletrasy</string>
-  <string name="dialog_title_rename_scheme" tools:machine_translated="true">Reň paletrasynyň adyny üýtgetmek</string>
   <string name="label_scheme_name" tools:machine_translated="true">Skema ady</string>
   <string name="label_scheme_description" tools:machine_translated="true">Görnüşiň düşündirilişi (häsiýetli däl)</string>
   <string name="dialog_title_delete_scheme" tools:machine_translated="true">Skemany ýok etmek?</string>
@@ -332,7 +315,6 @@
   <string name="label_built_in_scheme" tools:machine_translated="true">Önünden ýasaýan</string>
   <string name="label_custom_scheme" tools:machine_translated="true">Özelleşdirilen</string>
   <string name="empty_custom_schemes" tools:machine_translated="true">Kesgitli şemalar ýok. Täze şema döretmek üçin \"Täze Şema\" düwmä basyň.</string>
-  <string name="button_edit_palette" tools:machine_translated="true">Reň paletrasyny üýtgetmek</string>
   <string name="button_export_scheme" tools:machine_translated="true">Reňler paletrasyny eksport etmek</string>
   <string name="button_import_scheme" tools:machine_translated="true">Reňler paletrasyny import etmek</string>
   <string name="message_export_success" tools:machine_translated="true">%1$s eksport edildi</string>
@@ -351,19 +333,16 @@
   <string name="label_green" tools:machine_translated="true">Ýaşyl</string>
   <string name="label_blue" tools:machine_translated="true">Göý</string>
   <string name="label_hex_color" tools:machine_translated="true">On altynjy reňk kody</string>
-  <string name="colors_fg_label" tools:machine_translated="true">FG: %1$d</string>
-  <string name="color_bg_label" tools:machine_translated="true">Arka plan öwüti: %1$d</string>
   <string name="section_fg_bg_colors" tools:machine_translated="true">Öňki plan we arkaplan</string>
   <string name="label_foreground_color" tools:machine_translated="true">Öňki plan</string>
-  <string name="label_background_color" tools:machine_translated="true">Fona öwüşdirilen</string>
+  <string name="label_background_color" tools:machine_translated="true">Yzky fon</string>
   <string name="label_base_scheme" tools:machine_translated="true">Esasy şema:</string>
   <string name="menu_manage_colors" tools:machine_translated="true">Reň şemalaryny dolandyryň.</string>
-  <string name="palette_editor_builtin_note" tools:machine_translated="true">Önünden ýasaýan temalar üýtgedilip bilinmez. Özelleştirmek üçin nusgasyny ýasaň.</string>
   <string name="section_color_preview" tools:machine_translated="true">Önüni görmek</string>
   <string name="image_description_connected" tools:machine_translated="true">Baglanyşykda.</string>
   <string name="image_description_disconnected" tools:machine_translated="true">Baglanyşyk kesildi.</string>
   <string name="image_description_toggle_control_character" tools:machine_translated="true">Kontrol simwolyny üýtget.</string>
-  <string name="image_description_send_escape_character" tools:machine_translated="true">Çykarmak üçin ýörite simwol ugrat.</string>
+  <string name="image_description_send_escape_character" tools:machine_translated="true">ESC nyşanyny iber.</string>
   <string name="image_description_send_tab_character" tools:machine_translated="true">“TAB” belgisi ugrat.</string>
   <string name="image_description_hide_keyboard" tools:machine_translated="true">Klawiaturany gizle.</string>
   <string name="image_description_show_keyboard" tools:machine_translated="true">Klawiaturany göräz.</string>
@@ -371,10 +350,10 @@
   <string name="image_description_down" tools:machine_translated="true">Aşak ok</string>
   <string name="image_description_left" tools:machine_translated="true">Çep tarapa ok</string>
   <string name="image_description_right" tools:machine_translated="true">Sağa tarap ok</string>
-  <string name="button_key_esc" tools:machine_translated="true">Çyk</string>
+  <string name="button_key_esc" tools:machine_translated="true">Esc</string>
   <string name="button_key_ctrl" tools:machine_translated="true">Ctrl</string>
-  <string name="button_key_home" tools:machine_translated="true">Baş sahypa</string>
-  <string name="button_key_end" tools:machine_translated="true">Gutarmak</string>
+  <string name="button_key_home" tools:machine_translated="true">Home</string>
+  <string name="button_key_end" tools:machine_translated="true">End</string>
   <string name="button_key_pgup" tools:machine_translated="true">Sahapany ýokary süýşürmek</string>
   <string name="button_key_pgdn" tools:machine_translated="true">Sahapany aşak süýşürmek</string>
   <string name="button_key_f1" tools:machine_translated="true">F1</string>
@@ -401,7 +380,7 @@
   <string name="button_navigate_up" tools:machine_translated="true">Ýokary tarapa geçiň</string>
   <string name="button_more_options" tools:machine_translated="true">Beýleki mümkinçilikler</string>
   <string name="button_host_options" tools:machine_translated="true">Eýe-hoş ýörite saýarlary</string>
-  <string name="button_collapse" tools:machine_translated="true">Gyçyr</string>
+  <string name="button_collapse" tools:machine_translated="true">Ýygna</string>
   <string name="error_key_load_failed" tools:machine_translated="true">\'%1$s\' açary ýüklemekde ýalňyşlyk ýüze çykdy: %2$s</string>
   <string name="error_connection_failed" tools:machine_translated="true">%1$s-e (%2$s) birikmek başarmady: %3$s</string>
   <string name="error_port_forward_load_failed" tools:machine_translated="true">%1$s üçin port ýöneldirmelerini ýüklemekde ýalňyşlyk ýüze çykdy: %2$s</string>
@@ -413,14 +392,11 @@
   <string name="empty_port_forwards_message" tools:machine_translated="true">Hiç bir port ýönlendiriş gurnamaýan.</string>
   <string name="empty_urls_message" tools:machine_translated="true">URL-leri gözden geçirişde terminal bufferynda URL tapylmady.</string>
   <string name="console_default_title" tools:machine_translated="true">Konsol</string>
-  <string name="host_editor_quick_connect_label" tools:machine_translated="true">Çalt birikdir</string>
-  <string name="host_editor_quick_connect_placeholder" tools:machine_translated="true">ulanyjy\@serwerady:port</string>
-  <string name="host_editor_quick_connect_example" tools:machine_translated="true">Mysal: root\@192.168.1.1:22</string>
   <string name="host_editor_show_advanced" tools:machine_translated="true">Öňurýatan beýleýinleri göräz</string>
   <string name="host_editor_hide_advanced" tools:machine_translated="true">Öňki ýyllyklary gizle</string>
   <string name="resize_width_label" tools:machine_translated="true">Giňlik (sütünler)</string>
   <string name="resize_height_label" tools:machine_translated="true">Beýikligi (setirler)</string>
-  <string name="resize_disable_force_size" tools:machine_translated="true">Ölçegleri öz-özünden ulaldyp ýa-da kiçeldip bilmäni ýatyryň.</string>
+  <string name="resize_disable_force_size" tools:machine_translated="true">Kesgitlenen ölçegi öçür</string>
   <string name="pubkey_editor_key_type_label" tools:machine_translated="true">Kiçliň görnüşi</string>
   <string name="pubkey_editor_options_label" tools:machine_translated="true">Saýlap alar ýaly ýagdaýlar</string>
   <string name="pubkey_editor_encrypted_startup_warning" tools:machine_translated="true">Şifrelenen açarlar başlangyçda açylamaz.</string>
@@ -463,15 +439,9 @@
   <string name="pubkey_import_from_clipboard" tools:machine_translated="true">Klippbordan import etmek</string>
   <string name="pubkey_import_clipboard_key_label" tools:machine_translated="true">Şahsy açar maglumatlary</string>
   <string name="pubkey_paste_from_clipboard" tools:machine_translated="true">Kesip alnan maglumatdan göçürmek</string>
-  <string name="notification_permission_title" tools:machine_translated="true">Arka planda baglanyşykda gal.</string>
-  <string name="notification_permission_message" tools:machine_translated="true">ConnectBot-a, programlar arasynda geçiş edýärkä, baglanyşygyňyzy aktiw saklamak üçin habarnama rugsatlygy gerekdir. Rugsat berilmedik ýagdaýda, ulgam batareýany tygışly ulanmak üçin baglanyşygyňyzy kesip biler.</string>
   <string name="grant_permission" tools:machine_translated="true">Rugsat ber</string>
   <string name="connect_anyway" tools:machine_translated="true">Şeýle-de birleşiň.</string>
-  <string name="notification_permission_denied_title" tools:machine_translated="true">Bildirişleriň ugrunda rugsat talyp edilýär.</string>
-  <string name="notification_permission_denied_message" tools:machine_translated="true">Arka planda baglanyşyklaryňyzy aktiw saklamak üçin, ulgam tertiblerinde ConnectBot üçin habarnamalary ýörite ýerini açyň.</string>
   <string name="open_settings" tools:machine_translated="true">Sazlamalary açyň</string>
-  <string name="notification_permission_denied_snackbar" tools:machine_translated="true">Baglanşyklar habarlyň berilmegi mümkinçiligi bolmazdan kesilip biler.</string>
-  <string name="notification_permission_console_warning" tools:machine_translated="true">Baglanyşyk fon reżiminde kesilip biler.</string>
   <string name="terminal_no_route" tools:machine_translated="true">Siz ýerli serwere ýa-da ulgama ýetmek isleýäňizmi? Ýerli ulgam üçin rugsat ber.</string>
   <string name="loading_message" tools:machine_translated="true">Yüklenýär…</string>
   <string name="migration_checking" tools:machine_translated="true">Maglumat bazasy barlanýar…</string>
@@ -494,7 +464,6 @@
   <string name="forget_host_keys_confirm" tools:machine_translated="true">\'%1$s\' üçin saklanan host açarlaryny unutmaga ynaýjakmy? Kişi, soňky birleşmäde host açaryny tassyklaýar.</string>
   <string name="list_pubkey_edit" tools:machine_translated="true">Pubkey-i üýtgetmek</string>
   <string name="hostpref_ipversion_title" tools:machine_translated="true">IP-nyň wersiýasy</string>
-  <string name="hostpref_ipversion_summary" tools:machine_translated="true">Birikende ulanyjak IP salgy adresiniň nusgasyny saýlaň.</string>
   <string name="ipversion_auto" tools:machine_translated="true">Awomatiki</string>
   <string name="ipversion_ipv4" tools:machine_translated="true">Diňe IPv4 ulanyň</string>
   <string name="ipversion_ipv6" tools:machine_translated="true">Diňe IPv6 ulanyň</string>
@@ -539,9 +508,6 @@
   <string name="pref_customterminal_summary" tools:machine_translated="true">Daşky serwerler üçin kesgitli TERM ulgamyny goşmak.</string>
   <string name="dialog_customterminal_title" tools:machine_translated="true">Özel terminal ulgamyny goşmak</string>
   <string name="dialog_customterminal_hint" tools:machine_translated="true">Terminal ulgamynyň görnüşi (mysal üçin, rxvt-unicode)</string>
-  <string name="dialog_manage_customterminal_title" tools:machine_translated="true">Kesgitli terminal ulgamçalaryny dolandyryň.</string>
-  <string name="button_add_custom" tools:machine_translated="true">Kesgitli zat goşmak…</string>
-  <string name="button_manage_custom" tools:machine_translated="true">Kesgitli elementleri dolandyryň…</string>
   <string name="dialog_custom_value_label" tools:machine_translated="true">Kesgitli bähany giriziň.</string>
   <string name="list_camera_ctrlaspace_description" tools:machine_translated="true">Ctrl+A, soňra boşluk düwmesi</string>
   <string name="list_camera_ctrla_description" tools:machine_translated="true">Ctrl+A</string>
@@ -555,7 +521,6 @@
   <string name="import_hosts_success" tools:machine_translated="true">%1$d sanyndaky hostlar we %3$d sanyndaky profiller import edildi (%2$d sanyndaky hostlar we %4$d sanyndaky profiller göz ýumuldy).</string>
   <string name="export_hosts_failed" tools:machine_translated="true">Hosta eksport etmek başartmady: %s</string>
   <string name="import_hosts_failed" tools:machine_translated="true">Hosta import etmekde ýalňyşlyk ýüze çykdy: %s</string>
-  <string name="export_hosts_title" tools:machine_translated="true">Eksport ediljek hostlar</string>
   <string name="shortcut_customize_title" tools:machine_translated="true">Gysga ýol ikonyny özelleşdiriň</string>
   <string name="shortcut_icon_color" tools:machine_translated="true">Ikonuň öwüşgini</string>
   <string name="shortcut_icon_style" tools:machine_translated="true">Ikon usuly</string>
@@ -568,10 +533,564 @@
   <string name="pref_auth_on_launch_title" tools:machine_translated="true">Gurnama wagtynda awtentifikasiýa.</string>
   <string name="pref_auth_on_launch_summary" tools:machine_translated="true">Programmany açanda, barmağıň yzyny, ýüzüňi ýa-da enjamyň PIN kodyny girizmegi talep ediň.</string>
   <string name="pref_security_category" tools:machine_translated="true">Howpsuzlyk</string>
-  <string name="auth_screen_title" tools:machine_translated="true">ConnectBot ulgam ýapyk.</string>
-  <string name="auth_screen_unlock_button" tools:machine_translated="true">Kilidi açmak üçin dokuning.</string>
+  <string name="auth_screen_title" tools:machine_translated="true">ConnectBot gulplandy</string>
+  <string name="auth_screen_unlock_button" tools:machine_translated="true">Gulpy açmak üçin degiň</string>
   <string name="auth_prompt_title" tools:machine_translated="true">ConnectBot-y açyň.</string>
   <string name="auth_prompt_subtitle" tools:machine_translated="true">Öňe geçmek üçin özüňizi tassyklaň.</string>
   <string name="auth_banner_title" tools:machine_translated="true">%1$s-den gelen awtentifikasiýa habary</string>
   <string name="terminal_auth_banner_header" tools:machine_translated="true">[%1$s] Täsdiqlama habary:</string>
+  <string name="pref_imetogglekey_title" tools:machine_translated="true">IME-iň üýtgediji düwmesi</string>
+  <string name="pref_imetogglekey_summary" tools:machine_translated="true">Özel düwme sanawyna IME düwmesini goşup, bu düwme arkaly ýazylyşy talep edýän dilleriň (ýapon, hytaý, koreý we beýleki diller) üçin ýazylyş reżimini üýtgetmäge mümkinçilik döredilýär.</string>
+  <string name="pref_ime_shortcut_mode_title" tools:machine_translated="true">Doly IME üçin Ctrl/Alt gysga ýollary</string>
+  <string name="pref_ime_shortcut_mode_disabled" tools:machine_translated="true">Çözgüli ýol ýok.</string>
+  <string name="pref_ime_shortcut_mode_type_null" tools:machine_translated="true">Çig açar wakaýalary</string>
+  <string name="pref_ime_shortcut_mode_force_ascii" tools:machine_translated="true">ASCII-ni mejbur edýär (maslahat berilýär)</string>
+  <string name="pref_swipe_sessions_title" tools:machine_translated="true">Seanslary arasynda süýşürip geçiň.</string>
+  <string name="pref_swipe_sessions_summary" tools:machine_translated="true">Terminal seanslaryny üýtgetmek üçin gorizontal süýşürme hereketini işe giriziň. Kolay ulanylmagy üçin, ilki bilen bu mümkinçilik öçürilendir.</string>
+  <string name="console_switch_session" tools:machine_translated="true">Özgerişdirilen oturym</string>
+  <string name="console_previous_session" tools:machine_translated="true">Öňki seans</string>
+  <string name="console_next_session" tools:machine_translated="true">Kiçi sessiýa geçiň</string>
+  <string name="button_key_alt" tools:machine_translated="true">Alt</string>
+  <string name="image_description_toggle_alt_key" tools:machine_translated="true">Alt düwmüni öňüni-artyna getiriň.</string>
+  <string name="button_key_ime" tools:machine_translated="true">IME</string>
+  <string name="image_description_toggle_compose_mode" tools:machine_translated="true">IME ulgamynyň girizilýän şypyndyz reżimini üýtgetmek üçin düwme</string>
+  <string name="console_menu_compose_mode" tools:machine_translated="true">Ýazmak reżimi (IME)</string>
+  <string name="hostpref_profile_edit" tools:machine_translated="true">Saýlanan profili üýtgetmek üçin aşakdaky baglanty.</string>
+  <string name="terminal_mosh_installing" tools:machine_translated="true">Mosh ulgamyny gurmakda…</string>
+  <string name="terminal_mosh_starting" tools:machine_translated="true">Mosh baglanşygyny ýola salýarys…</string>
+  <string name="terminal_mosh_install_timeout" tools:machine_translated="true">Duýdurma: Mosh-yň gurnama wagty dolup geçdi.</string>
+  <string name="terminal_mosh_launching_server" tools:machine_translated="true">Daşky serwerde mosh-serwery işe girizilýär…</string>
+  <string name="terminal_mosh_server_failed" tools:machine_translated="true">Daşky serwerde mosh-serweryni işe girizmek başarısız boldy.</string>
+  <string name="terminal_mosh_client_failed" tools:machine_translated="true">Mosh-klient ulgamdyryş başarilmady.</string>
+  <string name="terminal_mosh_connected" tools:machine_translated="true">Mosh baglanşygy ýola salyndy.</string>
+  <string name="terminal_mosh_error" tools:machine_translated="true">Mosh-da ýüze çykýan päsgallik: %1$s</string>
+  <string name="hostpref_mosh_server_title" tools:machine_translated="true">Mosh serweri buýrugy</string>
+  <string name="hostpref_mosh_server_summary" tools:machine_translated="true">Kesgitlenän \"mosh-serwer\" ýoly ýa-da buýruk (standart ulanyň üçin boş goýuň).</string>
+  <string name="hostpref_mosh_port_title" tools:machine_translated="true">Mosh-yň UDP porty</string>
+  <string name="hostpref_mosh_port_summary" tools:machine_translated="true">Mosh üçin gurnama edilen UDP porty (awtomatikiň özi üçin 0, şol birnäçe 60000–61000 aralygy).</string>
+  <string name="hostpref_locale_title" tools:machine_translated="true">Ýerli dil ulgamynyň sazlamalary</string>
+  <string name="hostpref_locale_summary" tools:machine_translated="true">Mosh seansy üçin dil ýerleşişi (mysal, en_US.UTF-8).</string>
+  <string name="mosh_feature_title" tools:machine_translated="true">Mosh</string>
+  <string name="pref_mosh_release_title" tools:machine_translated="true">Mosh-yň täze nusgasy we çeşme kody</string>
+  <string name="pref_mosh_installing" tools:machine_translated="true">Mosh ulgamynyň işläp başlamagy üçin taýarlanylýar…</string>
+  <string name="editor_discard_changes_title" tools:machine_translated="true">Üzgertmeleri saklamadykmy?</string>
+  <string name="editor_discard_changes_message" tools:machine_translated="true">Siz özüňizi saklap bilmän gitseňiz, siz edýän üýtgetmeleriňiz ýitiriler.</string>
+  <string name="editor_discard" tools:machine_translated="true">Üýtgetmeleri saklamadan çykyp gitmek</string>
+  <string name="editor_save" tools:machine_translated="true">Saklaň</string>
+  <string name="import_json_file_too_large" tools:machine_translated="true">Import edilen JSON faýlyň ölçegi çäkden aşdy (maksimum 8 MB).</string>
+  <string name="import_file_unavailable" tools:machine_translated="true">Saýlanan faýly açmak başartmady.</string>
+  <string name="profile_inline_images" tools:machine_translated="true">Satyrdaky suratlaryň görnüşi</string>
+  <string name="inline_images_off" tools:machine_translated="true">Öçüriň</string>
+  <string name="inline_images_ask" tools:machine_translated="true">Sorap geçiň</string>
+  <string name="inline_images_on" tools:machine_translated="true">Ýokarda</string>
+  <string name="inline_images_prompt_title" tools:machine_translated="true">Satyrly şekilleri görkezmekmi?</string>
+  <string name="inline_images_prompt_message" tools:machine_translated="true">Bu serweriň şu seansiň galan wagtynda içki görnüşdäki suratlary ýüze çykarmagyna rugsat berilsinmi?</string>
+  <string name="automation_load_failed" tools:machine_translated="true">Awomatlaşdyrylan ulgam ýüklenmedi.</string>
+  <string name="automation_save_failed" tools:machine_translated="true">Awomatlaşdyrylan işlem saklanyp bilinmedi.</string>
+  <string name="automation_invalid_action" tools:machine_translated="true">Teksti, şablon, dowamlylyk ýa-da saýlanan derweze geçişini barlap geçiň.</string>
+  <string name="automation_action_failed" tools:machine_translated="true">Amal ýol bermedi.</string>
+  <string name="automation_timed_out" tools:machine_translated="true">Tekstiň gelmegi üçin berlen wagt gutardy.</string>
+  <string name="automation_buffer_overflow" tools:machine_translated="true">Awomatlaşdyrylan ulgam ony işläp geçmäge ýetmänkä, köp sanly maglumat gelip gowşdy.</string>
+  <string name="automation_no_session" tools:machine_translated="true">Bu işlem üçin açyk terminal seansy gerekdir.</string>
+  <string name="automation_forward_missing" tools:machine_translated="true">Port ýoly tapylmaýar.</string>
+  <string name="automation_forward_unsupported" tools:machine_translated="true">Bu baglanyşyk port geçirilişini goldamaýar.</string>
+  <string name="automation_wait_text" tools:machine_translated="true">Sapa garaýyň.</string>
+  <string name="automation_send_text" tools:machine_translated="true">Sazly ýazgy ugratmak</string>
+  <string name="automation_send_key" tools:machine_translated="true">Aýratyn açar ugratmak.</string>
+  <string name="automation_delay" tools:machine_translated="true">Garaşyň</string>
+  <string name="automation_disconnect" tools:machine_translated="true">Baglantysyzdyr</string>
+  <string name="automation_enable_forward" tools:machine_translated="true">Port ýolyň ulanylyşyny işe giriz.</string>
+  <string name="automation_disable_forward" tools:machine_translated="true">Port ýolyň işini bes etmäge</string>
+  <string name="automation_add" tools:machine_translated="true">Hereket goşmak</string>
+  <string name="automation_save" tools:machine_translated="true">Saklaň</string>
+  <string name="automation_edit" tools:machine_translated="true">Üýtgetmek</string>
+  <string name="automation_delete" tools:machine_translated="true">Aýyrmak</string>
+  <string name="automation_move_up" tools:machine_translated="true">Ýokary süýşürip geçiň</string>
+  <string name="automation_move_down" tools:machine_translated="true">Aşaşak getir</string>
+  <string name="automation_drag" tools:machine_translated="true">Yernini üýtgetmek üçin süräp geçiň.</string>
+  <string name="automation_cancel" tools:machine_translated="true">Yatyryň</string>
+  <string name="automation_text" tools:machine_translated="true">Tekst</string>
+  <string name="automation_regex" tools:machine_translated="true">Kadaly ulgamly ibara</string>
+  <string name="automation_regex_help" tools:machine_translated="true">Gelýän teksti ANSI formatlamasyz deňeşdirýär. RegEx, RE2 sintaksyny goldaýar; öňünden barlap geçmek we yza salgy beriş mümkinçilikleri goldanmaýar.</string>
+  <string name="automation_duration" tools:machine_translated="true">Dowamlylyk (sekuntlar)</string>
+  <string name="automation_timeout" tools:machine_translated="true">Wagt çägi (sekundda).</string>
+  <string name="automation_key" tools:machine_translated="true">Düwme</string>
+  <string name="automation_forward" tools:machine_translated="true">Port ýöneldirmek</string>
+  <string name="automation_failure" tools:machine_translated="true">Eger ýalňyşlyk bolanda</string>
+  <string name="automation_stop" tools:machine_translated="true">Awomatlaşdyrylan işlemeleri bes etmelisiniz.</string>
+  <string name="automation_continue" tools:machine_translated="true">Dowam etdiriň</string>
+  <string name="automation_save_host" tools:machine_translated="true">Otomatizasiýany gurmak üçin serweri saklaň.</string>
+  <string name="automation_progress" tools:machine_translated="true">Awomatlaşdyrylan işlem: %1$d / %2$d</string>
+  <string name="automation_failure_step" tools:machine_translated="true">Ämalyň %1$d: %2$s</string>
+  <string name="automation_cancel_run" tools:machine_translated="true">Awomatlaşdyrylan işlemden ýüz döndürmek</string>
+  <string name="automation_key_enter" tools:machine_translated="true">Giriz</string>
+  <string name="automation_key_tab" tools:machine_translated="true">Tab</string>
+  <string name="automation_key_escape" tools:machine_translated="true">Esc</string>
+  <string name="automation_key_backspace" tools:machine_translated="true">Geri aýryň düwmesi</string>
+  <string name="automation_key_delete" tools:machine_translated="true">Aýyrmak</string>
+  <string name="automation_key_up" tools:machine_translated="true">Ýokary ok</string>
+  <string name="automation_key_down" tools:machine_translated="true">Aşak ok</string>
+  <string name="automation_key_left" tools:machine_translated="true">Çep ok</string>
+  <string name="automation_key_right" tools:machine_translated="true">Sag ok</string>
+  <string name="automation_key_home" tools:machine_translated="true">Home</string>
+  <string name="automation_key_end" tools:machine_translated="true">Ahyrky</string>
+  <string name="automation_key_insert" tools:machine_translated="true">Goýmak</string>
+  <string name="automation_key_page_up" tools:machine_translated="true">Sahapany ýokary süýşürmek</string>
+  <string name="automation_key_page_down" tools:machine_translated="true">Sahapany aşak süýşürmek</string>
+  <string name="automation_key_function" tools:machine_translated="true">F%1$s</string>
+  <string name="automation_key_shift" tools:machine_translated="true">Shift</string>
+  <string name="automation_seconds" tools:machine_translated="true">%1$.3f sekunt</string>
+  <plurals name="automation_count" tools:machine_translated="true">
+    <item quantity="one">%1$d işlem</item>
+    <item quantity="other">%1$d işlem</item>
+  </plurals>
+  <string name="host_status_unread_output" tools:machine_translated="true">Okalmagyň çykgytlary</string>
+  <string name="host_status_user_disconnected" tools:machine_translated="true">Siz bu serwerden baglanyşyňyzy kesdiňiz.</string>
+  <string name="host_status_session_exit" tools:machine_translated="true">Daşky seans tamamlandy.</string>
+  <string name="host_status_remote_closed" tools:machine_translated="true">Serwer baglanşygy ýapdy. Täzeden baglanyşyp bilersiňiz.</string>
+  <string name="host_status_connection_lost" tools:machine_translated="true">Baglanşyk kesildi. Täzeden baglanşyk edip bilersiňiz.</string>
+  <string name="host_status_network_lost" tools:machine_translated="true">Tor ulgam bilen baglanyşyk kesildi. Tor ulgam ýene işläp başlanda, gaýtadan baglanyşyk edin.</string>
+  <string name="host_status_auth_failed" tools:machine_translated="true">Awtentifikasi amal etmedi. Gaýtadan birleşmeden öň ulanyjy adyňyzy, parolyňyzy ýa-da açaryňyzy barlaň.</string>
+  <string name="host_status_connection_ended" tools:machine_translated="true">Baglanyşyk kesildi.</string>
+  <string name="host_status_action_required" tools:machine_translated="true">Baglanyşyk gözden geçirilmeli.</string>
+  <string name="host_status_unread_explanation" tools:machine_translated="true">%1$s Galan maglumatlary okamak üçin konsoly açyň.</string>
+  <string name="hostpref_mosh_network_timeout_title" tools:machine_translated="true">Mosh serwer ulgamynyň baglanşyk wagty (sekund)</string>
+  <string name="hostpref_mosh_network_timeout_summary" tools:machine_translated="true">Serwer işden çykarylançä, klientleriň täzelenmän galan wagty. Serweriň sazlamalaryny ýa-da bir hepdelik wagty saklamak üçin boş goýuň; möhletli işlemäni ýatyrmak üçin 0-y ulanýň.</string>
+  <string name="hostpref_mosh_network_timeout_error" tools:machine_translated="true">0-dan 2147483647-ä çenli butin san giriziň ýa-da boş goýuň.</string>
+  <string name="notification_channel_sessions" tools:machine_translated="true">Aktiw oturylar</string>
+  <string name="notification_channel_attention" tools:machine_translated="true">Üns berilmeli bolan seanslar</string>
+  <string name="notification_channel_bells" tools:machine_translated="true">Terminal ýaňy</string>
+  <string name="notification_channel_connections" tools:machine_translated="true">Baglanyşyklar ýitdi.</string>
+  <string name="pref_notification_channels_title" tools:machine_translated="true">Täzelenişleri almak üçin ulgamda kanallary dolandyryň.</string>
+  <string name="notification_summary" tools:machine_translated="true">%1$s · %2$s</string>
+  <string name="notification_connected" tools:machine_translated="true">Baglanyşyk saklanýar</string>
+  <string name="notification_connecting" tools:machine_translated="true">Baglanyşyk ýasalýar…</string>
+  <string name="notification_disconnected" tools:machine_translated="true">Baglanyşyk kesildi.</string>
+  <string name="notification_bell" tools:machine_translated="true">Terminal ýaňy</string>
+  <string name="notification_session_detail" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="notification_event_time" tools:machine_translated="true">%1$s · %2$s</string>
+  <string name="notification_mark_seen" tools:machine_translated="true">Görüldi diýip belle</string>
+  <string name="notification_mute_bells" tools:machine_translated="true">Ses çykarmagy bes et</string>
+  <string name="pref_connection_lost_notification_title" tools:machine_translated="true">Baglanyşyk ýitirilende habarnamalar</string>
+  <string name="pref_connection_lost_notification_summary" tools:machine_translated="true">Ses çykarmayan açylýan habarnama, gözeg salýan seansiň gözlenmedik ýagdaýda kesilmegi ýagdaýynda peýda bolsun.</string>
+  <plurals name="notification_connected_sessions" tools:machine_translated="true">
+		<item quantity="one">%d seans baglanýar</item>
+		<item quantity="other">%d sany ses ulgamlary birleşdi</item>
+	</plurals>
+  <plurals name="notification_attention_sessions" tools:machine_translated="true">
+		<item quantity="one">%d-ä esasy üns berilmelidir.</item>
+		<item quantity="other">%d-si ünsi talep edýär.</item>
+	</plurals>
+  <plurals name="notification_more_sessions" tools:machine_translated="true">
+		<item quantity="one">+%d köp oturum</item>
+		<item quantity="other">+%d köp oturym</item>
+	</plurals>
+  <string name="pref_connection_alerts_title" tools:machine_translated="true">Baglanyşyk bozulanda berilýän habarlar</string>
+  <string name="pref_connection_alerts_summary" tools:machine_translated="true">Terminal ýa-da baglanyşyk bozulanda habarly ýüze çykarsyn.</string>
+  <string name="pref_connection_alerts_disabled_summary" tools:machine_translated="true">Baglanyşyk habarnamalary öçürildi. Arka plandaky baglanyşyk goldawy aktiw saklanýar.</string>
+  <string name="pref_service_notification_visibility" tools:machine_translated="true">Android ulgam, şahsy bildirişlerden ýa-da esasy bildirişlerden ýarymsyr bolman, şu ýagdaýdaky baglanyşygyň görnüşini doly dolandyrýar.</string>
+  <string name="pref_notifications_blocked" tools:machine_translated="true">Android ulgam ConnectBot üçin bildirişleriň gelmegini togtady. Arka plandaky baglanyşyk hyzmaty işläp durýar.</string>
+  <string name="connection_alert_permission_title" tools:machine_translated="true">Birinji birikme wagtynda görkezilýän esasy habarnama rugsatynyň düşündirişiniň başlygy.</string>
+  <string name="connection_alert_permission_message" tools:machine_translated="true">Bildirişleri ýolaýlamak, ulanylan serwerleri görmek we terminaldaky ses we baglanyşyk bozulmagy barada habarlar almak üçin serişdäni ber. Bu serişde berilmedik hem bolsa, baglanyşyklar fon reżiminde işleýär.</string>
+  <string name="connection_alert_permission_denied_title" tools:machine_translated="true">Bildirişleri ýolaý</string>
+  <string name="connection_alert_permission_denied_message" tools:machine_translated="true">Android-iň sazlamalarynda ConnectBot üçin habarnamalary işe girizip, ulanylan serwerleri göräň we terminaldaky ses we baglanyşyk bozulmagy barada habarlar alyň. Arka plandaky baglanyşyk goldawy işläp durýar.</string>
+  <string name="profile_bold_as_bright" tools:machine_translated="true">Galyň tekst üçin açyk reňkler</string>
+  <string name="profile_bold_as_bright_summary" tools:machine_translated="true">Galyn ýazylan tekst üçin ýagty ANSI öwüşginlerini ulan. Täze terminal seanslaryna degişli.</string>
+  <string name="known_hosts_title" tools:machine_translated="true">Belli hostlar</string>
+  <string name="hostpref_known_hosts_title" tools:machine_translated="true">Bellenen host açarlary</string>
+  <string name="hostpref_known_hosts_summary" tools:machine_translated="true">Seredip geçiň, import ediň ýa-da bu serwer üçin ynamly bolan açarlary aýyryň.</string>
+  <string name="known_hosts_empty" tools:machine_translated="true">Belli hostlar ýok.</string>
+  <string name="known_host_algorithm" tools:machine_translated="true">Algoritm: %1$s</string>
+  <string name="known_host_delete" tools:machine_translated="true">Belli hosty pozmak</string>
+  <string name="known_host_delete_confirm" tools:machine_translated="true">Aýyrmak</string>
+  <string name="known_host_delete_title" tools:machine_translated="true">Belli hosty pozmalymy?</string>
+  <string name="known_host_delete_message" tools:machine_translated="true">Indiki gezek birikeniňizde %1$s üçin açar täzeden barlanmaly bolar.</string>
+  <string name="known_hosts_error" tools:machine_translated="true">Bilinen hostlary täzeläp bolmady.</string>
+  <string name="known_host_import" tools:machine_translated="true">Host açaryny import etmek</string>
+  <string name="known_host_import_title" tools:machine_translated="true">Host açaryny import etmek</string>
+  <string name="known_host_import_key_label" tools:machine_translated="true">OpenSSH-iň açyk açary</string>
+  <string name="known_host_import_help" tools:machine_translated="true">Doly açyk açary goýuň, meselem, “ssh-ed25519 AAAA…”. Diňe açaryň barmak yzyny import edip bolmaýar.</string>
+  <string name="known_host_import_invalid" tools:machine_translated="true">Dogry OpenSSH açyk açaryny giriziň. Algoritm bilen kodlanan açar gabat gelmeli.</string>
+  <string name="known_host_import_confirm" tools:machine_translated="true">Import etmek</string>
+  <string name="logs_exit_history" tools:machine_translated="true">Soňky proses tamamlanmalary</string>
+  <string name="logs_exit_history_empty" tools:machine_translated="true">Prosesiň tamamlanmagy barada maglumat ýok.</string>
+  <string name="logs_exit_history_unavailable" tools:machine_translated="true">Prosesleriň tamamlanma taryhy elýeterli däl.</string>
+  <string name="logs_exit_description_unavailable" tools:machine_translated="true">Beýan edilýän maglumat ýok.</string>
+  <string name="logs_exit_details" tools:machine_translated="true">Wagt: %1$s\nProses: %2$s (PID %3$d)\nSebäp: %4$s (%5$d)\nÝagdaý/signal: %6$d\nBellenüş: %7$s\nSoňky ölçen ýady: PSS %8$d kB, RSS %9$d kB</string>
+  <string name="save_tombstone" tools:machine_translated="true">Tombstone-y saklaň.</string>
+  <string name="tombstone_save_info" tools:machine_translated="true">Native koduň näsazlygy barada iň soňky elýeterli hasabaty saýlan ýeriňize saklaň.</string>
+  <string name="tombstone_saved" tools:machine_translated="true">Saklandy.</string>
+  <string name="tombstone_unavailable" tools:machine_translated="true">Native koduň näsazlygy barada hasabat elýeterli däl. Android ony eýýäm pozan bolmagy mümkin.</string>
+  <string name="tombstone_save_failed" tools:machine_translated="true">Tombstone-y saklap bolmady.</string>
+  <string name="pubkey_import_save_failed" tools:machine_translated="true">Açary saklap bolmady. Başga ady ýa-da täzeden synap görüň.</string>
+  <string name="shortcut_create_failed" tools:machine_translated="true">Gysga ýol döredip bolmady. Ýene-de synap görüň.</string>
+  <string name="terminal_jump_cycle" tools:machine_translated="true">Aralyk hostlaryň zynjyrynda aýlaw bar. Aralyk hostlaryň sazlamalaryny barlaň.</string>
+  <string name="terminal_jump_too_deep" tools:machine_translated="true">Aralyk hostlaryň zynjyry 32 host çäginden geçýär.</string>
+  <string name="telnet_echo_title" tools:machine_translated="true">Ýerli gaýtalamak</string>
+  <string name="telnet_echo_summary" tools:machine_translated="true">Girizilen maglumatlar ýerli ulgamda görnüşiniň ýa-da görnüşiniň ýokdugyny saýlaň. \"Herwagt\" ýagdaýynda, serwer maglumatlary gaýtalaýan wagty, tekst gaýtalanabilir.</string>
+  <string name="telnet_echo_auto" tools:machine_translated="true">Awomatiki</string>
+  <string name="telnet_echo_on" tools:machine_translated="true">Her nähili şertde-de</string>
+  <string name="telnet_echo_off" tools:machine_translated="true">Her nähili ýagdaýda-da öçürilýär.</string>
+  <string name="telnet_negotiation_title" tools:machine_translated="true">Götüşikleriň başlanmagy</string>
+  <string name="telnet_negotiation_summary" tools:machine_translated="true">Baglananda terminaliň mümkinçilikleri barada gürleşiň, ýa-da serwerden olary talap etmegi garaýň.</string>
+  <string name="telnet_negotiation_interactive" tools:machine_translated="true">Baglanýan wagty ara-almazlyk etmek.</string>
+  <string name="telnet_negotiation_passive" tools:machine_translated="true">Serweriň jogabyny garaýyň.</string>
+  <string name="telnet_nonbinary_title" tools:machine_translated="true">Ikili däl maglumatlar</string>
+  <string name="telnet_nonbinary_summary" tools:machine_translated="true">Eger serwer ikilik reżimi kabul etmese, ilki bilen sekiz bitli formatda maglumat geçirmek ýa-da ASCII-den peýdalanmak mümkin. Iki tarap hem birmeňze şertli kodlamany ulanmaly.</string>
+  <string name="telnet_nonbinary_legacy" tools:machine_translated="true">Öňki sekiz bitli baýtlara rugsat ber.</string>
+  <string name="telnet_nonbinary_ascii" tools:machine_translated="true">ASCII-ni talap ediň.</string>
+  <string name="telnet_newline_title" tools:machine_translated="true">Göçürilen setirleriň ahyry</string>
+  <string name="telnet_newline_summary" tools:machine_translated="true">Ikili reżimden daşary, ýapyşdyrylan LF-i CRLF-e öwürüp geçiriň ýa-da LF-i saklaň. Şeýle-de, awtomatlaşdyrylan tekst üçin hem geçerlidir.</string>
+  <string name="telnet_newline_crlf" tools:machine_translated="true">LF-i CRLF-e öwürüň.</string>
+  <string name="telnet_newline_lf" tools:machine_translated="true">LF-i saklaň.</string>
+  <string name="telnet_ascii_input_rejected" tools:machine_translated="true">Girizilen maglumat iberilmedi. Bu baglanyşykda serwer ikilik reżimi işläne çençä ASCII ulanylmalydyr.</string>
+  <string name="telnet_input_rejected" tools:machine_translated="true">Bu Telnet serwerine maglumat ibermegi başartmadyk.</string>
+  <string name="terminal_connection_failed" tools:machine_translated="true">Baglanşyk amala aşyrylmady.</string>
+  <string name="terminal_connected" tools:machine_translated="true">Baglanyşyk ýola salyndy.</string>
+  <string name="terminal_auth_success" tools:machine_translated="true">Dogrulama üstünlikli tamamlandy.</string>
+  <string name="terminal_session_failed" tools:machine_translated="true">SSH seansyny açmak başartmady.</string>
+  <string name="terminal_pty_rejected" tools:machine_translated="true">SSH serwery talap edilen terminali ret etdi.</string>
+  <string name="terminal_shell_rejected" tools:machine_translated="true">SSH serwery interaktiw çalyşmany başlap bilmän, soranzy ret etdi.</string>
+  <string name="console_menu_connection_info" tools:machine_translated="true">Baglanyşyk barada maglumat</string>
+  <string name="connection_info_protocol" tools:machine_translated="true">Protokol</string>
+  <string name="connection_info_host" tools:machine_translated="true">Serwer ady</string>
+  <string name="connection_info_port" tools:machine_translated="true">Port</string>
+  <string name="connection_info_ssh_port" tools:machine_translated="true">SSH porty</string>
+  <string name="connection_info_username" tools:machine_translated="true">Ulanyjy ady</string>
+  <string name="connection_info_status" tools:machine_translated="true">Ýagdaý</string>
+  <string name="connection_info_connecting" tools:machine_translated="true">Baglanyşyk ýola salynýar.</string>
+  <string name="connection_info_connected" tools:machine_translated="true">Baglanyşyk ýola salyndy</string>
+  <string name="connection_info_disconnected" tools:machine_translated="true">Baglanyşyk kesildi.</string>
+  <string name="connection_info_local_address" tools:machine_translated="true">Yerli salgy</string>
+  <string name="connection_info_ssh_bootstrap" tools:machine_translated="true">Mosh-y ulanmak üçin ilkiňki SSH elgarnyşy bilen bagly maglumatlar.</string>
+  <string name="connection_info_ssh_negotiation" tools:machine_translated="true">SSH aragatnaşygynyň algoritmleri barada maglumatlar</string>
+  <string name="connection_info_unavailable" tools:machine_translated="true">SSH baglanyşy boýunça ylalaşylan maglumatlar ýok.</string>
+  <string name="connection_info_key_exchange" tools:machine_translated="true">Kilidi çalşyşy</string>
+  <string name="connection_info_host_key" tools:machine_translated="true">Serweriň host açary</string>
+  <string name="connection_info_cipher_outbound" tools:machine_translated="true">Şifrläme: klientden serwera.</string>
+  <string name="connection_info_cipher_inbound" tools:machine_translated="true">Şifrläme: serwerden kliende</string>
+  <string name="connection_info_mac_outbound" tools:machine_translated="true">Bütinlik: klientden serwera.</string>
+  <string name="connection_info_mac_inbound" tools:machine_translated="true">Bütinlik: serwerden kliende</string>
+  <string name="connection_info_integrated_mac" tools:machine_translated="true">Gurnama ulgamy bilen birleşdirilen.</string>
+  <string name="connection_info_post_quantum" tools:machine_translated="true">Kwantdan soňky açar çalşyşy</string>
+  <string name="connection_info_yes" tools:machine_translated="true">Hawa</string>
+  <string name="connection_info_no" tools:machine_translated="true">Ýok</string>
+  <string name="connection_info_port_forwards" tools:machine_translated="true">Port ýöneldirmeleri</string>
+  <string name="connection_info_configured_source" tools:machine_translated="true">Çeşme gurnaldy.</string>
+  <string name="connection_info_bound_port" tools:machine_translated="true">Bellenen port</string>
+  <string name="connection_info_not_bound" tools:machine_translated="true">Baglanmadyk.</string>
+  <string name="connection_info_forward_status" tools:machine_translated="true">Portyň häzirki ýagdaýy</string>
+  <string name="connection_info_forward_active" tools:machine_translated="true">Aktiw</string>
+  <string name="connection_info_forward_inactive" tools:machine_translated="true">Hereket etmeýär.</string>
+  <string name="connection_info_forward_destination" tools:machine_translated="true">Gutaryş ýeri</string>
+  <string name="crypto_policy_title" tools:machine_translated="true">Kriptografik syýasat</string>
+  <string name="crypto_policy_default" tools:machine_translated="true">Standart görnüşi</string>
+  <string name="crypto_policy_future" tools:machine_translated="true">Geljek</string>
+  <string name="crypto_policy_legacy" tools:machine_translated="true">Öňki</string>
+  <string name="crypto_policy_fips" tools:machine_translated="true">FIPS algoritmleri</string>
+  <string name="crypto_policy_custom" tools:machine_translated="true">Kesgitlenän</string>
+  <string name="crypto_policy_default_subtitle" tools:machine_translated="true">Maslahat berilýän algoritmalar we açar ululyklary</string>
+  <string name="crypto_policy_future_subtitle" tools:machine_translated="true">Kwantdan soňky açar üýtgeşmesini talep ediň.</string>
+  <string name="crypto_policy_fips_subtitle" tools:machine_translated="true">Algoritmleri çäklendiriň; FIPS tarapyndan bellenilmedik.</string>
+  <string name="crypto_policy_legacy_subtitle" tools:machine_translated="true">Öňki algoritm ulanyp bolýar, şonuň üçin ulgamlar biri-birine laýyk gelsin.</string>
+  <string name="crypto_policy_custom_subtitle" tools:machine_translated="true">Algoritmleri we iň az açar ululygyny saýlaň.</string>
+  <string name="crypto_policy_default_summary" tools:machine_translated="true">SSH kitaphanasy tarapyndan goldanylýan häzirki zaman algoritmalary we açar ululygynyň talaplary.</string>
+  <string name="crypto_policy_future_summary" tools:machine_translated="true">Kwantdan soňky giňişleýin açar çalşyşy, 256 bitlik şifrlama açarlary we has gowy RSA açarlary talep edýär.</string>
+  <string name="crypto_policy_fips_summary" tools:machine_translated="true">Algoritmleriň saýlanmagyna çäklendirmeler girizýär; FIPS-iň dogrulandyrylmagyny üpjün etmeýär.</string>
+  <string name="crypto_policy_legacy_summary" tools:machine_translated="true">Öňki algoritmalar we kiçi RSA we DH açarlar ulanyp bolýar, bu bolsa ulgamda ýöriteleşdirilmegi üpjün edýär. Häzirki zaman algoritmalary esasy bolup galýar.</string>
+  <string name="crypto_policy_custom_summary" tools:machine_translated="true">Standart görnüşi özelleştirin. Algoritmleri saýlap almak we açaryň minimal ululygyny kesgitlemek özbaşdak amala aşyrylýar.</string>
+  <string name="crypto_minimum_rsa" tools:machine_translated="true">Kiçi RSA bitleri</string>
+  <string name="crypto_minimum_dh" tools:machine_translated="true">Kiçi DH bitleri</string>
+  <string name="crypto_inherit_bits" tools:machine_translated="true">Standart görnüşden al (%1$d bit).</string>
+  <string name="crypto_minimum_summary" tools:machine_translated="true">Boş goýsaň, ýagdaýy üýtgetmezden, esli ýagdaýda galýar. Şeýle-de, aýratyn öňden bellenen algoritmalar üçin hem geçerlidir.</string>
+  <string name="crypto_minimum_invalid" tools:machine_translated="true">Kiçeligi 1024 bitden az bolmaly. DH-nyň kiçeligi 8192 bitden geçmeli däldir.</string>
+  <string name="crypto_category_kex" tools:machine_translated="true">Kilidi çalşyş algoritmalary</string>
+  <string name="crypto_category_cipher" tools:machine_translated="true">Şifrlama algoritmalary</string>
+  <string name="crypto_category_mac" tools:machine_translated="true">Habar tassyklaýjy algoritmalar</string>
+  <string name="crypto_category_hostkey" tools:machine_translated="true">Host açarynyň algoritmalary</string>
+  <string name="crypto_category_pubkey" tools:machine_translated="true">Açyk açar bilen tanyşdyryş algoritmalary</string>
+  <string name="crypto_mode_title" tools:machine_translated="true">Saýlama reżimi</string>
+  <string name="crypto_mode_default" tools:machine_translated="true">Standart ulgamdan al</string>
+  <string name="crypto_mode_delta" tools:machine_translated="true">Standart görnüşi üýtget.</string>
+  <string name="crypto_mode_exact" tools:machine_translated="true">Diňe şu ýerleri ulan</string>
+  <string name="crypto_apply" tools:machine_translated="true">Ulgamaga geçiň</string>
+  <string name="crypto_expression" tools:machine_translated="true">Algoritmiň nyşany</string>
+  <string name="crypto_expression_help" tools:machine_translated="true">Örän bilen bölünen adlar. “Standart ulgamyny üýtget” bölüminde, her ady ^ (ilki), + (goşmak) ýa-da - (çykarmak) belgileri bilen başlaň.</string>
+  <string name="crypto_expression_invalid" tools:machine_translated="true">Öňki däldir ýa-da özboluşly SSH ady ulanyň we bir sanawy saýlaň. Sanawlar boş bolmaly däldir.</string>
+  <string name="crypto_effective_order" tools:machine_translated="true">Şertli talap edilen tertip</string>
+  <string name="crypto_algorithm_unavailable" tools:machine_translated="true">Bu enjamda ulanylmaýar; konfigurasiýaňyzda saklanýar.</string>
+  <string name="crypto_algorithm_filtered" tools:machine_translated="true">Kiçelme çägi esasynda çykaryldy.</string>
+  <string name="crypto_algorithm_default" tools:machine_translated="true">Standartda işläp durýar</string>
+  <string name="crypto_algorithm_optional" tools:machine_translated="true">Elýeterli; Standart ýagdaýda işleýär.</string>
+  <string name="crypto_prepend" tools:machine_translated="true">Ilki bilen</string>
+  <string name="crypto_append" tools:machine_translated="true">Goşmak</string>
+  <string name="crypto_exclude" tools:machine_translated="true">Çykaryp goýuň</string>
+  <string name="crypto_inherit" tools:machine_translated="true">Standart görnüşi ulan.</string>
+  <string name="crypto_reason_unsupported" tools:machine_translated="true">bu kitaphanada ulanylmady.</string>
+  <string name="crypto_reason_unavailable" tools:machine_translated="true">ulanylan şifrlama serişdeleriniň ýokarladygy sebäpli mümkin däl.</string>
+  <string name="crypto_reason_dh_small" tools:machine_translated="true">DH topary, bellenen minimumdan kiçi.</string>
+  <string name="crypto_reason_rsa_small" tools:machine_translated="true">açaryň ýa-da şahadatnamäniň RSA-nyň ýa-da şahadatnama düzgünleriniň talaplaryna laýyk gelmeýär.</string>
+  <string name="crypto_connection_warning" tools:machine_translated="true">Duýduryş — %1$s: %2$s: %3$s geçildi (%4$s).</string>
+  <string name="crypto_no_algorithms" tools:machine_translated="true">Kriptografik saýasat ulanylýan %1$s-iň ýoklugyna getirýär.</string>
+  <string name="crypto_policy_failed" tools:machine_translated="true">Kriptografik saýasat %1$s üçin ýeterlik däldi: %2$s.</string>
+  <string name="crypto_policy_host" tools:machine_translated="true">Kriptografik syýasat — %1$s</string>
+  <string name="crypto_minimums" tools:machine_translated="true">Kiçelräk açar ölçegleri</string>
+  <string name="crypto_minimum_values" tools:machine_translated="true">RSA: %1$d bit; çäkli meýdanly DH: %2$d bit</string>
+  <string name="crypto_show_effective_order" tools:machine_translated="true">Çözülen algoritmleriň saýlanan tertibini görkez.</string>
+  <string name="crypto_hide_effective_order" tools:machine_translated="true">Çözülen algoritm saýlama tertibini gizle.</string>
+  <string name="crypto_change_algorithm_state" tools:machine_translated="true">%1$s üçin ýagdaýy üýtget.</string>
+  <string name="crypto_states_help" tools:machine_translated="true">^ Ilki bilen ulan · + Goşmak · ✓ Standart düzüri ulanmak · − Çykarmak</string>
+  <string name="keyboard_key_ctrl" tools:machine_translated="true">Ctrl</string>
+  <string name="keyboard_key_alt" tools:machine_translated="true">Alt</string>
+  <string name="keyboard_key_shift" tools:machine_translated="true">Üýtgetmek</string>
+  <string name="keyboard_key_escape" tools:machine_translated="true">Esc</string>
+  <string name="keyboard_key_tab" tools:machine_translated="true">Tab düwmesi</string>
+  <string name="keyboard_key_enter" tools:machine_translated="true">Giriz</string>
+  <string name="keyboard_key_backspace" tools:machine_translated="true">Geri aýryň düwmesi</string>
+  <string name="keyboard_key_delete" tools:machine_translated="true">Aýyrmak</string>
+  <string name="keyboard_key_insert" tools:machine_translated="true">Goýuň</string>
+  <string name="keyboard_key_arrow_up" tools:machine_translated="true">↑</string>
+  <string name="keyboard_key_arrow_down" tools:machine_translated="true">↓</string>
+  <string name="keyboard_key_arrow_left" tools:machine_translated="true">←</string>
+  <string name="keyboard_key_arrow_right" tools:machine_translated="true">→</string>
+  <string name="keyboard_key_home" tools:machine_translated="true">Baş sahypa</string>
+  <string name="keyboard_key_end" tools:machine_translated="true">Ahyry</string>
+  <string name="keyboard_key_page_up" tools:machine_translated="true">Sahyany öňe geçir</string>
+  <string name="keyboard_key_page_down" tools:machine_translated="true">Sahapany aşak hereketdir</string>
+  <string name="keyboard_key_text_input" tools:machine_translated="true">Tekstiň girizilmegi</string>
+  <string name="keyboard_key_toggle_compose" tools:machine_translated="true">Birleşdir</string>
+  <string name="keyboard_key_toggle_ime" tools:machine_translated="true">Klawiatur</string>
+  <string name="keyboard_key_f1" tools:machine_translated="true">F1</string>
+  <string name="keyboard_key_f2" tools:machine_translated="true">F2</string>
+  <string name="keyboard_key_f3" tools:machine_translated="true">F3</string>
+  <string name="keyboard_key_f4" tools:machine_translated="true">F4</string>
+  <string name="keyboard_key_f5" tools:machine_translated="true">F5</string>
+  <string name="keyboard_key_f6" tools:machine_translated="true">F6</string>
+  <string name="keyboard_key_f7" tools:machine_translated="true">F7</string>
+  <string name="keyboard_key_f8" tools:machine_translated="true">F8</string>
+  <string name="keyboard_key_f9" tools:machine_translated="true">F9</string>
+  <string name="keyboard_key_f10" tools:machine_translated="true">F10</string>
+  <string name="keyboard_key_f11" tools:machine_translated="true">F11</string>
+  <string name="keyboard_key_f12" tools:machine_translated="true">F12</string>
+  <string name="keyboard_settings_title" tools:machine_translated="true">Terminal klawiaturasy</string>
+  <string name="keyboard_layouts" tools:machine_translated="true">Klawiaturanyň düzümleri</string>
+  <string name="keyboard_macros" tools:machine_translated="true">Ortak makrolar</string>
+  <string name="keyboard_missing_macro" tools:machine_translated="true">Makro ýok.</string>
+  <string name="keyboard_unsupported" tools:machine_translated="true">Goldanmaýan gurluş</string>
+  <string name="keyboard_action_failed" tools:machine_translated="true">Klawiaturanyň hereketi ýalňyşdy.</string>
+  <string name="keyboard_move_up" tools:machine_translated="true">Ýokary süýşür</string>
+  <string name="keyboard_move_down" tools:machine_translated="true">Aşaşrak hereket ediň</string>
+  <string name="keyboard_move_left" tools:machine_translated="true">Çep tarapa hereket ediň.</string>
+  <string name="keyboard_move_right" tools:machine_translated="true">Saňa tarap hereket et.</string>
+  <string name="keyboard_off" tools:machine_translated="true">Öçürildi</string>
+  <string name="keyboard_once" tools:machine_translated="true">Kiçi klawiş</string>
+  <string name="keyboard_locked" tools:machine_translated="true">Kilitleýin</string>
+  <string name="keyboard_new_layout" tools:machine_translated="true">Jaňy düzüliş</string>
+  <string name="keyboard_new_macro" tools:machine_translated="true">Jaňy makro</string>
+  <string name="keyboard_copy_suffix" tools:machine_translated="true">(kopyala)</string>
+  <string name="keyboard_back" tools:machine_translated="true">Yza</string>
+  <string name="keyboard_error" tools:machine_translated="true">Üzgünlik bildirýäris, üýtgetmäni ulanyp bolmady: %1$s</string>
+  <string name="keyboard_add_layout" tools:machine_translated="true">Düzüni goş.</string>
+  <string name="keyboard_add_macro" tools:machine_translated="true">Makro goşmak</string>
+  <string name="keyboard_edit" tools:machine_translated="true">Üýtgetmek</string>
+  <string name="keyboard_duplicate" tools:machine_translated="true">Gatnaşykly</string>
+  <string name="keyboard_delete" tools:machine_translated="true">Aýyrmak</string>
+  <string name="keyboard_default" tools:machine_translated="true">Programmanyň deslapky sazlamasy hökmünde ulan</string>
+  <string name="keyboard_used_by" tools:machine_translated="true">Ulanylan ýeri: %1$s</string>
+  <string name="keyboard_confirm" tools:machine_translated="true">Täsdiqläň.</string>
+  <string name="keyboard_confirm_message" tools:machine_translated="true">Bu üýrüdilýän üýtgeşmäni ulanyňmy? Saklanan düzüwler ýitip biler. Düzüwleri dikeldýän wagtyňda umumy makrolar saklanar.</string>
+  <string name="keyboard_cancel" tools:machine_translated="true">Yatyr</string>
+  <string name="keyboard_name" tools:machine_translated="true">Ady</string>
+  <string name="keyboard_width" tools:machine_translated="true">Düğmeleriň giňligi (dp, ähli dügme üçin)</string>
+  <string name="keyboard_height" tools:machine_translated="true">Düğmeleriň beýikligi (dp, ähli dügmeler üçin)</string>
+  <string name="keyboard_grid_help" tools:machine_translated="true">Üzgertmek üçin düwme ýüzüne degiň. Degip, basyp saklaň, soňra hereket etdirip, ýerini üýtgetmäge çalyşyň. Bölümleriň arasynda hereket etdirip, düwmäni ýerinde saklap bilersiňiz ýa-da ýerinden aýyryp bilersiňiz. Düwmäniň ululygy ähli düwmeler üçin geçerlidir.</string>
+  <string name="keyboard_drag_button" tools:machine_translated="true">Düzüri üýtgetmek üçin düwme ýerini üýtgetmäge mümkinçilik ber.</string>
+  <string name="keyboard_add_button" tools:machine_translated="true">Gatlygy goş</string>
+  <string name="keyboard_visible" tools:machine_translated="true">Görünýär</string>
+  <string name="keyboard_row" tools:machine_translated="true">Hat (0-dan başlap)</string>
+  <string name="keyboard_column" tools:machine_translated="true">Kolon (0-dan başlap)</string>
+  <string name="keyboard_row_span" tools:machine_translated="true">Setiriň giňeldilmegi</string>
+  <string name="keyboard_column_span" tools:machine_translated="true">Sütüň giňişligi</string>
+  <string name="keyboard_remove_button" tools:machine_translated="true">Düwme aýyryň</string>
+  <string name="keyboard_save" tools:machine_translated="true">Saklaň</string>
+  <string name="keyboard_reset" tools:machine_translated="true">Öňki ýagdaýa getir</string>
+  <string name="keyboard_use_default" tools:machine_translated="true">Programmanyň ýadygär görnüşini ulan.</string>
+  <string name="keyboard_visual_editor" tools:machine_translated="true">Görünüşli redaktor</string>
+  <string name="keyboard_text_editor" tools:machine_translated="true">Tekst redaktory</string>
+  <string name="keyboard_macro_help" tools:machine_translated="true">Her bir setirde bir hereket: key ctrl+b, text \"hello\", key enter, bytes 1b 5b 41. Tekst JSON formatyndaky simwollary ulanýar.</string>
+  <string name="keyboard_steps" tools:machine_translated="true">Makro hereketleri</string>
+  <string name="keyboard_add_text" tools:machine_translated="true">Teksti goş</string>
+  <string name="keyboard_add_key" tools:machine_translated="true">Giriş ýazgyçy konfigurasiýasy: täze ýazgyçy goş.</string>
+  <string name="keyboard_add_bytes" tools:machine_translated="true">Baitleri goş.</string>
+  <string name="keyboard_text" tools:machine_translated="true">Iberiljek tekst</string>
+  <string name="keyboard_bytes" tools:machine_translated="true">Takyk baýt bahalary (on altylyk ulgamda)</string>
+  <string name="keyboard_character" tools:machine_translated="true">Simwol</string>
+  <string name="terminal_key_space" tools:machine_translated="true">Boşluk</string>
+  <string name="terminal_key_keypad" tools:machine_translated="true">Sanly klawiaturanyň %1$s düwmesi</string>
+  <string name="keyboard_button_label" tools:machine_translated="true">Düğmäniň ady</string>
+  <string name="keyboard_preset_citrus" tools:machine_translated="true">Sitrus</string>
+  <string name="keyboard_preset_citrus_subtitle" tools:machine_translated="true">Kiçi terminaliň düzgünleri</string>
+  <string name="keyboard_preset_last_stop" tools:machine_translated="true">Soňky saklanan ýer</string>
+  <string name="keyboard_preset_last_stop_subtitle" tools:machine_translated="true">Giňiş terminaliň dolandyryş düzümleri</string>
+  <string name="keyboard_preset_claw" tools:machine_translated="true">Penje</string>
+  <string name="keyboard_preset_claw_subtitle" tools:machine_translated="true">Claude Code üçin optimizirlenýär.</string>
+  <string name="keyboard_preset_scribe" tools:machine_translated="true">Ýazgy</string>
+  <string name="keyboard_preset_scribe_subtitle" tools:machine_translated="true">Codex CLI üçin optimizirlendi.</string>
+  <string name="keyboard_choose_preset" tools:machine_translated="true">Klaviaturanyň öňünden saýlanan görnüşini saýlaň.</string>
+  <string name="keyboard_original_layout" tools:machine_translated="true">Klassik CB</string>
+  <string name="keyboard_fit_to_width" tools:machine_translated="true">Ekran enine görä deňläşdir.</string>
+  <string name="keyboard_layer" tools:machine_translated="true">%1$d-nji gat</string>
+  <string name="keyboard_layer_short" tools:machine_translated="true">L%1$d</string>
+  <string name="keyboard_add_layer_switch" tools:machine_translated="true">Gatlak üýtgetmek</string>
+  <string name="keyboard_layer_destination" tools:machine_translated="true">Gatlak maksat ýeri</string>
+  <string name="keyboard_layer_next" tools:machine_translated="true">Kiçelmedik gelki gatlagy</string>
+  <string name="keyboard_fn" tools:machine_translated="true">FN</string>
+  <string name="keyboard_layer_empty" tools:machine_translated="true">Nysana nişanlanýan gatlak boş.</string>
+  <string name="keyboard_action_stop" tools:machine_translated="true">Saklaň</string>
+  <string name="keyboard_action_history" tools:machine_translated="true">Gysgaça taryhy</string>
+  <string name="keyboard_action_mode" tools:machine_translated="true">Režim</string>
+  <string name="keyboard_action_newline" tools:machine_translated="true">Jaňy setir</string>
+  <string name="keyboard_action_log" tools:machine_translated="true">Jurnal</string>
+  <string name="keyboard_action_edit" tools:machine_translated="true">Üýtgetmek</string>
+  <string name="keyboard_action_copy" tools:machine_translated="true">Kopyala</string>
+  <string name="keyboard_key_paste" tools:machine_translated="true">Göçürmek</string>
+  <string name="keyboard_shortcut_description" tools:machine_translated="true">%1$s (%2$s)</string>
+  <string name="keyboard_action_stop_full" tools:machine_translated="true">Kesmek</string>
+  <string name="keyboard_action_history_full" tools:machine_translated="true">Buýruklaryň taryhynda gözle</string>
+  <string name="keyboard_action_mode_full" tools:machine_translated="true">Özgerişli ygtyýar režimlerini ulanyň.</string>
+  <string name="keyboard_action_newline_full" tools:machine_translated="true">täze setiri goşmak</string>
+  <string name="keyboard_action_log_full" tools:machine_translated="true">Transkripti açyp-söndürmek</string>
+  <string name="keyboard_action_edit_full" tools:machine_translated="true">Daşky redaktory açyň.</string>
+  <string name="keyboard_action_copy_full" tools:machine_translated="true">Jogaby kopyala</string>
+  <string name="macro_assign" tools:machine_translated="true">Makro belläň</string>
+  <string name="macro_import" tools:machine_translated="true">Paýlaşylan makro import etmek</string>
+  <string name="macro_export" tools:machine_translated="true">Makro eksport etmek</string>
+  <string name="macro_none" tools:machine_translated="true">Saklanan makrolar ýok.</string>
+  <string name="automation_run_macro" tools:machine_translated="true">Makro ýerine ýetir.</string>
+  <string name="macro_choose" tools:machine_translated="true">Makro saýlaň</string>
+  <string name="macro_manage" tools:machine_translated="true">Makrolary dolandyryň.</string>
+  <string name="keyboard_selected" tools:machine_translated="true">Saýlanyldy</string>
+  <string name="keyboard_app_default" tools:machine_translated="true">Programmanyň başlangyç görnüşi</string>
+  <string name="keyboard_select" tools:machine_translated="true">Munu ulanýň.</string>
+  <string name="keyboard_change" tools:machine_translated="true">Düzümini üýgýtläň.</string>
+  <string name="keyboard_customize" tools:machine_translated="true">Özelleşdiriň</string>
+  <string name="keyboard_edit_shared" tools:machine_translated="true">Ortak düzüni üýtget</string>
+  <string name="keyboard_make_default" tools:machine_translated="true">Programmanyň deslapky sazlamasy hökmünde ulan</string>
+  <string name="keyboard_saving" tools:machine_translated="true">Saklanýar…</string>
+  <string name="keyboard_context_name" tools:machine_translated="true">%1$s — %2$s</string>
+  <string name="keyboard_copy_name" tools:machine_translated="true">Kesgitli</string>
+  <string name="keyboard_reset_inherited" tools:machine_translated="true">Miras edilen klawiaturany ulanýň.</string>
+  <string name="keyboard_inherit_named" tools:machine_translated="true">%1$s — %2$s</string>
+  <string name="keyboard_from_profile" tools:machine_translated="true">“%1$s” profildan</string>
+  <string name="keyboard_advanced" tools:machine_translated="true">Öňurýetili</string>
+  <string name="keyboard_usage_layout" tools:machine_translated="true">Klawiatur: %1$s</string>
+  <string name="keyboard_usage_automation" tools:machine_translated="true">Girizilenden soňky awtomatlaşdyrylan işlem: %1$s</string>
+  <string name="keyboard_usage_profile" tools:machine_translated="true">Profil: %1$s</string>
+  <string name="keyboard_usage_host" tools:machine_translated="true">Eýegeçi: %1$s</string>
+  <string name="keyboard_delete_layout_title" tools:machine_translated="true">“%1$s” düzümini silmek isleýäňizmi?</string>
+  <string name="keyboard_delete_macro_title" tools:machine_translated="true">“%1$s” makrony öçürmek isleýäňizmi?</string>
+  <string name="keyboard_delete_layout_message" tools:machine_translated="true">Bu düzülişden peýdalanýan host we profiller özleriniň ilki bilen bellenen klawiaturasyny ulanar. Eger bu programma üçin ilki bilen bellenen düzüliş bolsa, başga düzüliş ilki bilen bellenen düzüliş bolýar.</string>
+  <string name="keyboard_delete_macro_message" tools:machine_translated="true">Bu, makrony üleşdirilen kitaphanadan aýyrýar.</string>
+  <string name="keyboard_reset_message" tools:machine_translated="true">Bu düzülişiniň ilki başlangyç ýagdaýyndaky dükmelerini we ölçeglerini dikeldip bereliňmi? Üýtgeler, saklanyňyzda hereket edýär. Ortak makrolar saklanýar.</string>
+  <string name="macro_shared_title" tools:machine_translated="true">Paýlaşylan makro ýazylýan ýerini üýtgetmek?</string>
+  <string name="macro_shared_message" tools:machine_translated="true">Bu makro başga ýerde ulanylýar. Aýratyn nusgasyny ýasaň ýa-da onuň ähli ulanyjylary üçin paýlaşylan nusgasyny üýtget.</string>
+  <string name="macro_make_copy" tools:machine_translated="true">Kopyýasyny ýasaň.</string>
+  <string name="macro_edit_shared" tools:machine_translated="true">Ortak makro düzläň.</string>
+  <string name="macro_global_save_notice" tools:machine_translated="true">Makro ulanylýan ähli ýerlerde üýtgetmeleri saklaýar, hatda soňradan bu makrony ulanyp, redaktoryň beýleki böleklerini üýtgetseňiz-de.</string>
+  <string name="macro_remove_uses_first" tools:machine_translated="true">Bu makrony öçürmeden öň, bu ulanyşlary ýa-da täzeden kesgitläň.</string>
+  <string name="keyboard_session_only" tools:machine_translated="true">Bu seans.</string>
+  <string name="keyboard_read_only" tools:machine_translated="true">Bu serwer diňe okamaga niýetlenendir. Onuň klawiaturasyny üýtgetmek bolmaýar.</string>
+  <string name="keyboard_manage_layouts" tools:machine_translated="true">Düzümleri dolandyryň.</string>
+  <string name="keyboard_done" tools:machine_translated="true">Gutardyldy</string>
+  <string name="automation_draft_host" tools:machine_translated="true">Bu ädimler täze serwerde saklanar.</string>
+  <string name="automation_no_forwards_new_host" tools:machine_translated="true">Bu serweri saklaň we ýöneldişli işlemden öň port ýöneldişlerini goş.</string>
+  <string name="keyboard_action_type" tools:machine_translated="true">Hereket</string>
+  <string name="keyboard_action_key" tools:machine_translated="true">Giriş</string>
+  <string name="keyboard_action_macro" tools:machine_translated="true">Makro</string>
+  <string name="keyboard_action_modifier" tools:machine_translated="true">Üzgertiji</string>
+  <string name="keyboard_action_app" tools:machine_translated="true">Programyň hereketi</string>
+  <string name="keyboard_action_layer" tools:machine_translated="true">Gatlaky üýtget</string>
+  <string name="keyboard_usage_shared_layout" tools:machine_translated="true">Ortak düzüliş: ulanyjylar üçin täzelemeleri saklamak.</string>
+  <string name="keyboard_layout_unavailable" tools:machine_translated="true">Bu klawiaturanyň düzüli şu wagtda ulanylmaýar.</string>
+  <string name="keyboard_grid_advanced_help" tools:machine_translated="true">Her bölekde hatarlar we sütünler 0-dan başlanýar. Klawişa basylanda, ol bir hatar ýokarylykda görünýär. Sütünleriň ululygy, klawişanyň näçe öýjükden ybarat boljakdygyny kesgitläýär.</string>
+  <string name="keyboard_appearance" tools:machine_translated="true">Görünüşi</string>
+  <string name="keyboard_background_color" tools:machine_translated="true">Arka plan öwüti</string>
+  <string name="keyboard_text_color" tools:machine_translated="true">Tekstiň öwüşi</string>
+  <string name="keyboard_outline_color" tools:machine_translated="true">Çyzgyň öwüşginiň reňgi</string>
+  <string name="keyboard_color_value" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="keyboard_theme_color" tools:machine_translated="true">Temaň görnüşi</string>
+  <string name="keyboard_background_opacity" tools:machine_translated="true">Arka plan dury dälligi: %1$d%%</string>
+  <string name="keyboard_outlined" tools:machine_translated="true">Çyzgyly</string>
+  <string name="keyboard_outline_thickness" tools:machine_translated="true">Çyzgyň galynlygy: %1$.1f dp</string>
+  <string name="keyboard_reset_appearance" tools:machine_translated="true">Görünüşi dikeldin.</string>
+  <string name="keyboard_appearance_state_help" tools:machine_translated="true">Aktiw modifikatorlar we gatlak çalşyjylar temanyň öňe çykarylyş usulyny ulanýarlar.</string>
+  <string name="keyboard_behavior" tools:machine_translated="true">Hereket edýän ýagdaýy</string>
+  <string name="keyboard_repeat_on_hold" tools:machine_translated="true">Basylanda-da gaýtala</string>
+  <string name="keyboard_repeat_default" tools:machine_translated="true">Standart gaýtalanma rejimini ulanýaň.</string>
+  <string name="keyboard_haptics_app_setting" tools:machine_translated="true">Programmyň sazlamalary</string>
+  <string name="keyboard_haptics_on" tools:machine_translated="true">On</string>
+  <string name="keyboard_haptics_off" tools:machine_translated="true">Öçüriň</string>
+  <string name="keyboard_haptics_value" tools:machine_translated="true">Deňişmäniň täsirli ulgamly jogaby: %1$s</string>
+  <string name="keyboard_pinned_section" tools:machine_translated="true">Berkitilen düwmeçeler</string>
+  <string name="keyboard_scrolling_section" tools:machine_translated="true">Gözden geçirip bolýan klawişler</string>
+  <string name="keyboard_drop_section" tools:machine_translated="true">Klavyura redaktory bölümine geçirmek üçin açarlary şaýba.</string>
+  <string name="keyboard_pin_to_right" tools:machine_translated="true">Sağa gysgaýdyň.</string>
+  <string name="keyboard_navigation_summary" tools:machine_translated="true">Dizain ýerleşişini saýlaň, düwmeleri özleşdiriň we makroslary dolandyryň.</string>
+  <string name="keyboard_edit_layout_title" tools:machine_translated="true">Düzüni üýtget</string>
+  <string name="keyboard_edit_key_title" tools:machine_translated="true">Düzediň</string>
+  <string name="keyboard_layout_settings" tools:machine_translated="true">Düzüliş ulgamynyň gurnalyşlary</string>
+  <string name="keyboard_mode_scrollable" tools:machine_translated="true">Aýlamak mümkin</string>
+  <string name="keyboard_mode_fit" tools:machine_translated="true">Giňlige laýyklaşdyr</string>
+  <string name="keyboard_dimensions_summary" tools:machine_translated="true">%1$s · %2$s × %3$s dp</string>
+  <string name="keyboard_canvas_title" tools:machine_translated="true">Klawiatur</string>
+  <string name="keyboard_canvas_hint" tools:machine_translated="true">Üýtgetmek üçin dokuning · hereket etdirmek üçin basyp saklap, süýşürip geçiň.</string>
+  <string name="keyboard_pinned_hint" tools:machine_translated="true">Berkitilen düwmeler klawiaturanyň ahyrynda galýar (sagdan çep tarapa geçýän interfeýslerde çep tarapda).</string>
+  <string name="keyboard_scrolling_hint" tools:machine_translated="true">Klawiaturanyň ahyrky ýerinde saklamak üçin, klawişi \"Berkitilen klawişler\" bölümine sürün. Onu \"Sürülip bilýän klawişler\" bölümine gaýtaryp sürün, şonda ol berkitilmez.</string>
+  <string name="keyboard_group_expanded" tools:machine_translated="true">Giňeldildi</string>
+  <string name="keyboard_group_collapsed" tools:machine_translated="true">Gyçyrdy</string>
+  <string name="keyboard_edit_copy" tools:machine_translated="true">Kopyany düzläň.</string>
+  <string name="keyboard_continue_editing" tools:machine_translated="true">Üzgertmäni dowam ediň.</string>
+  <string name="keyboard_copy_help" tools:machine_translated="true">%1$s üçin täze düzüliş döredýär. Beýleki ulanyjylar özleriniň häzirki düzülişini saklaýarlar.</string>
+  <string name="keyboard_parent_save_hint" tools:machine_translated="true">Üzgertmeler şu hosta ýa-da profila saklanyňda hereket edýär.</string>
+  <string name="keyboard_key_save_hint" tools:machine_translated="true">Bu düwmeçäni saklamak, düzüliş nusgasyny täzelendirýär. Öz üýtgetmelerinizi saklamak üçin düzülişi saklaň.</string>
+  <string name="keyboard_placement" tools:machine_translated="true">Ýerleşdirilişi</string>
+  <string name="keyboard_show_key" tools:machine_translated="true">Klawaçany göräz</string>
+  <string name="keyboard_pin_choice" tools:machine_translated="true">Soňunda berkidildi</string>
+  <string name="keyboard_change_shortcut" tools:machine_translated="true">Gysga ýol düwmelerini üýtget</string>
+  <string name="keyboard_action_help" tools:machine_translated="true">Bu düwme basylanda näme etmelidigini saýlaň.</string>
+  <string name="keyboard_appearance_summary" tools:machine_translated="true">Arka plan, tekst we çyzgy</string>
+  <string name="keyboard_behavior_summary" tools:machine_translated="true">%1$s · Dokunma: %2$s</string>
+  <string name="keyboard_repeat_off" tools:machine_translated="true">Bir gezek basyň.</string>
+  <string name="keyboard_repeat_on" tools:machine_translated="true">Basylanda-da gaýtalanar.</string>
+  <string name="keyboard_advanced_summary" tools:machine_translated="true">Setir, sütun we düwme giňligi.</string>
+  <string name="keyboard_usage_count" tools:machine_translated="true">Ulanylýan ýerleriň sany: %1$d</string>
+  <string name="keyboard_remove_key_message" tools:machine_translated="true">Bu düwmeçäni maketden aýyryňmy?</string>
+  <string name="keyboard_key_discard_title" tools:machine_translated="true">Täzelikler girizilsinmi?</string>
+  <string name="keyboard_key_discard_message" tools:machine_translated="true">Bu üýtgeşmeleri düzüme uýgulanyň ýa-da olardan ýüz döndüriň.</string>
+  <string name="keyboard_apply_key" tools:machine_translated="true">Üzgertmeleri ulanyň</string>
+  <string name="keyboard_library_edit" tools:machine_translated="true">Dizany üýtgetmek</string>
+  <string name="keyboard_key_type" tools:machine_translated="true">Girişme ýa-da gysga ýol</string>
+  <string name="keyboard_preview_label" tools:machine_translated="true">Önünden geçmek</string>
+  <string name="keyboard_own_layout" tools:machine_translated="true">Kesgitli saýlama</string>
+  <string name="keyboard_inherited_selection" tools:machine_translated="true">Miras edilen düzülişden peýdalanyň.</string>
+  <string name="keyboard_more_layout_actions" tools:machine_translated="true">Düzüliş hereketleri</string>
+  <string name="keyboard_outline_preview" tools:machine_translated="true">Reňiň öňden görüş nusgasy</string>
+  <string name="keyboard_empty_layer" tools:machine_translated="true">Bu gatlağı işe girizmek üçin täze düwme goş.</string>
+  <string name="keyboard_immediate_hint" tools:machine_translated="true">Üýtgeşmeler şu terminala, tertibi saklap galanda taryp edilýär.</string>
+  <string name="keyboard_shared_confirm" tools:machine_translated="true">Bu düzülişi saklamak, onu ulanýan ähli adamlar üçin täzelänişleri ýaýbaýar. Iň soňky nusgasyny üýtgetmek mümkindir.</string>
+  <string name="keyboard_shared_title" tools:machine_translated="true">Ortak düzüni üýtgetmek?</string>
+  <string name="keyboard_this_configuration" tools:machine_translated="true">bu gurnama</string>
+  <string name="keyboard_builtin_presets" tools:machine_translated="true">Önünden ýörite taýýarlanan şablonlar</string>
+  <string name="keyboard_builtin_presets_help" tools:machine_translated="true">Önünden ýörite taýýarlanan şablonlar üýtgämez. Şablonlary üýtgetmek, özüňiň şahsy nusgangyňy döredýär.</string>
+  <string name="keyboard_builtin_preset" tools:machine_translated="true">Önünden kesilen şablon</string>
+  <string name="pref_zmodem_title" tools:machine_translated="true">Z-Modem arkalaşygyny işe giriz.</string>
+  <string name="pref_zmodem_summary" tools:machine_translated="true">SSH we Telnet ulgam arkaly uzakdaky faýllary ýükläp almagy we ýüklemegi anyklaň.</string>
+  <string name="zmodem_title" tools:machine_translated="true">Z-Modem faýlyny geçirmek</string>
+  <string name="zmodem_progress" tools:machine_translated="true">%1$s: %2$d bait</string>
+  <string name="zmodem_cancel" tools:machine_translated="true">Ýüklemäniň dowamyny bes et.</string>
+  <string name="zmodem_select" tools:machine_translated="true">Faýllary ýa-da ýüklemek üçin sanly ýerleri saýlaň.</string>
+  <string name="zmodem_failed" tools:machine_translated="true">Faýlyň geçirilmegi başarasyz boldy.</string>
+  <string name="zmodem_dismiss" tools:machine_translated="true">Ýatdan geçirmek</string>
+  <string name="zmodem_progress_total" tools:machine_translated="true">%1$s: %2$d / %3$d bait</string>
+  <string name="zmodem_cancelling" tools:machine_translated="true">Göçerilmegiňy bes edýäris…</string>
 </resources>

@@ -1,6 +1,6 @@
 /*
  * ConnectBot: simple, powerful, open-source SSH client for Android
- * Copyright 2025 Kenny Root
+ * Copyright 2025-2026 Kenny Root
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -62,10 +62,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import org.connectbot.R
 import org.connectbot.data.entity.PortForward
 import org.connectbot.ui.PreviewScreen
 import org.connectbot.ui.theme.ConnectBotTheme
+import java.util.UUID
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -73,6 +75,7 @@ fun PortForwardListScreen(
     onNavigateBack: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: PortForwardListViewModel = hiltViewModel(),
+    onNavigateToEditor: (UUID?) -> Unit = {},
 ) {
     val terminalManager = org.connectbot.ui.LocalTerminalManager.current
 
@@ -82,12 +85,16 @@ fun PortForwardListScreen(
 
     val uiState by viewModel.uiState.collectAsState()
 
+    LifecycleResumeEffect(viewModel) {
+        viewModel.refreshBridgeState()
+        onPauseOrDispose { }
+    }
+
     PortForwardListScreenContent(
         uiState = uiState,
         onNavigateBack = onNavigateBack,
+        onNavigateToEditor = onNavigateToEditor,
         onDeletePortForward = viewModel::deletePortForward,
-        onAddPortForward = viewModel::addPortForward,
-        onUpdatePortForward = viewModel::updatePortForward,
         onEnablePortForward = viewModel::enablePortForward,
         onDisablePortForward = viewModel::disablePortForward,
         modifier = modifier,
@@ -100,14 +107,11 @@ fun PortForwardListScreenContent(
     uiState: PortForwardListUiState,
     onNavigateBack: () -> Unit,
     onDeletePortForward: (PortForward) -> Unit,
-    onAddPortForward: (String, String, String, String, String) -> Unit,
-    onUpdatePortForward: (PortForward, String, String, String, String, String) -> Unit,
     onEnablePortForward: (PortForward) -> Unit,
     onDisablePortForward: (PortForward) -> Unit,
     modifier: Modifier = Modifier,
+    onNavigateToEditor: (UUID?) -> Unit = {},
 ) {
-    var showAddDialog by remember { mutableStateOf(false) }
-    var editingPortForward by remember { mutableStateOf<PortForward?>(null) }
     val snackbarHostState = remember { SnackbarHostState() }
 
     // Show snackbar when there's an error
@@ -134,7 +138,7 @@ fun PortForwardListScreenContent(
         },
         floatingActionButton = {
             FloatingActionButton(
-                onClick = { showAddDialog = true },
+                onClick = { onNavigateToEditor(null) },
                 // This matches the FloatingActionButtonMenu padding
                 modifier = Modifier.padding(end = 16.dp, bottom = 16.dp),
             ) {
@@ -185,7 +189,7 @@ fun PortForwardListScreenContent(
                             PortForwardListItem(
                                 portForward = portForward,
                                 isEnabled = portForward.isEnabled(),
-                                onEdit = { editingPortForward = portForward },
+                                onEdit = { onNavigateToEditor(portForward.id) },
                                 onDelete = { onDeletePortForward(portForward) },
                                 onEnable = { onEnablePortForward(portForward) },
                                 onDisable = { onDisablePortForward(portForward) },
@@ -196,38 +200,6 @@ fun PortForwardListScreenContent(
                 }
             }
         }
-    }
-
-    if (showAddDialog) {
-        PortForwardEditorDialog(
-            onDismiss = { showAddDialog = false },
-            onSave = { nickname, type, sourcePort, sourceAddr, destination ->
-                showAddDialog = false
-                onAddPortForward(nickname, type, sourcePort, sourceAddr, destination)
-            },
-        )
-    }
-
-    editingPortForward?.let { portForward ->
-        val initialDest = if (portForward.destAddr != null && portForward.destPort > 0) {
-            "${portForward.destAddr}:${portForward.destPort}"
-        } else {
-            portForward.destAddr ?: ""
-        }
-
-        PortForwardEditorDialog(
-            onDismiss = { editingPortForward = null },
-            onSave = { nickname, type, sourcePort, sourceAddr, destination ->
-                editingPortForward = null
-                onUpdatePortForward(portForward, nickname, type, sourcePort, sourceAddr, destination)
-            },
-            initialNickname = portForward.nickname,
-            initialType = portForward.type,
-            initialSourcePort = portForward.sourcePort.toString(),
-            initialSourceAddr = portForward.sourceAddr,
-            initialDestination = initialDest,
-            isEditing = true,
-        )
     }
 }
 
@@ -242,8 +214,6 @@ private fun PortForwardListScreenEmptyPreview() {
             ),
             onNavigateBack = {},
             onDeletePortForward = {},
-            onAddPortForward = { _, _, _, _, _ -> },
-            onUpdatePortForward = { _, _, _, _, _, _ -> },
             onEnablePortForward = {},
             onDisablePortForward = {},
         )
@@ -261,8 +231,6 @@ private fun PortForwardListScreenLoadingPreview() {
             ),
             onNavigateBack = {},
             onDeletePortForward = {},
-            onAddPortForward = { _, _, _, _, _ -> },
-            onUpdatePortForward = { _, _, _, _, _, _ -> },
             onEnablePortForward = {},
             onDisablePortForward = {},
         )
@@ -281,8 +249,6 @@ private fun PortForwardListScreenErrorPreview() {
             ),
             onNavigateBack = {},
             onDeletePortForward = {},
-            onAddPortForward = { _, _, _, _, _ -> },
-            onUpdatePortForward = { _, _, _, _, _, _ -> },
             onEnablePortForward = {},
             onDisablePortForward = {},
         )
@@ -297,34 +263,34 @@ private fun PortForwardListScreenPopulatedPreview() {
             uiState = PortForwardListUiState(
                 portForwards = listOf(
                     PortForward(
-                        id = 1,
+                        id = UUID(0, 1),
                         nickname = "MySQL Tunnel",
                         type = "Local",
                         sourceAddr = "localhost",
                         sourcePort = 3306,
                         destAddr = "db.internal",
                         destPort = 3306,
-                        hostId = 1,
+                        hostId = UUID(0, 1),
                     ).apply { setEnabled(true) },
                     PortForward(
-                        id = 2,
+                        id = UUID(0, 2),
                         nickname = "Web Server",
                         type = "Remote",
                         sourceAddr = "localhost",
                         sourcePort = 8080,
                         destAddr = "localhost",
                         destPort = 80,
-                        hostId = 1,
+                        hostId = UUID(0, 1),
                     ).apply { setEnabled(false) },
                     PortForward(
-                        id = 3,
+                        id = UUID(0, 3),
                         nickname = "SOCKS Proxy",
                         type = "Dynamic",
                         sourceAddr = "localhost",
                         sourcePort = 1080,
                         destAddr = "",
                         destPort = 0,
-                        hostId = 1,
+                        hostId = UUID(0, 1),
                     ).apply { setEnabled(true) },
                 ),
                 isLoading = false,
@@ -332,8 +298,6 @@ private fun PortForwardListScreenPopulatedPreview() {
             ),
             onNavigateBack = {},
             onDeletePortForward = {},
-            onAddPortForward = { _, _, _, _, _ -> },
-            onUpdatePortForward = { _, _, _, _, _, _ -> },
             onEnablePortForward = {},
             onDisablePortForward = {},
         )
@@ -354,12 +318,6 @@ private fun PortForwardListItem(
     var showMenu by remember { mutableStateOf(false) }
     Column(modifier = modifier) {
         ListItem(
-            headlineContent = {
-                Text(
-                    text = portForward.nickname,
-                    fontWeight = FontWeight.Bold,
-                )
-            },
             supportingContent = {
                 Column {
                     Text(
@@ -444,7 +402,12 @@ private fun PortForwardListItem(
                 }
             },
             modifier = Modifier.clickable { onEdit() },
-        )
+        ) {
+            Text(
+                text = portForward.nickname,
+                fontWeight = FontWeight.Bold,
+            )
+        }
         HorizontalDivider()
     }
 }

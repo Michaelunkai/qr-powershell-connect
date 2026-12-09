@@ -1,6 +1,6 @@
 /*
  * ConnectBot: simple, powerful, open-source SSH client for Android
- * Copyright 2025 Kenny Root
+ * Copyright 2025-2026 Kenny Root
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -21,8 +21,11 @@ import android.content.ContentValues
 import android.database.Cursor
 import android.util.Base64
 import androidx.room.RoomDatabase
+import androidx.sqlite.db.SupportSQLiteDatabase
+import org.connectbot.util.HostConstants
 import org.json.JSONArray
 import org.json.JSONObject
+import java.util.UUID
 
 /**
  * Schema-driven database exporter/importer.
@@ -96,36 +99,56 @@ class SchemaBasedExporter(
      * @return Map of table name to Pair of (inserted count, skipped count)
      */
     fun importFromJson(jsonString: String, tableNames: List<String>): Map<String, Pair<Int, Int>> {
-        val json = JSONObject(jsonString)
+        val json = ConfigurationJson.objectFrom(jsonString)
 
         val db = database.openHelper.writableDatabase
         val results = mutableMapOf<String, Pair<Int, Int>>()
 
         // Track ID mappings for foreign key remapping: tableName -> (oldId -> newId)
-        val idMappings = mutableMapOf<String, MutableMap<Long, Long>>()
+        val idMappings = mutableMapOf<String, MutableMap<String, String>>()
 
         // Process tables in order (parent tables first for foreign key resolution)
         for (tableName in tableNames) {
             val entitySchema = schema.getEntity(tableName) ?: continue
             val rows = json.optJSONArray(tableName) ?: continue
-            val idMapping = mutableMapOf<Long, Long>()
+            val idMapping = mutableMapOf<String, String>()
             idMappings[tableName] = idMapping
 
             var insertedCount = 0
             var skippedCount = 0
 
             // Find unique constraint for conflict detection
-            val uniqueFields = entitySchema.uniqueIndices
-                .firstOrNull()
-                ?.columnNames
-                ?: listOf("id")
+            val keyboardTable = tableName.startsWith("keyboard_")
+            val uniqueFields = if (keyboardTable) {
+                entitySchema.primaryKey.columnNames
+            } else {
+                entitySchema.uniqueIndices
+                    .firstOrNull()
+                    ?.columnNames
+                    ?: if (entitySchema.primaryKey.autoGenerate) {
+                        // Device-local numeric IDs cannot identify rows from another backup.
+                        // Without a natural unique index, deduplicate by the remapped contents.
+                        entitySchema.fields.filterNot { it.columnName == "id" || it.excluded }.map { it.columnName }
+                    } else if (tableName == "automation_actions") {
+                        entitySchema.primaryKey.columnNames
+                    } else {
+                        entitySchema.fields.filterNot { it.columnName == "id" || it.excluded }.map { it.columnName }
+                    }
+            }
 
             // Find foreign keys that need remapping
-            val foreignKeys = entitySchema.foreignKeys
+            val foreignKeys = entitySchema.foreignKeys + if (tableName == "automation_actions") {
+                listOf(ForeignKeySchema("port_forwards", listOf("forward_id"), listOf("id"), "NO ACTION"), ForeignKeySchema("keyboard_macros", listOf("macro_id"), listOf("id"), "NO ACTION"))
+            } else {
+                emptyList()
+            }
 
             for (i in 0 until rows.length()) {
                 val row = rows.getJSONObject(i)
-                val oldId = row.optLong("id", 0)
+                val oldId = row.optString("id", "")
+                if (tableName == "automation_actions" || keyboardTable) {
+                    require(UUID.fromString(oldId).toString() == oldId) { "Invalid UUID in $tableName" }
+                }
 
                 // Remap foreign key values using previously imported ID mappings
                 val remappedRow = remapForeignKeys(row, foreignKeys, idMappings, entitySchema)
@@ -193,10 +216,25 @@ class SchemaBasedExporter(
     private fun remapForeignKeys(
         row: JSONObject,
         foreignKeys: List<ForeignKeySchema>,
-        idMappings: Map<String, Map<Long, Long>>,
+        idMappings: Map<String, Map<String, String>>,
         entitySchema: EntitySchema,
     ): JSONObject {
-        val remapped = JSONObject(row.toString())
+        val remapped = JSONObject(row.toString()).put("repositoryId", EntityIds.LOCAL_TEXT)
+        val portableRefs = mapOf("profileId" to "profiles", "colorSchemeId" to "color_schemes", "pubkeyId" to "pubkeys")
+        portableRefs.forEach { (field, table) ->
+            if (remapped.has(field) && !remapped.isNull(field)) {
+                val old = remapped.get(field).toString()
+                val mapped = idMappings[table]?.get(old)
+                val fallback = when (field) {
+                    "profileId" -> EntityIds.DEFAULT_PROFILE.toString()
+                    "pubkeyId" -> HostConstants.PUBKEYID_ANY.toString()
+                    else -> old.toLongOrNull()?.let { EntityIds.legacyScheme(it).toString() } ?: old
+                }
+                remapped.put(field, mapped ?: fallback)
+            }
+        }
+        if (!remapped.has("pubkeyId") && entitySchema.fields.any { it.fieldPath == "pubkeyId" }) remapped.put("pubkeyId", HostConstants.PUBKEYID_ANY.toString())
+        if (!remapped.has("colorSchemeId") && entitySchema.fields.any { it.fieldPath == "colorSchemeId" }) remapped.put("colorSchemeId", EntityIds.DEFAULT_SCHEME.toString())
 
         for (fk in foreignKeys) {
             val referencedMapping = idMappings[fk.table] ?: continue
@@ -206,10 +244,10 @@ class SchemaBasedExporter(
                 val fieldPath = field.fieldPath
 
                 if (remapped.has(fieldPath)) {
-                    val oldValue = remapped.optLong(fieldPath, 0)
+                    val oldValue = remapped.optString(fieldPath, "")
                     val newValue = referencedMapping[oldValue]
                     if (newValue != null) {
-                        remapped.put(fieldPath, newValue)
+                        remapped.put(fieldPath, if (field.affinity == "INTEGER") newValue.toLong() else newValue)
                     } else {
                         // Foreign key references non-imported row, set to null
                         remapped.put(fieldPath, JSONObject.NULL)
@@ -225,12 +263,12 @@ class SchemaBasedExporter(
      * Find existing row ID by unique constraint.
      */
     private fun findExistingId(
-        db: androidx.sqlite.db.SupportSQLiteDatabase,
+        db: SupportSQLiteDatabase,
         tableName: String,
         row: JSONObject,
         uniqueFields: List<String>,
         entitySchema: EntitySchema,
-    ): Long? {
+    ): String? {
         val conditions = mutableListOf<String>()
         val args = mutableListOf<String>()
 
@@ -238,8 +276,12 @@ class SchemaBasedExporter(
             val field = entitySchema.fields.find { it.columnName == columnName } ?: continue
             val value = row.opt(field.fieldPath) ?: continue
 
-            conditions.add("$columnName = ?")
-            args.add(value.toString())
+            if (value == JSONObject.NULL) {
+                conditions.add("$columnName IS NULL")
+            } else {
+                conditions.add("$columnName = ?")
+                args.add(value.toString())
+            }
         }
 
         if (conditions.isEmpty()) return null
@@ -250,7 +292,7 @@ class SchemaBasedExporter(
         )
 
         return cursor.use {
-            if (it.moveToFirst()) it.getLong(0) else null
+            if (it.moveToFirst()) it.getString(0) else null
         }
     }
 
@@ -258,23 +300,28 @@ class SchemaBasedExporter(
      * Insert a new row into the database.
      */
     private fun insertRow(
-        db: androidx.sqlite.db.SupportSQLiteDatabase,
+        db: SupportSQLiteDatabase,
         tableName: String,
         row: JSONObject,
         entitySchema: EntitySchema,
-    ): Long {
+    ): String {
         val values = jsonToContentValues(row, entitySchema, excludeId = true)
-        return db.insert(tableName, 0, values)
+        val id = if (tableName == "automation_actions" || tableName.startsWith("keyboard_")) row.getString("id") else UUID.randomUUID().toString()
+        values.put("id", id)
+        if (entitySchema.fields.any { it.columnName == "repository_id" }) values.put("repository_id", EntityIds.LOCAL_TEXT)
+        if (tableName.startsWith("keyboard_")) require(UUID.fromString(id).toString() == id) { "Invalid UUID" }
+        check(db.insert(tableName, 0, values) != -1L) { "Could not import $tableName" }
+        return id
     }
 
     /**
      * Update self-referencing foreign keys after all rows are imported.
      */
     private fun updateSelfReferences(
-        db: androidx.sqlite.db.SupportSQLiteDatabase,
+        db: SupportSQLiteDatabase,
         tableName: String,
         entitySchema: EntitySchema,
-        idMapping: Map<Long, Long>,
+        idMapping: Map<String, String>,
         originalRows: JSONArray,
     ) {
         // Find self-referencing fields (foreign keys that reference the same table)
@@ -282,7 +329,7 @@ class SchemaBasedExporter(
             entitySchema.foreignKeys.none { fk ->
                 fk.columns.contains(field.columnName)
             } && field.fieldPath.endsWith("Id") && field.fieldPath != "id" &&
-                field.affinity == "INTEGER"
+                field.fieldPath == "jumpHostId"
         }
 
         // Also check for explicit self-referencing foreign keys
@@ -300,13 +347,13 @@ class SchemaBasedExporter(
 
         for (i in 0 until originalRows.length()) {
             val row = originalRows.getJSONObject(i)
-            val oldId = row.optLong("id", 0)
+            val oldId = row.optString("id", "")
             val newId = idMapping[oldId] ?: continue
 
             for (field in allSelfRefFields) {
                 if (!row.has(field.fieldPath)) continue
-                val oldRefId = row.optLong(field.fieldPath, 0)
-                if (oldRefId == 0L) continue
+                val oldRefId = row.optString(field.fieldPath, "")
+                if (oldRefId.isEmpty()) continue
 
                 val newRefId = idMapping[oldRefId] ?: continue
 
@@ -332,7 +379,7 @@ class SchemaBasedExporter(
             if (excludeId && field.columnName == "id") continue
 
             // For excluded fields, provide default values if NOT NULL
-            if (field.excluded) {
+            if (field.excluded && field.fieldPath != "pubkeyId") {
                 if (field.notNull) {
                     when (field.affinity) {
                         "INTEGER" -> values.put(field.columnName, 0L)

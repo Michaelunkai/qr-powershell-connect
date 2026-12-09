@@ -27,18 +27,22 @@ import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
+import org.connectbot.data.EntityIds
 import org.connectbot.data.entity.Host
+import org.connectbot.service.DisconnectReason
 import org.connectbot.ui.screens.hostlist.ConnectionState
 import org.connectbot.ui.screens.hostlist.HostListScreen
 import org.connectbot.ui.screens.hostlist.HostListScreenContent
 import org.connectbot.ui.screens.hostlist.HostListTestTags
 import org.connectbot.ui.screens.hostlist.HostListUiState
 import org.connectbot.ui.theme.ConnectBotTheme
+import org.connectbot.util.HostConstants
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import java.util.UUID
 
 @HiltAndroidTest
 @RunWith(AndroidJUnit4::class)
@@ -155,8 +159,8 @@ class HostListScreenTest {
     }
 
     @Test
-    fun hostListScreen_showsSnackbar_whenShouldShowWarning() {
-        val warning = composeTestRule.activity.getString(R.string.notification_permission_denied_snackbar)
+    fun hostListScreen_doesNotWarnAboutBackgroundConnections() {
+        val warning = "Connections may drop when you switch apps"
 
         composeTestRule.setContent {
             ConnectBotTheme {
@@ -168,62 +172,6 @@ class HostListScreenTest {
                     onNavigateToPortForwards = {},
                     onNavigateToProfiles = {},
                     onNavigateToHelp = {},
-                    shouldShowNotificationWarning = { true },
-                    onNotificationSnackbarFinish = {},
-                )
-            }
-        }
-
-        composeTestRule
-            .onNodeWithText(warning)
-            .assertIsDisplayed()
-    }
-
-    @Test
-    fun hostListScreen_snackbarSettingsAction_navigatesToSettingsHighlight() {
-        var navigatedToSettingsHighlight = false
-        val settings = composeTestRule.activity.getString(R.string.list_menu_settings)
-
-        composeTestRule.setContent {
-            ConnectBotTheme {
-                HostListScreen(
-                    onNavigateToConsole = {},
-                    onNavigateToEditHost = {},
-                    onNavigateToSettings = {},
-                    onNavigateToSettingsHighlightConnPersist = { navigatedToSettingsHighlight = true },
-                    onNavigateToPubkeys = {},
-                    onNavigateToPortForwards = {},
-                    onNavigateToProfiles = {},
-                    onNavigateToHelp = {},
-                    shouldShowNotificationWarning = { true },
-                    onNotificationSnackbarFinish = {},
-                )
-            }
-        }
-
-        composeTestRule
-            .onNodeWithText(settings)
-            .performClick()
-
-        assertTrue(navigatedToSettingsHighlight)
-    }
-
-    @Test
-    fun hostListScreen_noSnackbar_whenShouldNotShowWarning() {
-        val warning = composeTestRule.activity.getString(R.string.notification_permission_denied_snackbar)
-
-        composeTestRule.setContent {
-            ConnectBotTheme {
-                HostListScreen(
-                    onNavigateToConsole = {},
-                    onNavigateToEditHost = {},
-                    onNavigateToSettings = {},
-                    onNavigateToPubkeys = {},
-                    onNavigateToPortForwards = {},
-                    onNavigateToProfiles = {},
-                    onNavigateToHelp = {},
-                    shouldShowNotificationWarning = { false },
-                    onNotificationSnackbarFinish = {},
                 )
             }
         }
@@ -313,8 +261,8 @@ class HostListScreenTest {
     @Test
     fun hostListScreenContent_hostRowsShowStateAndNavigate() {
         var navigatedHost: Host? = null
-        val connected = testHost(id = 1L, nickname = "prod", protocol = "ssh", color = "#4CAF50")
-        val disconnected = testHost(id = 2L, nickname = "legacy", protocol = "telnet", color = "#F44336")
+        val connected = testHost(id = UUID(0, 1), nickname = "prod", protocol = "ssh", color = "#4CAF50")
+        val disconnected = testHost(id = UUID(0, 2), nickname = "legacy", protocol = "telnet", color = "#F44336")
 
         setHostListContent(
             uiState = HostListUiState(
@@ -342,7 +290,7 @@ class HostListScreenTest {
     @Test
     fun hostListScreenContent_makingShortcutSelectsHost() {
         var selectedShortcutHost: Host? = null
-        val connected = testHost(id = 1L, nickname = "prod", protocol = "ssh", color = "#4CAF50")
+        val connected = testHost(id = UUID(0, 1), nickname = "prod", protocol = "ssh", color = "#4CAF50")
 
         setHostListContent(
             uiState = HostListUiState(hosts = listOf(connected)),
@@ -364,7 +312,7 @@ class HostListScreenTest {
         var forgottenHost: Host? = null
         var disconnectedHost: Host? = null
         var deletedHost: Host? = null
-        val host = testHost(id = 3L, nickname = "staging", protocol = "ssh")
+        val host = testHost(id = UUID(0, 3), nickname = "staging", protocol = "ssh")
 
         setHostListContent(
             uiState = HostListUiState(
@@ -409,7 +357,7 @@ class HostListScreenTest {
 
     @Test
     fun hostListScreenContent_disconnectDisabledWhenHostNotConnected() {
-        val host = testHost(id = 4L, nickname = "offline", protocol = "ssh", color = null)
+        val host = testHost(id = UUID(0, 4), nickname = "offline", protocol = "ssh", color = null)
 
         setHostListContent(
             uiState = HostListUiState(
@@ -422,6 +370,48 @@ class HostListScreenTest {
         composeTestRule
             .onNodeWithText(composeTestRule.activity.getString(R.string.list_host_disconnect))
             .assertIsNotEnabled()
+    }
+
+    @Test
+    fun unreadStatusExplainsReasonWithoutOpeningConsole() {
+        val host = testHost(id = UUID(0, 5), nickname = "dropped", protocol = "ssh", color = null)
+        var navigated = false
+        setHostListContent(
+            uiState = HostListUiState(
+                hosts = listOf(host),
+                connectionStates = mapOf(host.id to ConnectionState.UNREAD_OUTPUT),
+                disconnectReasons = mapOf(host.id to DisconnectReason.NETWORK_LOST),
+            ),
+            onNavigateToConsole = { navigated = true },
+        )
+        composeTestRule.onNodeWithContentDescription(
+            composeTestRule.activity.getString(R.string.host_status_unread_output),
+        ).performClick()
+        composeTestRule.onNodeWithText(
+            composeTestRule.activity.getString(
+                R.string.host_status_unread_explanation,
+                composeTestRule.activity.getString(R.string.host_status_network_lost),
+            ),
+        ).assertIsDisplayed()
+        assertTrue(!navigated)
+    }
+
+    @Test
+    fun disconnectedStatusExplainsIntentionalDisconnect() {
+        val host = testHost(id = UUID(0, 6), nickname = "closed", protocol = "ssh", color = null)
+        setHostListContent(
+            uiState = HostListUiState(
+                hosts = listOf(host),
+                connectionStates = mapOf(host.id to ConnectionState.DISCONNECTED),
+                disconnectReasons = mapOf(host.id to DisconnectReason.USER_REQUESTED),
+            ),
+        )
+        composeTestRule.onNodeWithContentDescription(
+            composeTestRule.activity.getString(R.string.image_description_disconnected),
+        ).performClick()
+        composeTestRule.onNodeWithText(
+            composeTestRule.activity.getString(R.string.host_status_user_disconnected),
+        ).assertIsDisplayed()
     }
 
     private fun openTopMenu() {
@@ -483,7 +473,7 @@ class HostListScreenTest {
     }
 
     private fun testHost(
-        id: Long,
+        id: UUID,
         nickname: String,
         protocol: String = "ssh",
         color: String? = "#2196F3",

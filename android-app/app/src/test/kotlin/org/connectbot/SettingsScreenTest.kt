@@ -17,30 +17,45 @@
 
 package org.connectbot
 
+import android.graphics.Bitmap
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeUp
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.filters.SdkSuppress
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
+import org.connectbot.data.EntityIds
 import org.connectbot.data.entity.Profile
 import org.connectbot.terminal.ImeShortcutInputMode
 import org.connectbot.ui.screens.settings.SettingsScreen
 import org.connectbot.ui.screens.settings.SettingsScreenContent
 import org.connectbot.ui.screens.settings.SettingsUiState
 import org.connectbot.ui.theme.ConnectBotTheme
+import org.connectbot.util.HostConstants
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import java.io.File
+import java.util.UUID
 
 @HiltAndroidTest
 @RunWith(AndroidJUnit4::class)
@@ -54,6 +69,109 @@ class SettingsScreenTest {
     @Before
     fun setUp() {
         hiltRule.inject()
+    }
+
+    @Test
+    @Config(sdk = [34], qualifiers = "w411dp-h891dp")
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    @SdkSuppress(minSdkVersion = 26)
+    fun captureTerminalKeyboardSettingsRow() {
+        setSettingsContent()
+        composeTestRule.onNode(hasScrollAction()).performScrollToNode(hasText(composeTestRule.activity.getString(R.string.pref_keyboard_category)))
+        composeTestRule.onNodeWithText(composeTestRule.activity.getString(R.string.keyboard_settings_title)).performScrollTo().assertIsDisplayed()
+        composeTestRule.onNode(hasScrollAction()).performTouchInput { swipeUp(startY = height * 0.8f, endY = height * 0.4f, durationMillis = 1000) }
+        val screenshot = File("build/reports/keyboard-redesign/settings-keyboard-row.png")
+        screenshot.parentFile!!.mkdirs()
+        screenshot.outputStream().use { output ->
+            composeTestRule.onRoot().captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, output)
+        }
+    }
+
+    @Test
+    fun fontManagementExplainsThatFontSelectionIsInProfiles() {
+        setSettingsContent()
+        val guidance = composeTestRule.activity.getString(R.string.pref_fonts_profile_guidance)
+        composeTestRule.onNode(hasScrollAction()).performScrollToNode(hasText(guidance))
+        composeTestRule.onNodeWithText(guidance).assertIsDisplayed()
+        composeTestRule.onNodeWithText(composeTestRule.activity.getString(R.string.pref_fontfamily_title)).assertDoesNotExist()
+    }
+
+    @Test
+    fun notificationSettingsLinkAppearsBelowMainSettingAndOpensSettings() {
+        var settingsOpened = false
+        setSettingsContent(onNotificationSettingsClick = { settingsOpened = true })
+
+        val main = composeTestRule.onNodeWithText(composeTestRule.activity.getString(R.string.pref_connection_alerts_title))
+        val channels = composeTestRule.onNodeWithText(composeTestRule.activity.getString(R.string.pref_notification_channels_title))
+        val wifi = composeTestRule.onNodeWithText(composeTestRule.activity.getString(R.string.pref_wifilock_title))
+        assertTrue(main.fetchSemanticsNode().boundsInRoot.bottom <= channels.fetchSemanticsNode().boundsInRoot.top)
+        assertTrue(channels.fetchSemanticsNode().boundsInRoot.bottom <= wifi.fetchSemanticsNode().boundsInRoot.top)
+
+        channels.performClick()
+        assertTrue(settingsOpened)
+    }
+
+    @Test
+    fun notificationSettingsLinkRemainsAvailableWhenMainSettingIsOff() {
+        setSettingsContent(uiState = SettingsUiState(connectionAlerts = false))
+
+        composeTestRule.onNodeWithText(composeTestRule.activity.getString(R.string.pref_connection_alerts_disabled_summary)).assertIsDisplayed()
+        composeTestRule.onNodeWithText(composeTestRule.activity.getString(R.string.pref_notification_channels_title)).assertIsDisplayed()
+    }
+
+    @Test
+    @Config(sdk = [34], qualifiers = "w411dp-h891dp")
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    @SdkSuppress(minSdkVersion = 26)
+    fun blockedNotificationsExplainBackgroundSupportAndOpenSettings() {
+        var settingsOpened = false
+        setSettingsContent(
+            uiState = SettingsUiState(connectionAlerts = false, notificationsAvailable = false),
+            onNotificationSettingsClick = { settingsOpened = true },
+        )
+        composeTestRule.onNodeWithText(composeTestRule.activity.getString(R.string.pref_connection_alerts_disabled_summary)).assertIsDisplayed()
+        val notice = composeTestRule.onNodeWithText(composeTestRule.activity.getString(R.string.pref_notifications_blocked))
+        notice.performScrollTo().assertIsDisplayed().performClick()
+        assertTrue(settingsOpened)
+        val screenshot = File("build/reports/connection-alerts-settings.png")
+        screenshot.parentFile!!.mkdirs()
+        screenshot.outputStream().use { output ->
+            composeTestRule.onRoot().captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, output)
+        }
+    }
+
+    @Test
+    @Config(sdk = [24])
+    fun legacyAlertTogglesAppearBelowMainSettingAndDefaultToOn() {
+        var bellEnabled: Boolean? = null
+        var lossEnabled: Boolean? = null
+        setSettingsContent(
+            onBellNotificationChange = { bellEnabled = it },
+            onConnectionLostNotificationChange = { lossEnabled = it },
+        )
+
+        val main = composeTestRule.onNodeWithText(composeTestRule.activity.getString(R.string.pref_connection_alerts_title))
+        val bells = composeTestRule.onNodeWithText(composeTestRule.activity.getString(R.string.pref_bell_notification_title))
+        val losses = composeTestRule.onNodeWithText(composeTestRule.activity.getString(R.string.pref_connection_lost_notification_title))
+        val wifi = composeTestRule.onNodeWithText(composeTestRule.activity.getString(R.string.pref_wifilock_title))
+        assertTrue(main.fetchSemanticsNode().boundsInRoot.bottom <= bells.fetchSemanticsNode().boundsInRoot.top)
+        assertTrue(bells.fetchSemanticsNode().boundsInRoot.bottom <= losses.fetchSemanticsNode().boundsInRoot.top)
+        assertTrue(losses.fetchSemanticsNode().boundsInRoot.bottom <= wifi.fetchSemanticsNode().boundsInRoot.top)
+
+        bells.performClick()
+        losses.performClick()
+        assertEquals(false, bellEnabled)
+        assertEquals(false, lossEnabled)
+    }
+
+    @Test
+    @Config(sdk = [24])
+    fun legacyAlertTogglesAreHiddenWhenMainSettingIsOff() {
+        setSettingsContent(uiState = SettingsUiState(connectionAlerts = false))
+
+        composeTestRule.onNodeWithText(composeTestRule.activity.getString(R.string.pref_connection_alerts_disabled_summary)).assertIsDisplayed()
+        composeTestRule.onNodeWithText(composeTestRule.activity.getString(R.string.pref_bell_notification_title)).assertDoesNotExist()
+        composeTestRule.onNodeWithText(composeTestRule.activity.getString(R.string.pref_connection_lost_notification_title)).assertDoesNotExist()
     }
 
     @Test
@@ -90,8 +208,8 @@ class SettingsScreenTest {
     }
 
     @Test
-    fun settingsScreen_displaysConnPersistPreference() {
-        val connPersistTitle = composeTestRule.activity.getString(R.string.pref_conn_persist_title)
+    fun settingsScreen_displaysConnectionAlertsPreference() {
+        val connectionAlertsTitle = composeTestRule.activity.getString(R.string.pref_connection_alerts_title)
 
         composeTestRule.setContent {
             ConnectBotTheme {
@@ -100,13 +218,13 @@ class SettingsScreenTest {
         }
 
         composeTestRule
-            .onNodeWithText(connPersistTitle)
+            .onNodeWithText(connectionAlertsTitle)
             .assertIsDisplayed()
     }
 
     @Test
-    fun settingsScreen_withHighlightConnPersist_scrollsToAndDisplaysConnPersist() {
-        val connPersistTitle = composeTestRule.activity.getString(R.string.pref_conn_persist_title)
+    fun settingsScreen_withHighlightConnectionAlerts_scrollsToAndDisplaysConnectionAlerts() {
+        val connectionAlertsTitle = composeTestRule.activity.getString(R.string.pref_connection_alerts_title)
 
         composeTestRule.setContent {
             ConnectBotTheme {
@@ -118,7 +236,7 @@ class SettingsScreenTest {
         }
 
         composeTestRule
-            .onNodeWithText(connPersistTitle)
+            .onNodeWithText(connectionAlertsTitle)
             .assertIsDisplayed()
     }
 
@@ -154,6 +272,31 @@ class SettingsScreenTest {
             .performClick()
 
         assertTrue(memkeysValue == false)
+    }
+
+    @Test
+    fun settingsScreenContent_pivSessionIdleShowsCurrentChoiceAndReturnsSelectedValue() {
+        var selected: String? = null
+        val title = composeTestRule.activity.getString(R.string.pref_piv_session_idle_title)
+        val current = composeTestRule.activity.getString(R.string.pref_piv_session_idle_15_minutes)
+        val never = composeTestRule.activity.getString(R.string.pref_piv_session_idle_never)
+
+        setSettingsContent(
+            uiState = SettingsUiState(pivSessionIdleSeconds = "900"),
+            onPivSessionIdleChange = { selected = it },
+        )
+
+        composeTestRule
+            .onNodeWithText(current)
+            .assertIsDisplayed()
+        composeTestRule
+            .onNodeWithText(title)
+            .performClick()
+        composeTestRule
+            .onNodeWithText(never)
+            .performClick()
+
+        assertTrue(selected == "0")
     }
 
     @Test
@@ -244,15 +387,15 @@ class SettingsScreenTest {
 
     @Test
     fun settingsScreenContent_defaultProfileDialogReturnsSelectedProfile() {
-        var selectedProfileId: Long? = null
+        var selectedProfileId: UUID? = null
         val defaultProfile = composeTestRule.activity.getString(R.string.pref_default_profile_title)
 
         setSettingsContent(
             uiState = SettingsUiState(
-                defaultProfileId = 2L,
+                defaultProfileId = UUID(0, 2),
                 availableProfiles = listOf(
-                    Profile(id = 1L, name = "Work"),
-                    Profile(id = 2L, name = "Home"),
+                    Profile(id = UUID(0, 1), name = "Work"),
+                    Profile(id = UUID(0, 2), name = "Home"),
                 ),
             ),
             onDefaultProfileChange = { selectedProfileId = it },
@@ -271,21 +414,25 @@ class SettingsScreenTest {
             .onNodeWithText("Work")
             .performClick()
 
-        assertTrue(selectedProfileId == 1L)
+        assertTrue(selectedProfileId == UUID(0, 1))
     }
 
     private fun setSettingsContent(
         uiState: SettingsUiState = SettingsUiState(),
         onAuthOnLaunchChange: (Boolean) -> Unit = {},
         onMemkeysChange: (Boolean) -> Unit = {},
-        onConnPersistChange: (Boolean) -> Unit = {},
+        onPivSessionIdleChange: (String) -> Unit = {},
+        onConnectionAlertsChange: (Boolean) -> Unit = {},
         onWifilockChange: (Boolean) -> Unit = {},
         onBackupkeysChange: (Boolean) -> Unit = {},
         onScrollbackChange: (String) -> Unit = {},
         onAddCustomTerminalType: (String) -> Unit = {},
         onRemoveCustomTerminalType: (String) -> Unit = {},
-        onDefaultProfileChange: (Long) -> Unit = {},
+        onDefaultProfileChange: (UUID) -> Unit = {},
         onImeShortcutInputModeChange: (ImeShortcutInputMode) -> Unit = {},
+        onBellNotificationChange: (Boolean) -> Unit = {},
+        onConnectionLostNotificationChange: (Boolean) -> Unit = {},
+        onNotificationSettingsClick: () -> Unit = {},
     ) {
         composeTestRule.setContent {
             ConnectBotTheme {
@@ -294,13 +441,13 @@ class SettingsScreenTest {
                     onNavigateBack = {},
                     onAuthOnLaunchChange = onAuthOnLaunchChange,
                     onMemkeysChange = onMemkeysChange,
-                    onConnPersistChange = onConnPersistChange,
+                    onPivSessionIdleChange = onPivSessionIdleChange,
+                    onConnectionAlertsChange = onConnectionAlertsChange,
                     onWifilockChange = onWifilockChange,
                     onBackupkeysChange = onBackupkeysChange,
                     onScrollbackChange = onScrollbackChange,
                     onAddCustomTerminalType = onAddCustomTerminalType,
                     onRemoveCustomTerminalType = onRemoveCustomTerminalType,
-                    onFontFamilyChange = {},
                     onAddCustomFont = {},
                     onRemoveCustomFont = {},
                     onClearFontError = {},
@@ -329,7 +476,9 @@ class SettingsScreenTest {
                     onBellChange = {},
                     onBellVolumeChange = {},
                     onBellVibrateChange = {},
-                    onBellNotificationChange = {},
+                    onBellNotificationChange = onBellNotificationChange,
+                    onConnectionLostNotificationChange = onConnectionLostNotificationChange,
+                    onNotificationSettingsClick = onNotificationSettingsClick,
                 )
             }
         }

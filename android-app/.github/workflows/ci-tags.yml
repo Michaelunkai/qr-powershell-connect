@@ -14,8 +14,9 @@ jobs:
     name: CI
     uses: ./.github/workflows/ci-build.yml
     permissions:
+      actions: read
       contents: write
       pull-requests: write
-    with:
-      is_push: true
+      id-token: write
+      attestations: write
     secrets: inherit

@@ -1,6 +1,104 @@
+﻿# PowerShell Connect 2.0.11 (source RECONSTRUCTED from APK, 2026-12-09)
+
+The 2.0.3-2.0.11 development line was lost with the E: working clone. The
+2.0.11 tree in this repository was reconstructed from the installed
+PowerShell-Connect-2.0.11.apk (versionCode 20011, 2.0.11-oss): the app base is
+upstream connectbot main @ 38d6d452 with PowerShell Connect branding, and the
+19 custom bridge/service/transport classes are decompiled Java marked
+RECONSTRUCTED-FROM-APK (not original source). See RECOVERY.md.
+
+---
+
 # Change Log
 All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](https://semver.org/).
+
+## [1.11.1][1.11.1]
+
+### Added
+- Add a known hosts management screen to view, import, and remove trusted keys from the host editor
+- Show recent app exit reasons in View Logs and allow saving the most recent available native crash report
+- Add a profile setting to choose whether bold text uses bright ANSI colors
+- Support ECDSA keys when forwarding the SSH authentication agent
+
+### Fixed
+- Fix a session picker crash when multiple connections use the same saved host
+- Apply the terminal keyboard vibration preference to all keys and immediately reflect preference changes
+- Prevent crashes and duplicate closes during SSH connection teardown
+- Reject cyclic, missing, or excessively long SSH jump host chains and clean up connections when a hop fails
+- Handle blank host shortcut labels and report shortcut creation failures
+- Keep imported keys available for retry when saving fails and prevent duplicate saves
+- Handle Android rejecting background service startup while keeping service binding usable
+- Report local shell native library loading failures as connection errors
+- Ignore back events from detached inputs
+- Handle terminal clipboard service failures without ending the session and move clipboard operations off the UI thread
+- Disconnect gracefully when character decoding fails
+- Prevent duplicate terminal relay readers and buffer corruption during connection startup
+- Fix dropdown positioning crashes in short windows
+- Apply language changes using the correct localized context
+- Report Curve25519 and ML-KEM hybrid key generation or agreement failures as connection errors instead of crashing
+- Prevent terminal accessibility crashes from stale or overlapping semantic ranges and correctly handle wide and combining characters
+- Fix bidirectional text rendering crashes when Unicode paragraph separators occur within a terminal row
+
+### Changed
+- Probe whether SSH public keys are accepted before attempting authentication to reduce rejected login attempts, and report when no authentication methods remain
+- Speed up rendering of shaded block characters by batching stipple drawing
+
+### Translations
+- Correct Arabic and Portuguese string formats that could cause crashes
+
+### Dependencies
+- Update ConnectBot sshlib (trilead-ssh2) from 2.2.48 to 2.2.50
+- Update ConnectBot termlib from 0.3.11 to 0.3.13
+
+## [1.11.0][1.11.0]
+
+### Added
+- Restore in-console session switching with preserved keyboard state and an optional swipe gesture
+- Add controls for full IME mode and for choosing whether Ctrl and Alt shortcuts use direct terminal input or the IME
+- Add profile-level support for iTerm2 and Kitty inline images, with off, per-session consent, and always-on policies
+- Add font shaping and fallback for Arabic and other complex scripts
+- Add improved rendering for combining characters, emoji sequences, box-drawing characters, and block characters
+- Add Mosh transport support with configurable per-host server network timeouts
+- Add action-based post-login automation to run sequence of prompts, inputs, delays, and port forward triggers
+- Add direct navigation to edit a host's profile from the host editor screen
+- Restore the optional Page Up and Page Down gesture in the console
+- Add host list indicators for unread output and connections needing attention, including disconnect reasons
+- Add richer session notifications, connection loss alerts, and per-session terminal bell muting
+
+### Fixed
+- Show bell notifications only while ConnectBot is not visible, and route bells through the currently visible console
+- Keep the console visible when the network drops and correctly detect VPN connectivity while reconnecting
+- Correctly copy terminal selections, including selections that cross the scrollback boundary
+- Improve IME input handling for Hangul, backspaces, wide characters, cursor context, and paste actions
+- Require bare domains detected as URLs to end at a token boundary
+- Handle malformed terminal OSC input without exposing its payload in logs
+- Close SSH sessions immediately on clean exit (such as Ctrl-D or exit command) instead of prompting to reconnect
+- Fix SSH teardown race condition when receiving remote EOF
+- Fix biometric RSA key authentication with Android Keystore by preferring RSA-SHA2 when servers omit signature algorithm advertisements
+- Accept any MIME type when importing JSON configurations to support various document providers, and enforce a safe file size limit
+- Reopen the software keyboard reliably when tapping the terminal
+- Preserve terminal dimensions when reconnecting SSH sessions
+- Keep background connection support enabled when notification permission is denied or connection alerts are disabled
+- Hide the software keyboard before navigating away from the console
+- Keep the title bar visible while the overflow menu is open without extending its timer when using terminal keys
+- Limit nickname autofill to initial host creation so editing connection details does not overwrite existing nicknames
+
+### Changed
+- Improve terminal rendering performance with frame-aware updates and less work on the UI thread
+- Unify editor screens (hosts, port forwards, pubkeys, profiles, palettes) with a floating save button, unsaved change tracking, discard confirmation, and improved keyboard handling
+- Convert the port forward editor from a dialog to a full-screen editor
+- Send terminal pixel dimensions in addition to rows and columns on resize
+- Reduce network queries during startup by querying only the active network
+- Show terminal keys by default and remove their text input button; text input remains available from the title bar
+- Keep protocol selection and connection details visible in the host editor, with advanced options limited to IP version, password, and Mosh settings
+
+### Translations
+- Update translations
+- Correct Indonesian SSH terminology and other machine and human translation errors
+
+### Dependencies
+- Update ConnectBot termlib from 0.1.0 to 0.3.11
 
 ## [1.10.9][1.10.9]
 
@@ -114,7 +212,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 - More clickable URLs
 
 ### Fixed
-- Non-ASCII characters (e.g., üé) can be typed again
+- Non-ASCII characters (e.g., Ã¼Ã©) can be typed again
 - SSH host key rotation for RSA keys no longer crashes
 - URLs with no handlers no longer crash
 
@@ -192,7 +290,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 ### Changed
 - Update to a newer sshlib with fixes for EdDSA providers in Google Play Services
 - Configure Ed25519 key generation to use 255 bits
-- Add reference to monochrome icon (by Niklas Höher)
+- Add reference to monochrome icon (by Niklas HÃ¶her)
 - Improve Proguard rules by ignoring `@Nullable` annotations
 - Upload native debug symbols during build
 - Pin GitHub Actions to use macOS 13 to avoid emulator issues
@@ -338,6 +436,8 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 - Color picker color numbers are now localized
 
 
+[1.11.1]: https://github.com/connectbot/connectbot/compare/v1.11.0...v1.11.1
+[1.11.0]: https://github.com/connectbot/connectbot/compare/v1.10.9...v1.11.0
 [1.10.9]: https://github.com/connectbot/connectbot/compare/v1.10.8...v1.10.9
 [1.10.8]: https://github.com/connectbot/connectbot/compare/v1.10.7...v1.10.8
 [1.10.7]: https://github.com/connectbot/connectbot/compare/v1.10.6...v1.10.7
@@ -362,3 +462,4 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 [1.8.5]: https://github.com/connectbot/connectbot/compare/v1.8.4...v1.8.5
 [1.8.4]: https://github.com/connectbot/connectbot/compare/v1.8.3...v1.8.4
 [1.8.3]: https://github.com/connectbot/connectbot/compare/v1.8.2...v1.8.3
+

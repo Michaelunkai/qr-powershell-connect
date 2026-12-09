@@ -1,6 +1,6 @@
 /*
  * ConnectBot: simple, powerful, open-source SSH client for Android
- * Copyright 2025 Kenny Root
+ * Copyright 2025-2026 Kenny Root
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -26,27 +26,24 @@ import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.Button
+import androidx.compose.material.icons.filled.Nfc
+import androidx.compose.material.icons.filled.Usb
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -61,7 +58,9 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import org.connectbot.R
+import org.connectbot.data.entity.Fido2Transport
 import org.connectbot.ui.PreviewScreen
+import org.connectbot.ui.components.EditorScaffold
 import org.connectbot.ui.theme.ConnectBotTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -72,9 +71,8 @@ fun PubkeyEditorScreen(
     viewModel: PubkeyEditorViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsState()
-    val currentOnNavigateBack by rememberUpdatedState(onNavigateBack)
-
     // Navigate back on successful save
+    val currentOnNavigateBack by rememberUpdatedState(onNavigateBack)
     LaunchedEffect(uiState.saveSuccess) {
         if (uiState.saveSuccess) {
             currentOnNavigateBack()
@@ -90,6 +88,7 @@ fun PubkeyEditorScreen(
         onNewPassword2Change = viewModel::updateNewPassword2,
         onUnlockAtStartupChange = viewModel::updateUnlockAtStartup,
         onConfirmUseChange = viewModel::updateConfirmUse,
+        onFido2TransportChange = viewModel::updateFido2Transport,
         onSave = viewModel::save,
         modifier = modifier,
     )
@@ -106,6 +105,7 @@ fun PubkeyEditorScreenContent(
     onNewPassword2Change: (String) -> Unit,
     onUnlockAtStartupChange: (Boolean) -> Unit,
     onConfirmUseChange: (Boolean) -> Unit,
+    onFido2TransportChange: (Fido2Transport) -> Unit,
     onSave: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -121,18 +121,15 @@ fun PubkeyEditorScreenContent(
         }
     }
 
-    Scaffold(
-        snackbarHost = { SnackbarHost(snackbarHostState) },
-        topBar = {
-            TopAppBar(
-                title = { Text(stringResource(R.string.title_pubkey_list)) },
-                navigationIcon = {
-                    IconButton(onClick = onNavigateBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.button_navigate_up))
-                    }
-                },
-            )
-        },
+    EditorScaffold(
+        title = stringResource(R.string.title_pubkey_list),
+        saveContentDescription = stringResource(R.string.portforward_save),
+        saveVisible = !uiState.isLoading && uiState.hasUnsavedChanges && uiState.canSave,
+        confirmDiscard = uiState.hasUnsavedChanges,
+        isSaving = uiState.isSaving,
+        onNavigateBack = onNavigateBack,
+        onSave = onSave,
+        snackbarHostState = snackbarHostState,
         modifier = modifier,
     ) { innerPadding ->
         when {
@@ -156,8 +153,7 @@ fun PubkeyEditorScreenContent(
                         .padding(innerPadding)
                         .fillMaxSize()
                         .verticalScroll(scrollState)
-                        .padding(16.dp)
-                        .imePadding(),
+                        .padding(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 88.dp),
                 ) {
                     // Nickname
                     OutlinedTextField(
@@ -178,7 +174,15 @@ fun PubkeyEditorScreenContent(
 
                     // Key Type (read-only)
                     OutlinedTextField(
-                        value = uiState.keyType,
+                        value = if (uiState.isPiv) {
+                            stringResource(
+                                R.string.pubkey_piv_type,
+                                uiState.keyType,
+                                uiState.pivSlot?.toString(16)?.uppercase().orEmpty(),
+                            )
+                        } else {
+                            uiState.keyType
+                        },
                         onValueChange = {},
                         label = { Text(stringResource(R.string.pubkey_editor_key_type_label)) },
                         modifier = Modifier.fillMaxWidth(),
@@ -188,78 +192,82 @@ fun PubkeyEditorScreenContent(
 
                     Spacer(modifier = Modifier.height(24.dp))
 
-                    // Change Password Section
-                    Text(
-                        text = stringResource(R.string.pubkey_change_password),
-                        style = MaterialTheme.typography.titleMedium,
-                    )
+                    if (uiState.isPiv) return@Column
 
-                    Spacer(modifier = Modifier.height(8.dp))
+                    if (uiState.canChangePassword) {
+                        // Change Password Section
+                        Text(
+                            text = stringResource(R.string.pubkey_change_password),
+                            style = MaterialTheme.typography.titleMedium,
+                        )
 
-                    if (uiState.isEncrypted) {
+                        Spacer(modifier = Modifier.height(8.dp))
+
+                        if (uiState.isEncrypted) {
+                            OutlinedTextField(
+                                value = uiState.oldPassword,
+                                onValueChange = onOldPasswordChange,
+                                label = { Text(stringResource(R.string.prompt_old_password)) },
+                                visualTransformation = PasswordVisualTransformation(),
+                                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                                modifier = Modifier.fillMaxWidth(),
+                                singleLine = true,
+                            )
+                            Spacer(modifier = Modifier.height(8.dp))
+                        }
+
                         OutlinedTextField(
-                            value = uiState.oldPassword,
-                            onValueChange = onOldPasswordChange,
-                            label = { Text(stringResource(R.string.prompt_old_password)) },
+                            value = uiState.newPassword1,
+                            onValueChange = onNewPassword1Change,
+                            label = { Text(stringResource(R.string.prompt_password)) },
+                            supportingText = { Text(stringResource(R.string.prompt_password_can_be_blank)) },
                             visualTransformation = PasswordVisualTransformation(),
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                             modifier = Modifier.fillMaxWidth(),
                             singleLine = true,
                         )
+
                         Spacer(modifier = Modifier.height(8.dp))
-                    }
 
-                    OutlinedTextField(
-                        value = uiState.newPassword1,
-                        onValueChange = onNewPassword1Change,
-                        label = { Text(stringResource(R.string.prompt_password)) },
-                        supportingText = { Text(stringResource(R.string.prompt_password_can_be_blank)) },
-                        visualTransformation = PasswordVisualTransformation(),
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                        modifier = Modifier.fillMaxWidth(),
-                        singleLine = true,
-                    )
+                        OutlinedTextField(
+                            value = uiState.newPassword2,
+                            onValueChange = onNewPassword2Change,
+                            label = {
+                                Text(
+                                    "${stringResource(R.string.prompt_password)} ${
+                                        stringResource(
+                                            R.string.prompt_again,
+                                        )
+                                    }",
+                                )
+                            },
+                            visualTransformation = PasswordVisualTransformation(),
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                            modifier = Modifier.fillMaxWidth(),
+                            singleLine = true,
+                            isError = uiState.passwordMismatch,
+                        )
 
-                    Spacer(modifier = Modifier.height(8.dp))
-
-                    OutlinedTextField(
-                        value = uiState.newPassword2,
-                        onValueChange = onNewPassword2Change,
-                        label = {
+                        if (uiState.passwordMismatch) {
                             Text(
-                                "${stringResource(R.string.prompt_password)} ${
-                                    stringResource(
-                                        R.string.prompt_again,
-                                    )
-                                }",
+                                text = stringResource(R.string.alert_passwords_do_not_match_msg),
+                                color = MaterialTheme.colorScheme.error,
+                                style = MaterialTheme.typography.bodySmall,
+                                modifier = Modifier.padding(start = 16.dp, top = 4.dp),
                             )
-                        },
-                        visualTransformation = PasswordVisualTransformation(),
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                        modifier = Modifier.fillMaxWidth(),
-                        singleLine = true,
-                        isError = uiState.passwordMismatch,
-                    )
+                        }
 
-                    if (uiState.passwordMismatch) {
-                        Text(
-                            text = stringResource(R.string.alert_passwords_do_not_match_msg),
-                            color = MaterialTheme.colorScheme.error,
-                            style = MaterialTheme.typography.bodySmall,
-                            modifier = Modifier.padding(start = 16.dp, top = 4.dp),
-                        )
+                        if (uiState.wrongPassword) {
+                            Text(
+                                text = stringResource(R.string.alert_wrong_password_msg),
+                                color = MaterialTheme.colorScheme.error,
+                                style = MaterialTheme.typography.bodySmall,
+                                modifier = Modifier.padding(start = 16.dp, top = 4.dp),
+                            )
+                        }
+
+                        Spacer(modifier = Modifier.height(24.dp))
                     }
-
-                    if (uiState.wrongPassword) {
-                        Text(
-                            text = stringResource(R.string.alert_wrong_password_msg),
-                            color = MaterialTheme.colorScheme.error,
-                            style = MaterialTheme.typography.bodySmall,
-                            modifier = Modifier.padding(start = 16.dp, top = 4.dp),
-                        )
-                    }
-
-                    Spacer(modifier = Modifier.height(24.dp))
 
                     // Options
                     Text(
@@ -318,15 +326,48 @@ fun PubkeyEditorScreenContent(
                         Text(stringResource(R.string.pubkey_confirm_use))
                     }
 
-                    Spacer(modifier = Modifier.height(24.dp))
+                    // FIDO2 Transport Selection (only for FIDO2 keys)
+                    if (uiState.isFido2) {
+                        Spacer(modifier = Modifier.height(24.dp))
 
-                    // Save Button
-                    Button(
-                        onClick = onSave,
-                        enabled = uiState.canSave,
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        Text(stringResource(R.string.portforward_save))
+                        Text(
+                            text = stringResource(R.string.fido2_transport_label),
+                            style = MaterialTheme.typography.titleMedium,
+                        )
+
+                        Spacer(modifier = Modifier.height(8.dp))
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            FilterChip(
+                                selected = uiState.fido2Transport == Fido2Transport.USB,
+                                onClick = { onFido2TransportChange(Fido2Transport.USB) },
+                                label = { Text(stringResource(R.string.fido2_transport_usb)) },
+                                leadingIcon = {
+                                    Icon(
+                                        imageVector = Icons.Filled.Usb,
+                                        contentDescription = null,
+                                        modifier = Modifier.size(18.dp),
+                                    )
+                                },
+                                modifier = Modifier.weight(1f),
+                            )
+                            FilterChip(
+                                selected = uiState.fido2Transport == Fido2Transport.NFC,
+                                onClick = { onFido2TransportChange(Fido2Transport.NFC) },
+                                label = { Text(stringResource(R.string.fido2_transport_nfc)) },
+                                leadingIcon = {
+                                    Icon(
+                                        imageVector = Icons.Filled.Nfc,
+                                        contentDescription = null,
+                                        modifier = Modifier.size(18.dp),
+                                    )
+                                },
+                                modifier = Modifier.weight(1f),
+                            )
+                        }
                     }
                 }
             }
@@ -349,6 +390,7 @@ private fun PubkeyEditorScreenLoadingPreview() {
             onNewPassword2Change = {},
             onUnlockAtStartupChange = {},
             onConfirmUseChange = {},
+            onFido2TransportChange = {},
             onSave = {},
         )
     }
@@ -370,6 +412,7 @@ private fun PubkeyEditorScreenErrorPreview() {
             onNewPassword2Change = {},
             onUnlockAtStartupChange = {},
             onConfirmUseChange = {},
+            onFido2TransportChange = {},
             onSave = {},
         )
     }
@@ -395,6 +438,7 @@ private fun PubkeyEditorScreenUnencryptedPreview() {
             onNewPassword2Change = {},
             onUnlockAtStartupChange = {},
             onConfirmUseChange = {},
+            onFido2TransportChange = {},
             onSave = {},
         )
     }
@@ -421,6 +465,7 @@ private fun PubkeyEditorScreenEncryptedPreview() {
             onNewPassword2Change = {},
             onUnlockAtStartupChange = {},
             onConfirmUseChange = {},
+            onFido2TransportChange = {},
             onSave = {},
         )
     }
@@ -449,6 +494,7 @@ private fun PubkeyEditorScreenPasswordMismatchPreview() {
             onNewPassword2Change = {},
             onUnlockAtStartupChange = {},
             onConfirmUseChange = {},
+            onFido2TransportChange = {},
             onSave = {},
         )
     }
@@ -478,6 +524,7 @@ private fun PubkeyEditorScreenWrongPasswordPreview() {
             onNewPassword2Change = {},
             onUnlockAtStartupChange = {},
             onConfirmUseChange = {},
+            onFido2TransportChange = {},
             onSave = {},
         )
     }

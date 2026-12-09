@@ -45,12 +45,14 @@ import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -64,6 +66,9 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import org.connectbot.R
 import org.connectbot.data.entity.Profile
 import org.connectbot.ui.common.getLocalizedFontDisplayName
+import org.connectbot.ui.common.getLocalizedFontWeightName
+import org.connectbot.ui.components.TextInputAlertDialog
+import org.connectbot.util.TerminalFontWeight
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -75,9 +80,17 @@ fun ProfileListScreen(
     viewModel: ProfileListViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsState()
+    val snackbar = remember { SnackbarHostState() }
+    LaunchedEffect(uiState.error) {
+        uiState.error?.let {
+            snackbar.showSnackbar(it)
+            viewModel.clearError()
+        }
+    }
 
     Scaffold(
         modifier = modifier,
+        snackbarHost = { SnackbarHost(snackbar) },
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(R.string.profile_list_title)) },
@@ -246,52 +259,49 @@ private fun CreateProfileDialog(
 ) {
     var name by remember { mutableStateOf("") }
 
-    AlertDialog(
+    TextInputAlertDialog(
         onDismissRequest = onDismiss,
+        onConfirm = { onConfirm(name) },
+        value = name,
+        onValueChange = { name = it },
+        confirmEnabled = name.isNotBlank(),
+        confirmButtonText = stringResource(R.string.profile_create_button),
+        dismissButtonText = stringResource(R.string.profile_create_cancel),
         title = { Text(stringResource(R.string.profile_create_dialog_title)) },
-        text = {
-            Column {
-                OutlinedTextField(
-                    value = name,
-                    onValueChange = { name = it },
-                    label = { Text(stringResource(R.string.profile_create_name_label)) },
-                    singleLine = true,
-                    isError = error != null,
-                    modifier = Modifier.fillMaxWidth(),
+        label = { Text(stringResource(R.string.profile_create_name_label)) },
+        supportingText = if (error != null) {
+            {
+                Text(
+                    text = error,
+                    color = MaterialTheme.colorScheme.error,
+                    style = MaterialTheme.typography.bodySmall,
                 )
-                if (error != null) {
-                    Text(
-                        text = error,
-                        color = MaterialTheme.colorScheme.error,
-                        style = MaterialTheme.typography.bodySmall,
-                        modifier = Modifier.padding(top = 4.dp),
-                    )
-                }
             }
+        } else {
+            null
         },
-        confirmButton = {
-            TextButton(
-                onClick = { onConfirm(name) },
-                enabled = name.isNotBlank(),
-            ) {
-                Text(stringResource(R.string.profile_create_button))
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text(stringResource(R.string.profile_create_cancel))
-            }
-        },
+        isError = error != null,
     )
 }
 
 @Composable
-private fun ProfileSummaryText(profile: Profile) {
+internal fun ProfileSummaryText(profile: Profile) {
     val parts = mutableListOf<String>()
 
     // Font
     val fontName = getLocalizedFontDisplayName(profile.fontFamily)
-    parts.add(stringResource(R.string.profile_summary_font, fontName, profile.fontSize))
+    val effectiveWeight = TerminalFontWeight.effectiveWeight(profile.fontWeight)
+    val fontSummary = if (effectiveWeight == TerminalFontWeight.NORMAL) {
+        stringResource(R.string.profile_summary_font, fontName, profile.fontSize)
+    } else {
+        stringResource(
+            R.string.profile_summary_font_with_weight,
+            fontName,
+            profile.fontSize,
+            getLocalizedFontWeightName(effectiveWeight),
+        )
+    }
+    parts.add(fontSummary)
 
     // Emulation
     parts.add(stringResource(R.string.profile_summary_emulation, profile.emulation))

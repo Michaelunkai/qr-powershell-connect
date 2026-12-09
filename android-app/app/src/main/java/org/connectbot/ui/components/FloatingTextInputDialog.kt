@@ -57,15 +57,11 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.OffsetMapping
-import androidx.compose.ui.text.input.TransformedText
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Popup
@@ -75,48 +71,6 @@ import androidx.preference.PreferenceManager
 import org.connectbot.R
 import org.connectbot.service.TerminalBridge
 import kotlin.math.roundToInt
-
-private const val NEWLINE_SYMBOL = "↩"
-private const val TAB_SYMBOL = "⇥"
-
-private object SpecialCharVisualTransformation : VisualTransformation {
-    override fun filter(text: AnnotatedString): TransformedText {
-        val original = text.text
-
-        // Build transformed string and a map from original index to transformed index
-        val transformedBuilder = StringBuilder()
-        val originalToTransformed = IntArray(original.length + 1)
-        for (i in original.indices) {
-            originalToTransformed[i] = transformedBuilder.length
-            when (original[i]) {
-                '\n' -> transformedBuilder.append("$NEWLINE_SYMBOL\n")
-                '\t' -> transformedBuilder.append(TAB_SYMBOL)
-                else -> transformedBuilder.append(original[i])
-            }
-        }
-        originalToTransformed[original.length] = transformedBuilder.length
-        val transformed = transformedBuilder.toString()
-
-        // Build reverse map from transformed index to original index
-        val transformedToOriginal = IntArray(transformed.length + 1)
-        for (i in original.indices) {
-            val tStart = originalToTransformed[i]
-            val tEnd = originalToTransformed[i + 1]
-            for (t in tStart until tEnd) {
-                transformedToOriginal[t] = i
-            }
-        }
-        transformedToOriginal[transformed.length] = original.length
-
-        val offsetMapping = object : OffsetMapping {
-            override fun originalToTransformed(offset: Int): Int = originalToTransformed[offset.coerceIn(0, original.length)]
-
-            override fun transformedToOriginal(offset: Int): Int = transformedToOriginal[offset.coerceIn(0, transformed.length)]
-        }
-
-        return TransformedText(AnnotatedString(transformed), offsetMapping)
-    }
-}
 
 private const val PREF_FLOATING_INPUT_X = "floating_input_x"
 private const val PREF_FLOATING_INPUT_Y = "floating_input_y"
@@ -146,12 +100,13 @@ fun FloatingTextInputDialog(
 ) {
     val context = LocalContext.current
     val prefs = remember { PreferenceManager.getDefaultSharedPreferences(context) }
-    val configuration = LocalConfiguration.current
+    val containerSize = LocalWindowInfo.current.containerSize
+    if (containerSize.width == 0 || containerSize.height == 0) return
     val density = LocalDensity.current
 
     // Calculate screen dimensions
-    val screenWidthPx = with(density) { configuration.screenWidthDp.dp.toPx() }
-    val screenHeightPx = with(density) { configuration.screenHeightDp.dp.toPx() }
+    val screenWidthPx = containerSize.width.toFloat()
+    val screenHeightPx = containerSize.height.toFloat()
     val minWidthPx = with(density) { MIN_WIDTH_DP.dp.toPx() }
     val minHeightPx = with(density) { MIN_HEIGHT_DP.dp.toPx() }
 
@@ -226,16 +181,16 @@ fun FloatingTextInputDialog(
                             MaterialTheme.colorScheme.primary,
                             RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp),
                         )
-                        .pointerInput(Unit) {
+                        .pointerInput(screenWidthPx, screenHeightPx) {
                             detectDragGestures { change, dragAmount ->
                                 change.consume()
                                 offsetX = (offsetX + dragAmount.x).coerceIn(
                                     0f,
-                                    screenWidthPx - windowWidthPx,
+                                    (screenWidthPx - windowWidthPx).coerceAtLeast(0f),
                                 )
                                 offsetY = (offsetY + dragAmount.y).coerceIn(
                                     0f,
-                                    screenHeightPx - windowHeightPx,
+                                    (screenHeightPx - windowHeightPx).coerceAtLeast(0f),
                                 )
                             }
                         }
@@ -316,16 +271,16 @@ fun FloatingTextInputDialog(
                         Box(
                             modifier = Modifier
                                 .size(24.dp)
-                                .pointerInput(Unit) {
+                                .pointerInput(screenWidthPx, screenHeightPx) {
                                     detectDragGestures { change, dragAmount ->
                                         change.consume()
                                         windowWidthPx = (windowWidthPx + dragAmount.x).coerceIn(
                                             minWidthPx,
-                                            screenWidthPx - offsetX,
+                                            (screenWidthPx - offsetX).coerceAtLeast(minWidthPx),
                                         )
                                         windowHeightPx = (windowHeightPx + dragAmount.y).coerceIn(
                                             minHeightPx,
-                                            screenHeightPx - offsetY,
+                                            (screenHeightPx - offsetY).coerceAtLeast(minHeightPx),
                                         )
                                     }
                                 },

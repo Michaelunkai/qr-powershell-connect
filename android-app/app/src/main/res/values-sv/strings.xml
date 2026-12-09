@@ -5,7 +5,6 @@
   <string name="title_pubkey_list">Publika nycklar</string>
   <string name="title_port_forwards_list">Vidarebefordring av portar</string>
   <string name="title_help">Hjälp</string>
-  <string name="title_colors">Färger</string>
   <string name="pubkey_generate">Generera</string>
   <string name="pubkey_delete">Ta bort nyckel</string>
   <string name="pubkey_gather_entropy">Samlar in entropi</string>
@@ -33,7 +32,6 @@
   <string name="prompt_allow_agent_to_use_key">Tillåt fjärrvärd att\nanvända nyckel \'%1$s\'?</string>
   <string name="host_verification_failure_warning_header">VARNING: IDENTIFIERING AV FJÄRRVÄRD HAR ÄNDRATS!</string>
   <string name="host_verification_failure_warning">MÖJLIGT INTRÅNGSFÖRSÖK!\nNågon skulle kunna avlyssna dig nu (man-in-the-middle attack)!\nDet är även möjligt att värdnyckeln just har ändrats.</string>
-  <string name="prompt_host_disconnected">Värden har kopplat ner anslutningen.\nStäng?</string>
   <string name="prompt_continue_connecting">Är du säker att du vill\nfortsätta att ansluta?</string>
   <string name="host_authenticity_warning">Identiteten av värden \'%1$s\' går ej att fastställa.</string>
   <string name="host_fingerprint">Värd %1$s nyckel-fingeravtryck är %2$s</string>
@@ -46,7 +44,6 @@
   <string name="pref_scrollback_title">Textbufferstorlek</string>
   <string name="pref_scrollback_summary">Storlek på textbuffer för varje konsol</string>
   <string name="pref_ui_category">Användargränssnitt</string>
-  <string name="pref_rotation_title">Rotationsläge</string>
   <string name="pref_fullscreen_title">Helskärm</string>
   <string name="pref_fullscreen_summary">Göm status medan konsol visas</string>
   <string name="pref_memkeys_title">Kom ihåg nycklar</string>
@@ -75,7 +72,6 @@
   <string name="hostpref_pubkeyid_title">Använd publik nyckelverifiering</string>
   <string name="hostpref_authagent_title">Använd SSH-verifieringsagent</string>
   <string name="hostpref_postlogin_title">Automatisering efter inloggning</string>
-  <string name="hostpref_postlogin_summary">Kommandon att köras på fjärrservern när verifierad</string>
   <string name="hostpref_compression_title">Kompression</string>
   <string name="hostpref_compression_summary">Detta kan hjälpa på långsammare nätverk</string>
   <string name="hostpref_wantsession_title">Starta shell-session</string>
@@ -109,10 +105,6 @@
   <string name="list_host_edit">Inställningar för värd</string>
   <string name="list_host_portforwards">Ändra vidarebefodringar av portar</string>
   <string name="list_host_delete">Ta bort värd</string>
-  <string name="list_rotation_default">Förvalt värde</string>
-  <string name="list_rotation_land">Tvinga horisontellt läge</string>
-  <string name="list_rotation_port">Tvinga vertikalt läge</string>
-  <string name="list_rotation_auto">Automatiskt</string>
   <string name="list_camera_ctrlaspace">Ctrl+A sen Space</string>
   <string name="list_camera_ctrla">Ctrl+A</string>
   <string name="list_camera_esc">Esc</string>
@@ -143,7 +135,6 @@
   <string name="notification_text">%1$s vill ha din uppmärksamhet.</string>
   <string name="no">Nej</string>
   <string name="yes">Ja</string>
-  <string name="menu_colors_reset">Återställ</string>
   <string name="app_is_running">ConnectBot är igång</string>
   <string name="app_copyright" tools:machine_translated="true">Copyright © Kenny Root</string>
   <string name="title_eula" tools:machine_translated="true">Licens</string>
@@ -177,8 +168,6 @@
   <string name="pubkey_import_reuse_password" tools:machine_translated="true">Använd samma lösenord för kryptering</string>
   <string name="pubkey_import_new_password" tools:machine_translated="true">Nytt lösenord</string>
   <string name="pubkey_import_confirm_password" tools:machine_translated="true">Bekräfta lösenord</string>
-  <string name="pubkey_list_empty" tools:machine_translated="true">Tryck på ”Meny” för att skapa eller importera nyckelpar.</string>
-  <string name="pubkey_unknown_format" tools:machine_translated="true">Okänt format</string>
   <string name="pubkey_unlock_message" tools:machine_translated="true">Ange lösenord för att låsa upp nyckeln \"%1$s\"</string>
   <string name="pubkey_nickname_exists" tools:machine_translated="true">En nyckel med detta alias finns redan.</string>
   <string name="prompt_username" tools:machine_translated="true">Användarnamn:</string>
@@ -228,8 +217,6 @@
   <string name="pref_ctrlfkeys_summary" tools:machine_translated="true">På programvarubaserade tangentbord skickar siffertangenterna F1–F10 när Ctrl-tangenten hålls nedtryckt.</string>
   <string name="pref_volumefont_title" tools:machine_translated="true">Volymknapparna ändrar teckenstorleken.</string>
   <string name="pref_volumefont_summary" tools:machine_translated="true">Teckenstorleken kan också ändras i profilinställningarna.</string>
-  <string name="pref_conn_persist_title" tools:machine_translated="true">Fortsätt vara ansluten i bakgrunden</string>
-  <string name="pref_conn_persist_summary" tools:machine_translated="true">Håll dina sessioner aktiva även när du växlar till andra appar</string>
   <string name="pref_stickymodifiers_title" tools:machine_translated="true">Modifierare som fastnar</string>
   <string name="only_alt" tools:machine_translated="true">Endast Alt</string>
   <string name="pref_bumpyarrows_summary" tools:machine_translated="true">Vibrera när du använder piltangenterna; användbart vid långsamma anslutningar.</string>
@@ -277,7 +264,7 @@
   <string name="profile_editor_section_terminal" tools:machine_translated="true">Terminal</string>
   <string name="profile_editor_font_family_title" tools:machine_translated="true">Teckensnittsfamilj</string>
   <string name="profile_editor_font_size_title" tools:machine_translated="true">Teckenstorlek: %d</string>
-  <string name="profile_editor_force_size_title" tools:machine_translated="true">Storlek på kraftfältet</string>
+  <string name="profile_editor_force_size_title" tools:machine_translated="true">Tvinga storlek</string>
   <string name="profile_editor_force_size_summary" tools:machine_translated="true">Tvinga terminalen att använda en specifik storlek (antal kolumner x antal rader) istället för att automatiskt anpassa sig till skärmens storlek.</string>
   <string name="profile_editor_force_size_enable" tools:machine_translated="true">Aktivera tvångsinställning av storlek.</string>
   <string name="profile_editor_force_size_columns" tools:machine_translated="true">Kolumner</string>
@@ -315,15 +302,11 @@
   <string name="terminal_auth_saved_password_fail" tools:machine_translated="true">Autentiseringen med det sparade lösenordet misslyckades</string>
   <string name="terminal_auth_biometric" tools:machine_translated="true">Begär biometrisk autentisering för nyckeln \"%1$s\"</string>
   <string name="terminal_auth_biometric_invalidated" tools:machine_translated="true">Den biometriska nyckeln \'%1$s\' har ogiltigförklarats. Detta kan hända när nya fingeravtryck registreras på enheten. Vänligen skapa en ny nyckel.</string>
-  <string name="list_color_schemes" tools:machine_translated="true">Färgteman</string>
-  <string name="button_manage_schemes" tools:machine_translated="true">Hantera färgteman</string>
   <string name="title_scheme_manager" tools:machine_translated="true">Hantera färgteman</string>
   <string name="button_new_scheme" tools:machine_translated="true">Nytt färgtema</string>
   <string name="button_duplicate_scheme" tools:machine_translated="true">Duplicera</string>
-  <string name="button_rename_scheme" tools:machine_translated="true">Byt namn</string>
   <string name="button_delete_scheme" tools:machine_translated="true">Ta bort</string>
   <string name="dialog_title_new_scheme" tools:machine_translated="true">Nytt färgschema</string>
-  <string name="dialog_title_rename_scheme" tools:machine_translated="true">Byt namn på färgtema</string>
   <string name="label_scheme_name" tools:machine_translated="true">Schemats namn</string>
   <string name="label_scheme_description" tools:machine_translated="true">Beskrivning (valfritt)</string>
   <string name="dialog_title_delete_scheme" tools:machine_translated="true">Vill du ta bort schemat?</string>
@@ -333,7 +316,6 @@
   <string name="label_built_in_scheme" tools:machine_translated="true">Inbyggd</string>
   <string name="label_custom_scheme" tools:machine_translated="true">Anpassad</string>
   <string name="empty_custom_schemes" tools:machine_translated="true">Inga anpassade scheman finns. Tryck på ”Nytt schema” för att skapa ett.</string>
-  <string name="button_edit_palette" tools:machine_translated="true">Redigera färgpalett</string>
   <string name="button_export_scheme" tools:machine_translated="true">Exportera färgtema</string>
   <string name="button_import_scheme" tools:machine_translated="true">Importera färgtema</string>
   <string name="message_export_success" tools:machine_translated="true">%1$s har exporterats</string>
@@ -351,14 +333,11 @@
   <string name="label_green" tools:machine_translated="true">Grön</string>
   <string name="label_blue" tools:machine_translated="true">Blå</string>
   <string name="label_hex_color" tools:machine_translated="true">Hex-färgkod</string>
-  <string name="colors_fg_label" tools:machine_translated="true">Förgrundsfärg: %1$d</string>
-  <string name="color_bg_label" tools:machine_translated="true">Bakgrundsfärg: %1$d</string>
   <string name="section_fg_bg_colors" tools:machine_translated="true">Förgrunds- och bakgrundsfärg</string>
   <string name="label_foreground_color" tools:machine_translated="true">Förgrundsfärg</string>
   <string name="label_background_color" tools:machine_translated="true">Bakgrundsfärg</string>
   <string name="label_base_scheme" tools:machine_translated="true">Grundläggande färgtema:</string>
   <string name="menu_manage_colors" tools:machine_translated="true">Hantera färgteman</string>
-  <string name="palette_editor_builtin_note" tools:machine_translated="true">De fördefinierade färgpaletterna är skrivskyddade. Du kan skapa en kopia för att anpassa dem.</string>
   <string name="section_color_preview" tools:machine_translated="true">Förhandsvisning</string>
   <string name="image_description_connected" tools:machine_translated="true">Ansluten.</string>
   <string name="image_description_disconnected" tools:machine_translated="true">Frånkopplad.</string>
@@ -373,8 +352,8 @@
   <string name="image_description_right" tools:machine_translated="true">Pil åt höger</string>
   <string name="button_key_esc" tools:machine_translated="true">Esc</string>
   <string name="button_key_ctrl" tools:machine_translated="true">Ctrl</string>
-  <string name="button_key_home" tools:machine_translated="true">Hem</string>
-  <string name="button_key_end" tools:machine_translated="true">Avsluta</string>
+  <string name="button_key_home" tools:machine_translated="true">Home</string>
+  <string name="button_key_end" tools:machine_translated="true">End</string>
   <string name="button_key_pgup" tools:machine_translated="true">Bläddra uppåt</string>
   <string name="button_key_pgdn" tools:machine_translated="true">Nedåt</string>
   <string name="button_key_f1" tools:machine_translated="true">F1</string>
@@ -413,9 +392,6 @@
   <string name="empty_port_forwards_message" tools:machine_translated="true">Inga portvidarebefordringar har konfigurerats.</string>
   <string name="empty_urls_message" tools:machine_translated="true">Inga webbadresser hittades i terminalbufferten</string>
   <string name="console_default_title" tools:machine_translated="true">Konsol</string>
-  <string name="host_editor_quick_connect_label" tools:machine_translated="true">Snabbanslutning</string>
-  <string name="host_editor_quick_connect_placeholder" tools:machine_translated="true">användare\@värdnamn:port</string>
-  <string name="host_editor_quick_connect_example" tools:machine_translated="true">Exempel: root\@192.168.1.1:22</string>
   <string name="host_editor_show_advanced" tools:machine_translated="true">Visa avancerade alternativ</string>
   <string name="host_editor_hide_advanced" tools:machine_translated="true">Dölj avancerade inställningar</string>
   <string name="resize_width_label" tools:machine_translated="true">Bredd (kolumner)</string>
@@ -463,15 +439,9 @@
   <string name="pubkey_import_from_clipboard" tools:machine_translated="true">Importera från urklipp</string>
   <string name="pubkey_import_clipboard_key_label" tools:machine_translated="true">Innehåll i den privata nyckeln</string>
   <string name="pubkey_paste_from_clipboard" tools:machine_translated="true">Klistra in från urklipp</string>
-  <string name="notification_permission_title" tools:machine_translated="true">Håll anslutningen aktiv i bakgrunden</string>
-  <string name="notification_permission_message" tools:machine_translated="true">ConnectBot behöver tillåtelse att skicka aviseringar för att hålla dina anslutningar aktiva när du byter app. Utan den tillåtelsen kan systemet bryta anslutningarna för att spara batteri.</string>
   <string name="grant_permission" tools:machine_translated="true">Tillåt</string>
   <string name="connect_anyway" tools:machine_translated="true">Anslut ändå</string>
-  <string name="notification_permission_denied_title" tools:machine_translated="true">Behöver tillstånd för aviseringar</string>
-  <string name="notification_permission_denied_message" tools:machine_translated="true">För att dina anslutningar ska förbli aktiva i bakgrunden, aktivera notifikationer för ConnectBot i systeminställningarna.</string>
   <string name="open_settings" tools:machine_translated="true">Öppna inställningar</string>
-  <string name="notification_permission_denied_snackbar" tools:machine_translated="true">Anslutningar kan brytas utan att användaren har gett tillstånd för aviseringar.</string>
-  <string name="notification_permission_console_warning" tools:machine_translated="true">Anslutningen kan brytas när appen körs i bakgrunden</string>
   <string name="terminal_no_route" tools:machine_translated="true">Försöker du ansluta till en enhet i det lokala nätverket? Ge programmet tillstånd att använda det lokala nätverket.</string>
   <string name="loading_message" tools:machine_translated="true">Laddar…</string>
   <string name="migration_checking" tools:machine_translated="true">Kontrollerar databasen …</string>
@@ -494,7 +464,6 @@
   <string name="forget_host_keys_confirm" tools:machine_translated="true">Är du säker på att du vill ta bort de sparade värdnycklarna för \"%1$s\"? Du kommer att bli ombedd att verifiera värdnyckeln vid nästa anslutning.</string>
   <string name="list_pubkey_edit" tools:machine_translated="true">Redigera pubnyckel</string>
   <string name="hostpref_ipversion_title" tools:machine_translated="true">IP-version</string>
-  <string name="hostpref_ipversion_summary" tools:machine_translated="true">Välj vilken version av IP-adress som ska användas när du ansluter.</string>
   <string name="ipversion_auto" tools:machine_translated="true">Automatiskt</string>
   <string name="ipversion_ipv4" tools:machine_translated="true">Endast IPv4</string>
   <string name="ipversion_ipv6" tools:machine_translated="true">Endast IPv6</string>
@@ -539,9 +508,6 @@
   <string name="pref_customterminal_summary" tools:machine_translated="true">Lägg till anpassade TERM-värden för fjärrservrar.</string>
   <string name="dialog_customterminal_title" tools:machine_translated="true">Lägg till en anpassad terminaltyp</string>
   <string name="dialog_customterminal_hint" tools:machine_translated="true">Terminaltyp (t.ex. rxvt-unicode)</string>
-  <string name="dialog_manage_customterminal_title" tools:machine_translated="true">Hantera anpassade terminaltyper</string>
-  <string name="button_add_custom" tools:machine_translated="true">Lägg till anpassad…</string>
-  <string name="button_manage_custom" tools:machine_translated="true">Hantera anpassade…</string>
   <string name="dialog_custom_value_label" tools:machine_translated="true">Ange ett anpassat värde</string>
   <string name="list_camera_ctrlaspace_description" tools:machine_translated="true">Ctrl+A följt av mellanslagstangenten</string>
   <string name="list_camera_ctrla_description" tools:machine_translated="true">Ctrl+A</string>
@@ -555,7 +521,6 @@
   <string name="import_hosts_success" tools:machine_translated="true">Importerade %1$d värdar (%2$d hoppades över) och %3$d profiler (%4$d hoppades över)</string>
   <string name="export_hosts_failed" tools:machine_translated="true">Det gick inte att exportera värdar: %s</string>
   <string name="import_hosts_failed" tools:machine_translated="true">Det gick inte att importera värdar: %s</string>
-  <string name="export_hosts_title" tools:machine_translated="true">Exportera värdar</string>
   <string name="shortcut_customize_title" tools:machine_translated="true">Anpassa snabbkommando</string>
   <string name="shortcut_icon_color" tools:machine_translated="true">Ikonfärg</string>
   <string name="shortcut_icon_style" tools:machine_translated="true">Ikonstil</string>
@@ -574,4 +539,558 @@
   <string name="auth_prompt_subtitle" tools:machine_translated="true">Verifiera din identitet för att fortsätta</string>
   <string name="auth_banner_title" tools:machine_translated="true">Autentiseringsmeddelande från %1$s</string>
   <string name="terminal_auth_banner_header" tools:machine_translated="true">[%1$s] Autentiseringsmeddelande:</string>
+  <string name="pref_imetogglekey_title" tools:machine_translated="true">Visa IME-växlingsknapp</string>
+  <string name="pref_imetogglekey_summary" tools:machine_translated="true">Lägg till en IME-knapp i raden med specialknappar som växlar mellan läget för teckeninmatning och det läge där sammansatta tecken används för språk som kräver en buffert för sammansatta tecken (japanska, kinesiska, koreanska osv.).</string>
+  <string name="pref_ime_shortcut_mode_title" tools:machine_translated="true">Snabbkommandon för fullständig IME-funktion (Ctrl/Alt)</string>
+  <string name="pref_ime_shortcut_mode_disabled" tools:machine_translated="true">Använd ingen kringgående lösning</string>
+  <string name="pref_ime_shortcut_mode_type_null" tools:machine_translated="true">Ofiltrerade tangentbordsavtryck</string>
+  <string name="pref_ime_shortcut_mode_force_ascii" tools:machine_translated="true">Tvinga fram ASCII-läge (rekommenderas)</string>
+  <string name="pref_swipe_sessions_title" tools:machine_translated="true">Svep för att växla mellan sessioner.</string>
+  <string name="pref_swipe_sessions_summary" tools:machine_translated="true">Aktivera möjligheten att växla mellan terminalsessioner genom att svepa horisontellt. Inaktiverat som standard för att underlätta användningen för personer med funktionsnedsättning.</string>
+  <string name="console_switch_session" tools:machine_translated="true">Byt session</string>
+  <string name="console_previous_session" tools:machine_translated="true">Föregående session</string>
+  <string name="console_next_session" tools:machine_translated="true">Nästa session</string>
+  <string name="button_key_alt" tools:machine_translated="true">Alt</string>
+  <string name="image_description_toggle_alt_key" tools:machine_translated="true">Aktivera/inaktivera Alt-tangenten.</string>
+  <string name="button_key_ime" tools:machine_translated="true">IME</string>
+  <string name="image_description_toggle_compose_mode" tools:machine_translated="true">Aktivera/inaktivera kompositionsläge för IME-inmatning.</string>
+  <string name="console_menu_compose_mode" tools:machine_translated="true">Komponeringsläge (IME)</string>
+  <string name="hostpref_profile_edit" tools:machine_translated="true">Redigera det valda profilen</string>
+  <string name="terminal_mosh_installing" tools:machine_translated="true">Förbereder stöd för Mosh …</string>
+  <string name="terminal_mosh_starting" tools:machine_translated="true">Startar Mosh-anslutning …</string>
+  <string name="terminal_mosh_install_timeout" tools:machine_translated="true">Varning: Installationen av Mosh tog för lång tid och avbröts.</string>
+  <string name="terminal_mosh_launching_server" tools:machine_translated="true">Startar mosh-server på fjärrdatorn …</string>
+  <string name="terminal_mosh_server_failed" tools:machine_translated="true">Det gick inte att starta mosh-servern på fjärrdatorn.</string>
+  <string name="terminal_mosh_client_failed" tools:machine_translated="true">Kunde inte starta mosh-klienten.</string>
+  <string name="terminal_mosh_connected" tools:machine_translated="true">Mosh-anslutningen har upprättats.</string>
+  <string name="terminal_mosh_error" tools:machine_translated="true">Fel i Mosh: %1$s</string>
+  <string name="hostpref_mosh_server_title" tools:machine_translated="true">Kommando för Mosh-servern</string>
+  <string name="hostpref_mosh_server_summary" tools:machine_translated="true">Användarbestämd sökväg eller kommando för Mosh-servern (lämna tomt för standardinställning).</string>
+  <string name="hostpref_mosh_port_title" tools:machine_translated="true">Mosh-port för UDP</string>
+  <string name="hostpref_mosh_port_summary" tools:machine_translated="true">Fast UDP-port för mosh (0 för automatiskt val inom intervallet 60000–61000).</string>
+  <string name="hostpref_locale_title" tools:machine_translated="true">Språkinställning</string>
+  <string name="hostpref_locale_summary" tools:machine_translated="true">Språkinställning för Mosh-sessionen (t.ex. en_US.UTF-8).</string>
+  <string name="mosh_feature_title" tools:machine_translated="true">Mosh</string>
+  <string name="pref_mosh_release_title" tools:machine_translated="true">Version av Mosh och källkoden</string>
+  <string name="pref_mosh_installing" tools:machine_translated="true">Förbereder stöd för Mosh …</string>
+  <string name="editor_discard_changes_title" tools:machine_translated="true">Vill du avbryta ändringarna?</string>
+  <string name="editor_discard_changes_message" tools:machine_translated="true">Dina ändringar kommer att förloras om du avslutar utan att spara.</string>
+  <string name="editor_discard" tools:machine_translated="true">Avbryt</string>
+  <string name="editor_save" tools:machine_translated="true">Spara</string>
+  <string name="import_json_file_too_large" tools:machine_translated="true">JSON-filen är för stor för att importeras (maximalt 8 MB).</string>
+  <string name="import_file_unavailable" tools:machine_translated="true">Kan inte öppna den valda filen.</string>
+  <string name="profile_inline_images" tools:machine_translated="true">Inbäddade bilder</string>
+  <string name="inline_images_off" tools:machine_translated="true">Avstängt</string>
+  <string name="inline_images_ask" tools:machine_translated="true">Fråga</string>
+  <string name="inline_images_on" tools:machine_translated="true">På</string>
+  <string name="inline_images_prompt_title" tools:machine_translated="true">Visa bilder direkt i texten?</string>
+  <string name="inline_images_prompt_message" tools:machine_translated="true">Tillåt att den här värddatorn visar bilder direkt i texten under resten av denna session?</string>
+  <string name="automation_load_failed" tools:machine_translated="true">Kunde inte ladda automatiseringen.</string>
+  <string name="automation_save_failed" tools:machine_translated="true">Det gick inte att spara automatiseringen.</string>
+  <string name="automation_invalid_action" tools:machine_translated="true">Kontrollera texten, mönstret, varaktigheten eller den valda portvidarekopplingen.</string>
+  <string name="automation_action_failed" tools:machine_translated="true">Åtgärden misslyckades.</string>
+  <string name="automation_timed_out" tools:machine_translated="true">Tidsgränsen överskreds under väntan på text.</string>
+  <string name="automation_buffer_overflow" tools:machine_translated="true">För mycket data kom in innan automatiseringsprocessen hann bearbeta den.</string>
+  <string name="automation_no_session" tools:machine_translated="true">Det här kommandot kräver en aktiv terminalsession.</string>
+  <string name="automation_forward_missing" tools:machine_translated="true">Vidarebefordringen av porten saknas.</string>
+  <string name="automation_forward_unsupported" tools:machine_translated="true">Den här anslutningen stöder inte vidarebefordran av portar.</string>
+  <string name="automation_wait_text" tools:machine_translated="true">Vänta på sträng.</string>
+  <string name="automation_send_text" tools:machine_translated="true">Skicka sträng.</string>
+  <string name="automation_send_key" tools:machine_translated="true">Skicka speciell tangenttryckning.</string>
+  <string name="automation_delay" tools:machine_translated="true">Vänta</string>
+  <string name="automation_disconnect" tools:machine_translated="true">Koppla från</string>
+  <string name="automation_enable_forward" tools:machine_translated="true">Aktivera portvidarebefordran</string>
+  <string name="automation_disable_forward" tools:machine_translated="true">Inaktivera portvidarebefordran</string>
+  <string name="automation_add" tools:machine_translated="true">Lägg till åtgärd</string>
+  <string name="automation_save" tools:machine_translated="true">Spara</string>
+  <string name="automation_edit" tools:machine_translated="true">Redigera</string>
+  <string name="automation_delete" tools:machine_translated="true">Ta bort</string>
+  <string name="automation_move_up" tools:machine_translated="true">Flytta uppåt</string>
+  <string name="automation_move_down" tools:machine_translated="true">Flytta nedåt</string>
+  <string name="automation_drag" tools:machine_translated="true">Dra för att ändra ordningen.</string>
+  <string name="automation_cancel" tools:machine_translated="true">Avbryt</string>
+  <string name="automation_text" tools:machine_translated="true">Text</string>
+  <string name="automation_regex" tools:machine_translated="true">Reguljärt uttryck</string>
+  <string name="automation_regex_help" tools:machine_translated="true">Matchar inkommande text utan ANSI-formatering. Reguljära uttryck stöder RE2-syntax; lookaround och bakåtreferenser stöds inte.</string>
+  <string name="automation_duration" tools:machine_translated="true">Varaktighet (sekunder)</string>
+  <string name="automation_timeout" tools:machine_translated="true">Tidsgräns (sekunder)</string>
+  <string name="automation_key" tools:machine_translated="true">Tangent</string>
+  <string name="automation_forward" tools:machine_translated="true">Vidarebefordra port</string>
+  <string name="automation_failure" tools:machine_translated="true">Vid fel</string>
+  <string name="automation_stop" tools:machine_translated="true">Avbryt automatiseringen.</string>
+  <string name="automation_continue" tools:machine_translated="true">Fortsätt</string>
+  <string name="automation_save_host" tools:machine_translated="true">Spara värden för att konfigurera automatiseringen.</string>
+  <string name="automation_progress" tools:machine_translated="true">Automatisering: steg %1$d av %2$d</string>
+  <string name="automation_failure_step" tools:machine_translated="true">Åtgärd %1$d: %2$s</string>
+  <string name="automation_cancel_run" tools:machine_translated="true">Avbryt automatiseringen</string>
+  <string name="automation_key_enter" tools:machine_translated="true">Enter</string>
+  <string name="automation_key_tab" tools:machine_translated="true">Tab</string>
+  <string name="automation_key_escape" tools:machine_translated="true">Esc</string>
+  <string name="automation_key_backspace" tools:machine_translated="true">Radera tecken (bakåt)</string>
+  <string name="automation_key_delete" tools:machine_translated="true">Radera</string>
+  <string name="automation_key_up" tools:machine_translated="true">Pil uppåt</string>
+  <string name="automation_key_down" tools:machine_translated="true">Nedåtpil</string>
+  <string name="automation_key_left" tools:machine_translated="true">Pil åt vänster</string>
+  <string name="automation_key_right" tools:machine_translated="true">Pilhöger</string>
+  <string name="automation_key_home" tools:machine_translated="true">Home</string>
+  <string name="automation_key_end" tools:machine_translated="true">Slut</string>
+  <string name="automation_key_insert" tools:machine_translated="true">Infoga</string>
+  <string name="automation_key_page_up" tools:machine_translated="true">Bläddra uppåt en sida</string>
+  <string name="automation_key_page_down" tools:machine_translated="true">Bläddra nedåt</string>
+  <string name="automation_key_function" tools:machine_translated="true">F %1$s</string>
+  <string name="automation_key_shift" tools:machine_translated="true">Skiftlägesknapp</string>
+  <string name="automation_seconds" tools:machine_translated="true">%.3f sekunder</string>
+  <plurals name="automation_count" tools:machine_translated="true">
+    <item quantity="one">%1$d åtgärd</item>
+    <item quantity="other">%1$d åtgärder</item>
+  </plurals>
+  <string name="host_status_unread_output" tools:machine_translated="true">Oläst utdata</string>
+  <string name="host_status_user_disconnected" tools:machine_translated="true">Du har kopplat bort dig från den här värden.</string>
+  <string name="host_status_session_exit" tools:machine_translated="true">Fjärrsessionen avslutades.</string>
+  <string name="host_status_remote_closed" tools:machine_translated="true">Servern avslutade anslutningen. Du kan ansluta igen.</string>
+  <string name="host_status_connection_lost" tools:machine_translated="true">Anslutningen bröts. Du kan försöka ansluta igen.</string>
+  <string name="host_status_network_lost" tools:machine_translated="true">Nätverksanslutningen förlorades. Anslut igen när nätverket är tillgängligt.</string>
+  <string name="host_status_auth_failed" tools:machine_translated="true">Autentiseringen misslyckades. Kontrollera ditt användarnamn, lösenord eller nyckel innan du försöker ansluta igen.</string>
+  <string name="host_status_connection_ended" tools:machine_translated="true">Anslutningen avbröts.</string>
+  <string name="host_status_action_required" tools:machine_translated="true">Anslutningen kräver åtgärd.</string>
+  <string name="host_status_unread_explanation" tools:machine_translated="true">%1$s Öppna konsolen för att läsa resten av utdata.</string>
+  <string name="hostpref_mosh_network_timeout_title" tools:machine_translated="true">Mosh-nätverkets tidsgräns (sekunder)</string>
+  <string name="hostpref_mosh_network_timeout_summary" tools:machine_translated="true">Tid utan klientuppdateringar innan servern avslutas. Lämna fältet tomt för att använda serverns standardinställning eller en vecka; använd 0 för att inaktivera utgångsdatum.</string>
+  <string name="hostpref_mosh_network_timeout_error" tools:machine_translated="true">Ange ett heltal mellan 0 och 2147483647, eller lämna fältet tomt.</string>
+  <string name="notification_channel_sessions" tools:machine_translated="true">Aktiva sessioner</string>
+  <string name="notification_channel_attention" tools:machine_translated="true">Sessioner som kräver åtgärd</string>
+  <string name="notification_channel_bells" tools:machine_translated="true">Terminalsignaler</string>
+  <string name="notification_channel_connections" tools:machine_translated="true">Förlorade anslutningar</string>
+  <string name="pref_notification_channels_title" tools:machine_translated="true">Hantera aviseringar i inställningarna.</string>
+  <string name="notification_summary" tools:machine_translated="true">%1$s · %2$s</string>
+  <string name="notification_connected" tools:machine_translated="true">Ansluten</string>
+  <string name="notification_connecting" tools:machine_translated="true">Ansluter …</string>
+  <string name="notification_disconnected" tools:machine_translated="true">Avbruten</string>
+  <string name="notification_bell" tools:machine_translated="true">Terminalsignal</string>
+  <string name="notification_session_detail" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="notification_event_time" tools:machine_translated="true">%1$s · %2$s</string>
+  <string name="notification_mark_seen" tools:machine_translated="true">Markera som läst</string>
+  <string name="notification_mute_bells" tools:machine_translated="true">Stäng av ljudsignaler</string>
+  <string name="pref_connection_lost_notification_title" tools:machine_translated="true">Aviseringar om förlorad anslutning</string>
+  <string name="pref_connection_lost_notification_summary" tools:machine_translated="true">Visa ett ljudlöst popup-fönster när en session som du inte aktivt följer oväntat kopplas bort.</string>
+  <plurals name="notification_connected_sessions" tools:machine_translated="true">
+		<item quantity="one">%d aktiva sessioner</item>
+		<item quantity="other">%d aktiva sessioner</item>
+	</plurals>
+  <plurals name="notification_attention_sessions" tools:machine_translated="true">
+		<item quantity="one">%d kräver åtgärd.</item>
+		<item quantity="other">%d kräver åtgärd</item>
+	</plurals>
+  <plurals name="notification_more_sessions" tools:machine_translated="true">
+		<item quantity="one">+%d sessioner till</item>
+		<item quantity="other">+%d ytterligare sessioner</item>
+	</plurals>
+  <string name="pref_connection_alerts_title" tools:machine_translated="true">Aviseringar om anslutningsstatus</string>
+  <string name="pref_connection_alerts_summary" tools:machine_translated="true">Visa varningar för terminalsignaler och förlorad anslutning.</string>
+  <string name="pref_connection_alerts_disabled_summary" tools:machine_translated="true">Aviseringar om anslutningar är inaktiverade. Stödet för bakgrundsanslutningar är fortfarande aktiverat.</string>
+  <string name="pref_service_notification_visibility" tools:machine_translated="true">Android styr synligheten för den pågående anslutningsaviseringen, oberoende av anslutningsvarningar.</string>
+  <string name="pref_notifications_blocked" tools:machine_translated="true">Android har blockerat aviseringar för ConnectBot. Funktionen för bakgrundsanslutning är fortfarande aktiverad.</string>
+  <string name="connection_alert_permission_title" tools:machine_translated="true">Aviseringar om anslutningar</string>
+  <string name="connection_alert_permission_message" tools:machine_translated="true">Tillåt aviseringar för att se anslutna enheter och få varningar om ljudsignaler från terminalen och förlorade anslutningar. Anslutningar kan fortfarande köras i bakgrunden även utan detta tillstånd.</string>
+  <string name="connection_alert_permission_denied_title" tools:machine_translated="true">Aktivera aviseringar</string>
+  <string name="connection_alert_permission_denied_message" tools:machine_translated="true">Aktivera aviseringar för ConnectBot i Androids inställningar för att se anslutna enheter och få varningar om terminalsignaler och förlorad anslutning. Bakgrundsanslutningsfunktionen förblir aktiverad.</string>
+  <string name="profile_bold_as_bright" tools:machine_translated="true">Fetstil som ljus</string>
+  <string name="profile_bold_as_bright_summary" tools:machine_translated="true">Använd starka ANSI-färger för fetstil. Gäller för nya terminalsessioner.</string>
+  <string name="known_hosts_title" tools:machine_translated="true">Kända värdar</string>
+  <string name="hostpref_known_hosts_title" tools:machine_translated="true">Kända värdnycklar</string>
+  <string name="hostpref_known_hosts_summary" tools:machine_translated="true">Visa, importera eller ta bort betrodda SSH-nycklar för den här värden.</string>
+  <string name="known_hosts_empty" tools:machine_translated="true">Inga kända värdar.</string>
+  <string name="known_host_algorithm" tools:machine_translated="true">Algoritm: %1$s</string>
+  <string name="known_host_delete" tools:machine_translated="true">Ta bort betrodd värd</string>
+  <string name="known_host_delete_confirm" tools:machine_translated="true">Ta bort</string>
+  <string name="known_host_delete_title" tools:machine_translated="true">Vill du ta bort den kända värden?</string>
+  <string name="known_host_delete_message" tools:machine_translated="true">Nyckeln för %1$s måste verifieras igen nästa gång du ansluter.</string>
+  <string name="known_hosts_error" tools:machine_translated="true">Kunde inte uppdatera listan över kända värdar.</string>
+  <string name="known_host_import" tools:machine_translated="true">Importera värdnyckel</string>
+  <string name="known_host_import_title" tools:machine_translated="true">Importera värdnyckel</string>
+  <string name="known_host_import_key_label" tools:machine_translated="true">OpenSSH-nyckel (offentlig)</string>
+  <string name="known_host_import_help" tools:machine_translated="true">Klistra in hela den publika nyckeln, till exempel ”ssh-ed25519 AAAA…”. Enbart ett fingeravtryck kan inte importeras.</string>
+  <string name="known_host_import_invalid" tools:machine_translated="true">Ange en giltig OpenSSH-nyckel. Algoritmen och den kodade nyckeln måste stämma överens.</string>
+  <string name="known_host_import_confirm" tools:machine_translated="true">Importera</string>
+  <string name="logs_exit_history" tools:machine_translated="true">Senaste avslutade processer</string>
+  <string name="logs_exit_history_empty" tools:machine_translated="true">Inga tillgängliga loggar över avslutade processer.</string>
+  <string name="logs_exit_history_unavailable" tools:machine_translated="true">Information om processens avslutning är inte tillgänglig.</string>
+  <string name="logs_exit_description_unavailable" tools:machine_translated="true">Ingen beskrivning tillgänglig.</string>
+  <string name="logs_exit_details" tools:machine_translated="true">Tid: %1$s\nProcess: %2$s (PID %3$d)\nOrsak: %4$s (%5$d)\nStatus/signal: %6$d\nBeskrivning: %7$s\nSenast uppmätt minne: PSS %8$d kB, RSS %9$d kB</string>
+  <string name="save_tombstone" tools:machine_translated="true">Spara kraschrapport</string>
+  <string name="tombstone_save_info" tools:machine_translated="true">Spara den senaste tillgängliga rapporten om en krasch i nativ kod på en plats du väljer.</string>
+  <string name="tombstone_saved" tools:machine_translated="true">Felrapporten har sparats.</string>
+  <string name="tombstone_unavailable" tools:machine_translated="true">Ingen kraschrapport för nativ kod finns tillgänglig. Android kan redan ha tagit bort den.</string>
+  <string name="tombstone_save_failed" tools:machine_translated="true">Kunde inte spara felrapporten.</string>
+  <string name="pubkey_import_save_failed" tools:machine_translated="true">Det gick inte att spara nyckeln. Försök med ett annat alias eller försök igen.</string>
+  <string name="shortcut_create_failed" tools:machine_translated="true">Det gick inte att skapa genvägen. Försök igen.</string>
+  <string name="terminal_jump_cycle" tools:machine_translated="true">Kedjan av mellanliggande värdservrar innehåller en loop. Kontrollera inställningarna för mellanliggande värdservrar.</string>
+  <string name="terminal_jump_too_deep" tools:machine_translated="true">Antalet mellanliggande värdservrar i kedjan har överskridit gränsen på 32 servrar.</string>
+  <string name="telnet_echo_title" tools:machine_translated="true">Lokal återgivning</string>
+  <string name="telnet_echo_summary" tools:machine_translated="true">Välj om inmatad text ska visas lokalt. Om alternativet alltid är aktiverat kan texten visas två gånger när servern skickar tillbaka samma text.</string>
+  <string name="telnet_echo_auto" tools:machine_translated="true">Automatiskt</string>
+  <string name="telnet_echo_on" tools:machine_translated="true">Alltid aktiverat</string>
+  <string name="telnet_echo_off" tools:machine_translated="true">Alltid avstängt.</string>
+  <string name="telnet_negotiation_title" tools:machine_translated="true">Starta förhandlingen</string>
+  <string name="telnet_negotiation_summary" tools:machine_translated="true">Förhandla om terminalens funktioner vid anslutning, eller vänta tills servern begär dem.</string>
+  <string name="telnet_negotiation_interactive" tools:machine_translated="true">Förhandla vid anslutning.</string>
+  <string name="telnet_negotiation_passive" tools:machine_translated="true">Vänta på servern.</string>
+  <string name="telnet_nonbinary_title" tools:machine_translated="true">Icke-binär data</string>
+  <string name="telnet_nonbinary_summary" tools:machine_translated="true">Om servern inte accepterar binärt läge, tillåt användning av äldre åttabitsdata eller kräva ASCII. Båda parter måste använda samma teckenkodning.</string>
+  <string name="telnet_nonbinary_legacy" tools:machine_translated="true">Tillåt äldre åttabitsdata.</string>
+  <string name="telnet_nonbinary_ascii" tools:machine_translated="true">Kräv ASCII.</string>
+  <string name="telnet_newline_title" tools:machine_translated="true">Inmatade radslutstecken</string>
+  <string name="telnet_newline_summary" tools:machine_translated="true">Utanför binärläge, konvertera infogade radbrytningstecken (LF) till CRLF eller behåll LF. Detta gäller även för automatiserad text.</string>
+  <string name="telnet_newline_crlf" tools:machine_translated="true">Konvertera LF till CRLF.</string>
+  <string name="telnet_newline_lf" tools:machine_translated="true">Behåll LF.</string>
+  <string name="telnet_ascii_input_rejected" tools:machine_translated="true">Inmatningen skickades inte. Den här anslutningen kräver ASCII-format tills servern aktiverar binärt läge.</string>
+  <string name="telnet_input_rejected" tools:machine_translated="true">Det gick inte att skicka in data till den här Telnet-servern.</string>
+  <string name="terminal_connection_failed" tools:machine_translated="true">Anslutningen misslyckades.</string>
+  <string name="terminal_connected" tools:machine_translated="true">Ansluten.</string>
+  <string name="terminal_auth_success" tools:machine_translated="true">Autentiseringen lyckades.</string>
+  <string name="terminal_session_failed" tools:machine_translated="true">Det gick inte att öppna en SSH-session.</string>
+  <string name="terminal_pty_rejected" tools:machine_translated="true">SSH-servern avvisade förfrågan om terminalanslutning.</string>
+  <string name="terminal_shell_rejected" tools:machine_translated="true">SSH-servern avvisade förfrågan om att starta ett interaktivt skal.</string>
+  <string name="console_menu_connection_info" tools:machine_translated="true">Anslutningsinformation</string>
+  <string name="connection_info_protocol" tools:machine_translated="true">Protokoll</string>
+  <string name="connection_info_host" tools:machine_translated="true">Värd</string>
+  <string name="connection_info_port" tools:machine_translated="true">Portnummer</string>
+  <string name="connection_info_ssh_port" tools:machine_translated="true">SSH-port</string>
+  <string name="connection_info_username" tools:machine_translated="true">Användarnamn</string>
+  <string name="connection_info_status" tools:machine_translated="true">Status</string>
+  <string name="connection_info_connecting" tools:machine_translated="true">Ansluter</string>
+  <string name="connection_info_connected" tools:machine_translated="true">Ansluten</string>
+  <string name="connection_info_disconnected" tools:machine_translated="true">Anslutningen avbruten.</string>
+  <string name="connection_info_local_address" tools:machine_translated="true">Lokal adress</string>
+  <string name="connection_info_ssh_bootstrap" tools:machine_translated="true">Detaljer om den inledande SSH-förhandlingen som används för att starta Mosh, inte den aktiva Mosh-anslutningen.</string>
+  <string name="connection_info_ssh_negotiation" tools:machine_translated="true">Detaljer om algoritmförhandlingen via SSH-anslutningen.</string>
+  <string name="connection_info_unavailable" tools:machine_translated="true">Detaljer om SSH-förhandlingen är inte tillgängliga.</string>
+  <string name="connection_info_key_exchange" tools:machine_translated="true">Nyckelutbyte</string>
+  <string name="connection_info_host_key" tools:machine_translated="true">Serverns värdnyckel</string>
+  <string name="connection_info_cipher_outbound" tools:machine_translated="true">Kryptering: från klient till server</string>
+  <string name="connection_info_cipher_inbound" tools:machine_translated="true">Kryptering: från server till klient</string>
+  <string name="connection_info_mac_outbound" tools:machine_translated="true">Integritet: från klient till server</string>
+  <string name="connection_info_mac_inbound" tools:machine_translated="true">Integritet: från server till klient</string>
+  <string name="connection_info_integrated_mac" tools:machine_translated="true">Integrerad med kryptering</string>
+  <string name="connection_info_post_quantum" tools:machine_translated="true">Nyckelutbyte som är säkert även efter införandet av kvantdatorer</string>
+  <string name="connection_info_yes" tools:machine_translated="true">Ja</string>
+  <string name="connection_info_no" tools:machine_translated="true">Nej</string>
+  <string name="connection_info_port_forwards" tools:machine_translated="true">Vidarebefordrade portar</string>
+  <string name="connection_info_configured_source" tools:machine_translated="true">Konfigurerad källa.</string>
+  <string name="connection_info_bound_port" tools:machine_translated="true">Tilldelad port</string>
+  <string name="connection_info_not_bound" tools:machine_translated="true">Ingen aktiv lyssnare</string>
+  <string name="connection_info_forward_status" tools:machine_translated="true">Status för portvidarebefordran</string>
+  <string name="connection_info_forward_active" tools:machine_translated="true">Aktiv</string>
+  <string name="connection_info_forward_inactive" tools:machine_translated="true">Inaktiv</string>
+  <string name="connection_info_forward_destination" tools:machine_translated="true">Måladress</string>
+  <string name="crypto_policy_title" tools:machine_translated="true">Kryptografisk policy</string>
+  <string name="crypto_policy_default" tools:machine_translated="true">Standard</string>
+  <string name="crypto_policy_future" tools:machine_translated="true">Framtida</string>
+  <string name="crypto_policy_legacy" tools:machine_translated="true">Äldre version</string>
+  <string name="crypto_policy_fips" tools:machine_translated="true">FIPS-algoritmer</string>
+  <string name="crypto_policy_custom" tools:machine_translated="true">Anpassad</string>
+  <string name="crypto_policy_default_subtitle" tools:machine_translated="true">Rekommenderade algoritmer och nyckelstorlekar</string>
+  <string name="crypto_policy_future_subtitle" tools:machine_translated="true">Kräv nyckelutbyte som är säkert även efter införandet av kvantdatorer.</string>
+  <string name="crypto_policy_fips_subtitle" tools:machine_translated="true">Begränsa algoritmerna; de är inte FIPS-certifierade.</string>
+  <string name="crypto_policy_legacy_subtitle" tools:machine_translated="true">Tillåt äldre algoritmer för att säkerställa kompatibilitet.</string>
+  <string name="crypto_policy_custom_subtitle" tools:machine_translated="true">Välj algoritmer och minsta nyckelstorlekar.</string>
+  <string name="crypto_policy_default_summary" tools:machine_translated="true">Moderna algoritmer och krav på nyckelstorlek som upprätthålls av SSH-biblioteket.</string>
+  <string name="crypto_policy_future_summary" tools:machine_translated="true">Kräver en hybridnyckelutväxling som är beständig mot kvantdatorattacker, 256-bitars krypteringsnycklar och starkare RSA-nycklar.</string>
+  <string name="crypto_policy_fips_summary" tools:machine_translated="true">Begränsar val av algoritmer; möjliggör inte FIPS-validering.</string>
+  <string name="crypto_policy_legacy_summary" tools:machine_translated="true">Tillåter äldre algoritmer och kortare RSA- och DH-nycklar för att säkerställa kompatibilitet. Modernare algoritmer är fortfarande att föredra.</string>
+  <string name="crypto_policy_custom_summary" tools:machine_translated="true">Anpassa standardinställningarna. Val av algoritmer och minsta nyckelstorlek är oberoende av varandra.</string>
+  <string name="crypto_minimum_rsa" tools:machine_translated="true">Minsta antal RSA-bitar</string>
+  <string name="crypto_minimum_dh" tools:machine_translated="true">Minsta antal DH-bitar</string>
+  <string name="crypto_inherit_bits" tools:machine_translated="true">Använd standardinställningarna (%1$d bitar)</string>
+  <string name="crypto_minimum_summary" tools:machine_translated="true">Lämna fältet tomt för att använda standardinställningen. Gäller även för algoritmer som har aktiverats manuellt.</string>
+  <string name="crypto_minimum_invalid" tools:machine_translated="true">Ange minst 1024 bitar. DH får inte överstiga 8192 bitar.</string>
+  <string name="crypto_category_kex" tools:machine_translated="true">Algoritmer för nyckelutbyte</string>
+  <string name="crypto_category_cipher" tools:machine_translated="true">Krypteringsalgoritmer</string>
+  <string name="crypto_category_mac" tools:machine_translated="true">Algoritmer för meddelandeautentisering</string>
+  <string name="crypto_category_hostkey" tools:machine_translated="true">Algoritmer för värdnycklar</string>
+  <string name="crypto_category_pubkey" tools:machine_translated="true">Autentiseringsalgoritmer för offentliga nycklar</string>
+  <string name="crypto_mode_title" tools:machine_translated="true">Urvalsläge</string>
+  <string name="crypto_mode_default" tools:machine_translated="true">Använd standardinställningarna.</string>
+  <string name="crypto_mode_delta" tools:machine_translated="true">Ändra standardinställningar</string>
+  <string name="crypto_mode_exact" tools:machine_translated="true">Använd endast dessa.</string>
+  <string name="crypto_apply" tools:machine_translated="true">Använd</string>
+  <string name="crypto_expression" tools:machine_translated="true">Algoritmisk uttryck</string>
+  <string name="crypto_expression_help" tools:machine_translated="true">Namn avgränsade med kommatecken. I Ändra standardinställningar, lägg till ^ (först), + (efter) eller - (uteslut) som prefix för varje namn.</string>
+  <string name="crypto_expression_invalid" tools:machine_translated="true">Använd unika SSH-namn och ett urvalsläge. Listorna får inte vara tomma.</string>
+  <string name="crypto_effective_order" tools:machine_translated="true">Gällande prioriteringsordning</string>
+  <string name="crypto_algorithm_unavailable" tools:machine_translated="true">Inte tillgängligt på den här enheten; behålls i din konfiguration.</string>
+  <string name="crypto_algorithm_filtered" tools:machine_translated="true">Exkluderad på grund av det minsta tillåtna nyckellängden.</string>
+  <string name="crypto_algorithm_default" tools:machine_translated="true">Aktiverad som standard</string>
+  <string name="crypto_algorithm_optional" tools:machine_translated="true">Tillgänglig; inte aktiverad som standard.</string>
+  <string name="crypto_prepend" tools:machine_translated="true">Föredra det första</string>
+  <string name="crypto_append" tools:machine_translated="true">Lägg till</string>
+  <string name="crypto_exclude" tools:machine_translated="true">Exkludera</string>
+  <string name="crypto_inherit" tools:machine_translated="true">Använd standardinställningarna.</string>
+  <string name="crypto_reason_unsupported" tools:machine_translated="true">inte implementerat i detta bibliotek</string>
+  <string name="crypto_reason_unavailable" tools:machine_translated="true">inte tillgängligt med de installerade kryptografiska modulerna.</string>
+  <string name="crypto_reason_dh_small" tools:machine_translated="true">DH-gruppen är mindre än det konfigurerade minimivärdet.</string>
+  <string name="crypto_reason_rsa_small" tools:machine_translated="true">nyckeln eller certifikatet uppfyller inte kraven i RSA- eller certifikatpolicyn.</string>
+  <string name="crypto_connection_warning" tools:machine_translated="true">Varning – %1$s: %2$s: %3$s hoppades över (%4$s).</string>
+  <string name="crypto_no_algorithms" tools:machine_translated="true">Den kryptografiska policyn tillåter inte användning av några %1$s.</string>
+  <string name="crypto_policy_failed" tools:machine_translated="true">Den kryptografiska policyn misslyckades för %1$s: %2$s</string>
+  <string name="crypto_policy_host" tools:machine_translated="true">Kryptografisk policy – %1$s</string>
+  <string name="crypto_minimums" tools:machine_translated="true">Minsta nyckelstorlekar</string>
+  <string name="crypto_minimum_values" tools:machine_translated="true">RSA: %1$d bitar; DH med ändligt fält: %2$d bitar</string>
+  <string name="crypto_show_effective_order" tools:machine_translated="true">Visa den faktiska ordningen för valda algoritmer</string>
+  <string name="crypto_hide_effective_order" tools:machine_translated="true">Dölj den prioriterade ordningen för algoritmerna.</string>
+  <string name="crypto_change_algorithm_state" tools:machine_translated="true">Ändra status för %1$s</string>
+  <string name="crypto_states_help" tools:machine_translated="true">^ Använd först · + Lägg till · ✓ Följ standardinställningen · − Exkludera</string>
+  <string name="keyboard_key_ctrl" tools:machine_translated="true">Ctrl</string>
+  <string name="keyboard_key_alt" tools:machine_translated="true">Alt</string>
+  <string name="keyboard_key_shift" tools:machine_translated="true">Skift</string>
+  <string name="keyboard_key_escape" tools:machine_translated="true">Esc</string>
+  <string name="keyboard_key_tab" tools:machine_translated="true">Tab</string>
+  <string name="keyboard_key_enter" tools:machine_translated="true">Tryck på Enter</string>
+  <string name="keyboard_key_backspace" tools:machine_translated="true">Backspace-tangenten</string>
+  <string name="keyboard_key_delete" tools:machine_translated="true">Radera</string>
+  <string name="keyboard_key_insert" tools:machine_translated="true">Infoga</string>
+  <string name="keyboard_key_arrow_up" tools:machine_translated="true">↑</string>
+  <string name="keyboard_key_arrow_down" tools:machine_translated="true">↓</string>
+  <string name="keyboard_key_arrow_left" tools:machine_translated="true">←</string>
+  <string name="keyboard_key_arrow_right" tools:machine_translated="true">→</string>
+  <string name="keyboard_key_home" tools:machine_translated="true">Hem</string>
+  <string name="keyboard_key_end" tools:machine_translated="true">Slut</string>
+  <string name="keyboard_key_page_up" tools:machine_translated="true">Sida upp</string>
+  <string name="keyboard_key_page_down" tools:machine_translated="true">Sida ned</string>
+  <string name="keyboard_key_text_input" tools:machine_translated="true">Texteindata</string>
+  <string name="keyboard_key_toggle_compose" tools:machine_translated="true">Komponera</string>
+  <string name="keyboard_key_toggle_ime" tools:machine_translated="true">Tangentbord</string>
+  <string name="keyboard_key_f1" tools:machine_translated="true">F1</string>
+  <string name="keyboard_key_f2" tools:machine_translated="true">F2</string>
+  <string name="keyboard_key_f3" tools:machine_translated="true">F3</string>
+  <string name="keyboard_key_f4" tools:machine_translated="true">F4</string>
+  <string name="keyboard_key_f5" tools:machine_translated="true">F5</string>
+  <string name="keyboard_key_f6" tools:machine_translated="true">F6</string>
+  <string name="keyboard_key_f7" tools:machine_translated="true">F7</string>
+  <string name="keyboard_key_f8" tools:machine_translated="true">F8</string>
+  <string name="keyboard_key_f9" tools:machine_translated="true">F9</string>
+  <string name="keyboard_key_f10" tools:machine_translated="true">F10</string>
+  <string name="keyboard_key_f11" tools:machine_translated="true">F11</string>
+  <string name="keyboard_key_f12" tools:machine_translated="true">F12</string>
+  <string name="keyboard_settings_title" tools:machine_translated="true">Terminaltangentbord</string>
+  <string name="keyboard_layouts" tools:machine_translated="true">Tangentbordslayouter</string>
+  <string name="keyboard_macros" tools:machine_translated="true">Delade makron</string>
+  <string name="keyboard_missing_macro" tools:machine_translated="true">Makrot saknas.</string>
+  <string name="keyboard_unsupported" tools:machine_translated="true">Ogiltig konfiguration.</string>
+  <string name="keyboard_action_failed" tools:machine_translated="true">Åtgärden för tangentbordet misslyckades.</string>
+  <string name="keyboard_move_up" tools:machine_translated="true">Flytta uppåt.</string>
+  <string name="keyboard_move_down" tools:machine_translated="true">Flytta nedåt.</string>
+  <string name="keyboard_move_left" tools:machine_translated="true">Flytta åt vänster.</string>
+  <string name="keyboard_move_right" tools:machine_translated="true">Flytta åt höger.</string>
+  <string name="keyboard_off" tools:machine_translated="true">Avstängt</string>
+  <string name="keyboard_once" tools:machine_translated="true">Nästa tangent</string>
+  <string name="keyboard_locked" tools:machine_translated="true">Låst</string>
+  <string name="keyboard_new_layout" tools:machine_translated="true">Nytt tangentbordslayout</string>
+  <string name="keyboard_new_macro" tools:machine_translated="true">Nytt makro</string>
+  <string name="keyboard_copy_suffix" tools:machine_translated="true">(kopiera)</string>
+  <string name="keyboard_back" tools:machine_translated="true">Tillbaka</string>
+  <string name="keyboard_error" tools:machine_translated="true">Ändringen kunde inte tillämpas: %1$s</string>
+  <string name="keyboard_add_layout" tools:machine_translated="true">Lägg till tangentbordslayout.</string>
+  <string name="keyboard_add_macro" tools:machine_translated="true">Lägg till makro</string>
+  <string name="keyboard_edit" tools:machine_translated="true">Redigera</string>
+  <string name="keyboard_duplicate" tools:machine_translated="true">Dubbelpost</string>
+  <string name="keyboard_delete" tools:machine_translated="true">Radera</string>
+  <string name="keyboard_default" tools:machine_translated="true">Använd som standardinställning för appen.</string>
+  <string name="keyboard_used_by" tools:machine_translated="true">Används i: %1$s</string>
+  <string name="keyboard_confirm" tools:machine_translated="true">Bekräfta</string>
+  <string name="keyboard_confirm_message" tools:machine_translated="true">Vill du tillämpa denna ändring, som kan leda till dataförlust? Eventuella sparade ändringar av layouten kan försvinna. Delade makron behålls när du återställer en layout.</string>
+  <string name="keyboard_cancel" tools:machine_translated="true">Avbryt</string>
+  <string name="keyboard_name" tools:machine_translated="true">Namn</string>
+  <string name="keyboard_width" tools:machine_translated="true">Knappbredd (dp, för alla knappar)</string>
+  <string name="keyboard_height" tools:machine_translated="true">Knapphöjd (dp, alla knappar)</string>
+  <string name="keyboard_grid_help" tools:machine_translated="true">Tryck på en tangent för att redigera den. Tryck och håll, och dra sedan för att flytta den. Dra mellan avsnitten för att fästa eller ta bort fästningen. Knappstorleken gäller för alla tangenter.</string>
+  <string name="keyboard_drag_button" tools:machine_translated="true">Dra för att ändra ordningen på knappen.</string>
+  <string name="keyboard_add_button" tools:machine_translated="true">Lägg till tangent</string>
+  <string name="keyboard_visible" tools:machine_translated="true">Synlig</string>
+  <string name="keyboard_row" tools:machine_translated="true">Rad (börjar på 0)</string>
+  <string name="keyboard_column" tools:machine_translated="true">Kolumn (börjar på 0)</string>
+  <string name="keyboard_row_span" tools:machine_translated="true">Radomfång</string>
+  <string name="keyboard_column_span" tools:machine_translated="true">Kolumnbredd</string>
+  <string name="keyboard_remove_button" tools:machine_translated="true">Ta bort tangent</string>
+  <string name="keyboard_save" tools:machine_translated="true">Spara</string>
+  <string name="keyboard_reset" tools:machine_translated="true">Återställ standardinställningarna.</string>
+  <string name="keyboard_use_default" tools:machine_translated="true">Använd appens standardinställningar.</string>
+  <string name="keyboard_visual_editor" tools:machine_translated="true">Visuell redigerare</string>
+  <string name="keyboard_text_editor" tools:machine_translated="true">Textredigerare</string>
+  <string name="keyboard_macro_help" tools:machine_translated="true">En åtgärd per rad: key ctrl+b, text \"hello\", key enter, bytes 1b 5b 41. Texten använder JSON-formatering för att hantera specialtecken.</string>
+  <string name="keyboard_steps" tools:machine_translated="true">Makrokommandon</string>
+  <string name="keyboard_add_text" tools:machine_translated="true">Lägg till text</string>
+  <string name="keyboard_add_key" tools:machine_translated="true">Lägg till tangent.</string>
+  <string name="keyboard_add_bytes" tools:machine_translated="true">Lägg till byte.</string>
+  <string name="keyboard_text" tools:machine_translated="true">Text att skicka</string>
+  <string name="keyboard_bytes" tools:machine_translated="true">Exakta bytevärden (i hexadecimalt format)</string>
+  <string name="keyboard_character" tools:machine_translated="true">Tecken</string>
+  <string name="terminal_key_space" tools:machine_translated="true">Mellanslag</string>
+  <string name="terminal_key_keypad" tools:machine_translated="true">Siffertangent %1$s</string>
+  <string name="keyboard_button_label" tools:machine_translated="true">Knappens text</string>
+  <string name="keyboard_preset_citrus" tools:machine_translated="true">Citrus</string>
+  <string name="keyboard_preset_citrus_subtitle" tools:machine_translated="true">Kompakta terminalkontroller</string>
+  <string name="keyboard_preset_last_stop" tools:machine_translated="true">Sista stationen</string>
+  <string name="keyboard_preset_last_stop_subtitle" tools:machine_translated="true">Rymliga kontroller i terminalen</string>
+  <string name="keyboard_preset_claw" tools:machine_translated="true">Klo</string>
+  <string name="keyboard_preset_claw_subtitle" tools:machine_translated="true">Optimerad för Claude Code.</string>
+  <string name="keyboard_preset_scribe" tools:machine_translated="true">Skrivare</string>
+  <string name="keyboard_preset_scribe_subtitle" tools:machine_translated="true">Optimerad för Codex-kommandoradsgränssnittet.</string>
+  <string name="keyboard_choose_preset" tools:machine_translated="true">Välj en förinställning för tangentbordet.</string>
+  <string name="keyboard_original_layout" tools:machine_translated="true">Klassisk CB</string>
+  <string name="keyboard_fit_to_width" tools:machine_translated="true">Anpassa till bredden</string>
+  <string name="keyboard_layer" tools:machine_translated="true">Lager %1$d</string>
+  <string name="keyboard_layer_short" tools:machine_translated="true">Lager %1$d</string>
+  <string name="keyboard_add_layer_switch" tools:machine_translated="true">Växla lager</string>
+  <string name="keyboard_layer_destination" tools:machine_translated="true">Mål för lagret</string>
+  <string name="keyboard_layer_next" tools:machine_translated="true">Nästa lager som innehåller innehåll</string>
+  <string name="keyboard_fn" tools:machine_translated="true">FN</string>
+  <string name="keyboard_layer_empty" tools:machine_translated="true">Mållagret är tomt.</string>
+  <string name="keyboard_action_stop" tools:machine_translated="true">Avbryt</string>
+  <string name="keyboard_action_history" tools:machine_translated="true">Förkortad historik</string>
+  <string name="keyboard_action_mode" tools:machine_translated="true">Läge</string>
+  <string name="keyboard_action_newline" tools:machine_translated="true">Ny rad</string>
+  <string name="keyboard_action_log" tools:machine_translated="true">Logg</string>
+  <string name="keyboard_action_edit" tools:machine_translated="true">Redigera</string>
+  <string name="keyboard_action_copy" tools:machine_translated="true">Kopiera</string>
+  <string name="keyboard_key_paste" tools:machine_translated="true">Klistra in</string>
+  <string name="keyboard_shortcut_description" tools:machine_translated="true">%1$s (%2$s)</string>
+  <string name="keyboard_action_stop_full" tools:machine_translated="true">Avbryt</string>
+  <string name="keyboard_action_history_full" tools:machine_translated="true">Sök i kommandohistoriken</string>
+  <string name="keyboard_action_mode_full" tools:machine_translated="true">Växla mellan olika behörighetslägen</string>
+  <string name="keyboard_action_newline_full" tools:machine_translated="true">Infoga ny rad</string>
+  <string name="keyboard_action_log_full" tools:machine_translated="true">Visa/dölj transkription</string>
+  <string name="keyboard_action_edit_full" tools:machine_translated="true">Öppna extern redigerare</string>
+  <string name="keyboard_action_copy_full" tools:machine_translated="true">Kopiera svar</string>
+  <string name="macro_assign" tools:machine_translated="true">Tilldela makro</string>
+  <string name="macro_import" tools:machine_translated="true">Importera makro</string>
+  <string name="macro_export" tools:machine_translated="true">Exportera makro</string>
+  <string name="macro_none" tools:machine_translated="true">Inga sparade makron.</string>
+  <string name="automation_run_macro" tools:machine_translated="true">Kör makro</string>
+  <string name="macro_choose" tools:machine_translated="true">Välj makro</string>
+  <string name="macro_manage" tools:machine_translated="true">Hantera makron</string>
+  <string name="keyboard_selected" tools:machine_translated="true">Valt</string>
+  <string name="keyboard_app_default" tools:machine_translated="true">Appens standardinställningar</string>
+  <string name="keyboard_select" tools:machine_translated="true">Använd detta.</string>
+  <string name="keyboard_change" tools:machine_translated="true">Ändra tangentbordslayout</string>
+  <string name="keyboard_customize" tools:machine_translated="true">Anpassa</string>
+  <string name="keyboard_edit_shared" tools:machine_translated="true">Redigera delad layout</string>
+  <string name="keyboard_make_default" tools:machine_translated="true">Använd som standardinställning för appen.</string>
+  <string name="keyboard_saving" tools:machine_translated="true">Sparar…</string>
+  <string name="keyboard_context_name" tools:machine_translated="true">%1$s – %2$s</string>
+  <string name="keyboard_copy_name" tools:machine_translated="true">Anpassad</string>
+  <string name="keyboard_reset_inherited" tools:machine_translated="true">Använd det ärvda tangentbordet.</string>
+  <string name="keyboard_inherit_named" tools:machine_translated="true">%1$s – %2$s</string>
+  <string name="keyboard_from_profile" tools:machine_translated="true">Från profilen ”%1$s”</string>
+  <string name="keyboard_advanced" tools:machine_translated="true">Avancerat</string>
+  <string name="keyboard_usage_layout" tools:machine_translated="true">Tangentbord: %1$s</string>
+  <string name="keyboard_usage_automation" tools:machine_translated="true">Automatisering efter inloggning: %1$s</string>
+  <string name="keyboard_usage_profile" tools:machine_translated="true">Profil: %1$s</string>
+  <string name="keyboard_usage_host" tools:machine_translated="true">Värd: %1$s</string>
+  <string name="keyboard_delete_layout_title" tools:machine_translated="true">Vill du ta bort layouten ”%1$s”?</string>
+  <string name="keyboard_delete_macro_title" tools:machine_translated="true">Vill du ta bort makrot “%1$s”?</string>
+  <string name="keyboard_delete_layout_message" tools:machine_translated="true">Datorer och profiler som använder detta tangentbordslayout kommer istället att använda det tangentbord som är inställt som standard. Om detta är appens standardinställning, kommer ett annat tangentbordslayout att bli standard.</string>
+  <string name="keyboard_delete_macro_message" tools:machine_translated="true">Detta tar bort makrot från det gemensamma biblioteket.</string>
+  <string name="keyboard_reset_message" tools:machine_translated="true">Återställ de ursprungliga tangenterna och måtten för detta tangentbordslayout? Ändringarna tillämpas när du sparar. Delade makron behålls.</string>
+  <string name="macro_shared_title" tools:machine_translated="true">Redigera ett delat makro?</string>
+  <string name="macro_shared_message" tools:machine_translated="true">Det här makrot används på andra ställen. Skapa en separat kopia, eller redigera den delade versionen så att alla användare får tillgång till den.</string>
+  <string name="macro_make_copy" tools:machine_translated="true">Skapa en kopia</string>
+  <string name="macro_edit_shared" tools:machine_translated="true">Redigera delat makro</string>
+  <string name="macro_global_save_notice" tools:machine_translated="true">Genom att spara ändringarna sparas även uppdateringarna för detta makro överallt där det används, även om du senare tar bort den omgivande redigeringsmiljön.</string>
+  <string name="macro_remove_uses_first" tools:machine_translated="true">Ta bort eller tilldela dessa användningsområden på nytt innan du tar bort detta makro.</string>
+  <string name="keyboard_session_only" tools:machine_translated="true">Det här sessionen</string>
+  <string name="keyboard_read_only" tools:machine_translated="true">Den här värddatorn är inställd på skrivskydd. Dess tangentbord kan inte ändras.</string>
+  <string name="keyboard_manage_layouts" tools:machine_translated="true">Hantera layouter</string>
+  <string name="keyboard_done" tools:machine_translated="true">Klart.</string>
+  <string name="automation_draft_host" tools:machine_translated="true">Dessa steg kommer att sparas tillsammans med den nya värddatorn.</string>
+  <string name="automation_no_forwards_new_host" tools:machine_translated="true">Spara den här värden och lägg till portvidarebefordringar innan du använder funktioner för vidarebefordran.</string>
+  <string name="keyboard_action_type" tools:machine_translated="true">Åtgärd</string>
+  <string name="keyboard_action_key" tools:machine_translated="true">Tangent</string>
+  <string name="keyboard_action_macro" tools:machine_translated="true">Makro</string>
+  <string name="keyboard_action_modifier" tools:machine_translated="true">Modifiering</string>
+  <string name="keyboard_action_app" tools:machine_translated="true">Appåtgärd</string>
+  <string name="keyboard_action_layer" tools:machine_translated="true">Byt lager</string>
+  <string name="keyboard_usage_shared_layout" tools:machine_translated="true">Delat layout: sparar uppdateringar för alla som använder det.</string>
+  <string name="keyboard_layout_unavailable" tools:machine_translated="true">Det här tangentbordslayoutet är inte tillgängligt.</string>
+  <string name="keyboard_grid_advanced_help" tools:machine_translated="true">Rader och kolumner börjar på 0 inom varje sektion. Tangenterna är en rad höga. Kolumnbredden anger hur många celler en tangent upptar.</string>
+  <string name="keyboard_appearance" tools:machine_translated="true">Utseende</string>
+  <string name="keyboard_background_color" tools:machine_translated="true">Bakgrundsfärg</string>
+  <string name="keyboard_text_color" tools:machine_translated="true">Textfärg</string>
+  <string name="keyboard_outline_color" tools:machine_translated="true">Konturfärg</string>
+  <string name="keyboard_color_value" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="keyboard_theme_color" tools:machine_translated="true">Standardtema</string>
+  <string name="keyboard_background_opacity" tools:machine_translated="true">Bakgrundens opacitet: %1$d %%</string>
+  <string name="keyboard_outlined" tools:machine_translated="true">Med kontur</string>
+  <string name="keyboard_outline_thickness" tools:machine_translated="true">Linjebredd: %1$.1f dp</string>
+  <string name="keyboard_reset_appearance" tools:machine_translated="true">Återställ utseendet.</string>
+  <string name="keyboard_appearance_state_help" tools:machine_translated="true">Aktiva modifierare och lageromkopplare använder temats markeringsfärg.</string>
+  <string name="keyboard_behavior" tools:machine_translated="true">Funktioner</string>
+  <string name="keyboard_repeat_on_hold" tools:machine_translated="true">Upprepa så länge knappen hålls nedtryckt.</string>
+  <string name="keyboard_repeat_default" tools:machine_translated="true">Använd standardinställningarna för upprepning.</string>
+  <string name="keyboard_haptics_app_setting" tools:machine_translated="true">Applikationsinställning</string>
+  <string name="keyboard_haptics_on" tools:machine_translated="true">På</string>
+  <string name="keyboard_haptics_off" tools:machine_translated="true">Av</string>
+  <string name="keyboard_haptics_value" tools:machine_translated="true">Haptisk återkoppling: %1$s</string>
+  <string name="keyboard_pinned_section" tools:machine_translated="true">Fästa tangenter</string>
+  <string name="keyboard_scrolling_section" tools:machine_translated="true">Bläddrbara tangenter</string>
+  <string name="keyboard_drop_section" tools:machine_translated="true">Dra tangenterna hit.</string>
+  <string name="keyboard_pin_to_right" tools:machine_translated="true">Fäst till höger</string>
+  <string name="keyboard_navigation_summary" tools:machine_translated="true">Välj layouter, anpassa tangenterna och hantera makron.</string>
+  <string name="keyboard_edit_layout_title" tools:machine_translated="true">Redigera layout</string>
+  <string name="keyboard_edit_key_title" tools:machine_translated="true">Redigera knapp</string>
+  <string name="keyboard_layout_settings" tools:machine_translated="true">Layoutinställningar</string>
+  <string name="keyboard_mode_scrollable" tools:machine_translated="true">Bläddringsbart</string>
+  <string name="keyboard_mode_fit" tools:machine_translated="true">Anpassa till bredd</string>
+  <string name="keyboard_dimensions_summary" tools:machine_translated="true">%1$s · %2$s × %3$s dp</string>
+  <string name="keyboard_canvas_title" tools:machine_translated="true">Tangentbord</string>
+  <string name="keyboard_canvas_hint" tools:machine_translated="true">Tryck för att redigera · Håll ned och dra för att flytta</string>
+  <string name="keyboard_pinned_hint" tools:machine_translated="true">Fästa tangenter förblir längst ned på tangentbordet (längst till vänster i gränssnitt där text läses från höger till vänster).</string>
+  <string name="keyboard_scrolling_hint" tools:machine_translated="true">Dra en tangent till ”Fästa tangenter” för att placera den längst ned på tangentbordet. Dra den tillbaka till ”Rullbara tangenter” för att ta bort den från listan över fästa tangenter.</string>
+  <string name="keyboard_group_expanded" tools:machine_translated="true">Utökat</string>
+  <string name="keyboard_group_collapsed" tools:machine_translated="true">Ihopläggt</string>
+  <string name="keyboard_edit_copy" tools:machine_translated="true">Redigera en kopia</string>
+  <string name="keyboard_continue_editing" tools:machine_translated="true">Fortsätt redigera.</string>
+  <string name="keyboard_copy_help" tools:machine_translated="true">Skapar en layout för %1$s. Andra användare behåller sin nuvarande layout.</string>
+  <string name="keyboard_parent_save_hint" tools:machine_translated="true">Ändringarna tillämpas när du sparar den här värden eller profilen.</string>
+  <string name="keyboard_key_save_hint" tools:machine_translated="true">Genom att spara den här inställningen uppdateras utkastet till tangentbordslayouten. Spara layouten för att behålla dina ändringar.</string>
+  <string name="keyboard_placement" tools:machine_translated="true">Placering</string>
+  <string name="keyboard_show_key" tools:machine_translated="true">Visa tangent</string>
+  <string name="keyboard_pin_choice" tools:machine_translated="true">Fastgjord i slutet.</string>
+  <string name="keyboard_change_shortcut" tools:machine_translated="true">Ändra snabbkommando</string>
+  <string name="keyboard_action_help" tools:machine_translated="true">Välj vilken funktion den här tangenten ska utföra när den trycks ned.</string>
+  <string name="keyboard_appearance_summary" tools:machine_translated="true">Bakgrund, text och kontur.</string>
+  <string name="keyboard_behavior_summary" tools:machine_translated="true">%1$s · Haptisk återkoppling: %2$s</string>
+  <string name="keyboard_repeat_off" tools:machine_translated="true">Tryck en gång.</string>
+  <string name="keyboard_repeat_on" tools:machine_translated="true">Upprepas så länge knappen hålls nedtryckt.</string>
+  <string name="keyboard_advanced_summary" tools:machine_translated="true">Rad, kolumn och tangentbredd.</string>
+  <string name="keyboard_usage_count" tools:machine_translated="true">Används av %1$d</string>
+  <string name="keyboard_remove_key_message" tools:machine_translated="true">Vill du ta bort den här tangenten från utkastet till tangentbordslayouten?</string>
+  <string name="keyboard_key_discard_title" tools:machine_translated="true">Vill du tillämpa de ändrade tangentbordsinställningarna?</string>
+  <string name="keyboard_key_discard_message" tools:machine_translated="true">Använd dessa ändringar på layouten, eller avbryt dem.</string>
+  <string name="keyboard_apply_key" tools:machine_translated="true">Använd ändringarna.</string>
+  <string name="keyboard_library_edit" tools:machine_translated="true">Redigera layouten.</string>
+  <string name="keyboard_key_type" tools:machine_translated="true">Tangent eller snabbkommando</string>
+  <string name="keyboard_preview_label" tools:machine_translated="true">Förhandsvisning</string>
+  <string name="keyboard_own_layout" tools:machine_translated="true">Anpassat urval</string>
+  <string name="keyboard_inherited_selection" tools:machine_translated="true">Använd den ärvda layouten.</string>
+  <string name="keyboard_more_layout_actions" tools:machine_translated="true">Layoutåtgärder</string>
+  <string name="keyboard_outline_preview" tools:machine_translated="true">Färgförhandsvisning</string>
+  <string name="keyboard_empty_layer" tools:machine_translated="true">Lägg till en tangent för att aktivera detta lager.</string>
+  <string name="keyboard_immediate_hint" tools:machine_translated="true">Ändringarna tillämpas på den här terminalen när du sparar layouten.</string>
+  <string name="keyboard_shared_confirm" tools:machine_translated="true">Genom att spara det här tangentbordslayoutet uppdateras det för alla användare. Du kan istället redigera en kopia.</string>
+  <string name="keyboard_shared_title" tools:machine_translated="true">Vill du ändra den delade tangentbordslayouten?</string>
+  <string name="keyboard_this_configuration" tools:machine_translated="true">den här konfigurationen</string>
+  <string name="keyboard_builtin_presets" tools:machine_translated="true">Förinställda mallar</string>
+  <string name="keyboard_builtin_presets_help" tools:machine_translated="true">De förinställda mallarna som ingår i systemet förblir oförändrade. När du redigerar dem skapas en egen kopia.</string>
+  <string name="keyboard_builtin_preset" tools:machine_translated="true">Förinställd mall</string>
+  <string name="pref_zmodem_title" tools:machine_translated="true">Aktivera Z-Modem-överföringar</string>
+  <string name="pref_zmodem_summary" tools:machine_translated="true">Identifiera förfrågningar om att ladda upp och ladda ner filer via SSH och Telnet.</string>
+  <string name="zmodem_title" tools:machine_translated="true">Z-Modem-filöverföring</string>
+  <string name="zmodem_progress" tools:machine_translated="true">%1$s: %2$d byte</string>
+  <string name="zmodem_cancel" tools:machine_translated="true">Avbryt överföringen</string>
+  <string name="zmodem_select" tools:machine_translated="true">Välj filer eller en nedladdningsmapp.</string>
+  <string name="zmodem_failed" tools:machine_translated="true">Filöverföringen misslyckades.</string>
+  <string name="zmodem_dismiss" tools:machine_translated="true">Avbryt</string>
+  <string name="zmodem_progress_total" tools:machine_translated="true">%1$s: %2$d av %3$d byte</string>
+  <string name="zmodem_cancelling" tools:machine_translated="true">Avbryter överföringen …</string>
 </resources>

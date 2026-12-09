@@ -19,9 +19,7 @@ package org.connectbot.ui.screens.generatepubkey
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.trilead.ssh2.crypto.keys.Ed25519Provider
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -40,6 +38,7 @@ import java.security.KeyPair
 import java.security.KeyPairGenerator
 import java.security.SecureRandom
 import java.security.Security
+import java.util.UUID
 import javax.inject.Inject
 
 enum class KeyType(
@@ -95,11 +94,6 @@ class GeneratePubkeyViewModel @Inject constructor(
 ) : ViewModel() {
     companion object {
         private val ECDSA_SIZES = intArrayOf(256, 384, 521)
-    }
-
-    init {
-        // Ensure Ed25519 provider is available
-        Ed25519Provider.insertIfNeeded()
     }
 
     private val _uiState = MutableStateFlow(
@@ -317,7 +311,7 @@ class GeneratePubkeyViewModel @Inject constructor(
                 val encrypted = state.password1.isNotEmpty()
 
                 val pubkey = Pubkey(
-                    id = 0, // Let Room auto-generate the ID
+                    id = UUID.randomUUID(),
                     nickname = state.nickname,
                     type = state.keyType.dbName,
                     privateKey = PubkeyUtils.getEncodedPrivate(keyPair.private, state.password1),
@@ -354,7 +348,7 @@ class GeneratePubkeyViewModel @Inject constructor(
         withContext(dispatchers.io) {
             try {
                 val pubkey = Pubkey(
-                    id = 0, // Let Room auto-generate the ID
+                    id = UUID.randomUUID(),
                     nickname = state.nickname,
                     type = state.keyType.dbName,
                     privateKey = null, // Private key stays in Android Keystore

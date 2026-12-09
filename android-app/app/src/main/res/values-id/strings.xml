@@ -1,10 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <resources xmlns:tools="http://schemas.android.com/tools">
   <string name="app_desc">Sederhana, tangguh, klien SSH dengan kode terbuka.</string>
-  <string name="service_desc">"Mengelola koneksi SSH dan kunci publik  yang terrekam"</string>
+  <string name="service_desc">Menjaga koneksi SSH dan kunci publik yang dimuat</string>
   <string name="title_pubkey_list">Kunci Publik</string>
   <string name="title_help">Bantuan</string>
-  <string name="title_colors">Warna</string>
   <string name="title_color_picker">Pilih warna</string>
   <string name="title_settings">Setelan</string>
   <string name="title_pubkey_generate">Buat</string>
@@ -15,16 +14,16 @@
   <string name="increase_font_shortcut">Kontrol dan +</string>
   <string name="decrease_font_size">Kecilkan Ukuran Huruf</string>
   <string name="pubkey_generate">Buat</string>
-  <string name="pubkey_delete">Tombol Hapus</string>
-  <string name="pubkey_gather_entropy">Kumpulkan Entropy</string>
-  <string name="pubkey_touch_prompt">Sentuh boks ini untuk mengumpulkan ke tidak tentuan: %1$d%% selesai</string>
-  <string name="pubkey_touch_hint">Untuk memastikan ketidaktentuan selama pembuatan kunci, gerakkan tangan anda secara acak diatas kotak dibawah ini.</string>
+  <string name="pubkey_delete">Hapus kunci</string>
+  <string name="pubkey_gather_entropy">Mengumpulkan Entropi</string>
+  <string name="pubkey_touch_prompt">Sentuh kotak ini untuk mengumpulkan data acak: %1$d%% selesai</string>
+  <string name="pubkey_touch_hint">Untuk memastikan keacakan selama pembuatan kunci, gerakkan jari Anda secara acak di atas kotak di bawah ini.</string>
   <string name="pubkey_generating">Membuat pasangan kunci…</string>
   <string name="pubkey_copy_private">Salin kunci pribadi</string>
   <string name="pubkey_copy_public">Salin kunci publik</string>
   <string name="pubkey_change_password">Ubah kata sandi</string>
   <string name="pubkey_unlock">Buka kunci</string>
-  <string name="pubkey_load_on_start">Muat kunci pada saat memulai</string>
+  <string name="pubkey_load_on_start">Muat kunci saat aplikasi dimulai</string>
   <string name="pubkey_confirm_use">Konfirmasi sebelum digunakan</string>
   <string name="portforward_edit">Ubah port forward</string>
   <string name="portforward_delete">Hapus port forward</string>
@@ -38,41 +37,39 @@
   <string name="prompt_password_can_be_blank">Catatan: sandi dapat dikosongkan</string>
   <string name="prompt_bits">Jumlah bit:</string>
   <string name="prompt_pubkey_password">Kata sandi untuk kunci \'%1$s\'</string>
-  <string name="prompt_allow_agent_to_use_key">Ijinkan remote host untuk\nmenggunakan kunci \'%1$s\'?</string>
+  <string name="prompt_allow_agent_to_use_key">Izinkan remote host untuk\nmenggunakan kunci \'%1$s\'?</string>
   <string name="host_verification_failure_warning_header">PERINGATAN: IDENTIFIKASI REMOTE HOST TELAH BERUBAH!</string>
   <string name="host_verification_failure_warning">KEMUNGKINAN SESEORANG SEDANG BERBUAT KOTOR!\nSeseorang mungkin tengah menyadap anda saat ini (serangan man-in-the-middle)!\nMungkin juga kunci host baru saja diubah.</string>
-  <string name="prompt_host_disconnected">Sambungan dengan host telah terputus.\nTutup sesi ini?</string>
   <string name="prompt_continue_connecting">Apakah Anda yakin ingin\nterus mencoba menyambungkan?</string>
-  <string name="host_authenticity_warning">Authentifikasi dari host \'%1$s\' tidak dapat dibuat.</string>
-  <string name="host_fingerprint">Host %1$s tanda tangan kunci adalah %2$s</string>
+  <string name="host_authenticity_warning">Keaslian host \'%1$s\' tidak dapat dipastikan.</string>
+  <string name="host_fingerprint">Sidik jari kunci host (%1$s): %2$s</string>
   <string name="alert_passwords_do_not_match_msg">Kata sandi tidak cocok!</string>
   <string name="alert_wrong_password_msg">Kata sandi salah!</string>
   <string name="button_resize">Ubah ukuran</string>
   <string name="alert_disconnect_msg">Koneksi terputus</string>
-  <string name="pref_emulation_category">Terminal Emulasi</string>
+  <string name="pref_emulation_category">Emulasi Terminal</string>
   <string name="pref_emulation_title">Mode Emulasi</string>
   <string name="pref_scrollback_title">Ukuran Scrollback</string>
   <string name="pref_scrollback_summary">Ukuran penyangga scrollback yang harus tersimpan di memori pada setiap konsol</string>
   <string name="pref_ui_category">Antarmuka pengguna</string>
-  <string name="pref_rotation_title">Mode rotasi</string>
   <string name="pref_fullscreen_title">Layar penuh</string>
   <string name="pref_fullscreen_summary">Sembunyikan bar status ketika dalam konsol</string>
   <string name="pref_keyboard_category">Papan tik</string>
   <string name="pref_memkeys_title">Ingat kunci dalam memori</string>
-  <string name="pref_memkeys_summary">Simpan kunci yang terbuka kedalam memori hingga layanan backend berakhir</string>
+  <string name="pref_memkeys_summary">Simpan kunci yang terbuka ke dalam memori hingga layanan backend berakhir</string>
   <string name="pref_keymode_title">Jalan pintas direktori</string>
   <string name="pref_camera_title">Jalan pintas kamera</string>
-  <string name="pref_keepalive_title">Jaga layar tetap terbuka</string>
+  <string name="pref_keepalive_title">Jaga layar tetap menyala</string>
   <string name="pref_keepalive_summary">Mencegah layar menjadi padam ketika bekerja dalam sebuah konsol</string>
   <string name="pref_wifilock_title">Wi-Fi selalu aktif</string>
   <string name="pref_wifilock_summary">Jaga Wi-Fi agar tidak padam ketika sesi aktif</string>
-  <string name="pref_bumpyarrows_title">Panah belok</string>
+  <string name="pref_bumpyarrows_title">Getaran tombol panah</string>
   <string name="pref_bell_category">Bel terminal</string>
   <string name="pref_bell_title">Bel berdering</string>
   <string name="pref_bell_volume_title">Volume dering</string>
   <string name="pref_bell_vibrate_title">Getarkan saat berdering</string>
   <string name="pref_bell_notification_title">Pemberitahuan di belakang layar</string>
-  <string name="pref_bell_notification_summary">Kirim pemberitahuan ketika sebuah terminal berjalan di belakang dengan membunyikan sebuah nada dering</string>
+  <string name="pref_bell_notification_summary">Kirim notifikasi saat terminal yang berjalan di latar belakang membunyikan bel.</string>
   <string name="list_keymode_right">Gunakan tombol sisi kanan</string>
   <string name="list_keymode_left">Gunakan tombol sisi-kiri</string>
   <string name="list_keymode_none">Tidak aktif</string>
@@ -81,17 +78,16 @@
   <string name="hostpref_nickname_title">Nama panggilan</string>
   <string name="hostpref_color_title">Kategori warna</string>
   <string name="hostpref_fontsize_title">Ukuran huruf (pt)</string>
-  <string name="hostpref_pubkeyid_title">Gunakan otentifikasi pubkey</string>
+  <string name="hostpref_pubkeyid_title">Gunakan autentikasi kunci publik</string>
   <string name="hostpref_authagent_title">Gunakan SSH auth agent</string>
   <string name="hostpref_postlogin_title">otomasi setelah login</string>
-  <string name="hostpref_postlogin_summary">Perintah yang dijalankan diremote server sekali terotentifikasi</string>
   <string name="hostpref_compression_title">Kompresi</string>
   <string name="hostpref_compression_summary">Ini mungkin akan membantu dengan jaringan lambat</string>
   <string name="hostpref_wantsession_title">Jalankan sesi shell</string>
-  <string name="hostpref_wantsession_summary">Non-aktifkan kesukaan ini hanya untuk port forwards</string>
+  <string name="hostpref_wantsession_summary">Nonaktifkan setelan ini jika hanya ingin menggunakan penerusan port</string>
   <string name="hostpref_stayconnected_summary">Coba menyambungkan kembali ke host jika terputus</string>
   <string name="hostpref_delkey_title">Tombol DEL</string>
-  <string name="hostpref_encoding_title">Pengkodean</string>
+  <string name="hostpref_encoding_title">Pengodean</string>
   <string name="hostpref_username_title">Nama pengguna</string>
   <string name="hostpref_hostname_title">Host</string>
   <string name="hostpref_port_title">Port</string>
@@ -117,45 +113,38 @@
   <string name="list_host_edit">Ubah host</string>
   <string name="list_host_portforwards">Ubah penerusan port</string>
   <string name="list_host_delete">Hapus host</string>
-  <string name="list_rotation_default">Baku</string>
-  <string name="list_rotation_land">Paksakan bentuk datar</string>
-  <string name="list_rotation_port">Paksakan bentuk tegak</string>
-  <string name="list_rotation_auto">Otomatis</string>
   <string name="list_camera_ctrlaspace">Ctrl+A kemudian spasi</string>
   <string name="list_camera_ctrla">Ctrl+A</string>
   <string name="list_camera_esc">Esc</string>
   <string name="list_camera_none">Kosong</string>
-  <string name="delete_message">Apakah anda yakin ingin menghapus %1$s?</string>
+  <string name="delete_message">Apakah Anda yakin ingin menghapus %1$s?</string>
   <string name="delete_pos">Ya, hapus</string>
   <string name="delete_neg">Batal</string>
   <string name="terminal_connecting">Menyambungkan ke %1$s:%2$d melalui %3$s</string>
-  <string name="terminal_sucess">Host terverifikasi \'%1$s\' kunci: %2$s</string>
+  <string name="terminal_sucess">Kunci host (%1$s) terverifikasi: %2$s</string>
   <string name="terminal_failed">Verifikasi kunci host gagal.</string>
   <string name="terminal_using_s2c_algorithm">Algoritma server-ke-klien: %1$s %2$s</string>
   <string name="terminal_using_c2s_algorithm">Algoritma klien-ke-server: %1$s %2$s</string>
   <string name="terminal_using_algorithm">Menggunakan algoritma : %1$s %2$s</string>
-  <string name="terminal_auth">Mencoba untuk mengotentifikasi</string>
-  <string name="terminal_auth_pass">Mencoba otentifikasi \'kata sandi\'</string>
-  <string name="terminal_auth_pass_fail">Metoda otentifikasi \'kata sandi\' gagal</string>
-  <string name="terminal_auth_pubkey_any">Mencoba otentifikasi \'kunci publik\' dengan kunci publik apapun dalam memori</string>
+  <string name="terminal_auth">Mencoba untuk melakukan autentikasi</string>
+  <string name="terminal_auth_pass">Mencoba autentikasi \'kata sandi\'</string>
+  <string name="terminal_auth_pass_fail">Metode autentikasi \'kata sandi\' gagal</string>
+  <string name="terminal_auth_pubkey_any">Mencoba autentikasi \'kunci publik\' dengan kunci publik apapun dalam memori</string>
   <string name="terminal_auth_pubkey_invalid">Kunci publik yang dipilih tidak valid, coba pilih kembali kunci dalam editor host</string>
-  <string name="terminal_auth_pubkey_specific">Mencoba otentifikasi \'kunci publik\' dengan kunci publik spesifik</string>
-  <string name="terminal_auth_pubkey_fail">Metode otentifikasi \'kunci publik\' dengan kunci \'%1$s\' gagal</string>
-  <string name="terminal_auth_ki">Mencoba otentifikasi \'papan ketik interaktif\'</string>
-  <string name="terminal_auth_ki_fail">Metode otentifikasi \'papan ketik interaktif\' gagal</string>
-  <string name="terminal_auth_fail">[Host anda tidak mendukung otentifikasi \'kata sandi\' atau \'papan ketik interaktif\'.]</string>
+  <string name="terminal_auth_pubkey_specific">Mencoba autentikasi \'kunci publik\' dengan kunci publik spesifik</string>
+  <string name="terminal_auth_pubkey_fail">Metode autentikasi \'kunci publik\' dengan kunci \'%1$s\' gagal</string>
+  <string name="terminal_auth_ki">Mencoba autentikasi \'papan ketik interaktif\'</string>
+  <string name="terminal_auth_ki_fail">Metode autentikasi \'papan ketik interaktif\' gagal</string>
+  <string name="terminal_auth_fail">[Host Anda tidak mendukung autentikasi \'kata sandi\' atau \'papan ketik interaktif\'.]</string>
   <string name="terminal_no_session">Sesi tidak akan dimulai karena preferensi host</string>
   <string name="terminal_enable_portfoward">Aktifkan port forward: %1$s</string>
   <string name="local_shell_unavailable">Gagal! Shell lokal tidak tersedia di telepon ini.</string>
-  <string name="notification_text">%1$s memerlukan perhatian anda.</string>
+  <string name="notification_text">%1$s memerlukan perhatian Anda.</string>
   <string name="no">Tidak</string>
   <string name="yes">Ya</string>
-  <string name="menu_colors_reset">Atur ulang</string>
   <string name="app_is_running">ConnectBot sedang berjalan</string>
-  <string name="colors_fg_label">WD: %1$d</string>
-  <string name="color_bg_label">WB: %1$d</string>
   <string name="image_description_connected">Tersambung.</string>
-  <string name="image_description_toggle_control_character">Ubah-ubah karakter control.</string>
+  <string name="image_description_toggle_control_character">Aktifkan/nonaktifkan karakter kontrol.</string>
   <string name="image_description_send_escape_character">Kirim karakter escape.</string>
   <string name="image_description_show_keyboard">Perlihatkan papan ketik.</string>
   <string name="app_copyright" tools:machine_translated="true">Hak Cipta © Kenny Root</string>
@@ -174,7 +163,7 @@
   <string name="pubkey_export_set_passphrase" tools:machine_translated="true">Tetapkan frasa sandi untuk ekspor.</string>
   <string name="pubkey_export_passphrase_message" tools:machine_translated="true">Masukkan frasa sandi untuk mengenkripsi kunci yang akan diekspor</string>
   <string name="pubkey_export_confirm_passphrase" tools:machine_translated="true">Konfirmasi frasa sandi</string>
-  <string name="pubkey_export_passphrase_mismatch" tools:machine_translated="true">Kata sandi tidak cocok</string>
+  <string name="pubkey_export_passphrase_mismatch" tools:machine_translated="true">Frasa sandi tidak cocok</string>
   <string name="pubkey_import_encrypted_title" tools:machine_translated="true">Impor kunci terenkripsi</string>
   <string name="pubkey_import_encrypted_message" tools:machine_translated="true">Masukkan kata sandi untuk mendekripsi kunci \'%1$s\' (%2$s)</string>
   <string name="pubkey_import_button" tools:machine_translated="true">Impor</string>
@@ -182,8 +171,6 @@
   <string name="pubkey_import_reuse_password" tools:machine_translated="true">Gunakan kata sandi yang sama untuk enkripsi</string>
   <string name="pubkey_import_new_password" tools:machine_translated="true">Kata sandi baru</string>
   <string name="pubkey_import_confirm_password" tools:machine_translated="true">Konfirmasi kata sandi</string>
-  <string name="pubkey_list_empty" tools:machine_translated="true">Ketuk “Menu” untuk membuat atau mengimpor pasangan kunci.</string>
-  <string name="pubkey_unknown_format" tools:machine_translated="true">Format tidak dikenal</string>
   <string name="pubkey_unlock_message" tools:machine_translated="true">Masukkan kata sandi untuk membuka kunci \'%1$s\'</string>
   <string name="pubkey_nickname_exists" tools:machine_translated="true">Nama panggilan ini sudah digunakan untuk kunci lain.</string>
   <string name="prompt_username" tools:machine_translated="true">Nama pengguna:</string>
@@ -224,17 +211,15 @@
   <string name="pref_titlebarhide_title" tools:machine_translated="true">Sembunyikan bilah judul secara otomatis</string>
   <string name="pref_titlebarhide_summary" tools:machine_translated="true">Ketuk konsol untuk menampilkan bilah judul dan mengakses menu</string>
   <string name="pref_alwaysvisible_title" tools:machine_translated="true">Tombol khusus selalu terlihat</string>
-  <string name="pref_pg_updn_gesture_title" tools:machine_translated="true">Gerakan menggulir halaman ke atas/bawah</string>
-  <string name="pref_pg_updn_gesture_summary" tools:machine_translated="true">Geser sepertiga bagian kiri layar untuk mengirim perintah naik/turun ke terminal.</string>
+  <string name="pref_pg_updn_gesture_title" tools:machine_translated="true">Gestur Page Up/Down</string>
+  <string name="pref_pg_updn_gesture_summary" tools:machine_translated="true">Geser pada sepertiga kiri layar untuk mengirim tombol Page Up/Down ke terminal</string>
   <string name="pref_shiftfkeys_title" tools:machine_translated="true">Shift+angka adalah tombol F</string>
   <string name="pref_shiftfkeys_summary" tools:machine_translated="true">Pada keyboard fisik, tombol angka akan mengirimkan perintah F1-F10 saat tombol Shift ditekan.</string>
   <string name="pref_ctrlfkeys_title" tools:machine_translated="true">Ctrl+angka adalah tombol F.</string>
   <string name="pref_ctrlfkeys_summary" tools:machine_translated="true">Pada keyboard virtual, tombol angka mengirimkan perintah F1-F10 dengan tombol Ctrl</string>
   <string name="pref_volumefont_title" tools:machine_translated="true">Tombol volume mengubah ukuran font</string>
   <string name="pref_volumefont_summary" tools:machine_translated="true">Ukuran font juga dapat diubah di pengaturan profil</string>
-  <string name="pref_conn_persist_title" tools:machine_translated="true">Tetap terhubung di latar belakang</string>
-  <string name="pref_conn_persist_summary" tools:machine_translated="true">Pertahankan sesi Anda tetap aktif meskipun Anda beralih ke aplikasi lain.</string>
-  <string name="pref_stickymodifiers_title" tools:machine_translated="true">Pengaturan preferensi untuk modifikasi yang tetap aktif</string>
+  <string name="pref_stickymodifiers_title" tools:machine_translated="true">Tombol pengubah tetap aktif</string>
   <string name="only_alt" tools:machine_translated="true">Hanya Alt</string>
   <string name="pref_bumpyarrows_summary" tools:machine_translated="true">Getarkan saat mengirimkan tombol panah; berguna untuk koneksi yang lambat.</string>
   <string name="pref_bell_summary" tools:machine_translated="true">Putar suara saat ada peringatan di terminal</string>
@@ -259,7 +244,7 @@
   <string name="hostpref_colorscheme_title" tools:machine_translated="true">Skema warna terminal</string>
   <string name="hostpref_stayconnected_title" tools:machine_translated="true">Tetap terhubung</string>
   <string name="hostpref_quickdisconnect_title" tools:machine_translated="true">Tutup saat terputus.</string>
-  <string name="hostpref_quickdisconnect_summary" tools:machine_translated="true">Tutup secara otomatis segera setelah koneksi jarak jauh terputus, tanpa menampilkan pesan apa pun.</string>
+  <string name="hostpref_quickdisconnect_summary" tools:machine_translated="true">Tutup segera tanpa meminta konfirmasi setelah host jarak jauh memutuskan koneksi.</string>
   <string name="hostpref_save_password_summary" tools:machine_translated="true">Simpan kata sandi login dengan aman untuk autentikasi otomatis.</string>
   <string name="hostpref_password_title" tools:machine_translated="true">Kata sandi</string>
   <string name="hostpref_password_unchanged" tools:machine_translated="true">Kata sandi (tidak diubah)</string>
@@ -319,17 +304,13 @@
   <string name="terminal_kex_algorithm" tools:machine_translated="true">Algoritma pertukaran kunci: %s</string>
   <string name="terminal_auth_saved_password" tools:machine_translated="true">Mencoba menggunakan kata sandi yang disimpan…</string>
   <string name="terminal_auth_saved_password_fail" tools:machine_translated="true">Autentikasi kata sandi yang disimpan gagal</string>
-  <string name="terminal_auth_biometric" tools:machine_translated="true">Meminta otentikasi biometrik untuk kunci \'%1$s\'</string>
-  <string name="terminal_auth_biometric_invalidated" tools:machine_translated="true">Kunci biometrik \'%1$s\' telah dinonaktifkan. Hal ini dapat terjadi ketika sidik jari baru didaftarkan pada perangkat. Silakan buat kunci baru.</string>
-  <string name="list_color_schemes" tools:machine_translated="true">Skema warna</string>
-  <string name="button_manage_schemes" tools:machine_translated="true">Kelola Skema</string>
+  <string name="terminal_auth_biometric" tools:machine_translated="true">Meminta autentikasi biometrik untuk kunci \'%1$s\'</string>
+  <string name="terminal_auth_biometric_invalidated" tools:machine_translated="true">Kunci biometrik \'%1$s\' tidak lagi valid. Hal ini dapat terjadi ketika sidik jari baru didaftarkan pada perangkat. Silakan buat kunci baru.</string>
   <string name="title_scheme_manager" tools:machine_translated="true">Kelola Skema Warna</string>
   <string name="button_new_scheme" tools:machine_translated="true">Skema Baru</string>
   <string name="button_duplicate_scheme" tools:machine_translated="true">Duplikasi</string>
-  <string name="button_rename_scheme" tools:machine_translated="true">Ganti nama</string>
   <string name="button_delete_scheme" tools:machine_translated="true">Hapus</string>
   <string name="dialog_title_new_scheme" tools:machine_translated="true">Skema Warna Baru</string>
-  <string name="dialog_title_rename_scheme" tools:machine_translated="true">Ganti Nama Skema Warna</string>
   <string name="label_scheme_name" tools:machine_translated="true">Nama Skema</string>
   <string name="label_scheme_description" tools:machine_translated="true">Deskripsi (opsional)</string>
   <string name="dialog_title_delete_scheme" tools:machine_translated="true">Hapus Skema?</string>
@@ -339,7 +320,6 @@
   <string name="label_built_in_scheme" tools:machine_translated="true">Terintegrasi</string>
   <string name="label_custom_scheme" tools:machine_translated="true">Kustom</string>
   <string name="empty_custom_schemes" tools:machine_translated="true">Tidak ada skema khusus. Ketuk “Skema Baru” untuk membuatnya.</string>
-  <string name="button_edit_palette" tools:machine_translated="true">Edit Palet Warna</string>
   <string name="button_export_scheme" tools:machine_translated="true">Ekspor Skema</string>
   <string name="button_import_scheme" tools:machine_translated="true">Impor Skema</string>
   <string name="message_export_success" tools:machine_translated="true">%1$s berhasil diekspor</string>
@@ -362,7 +342,6 @@
   <string name="label_background_color" tools:machine_translated="true">Latar Belakang</string>
   <string name="label_base_scheme" tools:machine_translated="true">Skema dasar:</string>
   <string name="menu_manage_colors" tools:machine_translated="true">Kelola Skema Warna</string>
-  <string name="palette_editor_builtin_note" tools:machine_translated="true">Skema bawaan bersifat hanya-baca. Duplikat untuk melakukan penyesuaian.</string>
   <string name="section_color_preview" tools:machine_translated="true">Pratinjau</string>
   <string name="image_description_disconnected" tools:machine_translated="true">Tidak terhubung.</string>
   <string name="image_description_send_tab_character" tools:machine_translated="true">Kirim karakter TAB.</string>
@@ -373,10 +352,10 @@
   <string name="image_description_right" tools:machine_translated="true">Panah kanan</string>
   <string name="button_key_esc" tools:machine_translated="true">Esc</string>
   <string name="button_key_ctrl" tools:machine_translated="true">Ctrl</string>
-  <string name="button_key_home" tools:machine_translated="true">Beranda</string>
-  <string name="button_key_end" tools:machine_translated="true">Selesai</string>
-  <string name="button_key_pgup" tools:machine_translated="true">Halaman Atas</string>
-  <string name="button_key_pgdn" tools:machine_translated="true">Halaman Berikutnya</string>
+  <string name="button_key_home" tools:machine_translated="true">Home</string>
+  <string name="button_key_end" tools:machine_translated="true">End</string>
+  <string name="button_key_pgup" tools:machine_translated="true">PgUp</string>
+  <string name="button_key_pgdn" tools:machine_translated="true">PgDn</string>
   <string name="button_key_f1" tools:machine_translated="true">F1</string>
   <string name="button_key_f2" tools:machine_translated="true">F2</string>
   <string name="button_key_f3" tools:machine_translated="true">F3</string>
@@ -401,7 +380,7 @@
   <string name="button_navigate_up" tools:machine_translated="true">Navigasi ke atas</string>
   <string name="button_more_options" tools:machine_translated="true">Opsi lainnya</string>
   <string name="button_host_options" tools:machine_translated="true">Opsi host</string>
-  <string name="button_collapse" tools:machine_translated="true">Tutup</string>
+  <string name="button_collapse" tools:machine_translated="true">Ciutkan</string>
   <string name="error_key_load_failed" tools:machine_translated="true">Gagal memuat kunci \'%1$s\': %2$s</string>
   <string name="error_connection_failed" tools:machine_translated="true">Gagal terhubung ke %1$s (%2$s): %3$s</string>
   <string name="error_port_forward_load_failed" tools:machine_translated="true">Gagal memuat konfigurasi penerusan port untuk %1$s: %2$s</string>
@@ -413,9 +392,6 @@
   <string name="empty_port_forwards_message" tools:machine_translated="true">Tidak ada pengaturan penerusan port.</string>
   <string name="empty_urls_message" tools:machine_translated="true">Tidak ada URL yang ditemukan di buffer terminal</string>
   <string name="console_default_title" tools:machine_translated="true">Konsol</string>
-  <string name="host_editor_quick_connect_label" tools:machine_translated="true">Hubungkan dengan cepat</string>
-  <string name="host_editor_quick_connect_placeholder" tools:machine_translated="true">pengguna\@nama_host:port</string>
-  <string name="host_editor_quick_connect_example" tools:machine_translated="true">Contoh: root\@192.168.1.1:22</string>
   <string name="host_editor_show_advanced" tools:machine_translated="true">Tampilkan opsi lanjutan</string>
   <string name="host_editor_hide_advanced" tools:machine_translated="true">Sembunyikan opsi lanjutan</string>
   <string name="resize_width_label" tools:machine_translated="true">Lebar (kolom)</string>
@@ -423,7 +399,7 @@
   <string name="resize_disable_force_size" tools:machine_translated="true">Nonaktifkan ukuran paksa</string>
   <string name="pubkey_editor_key_type_label" tools:machine_translated="true">Jenis kunci</string>
   <string name="pubkey_editor_options_label" tools:machine_translated="true">Pilihan</string>
-  <string name="pubkey_editor_encrypted_startup_warning" tools:machine_translated="true">Kunci terenkripsi tidak dapat dibuka saat sistem dimulai</string>
+  <string name="pubkey_editor_encrypted_startup_warning" tools:machine_translated="true">Kunci terenkripsi tidak dapat dibuka saat aplikasi dimulai</string>
   <string name="pubkey_type_label" tools:machine_translated="true">Jenis: %s</string>
   <string name="pubkey_encrypted_description" tools:machine_translated="true">Terenkripsi</string>
   <string name="pubkey_not_encrypted_description" tools:machine_translated="true">Tidak terenkripsi</string>
@@ -431,7 +407,7 @@
   <string name="pubkey_biometric_description" tools:machine_translated="true">Lindungi kunci ini dengan sidik jari Anda</string>
   <string name="pubkey_biometric_not_enrolled" tools:machine_translated="true">Tidak ada sidik jari yang terdaftar. Atur sidik jari di pengaturan perangkat untuk menggunakan fitur ini.</string>
   <string name="pubkey_biometric_key_type_warning" tools:machine_translated="true">Perlindungan menggunakan sidik jari hanya tersedia untuk kunci RSA dan EC.</string>
-  <string name="pubkey_biometric_prompt_title" tools:machine_translated="true">Verifikasi untuk menggunakan kunci</string>
+  <string name="pubkey_biometric_prompt_title" tools:machine_translated="true">Verifikasi identitas untuk menggunakan kunci</string>
   <string name="pubkey_biometric_prompt_subtitle" tools:machine_translated="true">Sentuh sensor sidik jari untuk membuka kunci \'%1$s\'</string>
   <string name="pubkey_biometric_description_icon" tools:machine_translated="true">Dilindungi dengan sidik jari</string>
   <string name="pubkey_biometric_not_available" tools:machine_translated="true">Autentikasi sidik jari tidak tersedia</string>
@@ -451,8 +427,8 @@
   <string name="portforward_type_label" tools:machine_translated="true">Jenis: %s</string>
   <string name="portforward_enable" tools:machine_translated="true">Aktifkan</string>
   <string name="portforward_disable" tools:machine_translated="true">Nonaktifkan</string>
-  <string name="portforward_enabled" tools:machine_translated="true">Pengalihan port diaktifkan</string>
-  <string name="portforward_disabled" tools:machine_translated="true">Pengalihan port dinonaktifkan</string>
+  <string name="portforward_enabled" tools:machine_translated="true">Penerusan port diaktifkan</string>
+  <string name="portforward_disabled" tools:machine_translated="true">Penerusan port dinonaktifkan</string>
   <string name="protocol_spinner_label" tools:machine_translated="true">Protokol</string>
   <string name="expand" tools:machine_translated="true">Perluas</string>
   <string name="hostpref_authagent_with_confirmation" tools:machine_translated="true">memerlukan konfirmasi</string>
@@ -463,15 +439,9 @@
   <string name="pubkey_import_from_clipboard" tools:machine_translated="true">Impor dari papan klip</string>
   <string name="pubkey_import_clipboard_key_label" tools:machine_translated="true">Isi kunci pribadi</string>
   <string name="pubkey_paste_from_clipboard" tools:machine_translated="true">Tempel dari papan klip</string>
-  <string name="notification_permission_title" tools:machine_translated="true">Tetap terhubung di latar belakang</string>
-  <string name="notification_permission_message" tools:machine_translated="true">ConnectBot memerlukan izin notifikasi agar koneksi Anda tetap aktif saat Anda beralih aplikasi. Jika tidak, sistem mungkin memutuskan koneksi Anda untuk menghemat baterai.</string>
   <string name="grant_permission" tools:machine_translated="true">Izinkan</string>
-  <string name="connect_anyway" tools:machine_translated="true">Lanjutkan koneksi meskipun tanpa memberikan izin notifikasi</string>
-  <string name="notification_permission_denied_title" tools:machine_translated="true">Izin notifikasi diperlukan</string>
-  <string name="notification_permission_denied_message" tools:machine_translated="true">Untuk menjaga agar koneksi Anda tetap aktif di latar belakang, silakan aktifkan notifikasi untuk ConnectBot di pengaturan sistem.</string>
+  <string name="connect_anyway" tools:machine_translated="true">Tetap hubungkan</string>
   <string name="open_settings" tools:machine_translated="true">Buka pengaturan</string>
-  <string name="notification_permission_denied_snackbar" tools:machine_translated="true">Koneksi dapat terputus tanpa izin notifikasi</string>
-  <string name="notification_permission_console_warning" tools:machine_translated="true">Koneksi mungkin terputus saat aplikasi berjalan di latar belakang.</string>
   <string name="terminal_no_route" tools:machine_translated="true">Apakah Anda mencoba mengakses host lokal? Berikan izin untuk jaringan lokal.</string>
   <string name="loading_message" tools:machine_translated="true">Memuat…</string>
   <string name="migration_checking" tools:machine_translated="true">Memeriksa basis data…</string>
@@ -480,7 +450,7 @@
   <string name="migration_stats_hosts" tools:machine_translated="true">Jumlah host yang dimigrasikan: %d</string>
   <string name="migration_stats_pubkeys" tools:machine_translated="true">Jumlah kunci SSH yang telah dipindahkan: %d</string>
   <string name="migration_stats_port_forwards" tools:machine_translated="true">Jumlah penerusan port yang telah dipindahkan: %d</string>
-  <string name="migration_stats_known_hosts" tools:machine_translated="true">Jumlah host yang telah dipindahkan: %d</string>
+  <string name="migration_stats_known_hosts" tools:machine_translated="true">Host yang dikenal telah dimigrasikan: %d</string>
   <string name="migration_failed_title" tools:machine_translated="true">Migrasi Gagal</string>
   <string name="migration_failed_message" tools:machine_translated="true">Terjadi kesalahan selama proses migrasi basis data: %s</string>
   <string name="migration_retry" tools:machine_translated="true">Coba lagi</string>
@@ -494,7 +464,6 @@
   <string name="forget_host_keys_confirm" tools:machine_translated="true">Apakah Anda yakin ingin menghapus kunci host yang tersimpan untuk \'%1$s\'? Anda akan diminta untuk memverifikasi kunci host pada koneksi berikutnya.</string>
   <string name="list_pubkey_edit" tools:machine_translated="true">Edit kunci publik</string>
   <string name="hostpref_ipversion_title" tools:machine_translated="true">Versi IP</string>
-  <string name="hostpref_ipversion_summary" tools:machine_translated="true">Pilih versi alamat IP yang akan digunakan saat terhubung.</string>
   <string name="ipversion_auto" tools:machine_translated="true">Otomatis</string>
   <string name="ipversion_ipv4" tools:machine_translated="true">Hanya IPv4</string>
   <string name="ipversion_ipv6" tools:machine_translated="true">Hanya IPv6</string>
@@ -503,11 +472,11 @@
   <string name="list_jumphost_none" tools:machine_translated="true">Tidak ada (koneksi langsung)</string>
   <string name="terminal_connecting_via_jump" tools:machine_translated="true">Menghubungkan melalui host perantara: %s</string>
   <string name="terminal_jump_connected" tools:machine_translated="true">Terhubung ke host perantara: %s</string>
-  <string name="terminal_jump_authenticated" tools:machine_translated="true">Berhasil melakukan autentikasi ke server perantara: %s</string>
-  <string name="terminal_jump_failed" tools:machine_translated="true">Gagal terhubung ke server penghubung %1$s: %2$s</string>
+  <string name="terminal_jump_authenticated" tools:machine_translated="true">Berhasil melakukan autentikasi ke host perantara: %s</string>
+  <string name="terminal_jump_failed" tools:machine_translated="true">Gagal terhubung ke host perantara %1$s: %2$s</string>
   <string name="terminal_jump_auth_failed" tools:machine_translated="true">Autentikasi gagal untuk host perantara: %s</string>
   <string name="terminal_jump_not_found" tools:machine_translated="true">Host perantara tidak ditemukan dalam daftar host yang disimpan</string>
-  <string name="terminal_jump_password" tools:machine_translated="true">Kata sandi untuk server penghubung %s:</string>
+  <string name="terminal_jump_password" tools:machine_translated="true">Kata sandi untuk host perantara %s:</string>
   <string name="view_logs" tools:machine_translated="true">Lihat Log</string>
   <string name="logs_title" tools:machine_translated="true">Log Aplikasi</string>
   <string name="copy_logs" tools:machine_translated="true">Salin Log</string>
@@ -539,9 +508,6 @@
   <string name="pref_customterminal_summary" tools:machine_translated="true">Tambahkan nilai TERM khusus untuk server jarak jauh.</string>
   <string name="dialog_customterminal_title" tools:machine_translated="true">Tambahkan Jenis Terminal Kustom</string>
   <string name="dialog_customterminal_hint" tools:machine_translated="true">Jenis terminal (misalnya, rxvt-unicode)</string>
-  <string name="dialog_manage_customterminal_title" tools:machine_translated="true">Kelola Jenis Terminal Kustom</string>
-  <string name="button_add_custom" tools:machine_translated="true">Tambahkan item khusus…</string>
-  <string name="button_manage_custom" tools:machine_translated="true">Kelola item khusus…</string>
   <string name="dialog_custom_value_label" tools:machine_translated="true">Masukkan nilai khusus</string>
   <string name="list_camera_ctrlaspace_description" tools:machine_translated="true">Ctrl+A lalu tekan tombol Spasi</string>
   <string name="list_camera_ctrla_description" tools:machine_translated="true">Ctrl+A</string>
@@ -555,7 +521,6 @@
   <string name="import_hosts_success" tools:machine_translated="true">%1$d host berhasil diimpor (%2$d dilewati) dan %3$d profil berhasil diimpor (%4$d dilewati)</string>
   <string name="export_hosts_failed" tools:machine_translated="true">Ekspor daftar host gagal: %s</string>
   <string name="import_hosts_failed" tools:machine_translated="true">Impor host gagal: %s</string>
-  <string name="export_hosts_title" tools:machine_translated="true">Ekspor Host</string>
   <string name="shortcut_customize_title" tools:machine_translated="true">Sesuaikan Pintasan</string>
   <string name="shortcut_icon_color" tools:machine_translated="true">Warna Ikon</string>
   <string name="shortcut_icon_style" tools:machine_translated="true">Gaya Ikon</string>
@@ -570,8 +535,562 @@
   <string name="pref_security_category" tools:machine_translated="true">Keamanan</string>
   <string name="auth_screen_title" tools:machine_translated="true">ConnectBot terkunci</string>
   <string name="auth_screen_unlock_button" tools:machine_translated="true">Ketuk untuk membuka kunci</string>
-  <string name="auth_prompt_title" tools:machine_translated="true">Buka ConnectBot</string>
+  <string name="auth_prompt_title" tools:machine_translated="true">Buka kunci ConnectBot</string>
   <string name="auth_prompt_subtitle" tools:machine_translated="true">Verifikasi identitas Anda untuk melanjutkan</string>
   <string name="auth_banner_title" tools:machine_translated="true">Pesan autentikasi dari %1$s</string>
   <string name="terminal_auth_banner_header" tools:machine_translated="true">[%1$s] Pesan autentikasi:</string>
+  <string name="pref_imetogglekey_title" tools:machine_translated="true">Tampilkan tombol peralihan IME</string>
+  <string name="pref_imetogglekey_summary" tools:machine_translated="true">Tambahkan tombol IME ke baris tombol khusus yang berfungsi untuk mengaktifkan atau menonaktifkan mode komposisi untuk bahasa yang memerlukan buffer komposisi (Jepang, Mandarin, Korea, dll.).</string>
+  <string name="pref_ime_shortcut_mode_title" tools:machine_translated="true">Pintasan Ctrl/Alt dalam mode IME penuh</string>
+  <string name="pref_ime_shortcut_mode_disabled" tools:machine_translated="true">Tanpa solusi alternatif</string>
+  <string name="pref_ime_shortcut_mode_type_null" tools:machine_translated="true">Peristiwa penekanan tombol mentah</string>
+  <string name="pref_ime_shortcut_mode_force_ascii" tools:machine_translated="true">Paksa penggunaan ASCII (disarankan)</string>
+  <string name="pref_swipe_sessions_title" tools:machine_translated="true">Geser untuk berpindah antar sesi.</string>
+  <string name="pref_swipe_sessions_summary" tools:machine_translated="true">Aktifkan gerakan menggesek horizontal untuk berpindah antar sesi terminal. Secara bawaan, fitur ini dinonaktifkan untuk memudahkan aksesibilitas.</string>
+  <string name="console_switch_session" tools:machine_translated="true">Ganti sesi</string>
+  <string name="console_previous_session" tools:machine_translated="true">Sesi sebelumnya</string>
+  <string name="console_next_session" tools:machine_translated="true">Sesi berikutnya</string>
+  <string name="button_key_alt" tools:machine_translated="true">Alt</string>
+  <string name="image_description_toggle_alt_key" tools:machine_translated="true">Aktifkan/nonaktifkan tombol Alt.</string>
+  <string name="button_key_ime" tools:machine_translated="true">IME</string>
+  <string name="image_description_toggle_compose_mode" tools:machine_translated="true">Aktifkan/nonaktifkan mode komposisi untuk input IME.</string>
+  <string name="console_menu_compose_mode" tools:machine_translated="true">Mode komposisi (IME)</string>
+  <string name="hostpref_profile_edit" tools:machine_translated="true">Edit profil yang dipilih</string>
+  <string name="terminal_mosh_installing" tools:machine_translated="true">Menyiapkan dukungan Mosh…</string>
+  <string name="terminal_mosh_starting" tools:machine_translated="true">Memulai koneksi Mosh…</string>
+  <string name="terminal_mosh_install_timeout" tools:machine_translated="true">Peringatan: Batas waktu instalasi Mosh habis</string>
+  <string name="terminal_mosh_launching_server" tools:machine_translated="true">Menjalankan mosh-server pada host jarak jauh…</string>
+  <string name="terminal_mosh_server_failed" tools:machine_translated="true">Gagal memulai mosh-server pada host jarak jauh.</string>
+  <string name="terminal_mosh_client_failed" tools:machine_translated="true">Mosh-client gagal dijalankan.</string>
+  <string name="terminal_mosh_connected" tools:machine_translated="true">Koneksi Mosh berhasil dibuat.</string>
+  <string name="terminal_mosh_error" tools:machine_translated="true">Terjadi kesalahan pada Mosh: %1$s</string>
+  <string name="hostpref_mosh_server_title" tools:machine_translated="true">Perintah server Mosh</string>
+  <string name="hostpref_mosh_server_summary" tools:machine_translated="true">Jalur atau perintah khusus untuk mosh-server (biarkan kosong untuk menggunakan pengaturan bawaan)</string>
+  <string name="hostpref_mosh_port_title" tools:machine_translated="true">Port UDP Mosh</string>
+  <string name="hostpref_mosh_port_summary" tools:machine_translated="true">Port UDP tetap untuk Mosh (0 untuk memilih otomatis dalam rentang 60000–61000)</string>
+  <string name="hostpref_locale_title" tools:machine_translated="true">Lokal</string>
+  <string name="hostpref_locale_summary" tools:machine_translated="true">Pengaturan lokal untuk sesi Mosh (misalnya, en_US.UTF-8)</string>
+  <string name="mosh_feature_title" tools:machine_translated="true">Mosh</string>
+  <string name="pref_mosh_release_title" tools:machine_translated="true">Rilis Mosh dan kode sumbernya</string>
+  <string name="pref_mosh_installing" tools:machine_translated="true">Menyiapkan dukungan Mosh…</string>
+  <string name="editor_discard_changes_title" tools:machine_translated="true">Buang perubahan?</string>
+  <string name="editor_discard_changes_message" tools:machine_translated="true">Perubahan yang Anda buat akan hilang jika Anda keluar tanpa menyimpan.</string>
+  <string name="editor_discard" tools:machine_translated="true">Buang</string>
+  <string name="editor_save" tools:machine_translated="true">Simpan</string>
+  <string name="import_json_file_too_large" tools:machine_translated="true">Ukuran file JSON terlalu besar untuk diimpor (maksimum 8 MB).</string>
+  <string name="import_file_unavailable" tools:machine_translated="true">Tidak dapat membuka file yang dipilih.</string>
+  <string name="profile_inline_images" tools:machine_translated="true">Gambar dalam Terminal</string>
+  <string name="inline_images_off" tools:machine_translated="true">Mati</string>
+  <string name="inline_images_ask" tools:machine_translated="true">Tanyakan</string>
+  <string name="inline_images_on" tools:machine_translated="true">Aktif</string>
+  <string name="inline_images_prompt_title" tools:machine_translated="true">Tampilkan gambar dalam terminal?</string>
+  <string name="inline_images_prompt_message" tools:machine_translated="true">Izinkan host ini menampilkan gambar dalam terminal selama sisa sesi ini?</string>
+  <string name="automation_load_failed" tools:machine_translated="true">Tidak dapat memuat otomatisasi.</string>
+  <string name="automation_save_failed" tools:machine_translated="true">Tidak dapat menyimpan otomatisasi.</string>
+  <string name="automation_invalid_action" tools:machine_translated="true">Periksa teks, pola, durasi, atau penerusan port yang dipilih</string>
+  <string name="automation_action_failed" tools:machine_translated="true">Aksi gagal.</string>
+  <string name="automation_timed_out" tools:machine_translated="true">Waktu tunggu untuk teks telah habis.</string>
+  <string name="automation_buffer_overflow" tools:machine_translated="true">Terlalu banyak keluaran yang diterima sebelum otomatisasi dapat memprosesnya</string>
+  <string name="automation_no_session" tools:machine_translated="true">Tindakan ini memerlukan sesi terminal yang terbuka.</string>
+  <string name="automation_forward_missing" tools:machine_translated="true">Pengaturan penerusan port tidak ditemukan.</string>
+  <string name="automation_forward_unsupported" tools:machine_translated="true">Koneksi ini tidak mendukung fitur penerusan port.</string>
+  <string name="automation_wait_text" tools:machine_translated="true">Tunggu teks</string>
+  <string name="automation_send_text" tools:machine_translated="true">Kirim teks</string>
+  <string name="automation_send_key" tools:machine_translated="true">Kirim tombol khusus.</string>
+  <string name="automation_delay" tools:machine_translated="true">Tunggu</string>
+  <string name="automation_disconnect" tools:machine_translated="true">Putuskan sambungan</string>
+  <string name="automation_enable_forward" tools:machine_translated="true">Aktifkan penerusan port.</string>
+  <string name="automation_disable_forward" tools:machine_translated="true">Nonaktifkan penerusan port.</string>
+  <string name="automation_add" tools:machine_translated="true">Tambahkan tindakan</string>
+  <string name="automation_save" tools:machine_translated="true">Simpan</string>
+  <string name="automation_edit" tools:machine_translated="true">Edit</string>
+  <string name="automation_delete" tools:machine_translated="true">Hapus</string>
+  <string name="automation_move_up" tools:machine_translated="true">Naikkan</string>
+  <string name="automation_move_down" tools:machine_translated="true">Pindahkan ke bawah</string>
+  <string name="automation_drag" tools:machine_translated="true">Seret untuk mengubah urutan.</string>
+  <string name="automation_cancel" tools:machine_translated="true">Batalkan</string>
+  <string name="automation_text" tools:machine_translated="true">Teks</string>
+  <string name="automation_regex" tools:machine_translated="true">Ekspresi reguler</string>
+  <string name="automation_regex_help" tools:machine_translated="true">Mencocokkan teks yang masuk tanpa format ANSI. Ekspresi reguler mendukung sintaks RE2; lookaround dan backreference tidak didukung.</string>
+  <string name="automation_duration" tools:machine_translated="true">Durasi (detik)</string>
+  <string name="automation_timeout" tools:machine_translated="true">Batas waktu (detik)</string>
+  <string name="automation_key" tools:machine_translated="true">Tombol</string>
+  <string name="automation_forward" tools:machine_translated="true">Pengaturan penerusan port</string>
+  <string name="automation_failure" tools:machine_translated="true">Jika terjadi kegagalan</string>
+  <string name="automation_stop" tools:machine_translated="true">Hentikan otomatisasi.</string>
+  <string name="automation_continue" tools:machine_translated="true">Lanjutkan</string>
+  <string name="automation_save_host" tools:machine_translated="true">Simpan host untuk mengonfigurasi otomatisasi.</string>
+  <string name="automation_progress" tools:machine_translated="true">Otomatisasi: %1$d / %2$d</string>
+  <string name="automation_failure_step" tools:machine_translated="true">Aksi %1$d: %2$s</string>
+  <string name="automation_cancel_run" tools:machine_translated="true">Batalkan otomatisasi</string>
+  <string name="automation_key_enter" tools:machine_translated="true">Enter</string>
+  <string name="automation_key_tab" tools:machine_translated="true">Tab</string>
+  <string name="automation_key_escape" tools:machine_translated="true">Escape</string>
+  <string name="automation_key_backspace" tools:machine_translated="true">Backspace</string>
+  <string name="automation_key_delete" tools:machine_translated="true">Delete</string>
+  <string name="automation_key_up" tools:machine_translated="true">Panah atas</string>
+  <string name="automation_key_down" tools:machine_translated="true">Panah ke bawah</string>
+  <string name="automation_key_left" tools:machine_translated="true">Panah kiri</string>
+  <string name="automation_key_right" tools:machine_translated="true">Panah kanan</string>
+  <string name="automation_key_home" tools:machine_translated="true">Home</string>
+  <string name="automation_key_end" tools:machine_translated="true">End</string>
+  <string name="automation_key_insert" tools:machine_translated="true">Insert</string>
+  <string name="automation_key_page_up" tools:machine_translated="true">Page Up</string>
+  <string name="automation_key_page_down" tools:machine_translated="true">Page Down</string>
+  <string name="automation_key_function" tools:machine_translated="true">F%1$s</string>
+  <string name="automation_key_shift" tools:machine_translated="true">Tombol Shift</string>
+  <string name="automation_seconds" tools:machine_translated="true">%1$.3f detik</string>
+  <plurals name="automation_count" tools:machine_translated="true">
+    <item quantity="one">%1$d tindakan</item>
+    <item quantity="other">%1$d tindakan</item>
+  </plurals>
+  <string name="host_status_unread_output" tools:machine_translated="true">Output yang belum dibaca</string>
+  <string name="host_status_user_disconnected" tools:machine_translated="true">Anda telah memutuskan sambungan dari host ini.</string>
+  <string name="host_status_session_exit" tools:machine_translated="true">Sesi jarak jauh telah berakhir.</string>
+  <string name="host_status_remote_closed" tools:machine_translated="true">Host menutup koneksi. Anda dapat mencoba terhubung kembali.</string>
+  <string name="host_status_connection_lost" tools:machine_translated="true">Koneksi terputus. Anda dapat mencoba menghubungkan kembali.</string>
+  <string name="host_status_network_lost" tools:machine_translated="true">Koneksi jaringan terputus. Sambungkan kembali saat jaringan tersedia.</string>
+  <string name="host_status_auth_failed" tools:machine_translated="true">Autentikasi gagal. Periksa nama pengguna, kata sandi, atau kunci Anda sebelum mencoba menghubungkan kembali.</string>
+  <string name="host_status_connection_ended" tools:machine_translated="true">Koneksi terputus.</string>
+  <string name="host_status_action_required" tools:machine_translated="true">Koneksi memerlukan perhatian.</string>
+  <string name="host_status_unread_explanation" tools:machine_translated="true">%1$s Buka konsol untuk melihat sisa outputnya.</string>
+  <string name="hostpref_mosh_network_timeout_title" tools:machine_translated="true">Batas waktu jaringan Mosh (detik)</string>
+  <string name="hostpref_mosh_network_timeout_summary" tools:machine_translated="true">Waktu tanpa pembaruan dari klien sebelum server berhenti. Biarkan kosong untuk menggunakan pengaturan server atau satu minggu; gunakan 0 untuk menonaktifkan batas waktu.</string>
+  <string name="hostpref_mosh_network_timeout_error" tools:machine_translated="true">Masukkan angka bulat antara 0 hingga 2147483647, atau biarkan kosong.</string>
+  <string name="notification_channel_sessions" tools:machine_translated="true">Sesi yang sedang berlangsung</string>
+  <string name="notification_channel_attention" tools:machine_translated="true">Sesi yang memerlukan perhatian</string>
+  <string name="notification_channel_bells" tools:machine_translated="true">Bel terminal</string>
+  <string name="notification_channel_connections" tools:machine_translated="true">Koneksi terputus.</string>
+  <string name="pref_notification_channels_title" tools:machine_translated="true">Kelola saluran notifikasi di pengaturan.</string>
+  <string name="notification_summary" tools:machine_translated="true">%1$s · %2$s</string>
+  <string name="notification_connected" tools:machine_translated="true">Terhubung</string>
+  <string name="notification_connecting" tools:machine_translated="true">Sedang terhubung…</string>
+  <string name="notification_disconnected" tools:machine_translated="true">Sesi terputus</string>
+  <string name="notification_bell" tools:machine_translated="true">Bel terminal</string>
+  <string name="notification_session_detail" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="notification_event_time" tools:machine_translated="true">%1$s · %2$s</string>
+  <string name="notification_mark_seen" tools:machine_translated="true">Tandai sebagai sudah dibaca.</string>
+  <string name="notification_mute_bells" tools:machine_translated="true">Matikan suara dering</string>
+  <string name="pref_connection_lost_notification_title" tools:machine_translated="true">Notifikasi koneksi terputus</string>
+  <string name="pref_connection_lost_notification_summary" tools:machine_translated="true">Tampilkan notifikasi pop-up tanpa suara saat sesi yang tidak sedang Anda lihat terputus secara tiba-tiba.</string>
+  <plurals name="notification_connected_sessions" tools:machine_translated="true">
+		<item quantity="one">%d sesi terhubung</item>
+		<item quantity="other">%d sesi terhubung</item>
+	</plurals>
+  <plurals name="notification_attention_sessions" tools:machine_translated="true">
+		<item quantity="one">%d memerlukan perhatian.</item>
+		<item quantity="other">%d memerlukan perhatian</item>
+	</plurals>
+  <plurals name="notification_more_sessions" tools:machine_translated="true">
+		<item quantity="one">+%d sesi lagi</item>
+		<item quantity="other">+%d sesi lagi</item>
+	</plurals>
+  <string name="pref_connection_alerts_title" tools:machine_translated="true">Peringatan koneksi</string>
+  <string name="pref_connection_alerts_summary" tools:machine_translated="true">Tampilkan notifikasi suara dan peringatan kehilangan koneksi.</string>
+  <string name="pref_connection_alerts_disabled_summary" tools:machine_translated="true">Notifikasi koneksi dinonaktifkan. Dukungan koneksi latar belakang tetap aktif.</string>
+  <string name="pref_service_notification_visibility" tools:machine_translated="true">Android mengontrol tampilan notifikasi koneksi yang sedang berlangsung, terlepas dari notifikasi peringatan koneksi.</string>
+  <string name="pref_notifications_blocked" tools:machine_translated="true">Android telah memblokir notifikasi untuk ConnectBot. Dukungan koneksi latar belakang tetap diaktifkan.</string>
+  <string name="connection_alert_permission_title" tools:machine_translated="true">Notifikasi koneksi</string>
+  <string name="connection_alert_permission_message" tools:machine_translated="true">Izinkan notifikasi agar Anda dapat melihat perangkat yang terhubung dan menerima peringatan tentang suara terminal serta terputusnya koneksi. Koneksi tetap dapat berjalan di latar belakang meskipun izin ini tidak diberikan.</string>
+  <string name="connection_alert_permission_denied_title" tools:machine_translated="true">Aktifkan notifikasi</string>
+  <string name="connection_alert_permission_denied_message" tools:machine_translated="true">Aktifkan notifikasi untuk ConnectBot di pengaturan Android untuk melihat perangkat yang terhubung dan menerima peringatan tentang suara terminal serta terputusnya koneksi. Dukungan untuk koneksi latar belakang tetap aktif.</string>
+  <string name="profile_bold_as_bright" tools:machine_translated="true">Tampilkan tebal sebagai terang.</string>
+  <string name="profile_bold_as_bright_summary" tools:machine_translated="true">Gunakan warna ANSI yang cerah untuk teks tebal. Berlaku untuk sesi terminal baru.</string>
+  <string name="known_hosts_title" tools:machine_translated="true">Host yang terpercaya</string>
+  <string name="hostpref_known_hosts_title" tools:machine_translated="true">Kunci host yang dikenal</string>
+  <string name="hostpref_known_hosts_summary" tools:machine_translated="true">Lihat, impor, atau hapus kunci yang dipercaya untuk host ini.</string>
+  <string name="known_hosts_empty" tools:machine_translated="true">Tidak ada host yang dikenal.</string>
+  <string name="known_host_algorithm" tools:machine_translated="true">Algoritma: %1$s</string>
+  <string name="known_host_delete" tools:machine_translated="true">Hapus host yang terpercaya</string>
+  <string name="known_host_delete_confirm" tools:machine_translated="true">Hapus</string>
+  <string name="known_host_delete_title" tools:machine_translated="true">Hapus host yang sudah dikenal?</string>
+  <string name="known_host_delete_message" tools:machine_translated="true">Kunci untuk %1$s perlu diverifikasi ulang saat Anda terhubung berikutnya.</string>
+  <string name="known_hosts_error" tools:machine_translated="true">Tidak dapat memperbarui daftar host yang dikenal.</string>
+  <string name="known_host_import" tools:machine_translated="true">Impor kunci host.</string>
+  <string name="known_host_import_title" tools:machine_translated="true">Impor kunci host</string>
+  <string name="known_host_import_key_label" tools:machine_translated="true">Kunci publik OpenSSH</string>
+  <string name="known_host_import_help" tools:machine_translated="true">Tempelkan kunci publik lengkap, misalnya “ssh-ed25519 AAAA…”. Hanya menempelkan sidik jari saja tidak akan memungkinkan proses impor.</string>
+  <string name="known_host_import_invalid" tools:machine_translated="true">Masukkan kunci publik OpenSSH yang valid. Algoritma dan kunci yang dikodekan harus sesuai.</string>
+  <string name="known_host_import_confirm" tools:machine_translated="true">Impor</string>
+  <string name="logs_exit_history" tools:machine_translated="true">Catatan keluar proses terbaru</string>
+  <string name="logs_exit_history_empty" tools:machine_translated="true">Tidak ada catatan keluar proses yang tersedia.</string>
+  <string name="logs_exit_history_unavailable" tools:machine_translated="true">Riwayat penghentian proses tidak tersedia.</string>
+  <string name="logs_exit_description_unavailable" tools:machine_translated="true">Tidak ada deskripsi yang tersedia.</string>
+  <string name="logs_exit_details" tools:machine_translated="true">Waktu: %1$s\nProses: %2$s (PID %3$d)\nAlasan: %4$s (%5$d)\nStatus/sinyal: %6$d\nDeskripsi: %7$s\nMemori terakhir yang diambil sampelnya: PSS %8$d kB, RSS %9$d kB</string>
+  <string name="save_tombstone" tools:machine_translated="true">Simpan Laporan Kesalahan</string>
+  <string name="tombstone_save_info" tools:machine_translated="true">Simpan laporan crash kode native terbaru yang tersedia ke lokasi yang Anda pilih.</string>
+  <string name="tombstone_saved" tools:machine_translated="true">Laporan crash tersimpan.</string>
+  <string name="tombstone_unavailable" tools:machine_translated="true">Tidak ada laporan crash kode native yang tersedia. Android mungkin sudah menghapusnya.</string>
+  <string name="tombstone_save_failed" tools:machine_translated="true">Tidak dapat menyimpan data laporan kerusakan.</string>
+  <string name="pubkey_import_save_failed" tools:machine_translated="true">Tidak dapat menyimpan kunci. Coba nama panggilan lain atau coba lagi.</string>
+  <string name="shortcut_create_failed" tools:machine_translated="true">Tidak dapat membuat pintasan. Silakan coba lagi.</string>
+  <string name="terminal_jump_cycle" tools:machine_translated="true">Rantai host perantara mengandung siklus. Periksa pengaturan host perantara.</string>
+  <string name="terminal_jump_too_deep" tools:machine_translated="true">Rantai host perantara melebihi batas maksimum 32 host.</string>
+  <string name="telnet_echo_title" tools:machine_translated="true">Tampilan lokal dari input yang diketik.</string>
+  <string name="telnet_echo_summary" tools:machine_translated="true">Pilih apakah teks yang diketik akan ditampilkan secara lokal. Jika selalu diaktifkan, teks mungkin akan ditampilkan dua kali ketika server melakukan pengulangan.</string>
+  <string name="telnet_echo_auto" tools:machine_translated="true">Otomatis</string>
+  <string name="telnet_echo_on" tools:machine_translated="true">Selalu aktif</string>
+  <string name="telnet_echo_off" tools:machine_translated="true">Selalu mati.</string>
+  <string name="telnet_negotiation_title" tools:machine_translated="true">Mulai negosiasi.</string>
+  <string name="telnet_negotiation_summary" tools:machine_translated="true">Negosiasikan kemampuan terminal saat terhubung, atau tunggu hingga server meminta kemampuan tersebut.</string>
+  <string name="telnet_negotiation_interactive" tools:machine_translated="true">Lakukan negosiasi saat terhubung.</string>
+  <string name="telnet_negotiation_passive" tools:machine_translated="true">Tunggu hingga server merespons.</string>
+  <string name="telnet_nonbinary_title" tools:machine_translated="true">Data non-biner</string>
+  <string name="telnet_nonbinary_summary" tools:machine_translated="true">Jika server menolak mode biner, izinkan penggunaan delapan bit atau wajibkan penggunaan ASCII. Kedua ujung koneksi harus menggunakan pengkodean yang sama.</string>
+  <string name="telnet_nonbinary_legacy" tools:machine_translated="true">Izinkan penggunaan byte delapan bit yang sudah ada.</string>
+  <string name="telnet_nonbinary_ascii" tools:machine_translated="true">Wajib menggunakan ASCII.</string>
+  <string name="telnet_newline_title" tools:machine_translated="true">Akhir baris yang disalin</string>
+  <string name="telnet_newline_summary" tools:machine_translated="true">Di luar mode biner, konversikan baris baru (LF) yang ditempelkan menjadi CRLF atau pertahankan LF. Hal ini juga berlaku untuk teks otomatisasi.</string>
+  <string name="telnet_newline_crlf" tools:machine_translated="true">Konversi LF menjadi CRLF.</string>
+  <string name="telnet_newline_lf" tools:machine_translated="true">Pertahankan LF.</string>
+  <string name="telnet_ascii_input_rejected" tools:machine_translated="true">Input tidak terkirim. Koneksi ini memerlukan format ASCII hingga server mengaktifkan mode biner.</string>
+  <string name="telnet_input_rejected" tools:machine_translated="true">Input tidak dapat dikirim ke server Telnet ini.</string>
+  <string name="terminal_connection_failed" tools:machine_translated="true">Koneksi gagal.</string>
+  <string name="terminal_connected" tools:machine_translated="true">Terhubung.</string>
+  <string name="terminal_auth_success" tools:machine_translated="true">Autentikasi berhasil.</string>
+  <string name="terminal_session_failed" tools:machine_translated="true">Tidak dapat membuka sesi SSH.</string>
+  <string name="terminal_pty_rejected" tools:machine_translated="true">Server SSH menolak permintaan terminal.</string>
+  <string name="terminal_shell_rejected" tools:machine_translated="true">Server SSH menolak permintaan shell.</string>
+  <string name="console_menu_connection_info" tools:machine_translated="true">Informasi koneksi</string>
+  <string name="connection_info_protocol" tools:machine_translated="true">Protokol</string>
+  <string name="connection_info_host" tools:machine_translated="true">Host (nama host)</string>
+  <string name="connection_info_port" tools:machine_translated="true">Port</string>
+  <string name="connection_info_ssh_port" tools:machine_translated="true">Port SSH</string>
+  <string name="connection_info_username" tools:machine_translated="true">Nama pengguna</string>
+  <string name="connection_info_status" tools:machine_translated="true">Status</string>
+  <string name="connection_info_connecting" tools:machine_translated="true">Menghubungkan</string>
+  <string name="connection_info_connected" tools:machine_translated="true">Terhubung</string>
+  <string name="connection_info_disconnected" tools:machine_translated="true">Koneksi terputus.</string>
+  <string name="connection_info_local_address" tools:machine_translated="true">Alamat lokal</string>
+  <string name="connection_info_ssh_bootstrap" tools:machine_translated="true">Detail inisialisasi SSH</string>
+  <string name="connection_info_ssh_negotiation" tools:machine_translated="true">Detail negosiasi SSH</string>
+  <string name="connection_info_unavailable" tools:machine_translated="true">Detail negosiasi SSH tidak tersedia.</string>
+  <string name="connection_info_key_exchange" tools:machine_translated="true">Pertukaran kunci</string>
+  <string name="connection_info_host_key" tools:machine_translated="true">Kunci host server</string>
+  <string name="connection_info_cipher_outbound" tools:machine_translated="true">Enkripsi: dari klien ke server</string>
+  <string name="connection_info_cipher_inbound" tools:machine_translated="true">Enkripsi: dari server ke klien</string>
+  <string name="connection_info_mac_outbound" tools:machine_translated="true">Integritas: dari klien ke server</string>
+  <string name="connection_info_mac_inbound" tools:machine_translated="true">Integritas: dari server ke klien</string>
+  <string name="connection_info_integrated_mac" tools:machine_translated="true">Terintegrasi dengan enkripsi.</string>
+  <string name="connection_info_post_quantum" tools:machine_translated="true">Pertukaran kunci pasca-kuantum</string>
+  <string name="connection_info_yes" tools:machine_translated="true">Ya</string>
+  <string name="connection_info_no" tools:machine_translated="true">Tidak</string>
+  <string name="connection_info_port_forwards" tools:machine_translated="true">Pengalihan port</string>
+  <string name="connection_info_configured_source" tools:machine_translated="true">Sumber telah dikonfigurasi.</string>
+  <string name="connection_info_bound_port" tools:machine_translated="true">Port yang ditetapkan</string>
+  <string name="connection_info_not_bound" tools:machine_translated="true">Tidak terikat.</string>
+  <string name="connection_info_forward_status" tools:machine_translated="true">Status penerusan</string>
+  <string name="connection_info_forward_active" tools:machine_translated="true">Aktif</string>
+  <string name="connection_info_forward_inactive" tools:machine_translated="true">Tidak aktif</string>
+  <string name="connection_info_forward_destination" tools:machine_translated="true">Tujuan</string>
+  <string name="crypto_policy_title" tools:machine_translated="true">Kebijakan kriptografi</string>
+  <string name="crypto_policy_default" tools:machine_translated="true">Standar</string>
+  <string name="crypto_policy_future" tools:machine_translated="true">Masa Depan</string>
+  <string name="crypto_policy_legacy" tools:machine_translated="true">Lama</string>
+  <string name="crypto_policy_fips" tools:machine_translated="true">Algoritma FIPS</string>
+  <string name="crypto_policy_custom" tools:machine_translated="true">Kustom</string>
+  <string name="crypto_policy_default_subtitle" tools:machine_translated="true">Algoritma dan ukuran kunci yang direkomendasikan</string>
+  <string name="crypto_policy_future_subtitle" tools:machine_translated="true">Wajib menggunakan pertukaran kunci pasca-kuantum.</string>
+  <string name="crypto_policy_fips_subtitle" tools:machine_translated="true">Batasi algoritma; belum divalidasi FIPS.</string>
+  <string name="crypto_policy_legacy_subtitle" tools:machine_translated="true">Izinkan penggunaan algoritma lama untuk memastikan kompatibilitas.</string>
+  <string name="crypto_policy_custom_subtitle" tools:machine_translated="true">Pilih algoritma dan ukuran kunci minimum.</string>
+  <string name="crypto_policy_default_summary" tools:machine_translated="true">Algoritma modern dan persyaratan ukuran kunci yang diterapkan oleh pustaka SSH.</string>
+  <string name="crypto_policy_future_summary" tools:machine_translated="true">Membutuhkan pertukaran kunci hibrida pasca-kuantum, kunci enkripsi 256-bit, dan kunci RSA yang lebih kuat.</string>
+  <string name="crypto_policy_fips_summary" tools:machine_translated="true">Membatasi pilihan algoritma; tidak menetapkan validasi FIPS.</string>
+  <string name="crypto_policy_legacy_summary" tools:machine_translated="true">Mengizinkan penggunaan algoritma lama dan kunci RSA dan DH yang lebih kecil untuk memastikan kompatibilitas. Algoritma modern tetap menjadi pilihan utama.</string>
+  <string name="crypto_policy_custom_summary" tools:machine_translated="true">Sesuaikan Pengaturan Default. Pemilihan algoritma dan ukuran kunci minimum bersifat independen.</string>
+  <string name="crypto_minimum_rsa" tools:machine_translated="true">Jumlah bit RSA minimum</string>
+  <string name="crypto_minimum_dh" tools:machine_translated="true">Jumlah bit DH minimum</string>
+  <string name="crypto_inherit_bits" tools:machine_translated="true">Gunakan Pengaturan Default (%1$d bit)</string>
+  <string name="crypto_minimum_summary" tools:machine_translated="true">Biarkan kosong untuk mengikuti pengaturan Standar. Berlaku bahkan untuk algoritma yang diaktifkan secara eksplisit.</string>
+  <string name="crypto_minimum_invalid" tools:machine_translated="true">Masukkan minimal 1024 bit. DH tidak boleh melebihi 8192 bit.</string>
+  <string name="crypto_category_kex" tools:machine_translated="true">Algoritma pertukaran kunci</string>
+  <string name="crypto_category_cipher" tools:machine_translated="true">Algoritma enkripsi</string>
+  <string name="crypto_category_mac" tools:machine_translated="true">Algoritma autentikasi pesan</string>
+  <string name="crypto_category_hostkey" tools:machine_translated="true">Algoritma kunci host</string>
+  <string name="crypto_category_pubkey" tools:machine_translated="true">Algoritma autentikasi kunci publik</string>
+  <string name="crypto_mode_title" tools:machine_translated="true">Mode pemilihan</string>
+  <string name="crypto_mode_default" tools:machine_translated="true">Gunakan Pengaturan Default</string>
+  <string name="crypto_mode_delta" tools:machine_translated="true">Ubah Pengaturan Default</string>
+  <string name="crypto_mode_exact" tools:machine_translated="true">Gunakan hanya ini.</string>
+  <string name="crypto_apply" tools:machine_translated="true">Terapkan</string>
+  <string name="crypto_expression" tools:machine_translated="true">Ekspresi algoritma</string>
+  <string name="crypto_expression_help" tools:machine_translated="true">Nama-nama yang dipisahkan dengan koma. Di bagian Modifikasi Default, tambahkan awalan pada setiap nama dengan ^ (pertama), + (tambahkan di akhir), atau - (kecualikan).</string>
+  <string name="crypto_expression_invalid" tools:machine_translated="true">Gunakan nama SSH yang unik dan satu mode pemilihan. Daftar yang tepat tidak boleh kosong.</string>
+  <string name="crypto_effective_order" tools:machine_translated="true">Urutan preferensi yang berlaku.</string>
+  <string name="crypto_algorithm_unavailable" tools:machine_translated="true">Tidak tersedia di perangkat ini; tetap disimpan dalam konfigurasi Anda.</string>
+  <string name="crypto_algorithm_filtered" tools:machine_translated="true">Dikecualikan karena ukuran kunci minimum.</string>
+  <string name="crypto_algorithm_default" tools:machine_translated="true">Diaktifkan secara bawaan.</string>
+  <string name="crypto_algorithm_optional" tools:machine_translated="true">Tersedia; tidak diaktifkan dalam pengaturan Default.</string>
+  <string name="crypto_prepend" tools:machine_translated="true">Utamakan yang pertama.</string>
+  <string name="crypto_append" tools:machine_translated="true">Tambahkan</string>
+  <string name="crypto_exclude" tools:machine_translated="true">Kecualikan</string>
+  <string name="crypto_inherit" tools:machine_translated="true">Ikuti Pengaturan Default</string>
+  <string name="crypto_reason_unsupported" tools:machine_translated="true">belum diimplementasikan oleh pustaka ini.</string>
+  <string name="crypto_reason_unavailable" tools:machine_translated="true">tidak tersedia dengan penyedia kriptografi yang terpasang.</string>
+  <string name="crypto_reason_dh_small" tools:machine_translated="true">Grup DH lebih kecil dari ukuran minimum yang telah dikonfigurasi.</string>
+  <string name="crypto_reason_rsa_small" tools:machine_translated="true">kunci atau sertifikat tidak memenuhi persyaratan kebijakan RSA atau kebijakan sertifikat.</string>
+  <string name="crypto_connection_warning" tools:machine_translated="true">Peringatan — %1$s: %2$s: %3$s dilewati (%4$s).</string>
+  <string name="crypto_no_algorithms" tools:machine_translated="true">Kebijakan kriptografi tidak menyisakan algoritma %1$s yang dapat digunakan.</string>
+  <string name="crypto_policy_failed" tools:machine_translated="true">Kebijakan kriptografi gagal untuk %1$s: %2$s</string>
+  <string name="crypto_policy_host" tools:machine_translated="true">Kebijakan kriptografi — %1$s</string>
+  <string name="crypto_minimums" tools:machine_translated="true">Ukuran kunci minimum</string>
+  <string name="crypto_minimum_values" tools:machine_translated="true">RSA: %1$d bit; DH bidang hingga: %2$d bit</string>
+  <string name="crypto_show_effective_order" tools:machine_translated="true">Tampilkan urutan preferensi yang efektif.</string>
+  <string name="crypto_hide_effective_order" tools:machine_translated="true">Sembunyikan urutan preferensi yang efektif.</string>
+  <string name="crypto_change_algorithm_state" tools:machine_translated="true">Ubah status untuk %1$s</string>
+  <string name="crypto_states_help" tools:machine_translated="true">^ Utamakan yang pertama · + Tambahkan · ✓ Ikuti Pengaturan Default · − Kecualikan</string>
+  <string name="keyboard_key_ctrl" tools:machine_translated="true">Ctrl</string>
+  <string name="keyboard_key_alt" tools:machine_translated="true">Alt</string>
+  <string name="keyboard_key_shift" tools:machine_translated="true">Shift</string>
+  <string name="keyboard_key_escape" tools:machine_translated="true">Esc</string>
+  <string name="keyboard_key_tab" tools:machine_translated="true">Tab</string>
+  <string name="keyboard_key_enter" tools:machine_translated="true">Tekan Enter</string>
+  <string name="keyboard_key_backspace" tools:machine_translated="true">Tombol Hapus</string>
+  <string name="keyboard_key_delete" tools:machine_translated="true">Hapus</string>
+  <string name="keyboard_key_insert" tools:machine_translated="true">Sisipkan</string>
+  <string name="keyboard_key_arrow_up" tools:machine_translated="true">↑</string>
+  <string name="keyboard_key_arrow_down" tools:machine_translated="true">↓</string>
+  <string name="keyboard_key_arrow_left" tools:machine_translated="true">←</string>
+  <string name="keyboard_key_arrow_right" tools:machine_translated="true">→</string>
+  <string name="keyboard_key_home" tools:machine_translated="true">Beranda</string>
+  <string name="keyboard_key_end" tools:machine_translated="true">Akhir</string>
+  <string name="keyboard_key_page_up" tools:machine_translated="true">Halaman Atas</string>
+  <string name="keyboard_key_page_down" tools:machine_translated="true">Halaman Bawah</string>
+  <string name="keyboard_key_text_input" tools:machine_translated="true">Input teks</string>
+  <string name="keyboard_key_toggle_compose" tools:machine_translated="true">Aktifkan/Nonaktifkan fungsi komposisi.</string>
+  <string name="keyboard_key_toggle_ime" tools:machine_translated="true">Papan ketik</string>
+  <string name="keyboard_key_f1" tools:machine_translated="true">F1</string>
+  <string name="keyboard_key_f2" tools:machine_translated="true">F2</string>
+  <string name="keyboard_key_f3" tools:machine_translated="true">F3</string>
+  <string name="keyboard_key_f4" tools:machine_translated="true">F4</string>
+  <string name="keyboard_key_f5" tools:machine_translated="true">F5</string>
+  <string name="keyboard_key_f6" tools:machine_translated="true">F6</string>
+  <string name="keyboard_key_f7" tools:machine_translated="true">F7</string>
+  <string name="keyboard_key_f8" tools:machine_translated="true">F8</string>
+  <string name="keyboard_key_f9" tools:machine_translated="true">F9</string>
+  <string name="keyboard_key_f10" tools:machine_translated="true">F10</string>
+  <string name="keyboard_key_f11" tools:machine_translated="true">F11</string>
+  <string name="keyboard_key_f12" tools:machine_translated="true">F12</string>
+  <string name="keyboard_settings_title" tools:machine_translated="true">Konfigurasi keyboard Terminal</string>
+  <string name="keyboard_layouts" tools:machine_translated="true">Tata letak keyboard</string>
+  <string name="keyboard_macros" tools:machine_translated="true">Makro yang dibagikan</string>
+  <string name="keyboard_missing_macro" tools:machine_translated="true">Makro tidak ditemukan.</string>
+  <string name="keyboard_unsupported" tools:machine_translated="true">Konfigurasi tidak didukung.</string>
+  <string name="keyboard_action_failed" tools:machine_translated="true">Aksi pada keyboard gagal.</string>
+  <string name="keyboard_move_up" tools:machine_translated="true">Naik</string>
+  <string name="keyboard_move_down" tools:machine_translated="true">Geser ke bawah.</string>
+  <string name="keyboard_move_left" tools:machine_translated="true">Geser ke kiri.</string>
+  <string name="keyboard_move_right" tools:machine_translated="true">Geser ke kanan.</string>
+  <string name="keyboard_off" tools:machine_translated="true">Mati</string>
+  <string name="keyboard_once" tools:machine_translated="true">Tombol berikutnya</string>
+  <string name="keyboard_locked" tools:machine_translated="true">Terkunci.</string>
+  <string name="keyboard_new_layout" tools:machine_translated="true">Tata letak baru</string>
+  <string name="keyboard_new_macro" tools:machine_translated="true">Makro baru</string>
+  <string name="keyboard_copy_suffix" tools:machine_translated="true">(salin)</string>
+  <string name="keyboard_back" tools:machine_translated="true">Kembali</string>
+  <string name="keyboard_error" tools:machine_translated="true">Perubahan tidak dapat diterapkan: %1$s</string>
+  <string name="keyboard_add_layout" tools:machine_translated="true">Tambahkan tata letak.</string>
+  <string name="keyboard_add_macro" tools:machine_translated="true">Tambahkan makro.</string>
+  <string name="keyboard_edit" tools:machine_translated="true">Edit</string>
+  <string name="keyboard_duplicate" tools:machine_translated="true">Duplikat</string>
+  <string name="keyboard_delete" tools:machine_translated="true">Hapus</string>
+  <string name="keyboard_default" tools:machine_translated="true">Gunakan sebagai pengaturan bawaan aplikasi.</string>
+  <string name="keyboard_used_by" tools:machine_translated="true">Digunakan di: %1$s</string>
+  <string name="keyboard_confirm" tools:machine_translated="true">Konfirmasi</string>
+  <string name="keyboard_confirm_message" tools:machine_translated="true">Apakah Anda ingin menerapkan perubahan yang akan menghapus data ini? Perubahan tata letak yang telah disimpan mungkin akan hilang. Makro yang dibagikan akan tetap tersimpan saat Anda mengatur ulang tata letak.</string>
+  <string name="keyboard_cancel" tools:machine_translated="true">Batalkan</string>
+  <string name="keyboard_name" tools:machine_translated="true">Nama</string>
+  <string name="keyboard_width" tools:machine_translated="true">Lebar tombol (dalam dp, untuk semua tombol)</string>
+  <string name="keyboard_height" tools:machine_translated="true">Tinggi tombol (dp, semua tombol)</string>
+  <string name="keyboard_grid_help" tools:machine_translated="true">Ketuk tombol untuk mengeditnya. Sentuh dan tahan, lalu seret untuk memindahkannya. Seret di antara bagian-bagian untuk menyematkan atau melepaskan penyematan. Ukuran tombol berlaku untuk setiap tombol.</string>
+  <string name="keyboard_drag_button" tools:machine_translated="true">Seret untuk mengubah urutan tombol.</string>
+  <string name="keyboard_add_button" tools:machine_translated="true">Tambahkan tombol</string>
+  <string name="keyboard_visible" tools:machine_translated="true">Terlihat</string>
+  <string name="keyboard_row" tools:machine_translated="true">Baris (dimulai dari 0)</string>
+  <string name="keyboard_column" tools:machine_translated="true">Kolom (dimulai dari 0)</string>
+  <string name="keyboard_row_span" tools:machine_translated="true">Rentang baris</string>
+  <string name="keyboard_column_span" tools:machine_translated="true">Rentang kolom</string>
+  <string name="keyboard_remove_button" tools:machine_translated="true">Hapus tombol</string>
+  <string name="keyboard_save" tools:machine_translated="true">Simpan</string>
+  <string name="keyboard_reset" tools:machine_translated="true">Kembalikan ke pengaturan awal.</string>
+  <string name="keyboard_use_default" tools:machine_translated="true">Gunakan pengaturan bawaan aplikasi.</string>
+  <string name="keyboard_visual_editor" tools:machine_translated="true">Editor visual</string>
+  <string name="keyboard_text_editor" tools:machine_translated="true">Editor teks</string>
+  <string name="keyboard_macro_help" tools:machine_translated="true">Satu tindakan per baris: key ctrl+b, text \"hello\", key enter, bytes 1b 5b 41. Teks menggunakan escape string JSON.</string>
+  <string name="keyboard_steps" tools:machine_translated="true">Langkah-langkah makro</string>
+  <string name="keyboard_add_text" tools:machine_translated="true">Tambahkan teks.</string>
+  <string name="keyboard_add_key" tools:machine_translated="true">Tambahkan tombol</string>
+  <string name="keyboard_add_bytes" tools:machine_translated="true">Tambahkan byte.</string>
+  <string name="keyboard_text" tools:machine_translated="true">Teks yang akan dikirim</string>
+  <string name="keyboard_bytes" tools:machine_translated="true">Nilai byte yang tepat (heksadesimal)</string>
+  <string name="keyboard_character" tools:machine_translated="true">Karakter</string>
+  <string name="terminal_key_space" tools:machine_translated="true">Spasi</string>
+  <string name="terminal_key_keypad" tools:machine_translated="true">Tombol keypad %1$s</string>
+  <string name="keyboard_button_label" tools:machine_translated="true">Label tombol</string>
+  <string name="keyboard_preset_citrus" tools:machine_translated="true">Citrus</string>
+  <string name="keyboard_preset_citrus_subtitle" tools:machine_translated="true">Kontrol terminal yang ringkas.</string>
+  <string name="keyboard_preset_last_stop" tools:machine_translated="true">Perhentian Terakhir</string>
+  <string name="keyboard_preset_last_stop_subtitle" tools:machine_translated="true">Kontrol terminal yang luas.</string>
+  <string name="keyboard_preset_claw" tools:machine_translated="true">Cakar</string>
+  <string name="keyboard_preset_claw_subtitle" tools:machine_translated="true">Dioptimalkan untuk Claude Code.</string>
+  <string name="keyboard_preset_scribe" tools:machine_translated="true">Scribe</string>
+  <string name="keyboard_preset_scribe_subtitle" tools:machine_translated="true">Dioptimalkan untuk Codex CLI.</string>
+  <string name="keyboard_choose_preset" tools:machine_translated="true">Pilih tata letak keyboard.</string>
+  <string name="keyboard_original_layout" tools:machine_translated="true">Tata Letak Keyboard CB Klasik</string>
+  <string name="keyboard_fit_to_width" tools:machine_translated="true">Sesuaikan dengan lebar layar.</string>
+  <string name="keyboard_layer" tools:machine_translated="true">Lapisan %1$d</string>
+  <string name="keyboard_layer_short" tools:machine_translated="true">L%1$d</string>
+  <string name="keyboard_add_layer_switch" tools:machine_translated="true">Ganti lapisan</string>
+  <string name="keyboard_layer_destination" tools:machine_translated="true">Tujuan lapisan</string>
+  <string name="keyboard_layer_next" tools:machine_translated="true">Lapisan berikutnya yang tidak kosong.</string>
+  <string name="keyboard_fn" tools:machine_translated="true">FN</string>
+  <string name="keyboard_layer_empty" tools:machine_translated="true">Lapisan tujuan kosong.</string>
+  <string name="keyboard_action_stop" tools:machine_translated="true">Berhenti</string>
+  <string name="keyboard_action_history" tools:machine_translated="true">Riwayat singkat</string>
+  <string name="keyboard_action_mode" tools:machine_translated="true">Mode</string>
+  <string name="keyboard_action_newline" tools:machine_translated="true">Baris Baru</string>
+  <string name="keyboard_action_log" tools:machine_translated="true">Catat</string>
+  <string name="keyboard_action_edit" tools:machine_translated="true">Edit</string>
+  <string name="keyboard_action_copy" tools:machine_translated="true">Salin</string>
+  <string name="keyboard_key_paste" tools:machine_translated="true">Tempel</string>
+  <string name="keyboard_shortcut_description" tools:machine_translated="true">%1$s (%2$s)</string>
+  <string name="keyboard_action_stop_full" tools:machine_translated="true">Hentikan</string>
+  <string name="keyboard_action_history_full" tools:machine_translated="true">Cari dalam riwayat perintah</string>
+  <string name="keyboard_action_mode_full" tools:machine_translated="true">Ganti mode izin</string>
+  <string name="keyboard_action_newline_full" tools:machine_translated="true">Sisipkan baris baru</string>
+  <string name="keyboard_action_log_full" tools:machine_translated="true">Aktifkan/nonaktifkan transkrip</string>
+  <string name="keyboard_action_edit_full" tools:machine_translated="true">Buka editor eksternal</string>
+  <string name="keyboard_action_copy_full" tools:machine_translated="true">Salin respons</string>
+  <string name="macro_assign" tools:machine_translated="true">Tetapkan makro.</string>
+  <string name="macro_import" tools:machine_translated="true">Impor makro</string>
+  <string name="macro_export" tools:machine_translated="true">Ekspor makro</string>
+  <string name="macro_none" tools:machine_translated="true">Tidak ada makro yang disimpan.</string>
+  <string name="automation_run_macro" tools:machine_translated="true">Jalankan makro</string>
+  <string name="macro_choose" tools:machine_translated="true">Pilih makro</string>
+  <string name="macro_manage" tools:machine_translated="true">Kelola makro</string>
+  <string name="keyboard_selected" tools:machine_translated="true">Dipilih</string>
+  <string name="keyboard_app_default" tools:machine_translated="true">Pengaturan bawaan aplikasi</string>
+  <string name="keyboard_select" tools:machine_translated="true">Gunakan ini</string>
+  <string name="keyboard_change" tools:machine_translated="true">Ubah tata letak</string>
+  <string name="keyboard_customize" tools:machine_translated="true">Sesuaikan</string>
+  <string name="keyboard_edit_shared" tools:machine_translated="true">Edit tata letak yang dibagikan.</string>
+  <string name="keyboard_make_default" tools:machine_translated="true">Gunakan sebagai pengaturan bawaan aplikasi.</string>
+  <string name="keyboard_saving" tools:machine_translated="true">Menyimpan…</string>
+  <string name="keyboard_context_name" tools:machine_translated="true">%1$s — %2$s</string>
+  <string name="keyboard_copy_name" tools:machine_translated="true">Kustom</string>
+  <string name="keyboard_reset_inherited" tools:machine_translated="true">Gunakan keyboard bawaan.</string>
+  <string name="keyboard_inherit_named" tools:machine_translated="true">%1$s — %2$s</string>
+  <string name="keyboard_from_profile" tools:machine_translated="true">Dari profil \"%1$s\"</string>
+  <string name="keyboard_advanced" tools:machine_translated="true">Tingkat Lanjut</string>
+  <string name="keyboard_usage_layout" tools:machine_translated="true">Keyboard: %1$s</string>
+  <string name="keyboard_usage_automation" tools:machine_translated="true">Otomatisasi setelah masuk: %1$s</string>
+  <string name="keyboard_usage_profile" tools:machine_translated="true">Profil: %1$s</string>
+  <string name="keyboard_usage_host" tools:machine_translated="true">Host: %1$s</string>
+  <string name="keyboard_delete_layout_title" tools:machine_translated="true">Hapus tata letak “%1$s”?</string>
+  <string name="keyboard_delete_macro_title" tools:machine_translated="true">Hapus makro “%1$s”?</string>
+  <string name="keyboard_delete_layout_message" tools:machine_translated="true">Host dan profil yang menggunakan tata letak ini akan menggunakan tata letak keyboard bawaannya. Jika ini adalah tata letak bawaan aplikasi, tata letak lain akan menjadi tata letak bawaan.</string>
+  <string name="keyboard_delete_macro_message" tools:machine_translated="true">Ini menghapus makro dari pustaka bersama.</string>
+  <string name="keyboard_reset_message" tools:machine_translated="true">Pulihkan tata letak asli, termasuk posisi dan ukuran tombol? Perubahan akan diterapkan saat Anda menyimpan. Makro yang dibagikan akan tetap tersimpan.</string>
+  <string name="macro_shared_title" tools:machine_translated="true">Edit makro yang dibagikan?</string>
+  <string name="macro_shared_message" tools:machine_translated="true">Makro ini digunakan di tempat lain. Buat salinan terpisah, atau edit versi yang dibagikan untuk semua penggunanya.</string>
+  <string name="macro_make_copy" tools:machine_translated="true">Buat salinan</string>
+  <string name="macro_edit_shared" tools:machine_translated="true">Edit makro yang dibagikan.</string>
+  <string name="macro_global_save_notice" tools:machine_translated="true">Pembaruan akan disimpan untuk makro ini di semua tempat penggunaannya, bahkan jika Anda menghapus editor yang mengelilinginya nanti.</string>
+  <string name="macro_remove_uses_first" tools:machine_translated="true">Hapus atau ubah penugasan penggunaan ini sebelum menghapus makro ini.</string>
+  <string name="keyboard_session_only" tools:machine_translated="true">Sesi ini</string>
+  <string name="keyboard_read_only" tools:machine_translated="true">Host ini bersifat hanya baca. Keyboard-nya tidak dapat diubah.</string>
+  <string name="keyboard_manage_layouts" tools:machine_translated="true">Kelola tata letak</string>
+  <string name="keyboard_done" tools:machine_translated="true">Selesai.</string>
+  <string name="automation_draft_host" tools:machine_translated="true">Langkah-langkah ini akan disimpan bersama dengan host yang baru.</string>
+  <string name="automation_no_forwards_new_host" tools:machine_translated="true">Simpan host ini dan tambahkan pengaturan penerusan port sebelum menggunakan tindakan penerusan.</string>
+  <string name="keyboard_action_type" tools:machine_translated="true">Aksi</string>
+  <string name="keyboard_action_key" tools:machine_translated="true">Tombol</string>
+  <string name="keyboard_action_macro" tools:machine_translated="true">Makro</string>
+  <string name="keyboard_action_modifier" tools:machine_translated="true">Pengubah</string>
+  <string name="keyboard_action_app" tools:machine_translated="true">Aksi aplikasi</string>
+  <string name="keyboard_action_layer" tools:machine_translated="true">Ganti lapisan</string>
+  <string name="keyboard_usage_shared_layout" tools:machine_translated="true">Tata letak bersama: menyimpan pembaruan agar dapat digunakan oleh semua orang.</string>
+  <string name="keyboard_layout_unavailable" tools:machine_translated="true">Tata letak keyboard ini tidak tersedia.</string>
+  <string name="keyboard_grid_advanced_help" tools:machine_translated="true">Baris dan kolom dimulai dari 0 di setiap bagian. Tinggi setiap tombol adalah satu baris. Rentang kolom menentukan berapa banyak sel yang ditempati oleh sebuah tombol.</string>
+  <string name="keyboard_appearance" tools:machine_translated="true">Tampilan</string>
+  <string name="keyboard_background_color" tools:machine_translated="true">Warna latar belakang</string>
+  <string name="keyboard_text_color" tools:machine_translated="true">Warna teks</string>
+  <string name="keyboard_outline_color" tools:machine_translated="true">Warna garis luar</string>
+  <string name="keyboard_color_value" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="keyboard_theme_color" tools:machine_translated="true">Tema bawaan</string>
+  <string name="keyboard_background_opacity" tools:machine_translated="true">Opasitas latar belakang: %1$d%%</string>
+  <string name="keyboard_outlined" tools:machine_translated="true">Bergaris tepi</string>
+  <string name="keyboard_outline_thickness" tools:machine_translated="true">Ketebalan garis luar: %1$.1f dp</string>
+  <string name="keyboard_reset_appearance" tools:machine_translated="true">Atur ulang tampilan.</string>
+  <string name="keyboard_appearance_state_help" tools:machine_translated="true">Pengubah aktif dan peralihan lapisan menggunakan penyorotan tema.</string>
+  <string name="keyboard_behavior" tools:machine_translated="true">Perilaku</string>
+  <string name="keyboard_repeat_on_hold" tools:machine_translated="true">Ulangi selama ditekan.</string>
+  <string name="keyboard_repeat_default" tools:machine_translated="true">Gunakan perilaku pengulangan bawaan.</string>
+  <string name="keyboard_haptics_app_setting" tools:machine_translated="true">Pengaturan aplikasi</string>
+  <string name="keyboard_haptics_on" tools:machine_translated="true">Aktif</string>
+  <string name="keyboard_haptics_off" tools:machine_translated="true">Mati</string>
+  <string name="keyboard_haptics_value" tools:machine_translated="true">Umpan balik haptik: %1$s</string>
+  <string name="keyboard_pinned_section" tools:machine_translated="true">Tombol yang disematkan</string>
+  <string name="keyboard_scrolling_section" tools:machine_translated="true">Tombol yang dapat digulir.</string>
+  <string name="keyboard_drop_section" tools:machine_translated="true">Seret tombol ke sini</string>
+  <string name="keyboard_pin_to_right" tools:machine_translated="true">Tetapkan di sisi kanan</string>
+  <string name="keyboard_navigation_summary" tools:machine_translated="true">Pilih tata letak, sesuaikan tombol, dan kelola makro.</string>
+  <string name="keyboard_edit_layout_title" tools:machine_translated="true">Edit tata letak</string>
+  <string name="keyboard_edit_key_title" tools:machine_translated="true">Edit tombol</string>
+  <string name="keyboard_layout_settings" tools:machine_translated="true">Pengaturan tata letak</string>
+  <string name="keyboard_mode_scrollable" tools:machine_translated="true">Dapat digulir</string>
+  <string name="keyboard_mode_fit" tools:machine_translated="true">Sesuaikan dengan lebar.</string>
+  <string name="keyboard_dimensions_summary" tools:machine_translated="true">%1$s · %2$s × %3$s dp</string>
+  <string name="keyboard_canvas_title" tools:machine_translated="true">Papan ketik</string>
+  <string name="keyboard_canvas_hint" tools:machine_translated="true">Ketuk untuk mengedit · Tekan dan seret untuk memindahkan</string>
+  <string name="keyboard_pinned_hint" tools:machine_translated="true">Tombol yang disematkan akan tetap berada di ujung keyboard (di sebelah kiri pada antarmuka yang membaca dari kanan ke kiri).</string>
+  <string name="keyboard_scrolling_hint" tools:machine_translated="true">Seret tombol ke bagian Tombol yang Disematkan untuk menempatkannya di bagian akhir keyboard. Seret kembali ke bagian Tombol yang Dapat Digulir untuk menghapus penanda sematnya.</string>
+  <string name="keyboard_group_expanded" tools:machine_translated="true">Diperluas</string>
+  <string name="keyboard_group_collapsed" tools:machine_translated="true">Terlipat</string>
+  <string name="keyboard_edit_copy" tools:machine_translated="true">Edit salinan</string>
+  <string name="keyboard_continue_editing" tools:machine_translated="true">Lanjutkan pengeditan.</string>
+  <string name="keyboard_copy_help" tools:machine_translated="true">Membuat tata letak untuk %1$s. Pengguna lain tetap menggunakan tata letak yang mereka gunakan saat ini.</string>
+  <string name="keyboard_parent_save_hint" tools:machine_translated="true">Perubahan akan diterapkan saat Anda menyimpan host atau profil ini.</string>
+  <string name="keyboard_key_save_hint" tools:machine_translated="true">Menyimpan kunci ini akan memperbarui draf tata letak. Simpan tata letak untuk menyimpan perubahan Anda.</string>
+  <string name="keyboard_placement" tools:machine_translated="true">Penempatan</string>
+  <string name="keyboard_show_key" tools:machine_translated="true">Tampilkan tombol</string>
+  <string name="keyboard_pin_choice" tools:machine_translated="true">Ditampilkan di akhir.</string>
+  <string name="keyboard_change_shortcut" tools:machine_translated="true">Ubah pintasan.</string>
+  <string name="keyboard_action_help" tools:machine_translated="true">Pilih fungsi yang akan dijalankan tombol ini saat ditekan.</string>
+  <string name="keyboard_appearance_summary" tools:machine_translated="true">Latar belakang, teks, dan garis luar.</string>
+  <string name="keyboard_behavior_summary" tools:machine_translated="true">%1$s · Fitur sentuh: %2$s</string>
+  <string name="keyboard_repeat_off" tools:machine_translated="true">Tekan sekali.</string>
+  <string name="keyboard_repeat_on" tools:machine_translated="true">Terus berulang saat ditekan.</string>
+  <string name="keyboard_advanced_summary" tools:machine_translated="true">Baris, kolom, dan lebar tombol</string>
+  <string name="keyboard_usage_count" tools:machine_translated="true">Digunakan oleh %1$d</string>
+  <string name="keyboard_remove_key_message" tools:machine_translated="true">Apakah tombol ini perlu dihapus dari draf tata letak?</string>
+  <string name="keyboard_key_discard_title" tools:machine_translated="true">Terapkan perubahan pada tombol?</string>
+  <string name="keyboard_key_discard_message" tools:machine_translated="true">Terapkan perubahan ini pada tata letak, atau batalkan.</string>
+  <string name="keyboard_apply_key" tools:machine_translated="true">Terapkan perubahan</string>
+  <string name="keyboard_library_edit" tools:machine_translated="true">Edit tata letak</string>
+  <string name="keyboard_key_type" tools:machine_translated="true">Tombol atau pintasan</string>
+  <string name="keyboard_preview_label" tools:machine_translated="true">Pratinjau</string>
+  <string name="keyboard_own_layout" tools:machine_translated="true">Pilihan khusus</string>
+  <string name="keyboard_inherited_selection" tools:machine_translated="true">Gunakan tata letak bawaan.</string>
+  <string name="keyboard_more_layout_actions" tools:machine_translated="true">Tindakan tata letak</string>
+  <string name="keyboard_outline_preview" tools:machine_translated="true">Pratinjau warna</string>
+  <string name="keyboard_empty_layer" tools:machine_translated="true">Tambahkan tombol untuk memulai lapisan ini.</string>
+  <string name="keyboard_immediate_hint" tools:machine_translated="true">Perubahan akan diterapkan pada terminal ini saat Anda menyimpan tata letak.</string>
+  <string name="keyboard_shared_confirm" tools:machine_translated="true">Menyimpan tata letak ini akan memperbarui semua penggunanya. Anda dapat mengedit salinannya sebagai gantinya.</string>
+  <string name="keyboard_shared_title" tools:machine_translated="true">Edit tata letak yang digunakan bersama?</string>
+  <string name="keyboard_this_configuration" tools:machine_translated="true">konfigurasi ini</string>
+  <string name="keyboard_builtin_presets" tools:machine_translated="true">Templat bawaan</string>
+  <string name="keyboard_builtin_presets_help" tools:machine_translated="true">Pengaturan bawaan tetap tidak berubah. Mengedit akan membuat salinan pribadi Anda.</string>
+  <string name="keyboard_builtin_preset" tools:machine_translated="true">Pengaturan bawaan</string>
+  <string name="pref_zmodem_title" tools:machine_translated="true">Aktifkan transfer Z-Modem</string>
+  <string name="pref_zmodem_summary" tools:machine_translated="true">Mendeteksi permintaan unggah dan unduh berkas jarak jauh melalui SSH dan Telnet.</string>
+  <string name="zmodem_title" tools:machine_translated="true">Transfer file Z-Modem</string>
+  <string name="zmodem_progress" tools:machine_translated="true">%1$s: %2$d byte</string>
+  <string name="zmodem_cancel" tools:machine_translated="true">Batalkan transfer</string>
+  <string name="zmodem_select" tools:machine_translated="true">Pilih berkas atau folder unduhan.</string>
+  <string name="zmodem_failed" tools:machine_translated="true">Transfer file gagal.</string>
+  <string name="zmodem_dismiss" tools:machine_translated="true">Tutup</string>
+  <string name="zmodem_progress_total" tools:machine_translated="true">%1$s: %2$d / %3$d byte</string>
+  <string name="zmodem_cancelling" tools:machine_translated="true">Pembatalan transfer sedang diproses…</string>
 </resources>

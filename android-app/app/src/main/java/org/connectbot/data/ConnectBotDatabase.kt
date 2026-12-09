@@ -1,6 +1,6 @@
 /*
  * ConnectBot: simple, powerful, open-source SSH client for Android
- * Copyright 2025 Kenny Root
+ * Copyright 2025-2026 Kenny Root
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -21,14 +21,17 @@ import androidx.room.AutoMigration
 import androidx.room.Database
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
+import androidx.room.migration.AutoMigrationSpec
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
+import org.connectbot.data.dao.AutomationActionDao
 import org.connectbot.data.dao.ColorSchemeDao
 import org.connectbot.data.dao.HostDao
 import org.connectbot.data.dao.KnownHostDao
 import org.connectbot.data.dao.PortForwardDao
 import org.connectbot.data.dao.ProfileDao
 import org.connectbot.data.dao.PubkeyDao
+import org.connectbot.data.entity.AutomationAction
 import org.connectbot.data.entity.ColorPalette
 import org.connectbot.data.entity.ColorScheme
 import org.connectbot.data.entity.Host
@@ -36,6 +39,14 @@ import org.connectbot.data.entity.KnownHost
 import org.connectbot.data.entity.PortForward
 import org.connectbot.data.entity.Profile
 import org.connectbot.data.entity.Pubkey
+import org.connectbot.data.keyboard.KeyboardDao
+import org.connectbot.data.keyboard.KeyboardDefaults
+import org.connectbot.data.keyboard.KeyboardItem
+import org.connectbot.data.keyboard.KeyboardLayout
+import org.connectbot.data.keyboard.KeyboardMacro
+import org.connectbot.data.keyboard.KeyboardSettings
+import org.connectbot.data.migration.UuidMigration
+import java.util.UUID
 
 /**
  * ConnectBot Room database.
@@ -57,6 +68,21 @@ import org.connectbot.data.entity.Pubkey
  * - Version 5: Added profiles table and profile_id column to hosts (manual migration)
  * - Version 6: Added force_size_rows and force_size_columns to profiles (AutoMigration)
  * - Version 7: Added ip_version column to hosts for IP version preference (AutoMigration)
+ * - Version 8: Added source_addr to port forwards, defaulting to localhost (AutoMigration)
+ * - Version 9: Added inline_images to profiles, defaulting to Ask (AutoMigration)
+ * - Version 10: Added mosh_port, mosh_server, and locale columns to hosts for Mosh support (AutoMigration)
+ * - Version 11: UUID automation actions and port-forward startup preference (manual migration)
+ * - Version 12: Added optional Mosh network timeout to hosts (AutoMigration)
+ * - Version 13: Added bold_as_bright to profiles, defaulting to enabled (AutoMigration)
+ * - Version 14: Added per-host Telnet compatibility preferences (AutoMigration)
+ * - Version 15: UUID repository identities and legacy identity mappings (manual migration)
+ * - Version 16: Added per-host cryptographic policies (AutoMigration)
+ * - Version 17: UUID keyboard layouts, buttons, macros, and host/profile layout selection (AutoMigration)
+ *   Includes fit-to-width sizing, preset template keys, five keyboard layers, shared automation macros,
+ *   and per-button colors, background opacity, outlines, hold repeat, haptic feedback, and a fixed trailing-edge pinned region.
+ * - Version 18: Added base font weight to profiles, defaulting to normal (AutoMigration)
+ * - Version 19: Added FIDO2 credential fields to pubkeys (AutoMigration)
+ * - Version 20: Added PIV slot to pubkeys, accepting both shipped version-19 layouts (manual migration)
  * - Future versions: Use Room AutoMigration when possible for simple schema changes
  *
  * Security Considerations:
@@ -72,8 +98,13 @@ import org.connectbot.data.entity.Pubkey
         ColorScheme::class,
         ColorPalette::class,
         Profile::class,
+        AutomationAction::class,
+        KeyboardLayout::class,
+        KeyboardItem::class,
+        KeyboardMacro::class,
+        KeyboardSettings::class,
     ],
-    version = 8,
+    version = 20,
     exportSchema = true,
     autoMigrations = [
         AutoMigration(from = 1, to = 2),
@@ -82,10 +113,33 @@ import org.connectbot.data.entity.Pubkey
         AutoMigration(from = 5, to = 6),
         AutoMigration(from = 6, to = 7),
         AutoMigration(from = 7, to = 8),
+        AutoMigration(from = 8, to = 9),
+        AutoMigration(from = 9, to = 10),
+        AutoMigration(from = 11, to = 12),
+        AutoMigration(from = 12, to = 13),
+        AutoMigration(from = 13, to = 14),
+        AutoMigration(from = 15, to = 16, spec = CryptoPolicyMigration::class),
+        AutoMigration(from = 16, to = 17, spec = ConnectBotDatabase.KeyboardMigration::class),
+        AutoMigration(from = 17, to = 18, spec = ConnectBotDatabase.FontWeightMigration::class),
+        AutoMigration(from = 18, to = 19),
     ],
 )
 @TypeConverters(Converters::class)
 abstract class ConnectBotDatabase : RoomDatabase() {
+    class FontWeightMigration : AutoMigrationSpec {
+        override fun onPostMigrate(db: SupportSQLiteDatabase) {
+            // Recreated on open so font weight edits participate in profile sync.
+            db.execSQL("DROP TRIGGER IF EXISTS sync_profiles_update")
+        }
+    }
+
+    abstract fun automationActionDao(): AutomationActionDao
+    class KeyboardMigration : AutoMigrationSpec {
+        override fun onPostMigrate(db: SupportSQLiteDatabase) {
+            KeyboardDefaults.seed(db)
+        }
+    }
+    abstract fun keyboardDao(): KeyboardDao
     abstract fun hostDao(): HostDao
     abstract fun pubkeyDao(): PubkeyDao
     abstract fun portForwardDao(): PortForwardDao
@@ -94,6 +148,62 @@ abstract class ConnectBotDatabase : RoomDatabase() {
     abstract fun profileDao(): ProfileDao
 
     companion object {
+        // Version 19 shipped both with and without piv_slot. Inspect the table rather than
+        // trusting its version or identity hash so either layout upgrades without losing keys.
+        val MIGRATION_19_20 = object : Migration(19, 20) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                val hasPivSlot = db.query("PRAGMA table_info(`pubkeys`)").use { cursor ->
+                    val nameIndex = cursor.getColumnIndexOrThrow("name")
+                    var found = false
+                    while (cursor.moveToNext()) {
+                        if (cursor.getString(nameIndex) == "piv_slot") found = true
+                    }
+                    found
+                }
+                if (!hasPivSlot) {
+                    db.execSQL("ALTER TABLE pubkeys ADD COLUMN piv_slot INTEGER")
+                }
+                // Recreated on open so changes to the slot participate in key sync.
+                db.execSQL("DROP TRIGGER IF EXISTS sync_pubkeys_update")
+            }
+        }
+
+        val MIGRATION_10_11 = object : Migration(10, 11) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE port_forwards ADD COLUMN start_enabled INTEGER NOT NULL DEFAULT 1")
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS automation_actions (
+                        id TEXT NOT NULL PRIMARY KEY, host_id INTEGER NOT NULL,
+                        position INTEGER NOT NULL, type TEXT NOT NULL, text TEXT NOT NULL,
+                        regex INTEGER NOT NULL, duration_ms INTEGER NOT NULL,
+                        `key` INTEGER NOT NULL, modifiers INTEGER NOT NULL, forward_id INTEGER,
+                        failure_policy TEXT NOT NULL,
+                        FOREIGN KEY(host_id) REFERENCES hosts(id) ON UPDATE NO ACTION ON DELETE CASCADE
+                    )
+                    """.trimIndent(),
+                )
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_automation_actions_host_id ON automation_actions(host_id)")
+                migratePostLogin(db)
+            }
+        }
+
+        /** Also used after importing an older JSON backup. Never trims or interprets text. */
+        fun migratePostLogin(db: SupportSQLiteDatabase) {
+            db.query("SELECT id, post_login FROM hosts WHERE post_login IS NOT NULL AND post_login <> ''").use { cursor ->
+                while (cursor.moveToNext()) {
+                    db.execSQL(
+                        "INSERT INTO automation_actions (id, host_id, position, type, text, regex, duration_ms, `key`, modifiers, forward_id, failure_policy) " +
+                            "VALUES (?, ?, 0, 'SEND_TEXT', ?, 0, 30000, 1, 0, NULL, 'STOP')",
+                        arrayOf<Any>(UUID.randomUUID().toString(), cursor.getString(0), cursor.getString(1)),
+                    )
+                }
+            }
+            db.execSQL("UPDATE hosts SET post_login = NULL WHERE post_login IS NOT NULL")
+        }
+
+        val MIGRATION_14_15 = UuidMigration
+
         /**
          * Migration from version 4 to 5: Add profiles table and profile_id to hosts.
          * Also creates profiles from existing host settings and migrates hosts to use them.
@@ -229,5 +339,12 @@ abstract class ConnectBotDatabase : RoomDatabase() {
                 db.execSQL("CREATE INDEX IF NOT EXISTS `index_hosts_protocol_username_hostname_port` ON `hosts` (`protocol`, `username`, `hostname`, `port`)")
             }
         }
+    }
+}
+
+/** Rebuild the portable-column update predicate after adding host configuration columns. */
+class CryptoPolicyMigration : AutoMigrationSpec {
+    override fun onPostMigrate(db: SupportSQLiteDatabase) {
+        db.execSQL("DROP TRIGGER IF EXISTS sync_hosts_update")
     }
 }

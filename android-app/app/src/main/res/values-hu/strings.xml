@@ -5,7 +5,6 @@
   <string name="title_pubkey_list">Publikus kulcsok</string>
   <string name="title_port_forwards_list">Port átiránytások</string>
   <string name="title_help">Súgó</string>
-  <string name="title_colors">Színek</string>
   <string name="pubkey_generate">Generálás</string>
   <string name="pubkey_delete">Kulcs törlése</string>
   <string name="pubkey_gather_entropy">Entrópia gyűjtés</string>
@@ -33,7 +32,6 @@
   <string name="prompt_allow_agent_to_use_key">A \'%1$s\' kulcs engedélyezése\na távoli gépnek?</string>
   <string name="host_verification_failure_warning_header">FIGYELEM: A TÁVOLI GÉP AZONOSÍTÓJA MEGVÁLTOZOTT!</string>
   <string name="host_verification_failure_warning">FELTEHETŐEN VALAKI GYANÚS DOLGOKAT MŰVEL! \nValaki feltehetően megpróbál lehallgatni (man-in-the-middle attack) téged! \\ nDe az is lehetséges, hogy a távoli fél kulcsa közben megváltozott.</string>
-  <string name="prompt_host_disconnected">A kapcsolat megszakadt.\nBezárja a folyamatot?</string>
   <string name="prompt_continue_connecting">Biztosan folytatja a csatlakozást?</string>
   <string name="host_authenticity_warning">A \'%1$s\' kiszolgáló azonosítása sikertelen.</string>
   <string name="host_fingerprint">A %1$s kulcs újlenyomata a(-z) %2$s</string>
@@ -46,7 +44,6 @@
   <string name="pref_scrollback_title">Előzmények mérete</string>
   <string name="pref_scrollback_summary">Az előzmények memóriában tartandó mérete konzolonként</string>
   <string name="pref_ui_category">Felhasználói felület</string>
-  <string name="pref_rotation_title">Forgatási mód</string>
   <string name="pref_fullscreen_title">Teljes képernyő</string>
   <string name="pref_fullscreen_summary">Rejtett állapotsor a konzol használata során</string>
   <string name="pref_memkeys_title">Kulcsok megörzése a memóriában</string>
@@ -75,7 +72,6 @@
   <string name="hostpref_pubkeyid_title">Nyilvános kulcs használata azonosításhoz</string>
   <string name="hostpref_authagent_title">Az SSH auth agent használata</string>
   <string name="hostpref_postlogin_title">Bejelentkezést követő automatikus parancsok</string>
-  <string name="hostpref_postlogin_summary">Olyan parancsok amelyek a bejelentkezést követően kerülnek futtatásra</string>
   <string name="hostpref_compression_title">Tömörítés</string>
   <string name="hostpref_compression_summary">Jól jöhet lassú házatok esetén</string>
   <string name="hostpref_wantsession_title">Parancssor indítása</string>
@@ -109,10 +105,6 @@
   <string name="list_host_edit">Kiszolgáló szerkesztése</string>
   <string name="list_host_portforwards">Port átirányítások szerkesztése</string>
   <string name="list_host_delete">Kiszolgáló törlése</string>
-  <string name="list_rotation_default">Alapbeállitás</string>
-  <string name="list_rotation_land">Fekvő mód kényszerítése</string>
-  <string name="list_rotation_port">Álló mód kényszerítése</string>
-  <string name="list_rotation_auto">Automatikus</string>
   <string name="list_camera_ctrlaspace">Ctrl+A majd Space</string>
   <string name="list_camera_ctrla">Ctrl+A</string>
   <string name="list_camera_esc">Esc</string>
@@ -143,7 +135,6 @@
   <string name="notification_text">%1$s a figyelmére szorul.</string>
   <string name="no">Nem</string>
   <string name="yes">Igen</string>
-  <string name="menu_colors_reset">Visszaállít</string>
   <string name="app_is_running">ConnectBot már fut</string>
   <string name="image_description_connected">Kapcsolódva</string>
   <string name="image_description_toggle_control_character">Vezérlő jel i/n</string>
@@ -181,8 +172,6 @@
   <string name="pubkey_import_reuse_password" tools:machine_translated="true">Használja ugyanazt a jelszót a titkosításhoz</string>
   <string name="pubkey_import_new_password" tools:machine_translated="true">Új jelszó</string>
   <string name="pubkey_import_confirm_password" tools:machine_translated="true">Jelszó megerősítése</string>
-  <string name="pubkey_list_empty" tools:machine_translated="true">Érintse meg a „Menü” gombot a kulcspárok létrehozásához vagy importálásához.</string>
-  <string name="pubkey_unknown_format" tools:machine_translated="true">Ismeretlen formátum</string>
   <string name="pubkey_unlock_message" tools:machine_translated="true">Adja meg a jelszót a(z) \'%1$s\' kulcs feloldásához.</string>
   <string name="pubkey_nickname_exists" tools:machine_translated="true">Már létezik egy kulcs ezzel a felhasználónévvel.</string>
   <string name="prompt_username" tools:machine_translated="true">Felhasználónév:</string>
@@ -232,8 +221,6 @@
   <string name="pref_ctrlfkeys_summary" tools:machine_translated="true">A szoftveres billentyűzeteken a számbillentyűk a Ctrl billentyűvel együtt az F1–F10 funkcióbillentyűket aktiválják.</string>
   <string name="pref_volumefont_title" tools:machine_translated="true">A hangerőszabályzó gombokkal megváltoztatható a betűméret.</string>
   <string name="pref_volumefont_summary" tools:machine_translated="true">A betűméret a profilbeállításokban is módosítható.</string>
-  <string name="pref_conn_persist_title" tools:machine_translated="true">Maradjon kapcsolódva a háttérben</string>
-  <string name="pref_conn_persist_summary" tools:machine_translated="true">Tartsa nyitva a munkameneteit még akkor is, ha más alkalmazásokra vált.</string>
   <string name="pref_stickymodifiers_title" tools:machine_translated="true">Rögzített módosítók</string>
   <string name="only_alt" tools:machine_translated="true">Csak az Alt billentyű</string>
   <string name="pref_bumpyarrows_summary" tools:machine_translated="true">A nyílbillentyűk használatakor vibráljon a készülék; hasznos lehet, ha a kapcsolat lassú.</string>
@@ -257,7 +244,7 @@
   <string name="color_gray" tools:machine_translated="true">Szürke</string>
   <string name="hostpref_fontfamily_title" tools:machine_translated="true">Betűtípus</string>
   <string name="hostpref_colorscheme_title" tools:machine_translated="true">A terminál színvilága</string>
-  <string name="hostpref_quickdisconnect_title" tools:machine_translated="true">Zárja le a programot a kapcsolat megszakadása után.</string>
+  <string name="hostpref_quickdisconnect_title" tools:machine_translated="true">Bezárás a kapcsolat bontásakor</string>
   <string name="hostpref_quickdisconnect_summary" tools:machine_translated="true">A távoli kapcsolat megszakadása után azonnal, figyelmeztetés nélkül zárja be a konzolt.</string>
   <string name="hostpref_save_password_summary" tools:machine_translated="true">Tárolja biztonságosan a bejelentkezési jelszót az automatikus hitelesítéshez.</string>
   <string name="hostpref_password_title" tools:machine_translated="true">Jelszó</string>
@@ -281,9 +268,9 @@
   <string name="profile_editor_section_terminal" tools:machine_translated="true">Terminál</string>
   <string name="profile_editor_font_family_title" tools:machine_translated="true">Betűtípus-család</string>
   <string name="profile_editor_font_size_title" tools:machine_translated="true">Betűméret: %d</string>
-  <string name="profile_editor_force_size_title" tools:machine_translated="true">Erő nagysága</string>
+  <string name="profile_editor_force_size_title" tools:machine_translated="true">Rögzített méret</string>
   <string name="profile_editor_force_size_summary" tools:machine_translated="true">Állítsa be a terminál méretét egy konkrét értékre (oszlopok x sorok), ahelyett, hogy automatikusan a képernyő méretéhez igazítaná.</string>
-  <string name="profile_editor_force_size_enable" tools:machine_translated="true">Azonos méret beállítása (erőltetve)</string>
+  <string name="profile_editor_force_size_enable" tools:machine_translated="true">Rögzített méret engedélyezése</string>
   <string name="profile_editor_force_size_columns" tools:machine_translated="true">Oszlopok</string>
   <string name="profile_editor_force_size_rows" tools:machine_translated="true">Sorok</string>
   <string name="profile_icon_color_none" tools:machine_translated="true">Nincs (a rendszer színe használva)</string>
@@ -319,15 +306,11 @@
   <string name="terminal_auth_saved_password_fail" tools:machine_translated="true">A mentett jelszóval történő hitelesítés sikertelen volt.</string>
   <string name="terminal_auth_biometric" tools:machine_translated="true">Biometrikus azonosítás kérése a(z) „%1$s” nevű kulcs feloldásához.</string>
   <string name="terminal_auth_biometric_invalidated" tools:machine_translated="true">A(z) „%1$s” biometrikus kulcs érvényét vesztette. Ez akkor fordulhat elő, ha új ujjlenyomatokat regisztrálnak az eszközön. Kérjük, hozzon létre egy új kulcsot.</string>
-  <string name="list_color_schemes" tools:machine_translated="true">Színpaletták</string>
-  <string name="button_manage_schemes" tools:machine_translated="true">Színsémák kezelése</string>
   <string name="title_scheme_manager" tools:machine_translated="true">Színvilágok kezelése</string>
   <string name="button_new_scheme" tools:machine_translated="true">Új színpaletta</string>
   <string name="button_duplicate_scheme" tools:machine_translated="true">Másolás</string>
-  <string name="button_rename_scheme" tools:machine_translated="true">Átnevezés</string>
   <string name="button_delete_scheme" tools:machine_translated="true">Törlés</string>
   <string name="dialog_title_new_scheme" tools:machine_translated="true">Új színséma</string>
-  <string name="dialog_title_rename_scheme" tools:machine_translated="true">Színpaletta átnevezése</string>
   <string name="label_scheme_name" tools:machine_translated="true">Séma neve</string>
   <string name="label_scheme_description" tools:machine_translated="true">Leírás (nem kötelező)</string>
   <string name="dialog_title_delete_scheme" tools:machine_translated="true">Törölni a sablont?</string>
@@ -337,7 +320,6 @@
   <string name="label_built_in_scheme" tools:machine_translated="true">Beépített</string>
   <string name="label_custom_scheme" tools:machine_translated="true">Egyedi/Felhasználó által létrehozott</string>
   <string name="empty_custom_schemes" tools:machine_translated="true">Nincs egyéni elrendezés. A létrehozásához érintse meg az „Új elrendezés” gombot.</string>
-  <string name="button_edit_palette" tools:machine_translated="true">Színpaletta szerkesztése</string>
   <string name="button_export_scheme" tools:machine_translated="true">Színséma exportálása</string>
   <string name="button_import_scheme" tools:machine_translated="true">Színséma importálása</string>
   <string name="message_export_success" tools:machine_translated="true">A(z) %1$s sikeresen exportálva</string>
@@ -355,14 +337,11 @@
   <string name="label_green" tools:machine_translated="true">Zöld</string>
   <string name="label_blue" tools:machine_translated="true">Kék</string>
   <string name="label_hex_color" tools:machine_translated="true">Hex színkód</string>
-  <string name="colors_fg_label" tools:machine_translated="true">Előterű szín: %1$d</string>
-  <string name="color_bg_label" tools:machine_translated="true">BG: %1$d</string>
   <string name="section_fg_bg_colors" tools:machine_translated="true">Első- és háttérszín</string>
   <string name="label_foreground_color" tools:machine_translated="true">Elsőterű szín</string>
   <string name="label_background_color" tools:machine_translated="true">Háttérszín</string>
   <string name="label_base_scheme" tools:machine_translated="true">Alapséma:</string>
   <string name="menu_manage_colors" tools:machine_translated="true">Színsémák kezelése</string>
-  <string name="palette_editor_builtin_note" tools:machine_translated="true">A beépített témák csak olvashatóak. Ha módosítani szeretné, másolja le őket.</string>
   <string name="section_color_preview" tools:machine_translated="true">Előnézet</string>
   <string name="image_description_disconnected" tools:machine_translated="true">Kapcsolat bontva.</string>
   <string name="image_description_send_tab_character" tools:machine_translated="true">Küldje el a TAB karaktert.</string>
@@ -373,10 +352,10 @@
   <string name="image_description_right" tools:machine_translated="true">Jobbra mutató nyíl</string>
   <string name="button_key_esc" tools:machine_translated="true">Esc</string>
   <string name="button_key_ctrl" tools:machine_translated="true">Ctrl</string>
-  <string name="button_key_home" tools:machine_translated="true">Kezdőlap</string>
-  <string name="button_key_end" tools:machine_translated="true">Befejezés</string>
+  <string name="button_key_home" tools:machine_translated="true">Home</string>
+  <string name="button_key_end" tools:machine_translated="true">End</string>
   <string name="button_key_pgup" tools:machine_translated="true">Lapozzon felfelé</string>
-  <string name="button_key_pgdn" tools:machine_translated="true">Lap aljára</string>
+  <string name="button_key_pgdn" tools:machine_translated="true">PgDn</string>
   <string name="button_key_f1" tools:machine_translated="true">F1</string>
   <string name="button_key_f2" tools:machine_translated="true">F2</string>
   <string name="button_key_f3" tools:machine_translated="true">F3</string>
@@ -413,9 +392,6 @@
   <string name="empty_port_forwards_message" tools:machine_translated="true">Nem konfiguráltak portátirányításokat.</string>
   <string name="empty_urls_message" tools:machine_translated="true">Nem találtunk URL-eket a terminál pufferében.</string>
   <string name="console_default_title" tools:machine_translated="true">Konzol</string>
-  <string name="host_editor_quick_connect_label" tools:machine_translated="true">Gyors csatlakozás</string>
-  <string name="host_editor_quick_connect_placeholder" tools:machine_translated="true">felhasználónév\@hosztnév:port</string>
-  <string name="host_editor_quick_connect_example" tools:machine_translated="true">Példa: root\@192.168.1.1:22</string>
   <string name="host_editor_show_advanced" tools:machine_translated="true">További beállítások megjelenítése</string>
   <string name="host_editor_hide_advanced" tools:machine_translated="true">Rejtse el a további beállításokat.</string>
   <string name="resize_width_label" tools:machine_translated="true">Szélesség (oszlopokban)</string>
@@ -463,15 +439,9 @@
   <string name="pubkey_import_from_clipboard" tools:machine_translated="true">Másolás a vágólapról</string>
   <string name="pubkey_import_clipboard_key_label" tools:machine_translated="true">Privát kulcs tartalma</string>
   <string name="pubkey_paste_from_clipboard" tools:machine_translated="true">Másolás a vágólapról</string>
-  <string name="notification_permission_title" tools:machine_translated="true">Maradjon kapcsolódva a háttérben</string>
-  <string name="notification_permission_message" tools:machine_translated="true">A ConnectBot alkalmazásnak értesítési engedélyre van szüksége ahhoz, hogy a kapcsolatok aktívak maradjanak, amikor alkalmazásokat váltasz. Enélkül a rendszer leállíthatja a kapcsolatokat az akkumulátor élettartamának megőrzése érdekében.</string>
   <string name="grant_permission" tools:machine_translated="true">Engedélyezem</string>
   <string name="connect_anyway" tools:machine_translated="true">Csatlakozzon így is</string>
-  <string name="notification_permission_denied_title" tools:machine_translated="true">Szükséges a push-értesítések engedélyezése.</string>
-  <string name="notification_permission_denied_message" tools:machine_translated="true">Ahhoz, hogy a ConnectBot alkalmazás a háttérben is fenntarthassa a kapcsolatot, kérjük, engedélyezze az értesítéseket a rendszerbeállításokban.</string>
   <string name="open_settings" tools:machine_translated="true">Nyissa meg a beállításokat</string>
-  <string name="notification_permission_denied_snackbar" tools:machine_translated="true">A kapcsolatok megszakadhatnak, ha nem adod meg az értesítési engedélyt.</string>
-  <string name="notification_permission_console_warning" tools:machine_translated="true">A kapcsolat megszakadhat, ha az alkalmazás háttérben fut.</string>
   <string name="terminal_no_route" tools:machine_translated="true">Szeretne hozzáférni egy helyi hálózaton lévő számítógéphez? Engedélyezze a helyi hálózati jogosultságokat.</string>
   <string name="loading_message" tools:machine_translated="true">Betöltés…</string>
   <string name="migration_checking" tools:machine_translated="true">Az adatbázis ellenőrzése folyamatban…</string>
@@ -494,7 +464,6 @@
   <string name="forget_host_keys_confirm" tools:machine_translated="true">Biztosan törölni szeretné a \'%1$s\' szolgáltatóhoz tartozó, tárolt kulcsokat? A következő kapcsolódáskor felkérik Önt, hogy ellenőrizze a szolgáltatói kulcsot.</string>
   <string name="list_pubkey_edit" tools:machine_translated="true">Szerkeszd a nyilvános kulcsot</string>
   <string name="hostpref_ipversion_title" tools:machine_translated="true">IP-verzió</string>
-  <string name="hostpref_ipversion_summary" tools:machine_translated="true">Válassza ki, hogy mely IP-címformátumot használja a kapcsolat során.</string>
   <string name="ipversion_auto" tools:machine_translated="true">Automatikus</string>
   <string name="ipversion_ipv4" tools:machine_translated="true">Csak IPv4</string>
   <string name="ipversion_ipv6" tools:machine_translated="true">Csak IPv6</string>
@@ -539,9 +508,6 @@
   <string name="pref_customterminal_summary" tools:machine_translated="true">Adjon hozzá egyéni TERM értékeket a távoli szerverekhez.</string>
   <string name="dialog_customterminal_title" tools:machine_translated="true">Egyéni terminál típus hozzáadása</string>
   <string name="dialog_customterminal_hint" tools:machine_translated="true">Terminál típusa (pl. rxvt-unicode)</string>
-  <string name="dialog_manage_customterminal_title" tools:machine_translated="true">Egyéni terminál típusok kezelése</string>
-  <string name="button_add_custom" tools:machine_translated="true">Egyéni elem hozzáadása…</string>
-  <string name="button_manage_custom" tools:machine_translated="true">Egyéni elemek kezelése…</string>
   <string name="dialog_custom_value_label" tools:machine_translated="true">Adja meg a saját értékét</string>
   <string name="list_camera_ctrlaspace_description" tools:machine_translated="true">Ctrl+A, majd a szóköz billentyű</string>
   <string name="list_camera_ctrla_description" tools:machine_translated="true">Ctrl+A</string>
@@ -555,7 +521,6 @@
   <string name="import_hosts_success" tools:machine_translated="true">%1$d gazdagépet importáltunk (%2$d-et kihagytunk), és %3$d profilt (%4$d-et kihagytunk).</string>
   <string name="export_hosts_failed" tools:machine_translated="true">A gazdagépek exportálása sikertelen: %s</string>
   <string name="import_hosts_failed" tools:machine_translated="true">A gazdagépek importálása sikertelen: %s</string>
-  <string name="export_hosts_title" tools:machine_translated="true">Exportálható gazdagépek</string>
   <string name="shortcut_customize_title" tools:machine_translated="true">Testreszabás: Gyorsbillentyű</string>
   <string name="shortcut_icon_color" tools:machine_translated="true">Ikon színe</string>
   <string name="shortcut_icon_style" tools:machine_translated="true">Ikonstílus</string>
@@ -574,4 +539,558 @@
   <string name="auth_prompt_subtitle" tools:machine_translated="true">A folytatáshoz igazolja azonosítását.</string>
   <string name="auth_banner_title" tools:machine_translated="true">Hitelesítési üzenet a(z) %1$s szerverről.</string>
   <string name="terminal_auth_banner_header" tools:machine_translated="true">[%1$s] Hitelesítési üzenet:</string>
+  <string name="pref_imetogglekey_title" tools:machine_translated="true">Mutassa a beviteli mód váltó billentyűt.</string>
+  <string name="pref_imetogglekey_summary" tools:machine_translated="true">Adjon hozzá egy IME gombot a speciális billentyűk sorához, amely be- és kikapcsolja az összetett karakterek bevitelére szolgáló módot azoknál a nyelveknél, amelyekhez összetevő pufferre van szükség (pl. japán, kínai, koreai).</string>
+  <string name="pref_ime_shortcut_mode_title" tools:machine_translated="true">A teljes IME-hez tartozó Ctrl/Alt gyorsbillentyűk.</string>
+  <string name="pref_ime_shortcut_mode_disabled" tools:machine_translated="true">Kerülő megoldás nélkül</string>
+  <string name="pref_ime_shortcut_mode_type_null" tools:machine_translated="true">Nyers billentyűesemények</string>
+  <string name="pref_ime_shortcut_mode_force_ascii" tools:machine_translated="true">Kényszerített ASCII (ajánlott)</string>
+  <string name="pref_swipe_sessions_title" tools:machine_translated="true">Húzza balra vagy jobbra a különböző munkamenetek között való váltáshoz.</string>
+  <string name="pref_swipe_sessions_summary" tools:machine_translated="true">Engedélyezze a vízszintes gesztusokkal történő lapozást a terminál-munkamenetek közötti váltáshoz. Alapértelmezés szerint ez a funkció kikapcsolva van a könnyebb használhatóság érdekében.</string>
+  <string name="console_switch_session" tools:machine_translated="true">Váltás a munkamenetek között</string>
+  <string name="console_previous_session" tools:machine_translated="true">Előző munkamenet</string>
+  <string name="console_next_session" tools:machine_translated="true">Következő munkamenet</string>
+  <string name="button_key_alt" tools:machine_translated="true">Alt</string>
+  <string name="image_description_toggle_alt_key" tools:machine_translated="true">Alt billentyű be- és kikapcsolása.</string>
+  <string name="button_key_ime" tools:machine_translated="true">IME (beviteli módszer)</string>
+  <string name="image_description_toggle_compose_mode" tools:machine_translated="true">Kapcsolja be vagy ki az IME-hez tartozó összetett módot.</string>
+  <string name="console_menu_compose_mode" tools:machine_translated="true">Összetevő mód (IME)</string>
+  <string name="hostpref_profile_edit" tools:machine_translated="true">A kiválasztott profil szerkesztése</string>
+  <string name="terminal_mosh_installing" tools:machine_translated="true">A Mosh támogatás előkészítése folyamatban…</string>
+  <string name="terminal_mosh_starting" tools:machine_translated="true">A Mosh-kapcsolat indítása…</string>
+  <string name="terminal_mosh_install_timeout" tools:machine_translated="true">Figyelem: A Mosh telepítése időtúllépést ért el.</string>
+  <string name="terminal_mosh_launching_server" tools:machine_translated="true">Az mosh-szerver indítása a távoli gépen…</string>
+  <string name="terminal_mosh_server_failed" tools:machine_translated="true">A mosh-szerver nem indult el a távoli gépen.</string>
+  <string name="terminal_mosh_client_failed" tools:machine_translated="true">A mosh-kliens indítása sikertelen volt.</string>
+  <string name="terminal_mosh_connected" tools:machine_translated="true">A Mosh-kapcsolat létrejött.</string>
+  <string name="terminal_mosh_error" tools:machine_translated="true">Mosh hiba: %1$s</string>
+  <string name="hostpref_mosh_server_title" tools:machine_translated="true">Mosh szerver parancs</string>
+  <string name="hostpref_mosh_server_summary" tools:machine_translated="true">Egyéni mosh-szerver elérési út vagy parancs (ha az alapértelmezett beállítás a kívánatos, hagyja üresen).</string>
+  <string name="hostpref_mosh_port_title" tools:machine_translated="true">Mosh UDP port</string>
+  <string name="hostpref_mosh_port_summary" tools:machine_translated="true">Rögzített UDP port a mosh-hoz (0 esetén automatikusan a 60000–61000 tartományban kerül kiválasztásra).</string>
+  <string name="hostpref_locale_title" tools:machine_translated="true">Nyelvi beállítás</string>
+  <string name="hostpref_locale_summary" tools:machine_translated="true">A Mosh-munkamenet helyi beállítása (pl. en_US.UTF-8).</string>
+  <string name="mosh_feature_title" tools:machine_translated="true">Mosh</string>
+  <string name="pref_mosh_release_title" tools:machine_translated="true">A Mosh verziója és a forráskódja</string>
+  <string name="pref_mosh_installing" tools:machine_translated="true">A Mosh támogatás előkészítése folyamatban…</string>
+  <string name="editor_discard_changes_title" tools:machine_translated="true">A módosítások elvetése?</string>
+  <string name="editor_discard_changes_message" tools:machine_translated="true">A módosításai elvesznek, ha elmentés nélkül kilép.</string>
+  <string name="editor_discard" tools:machine_translated="true">Mégse mentsd el</string>
+  <string name="editor_save" tools:machine_translated="true">Mentés</string>
+  <string name="import_json_file_too_large" tools:machine_translated="true">A JSON-fájl túl nagy ahhoz, hogy importálható legyen (a maximális méret 8 MB).</string>
+  <string name="import_file_unavailable" tools:machine_translated="true">A kiválasztott fájl nem nyitható meg.</string>
+  <string name="profile_inline_images" tools:machine_translated="true">Befoglaló képek</string>
+  <string name="inline_images_off" tools:machine_translated="true">Ki</string>
+  <string name="inline_images_ask" tools:machine_translated="true">Kérdezzen.</string>
+  <string name="inline_images_on" tools:machine_translated="true">Bekapcsolva</string>
+  <string name="inline_images_prompt_title" tools:machine_translated="true">Mutassam a képeket a szövegben?</string>
+  <string name="inline_images_prompt_message" tools:machine_translated="true">Engedélyezzük, hogy ez a szerver a jelenlegi munkamenet során beágyazott képeket jelenítsen meg?</string>
+  <string name="automation_load_failed" tools:machine_translated="true">Nem sikerült betölteni az automatizálási beállításokat.</string>
+  <string name="automation_save_failed" tools:machine_translated="true">Az automatizálási beállítások nem menthetők.</string>
+  <string name="automation_invalid_action" tools:machine_translated="true">Ellenőrizze a szöveget, a mintát, az időtartamot vagy a kiválasztott porttovábbítást.</string>
+  <string name="automation_action_failed" tools:machine_translated="true">A művelet sikertelen volt.</string>
+  <string name="automation_timed_out" tools:machine_translated="true">A szöveg megjelenésére várakozás időtúllépést okozott.</string>
+  <string name="automation_buffer_overflow" tools:machine_translated="true">Túl sok adat érkezett, mielőtt az automatizált rendszer feldolgozhatta volna.</string>
+  <string name="automation_no_session" tools:machine_translated="true">Ez a művelet nyitott terminálmunkamenetet igényel.</string>
+  <string name="automation_forward_missing" tools:machine_translated="true">A portátalakítás beállítása hiányzik.</string>
+  <string name="automation_forward_unsupported" tools:machine_translated="true">Ez a kapcsolat nem támogatja a portátirányítást.</string>
+  <string name="automation_wait_text" tools:machine_translated="true">Várjon, amíg a szöveg megjelenik.</string>
+  <string name="automation_send_text" tools:machine_translated="true">Küldje el a szövegsort.</string>
+  <string name="automation_send_key" tools:machine_translated="true">Küldj speciális billentyűparancsot.</string>
+  <string name="automation_delay" tools:machine_translated="true">Várj.</string>
+  <string name="automation_disconnect" tools:machine_translated="true">Kapcsolat bontása</string>
+  <string name="automation_enable_forward" tools:machine_translated="true">Engedélyezze a portátirányítást.</string>
+  <string name="automation_disable_forward" tools:machine_translated="true">Porttovábbítás letiltása</string>
+  <string name="automation_add" tools:machine_translated="true">Új művelet hozzáadása</string>
+  <string name="automation_save" tools:machine_translated="true">Mentés</string>
+  <string name="automation_edit" tools:machine_translated="true">Szerkesztés</string>
+  <string name="automation_delete" tools:machine_translated="true">Törlés</string>
+  <string name="automation_move_up" tools:machine_translated="true">Vigye feljebb!</string>
+  <string name="automation_move_down" tools:machine_translated="true">Lépjen lefelé.</string>
+  <string name="automation_drag" tools:machine_translated="true">Húzza, hogy megváltoztassa a sorrendet.</string>
+  <string name="automation_cancel" tools:machine_translated="true">Mégsem</string>
+  <string name="automation_text" tools:machine_translated="true">Szöveg</string>
+  <string name="automation_regex" tools:machine_translated="true">Rendszeres kifejezés</string>
+  <string name="automation_regex_help" tools:machine_translated="true">A beérkező szöveget ANSI-formázás nélkül egyezteti. A reguláris kifejezések támogatják az RE2 szintaxist; a „lookaround” és a visszahivatkozások nem támogatottak.</string>
+  <string name="automation_duration" tools:machine_translated="true">Időtartam (másodpercben)</string>
+  <string name="automation_timeout" tools:machine_translated="true">Időtúllépés (másodpercben)</string>
+  <string name="automation_key" tools:machine_translated="true">Billentyű</string>
+  <string name="automation_forward" tools:machine_translated="true">Porttovábbítás</string>
+  <string name="automation_failure" tools:machine_translated="true">Hiba esetén</string>
+  <string name="automation_stop" tools:machine_translated="true">Állítsa le az automatizálást!</string>
+  <string name="automation_continue" tools:machine_translated="true">Folytassa.</string>
+  <string name="automation_save_host" tools:machine_translated="true">Mentse el a szervert, hogy konfigurálhassa az automatizálást.</string>
+  <string name="automation_progress" tools:machine_translated="true">Automatizálás: %1$d / %2$d</string>
+  <string name="automation_failure_step" tools:machine_translated="true">Művelet %1$d: %2$s</string>
+  <string name="automation_cancel_run" tools:machine_translated="true">Állítsa le az automatizálást.</string>
+  <string name="automation_key_enter" tools:machine_translated="true">Enter (billentyű)</string>
+  <string name="automation_key_tab" tools:machine_translated="true">Tab</string>
+  <string name="automation_key_escape" tools:machine_translated="true">Esc</string>
+  <string name="automation_key_backspace" tools:machine_translated="true">Visszatörlés gomb</string>
+  <string name="automation_key_delete" tools:machine_translated="true">Törlés</string>
+  <string name="automation_key_up" tools:machine_translated="true">Felfelé mutató nyíl</string>
+  <string name="automation_key_down" tools:machine_translated="true">Le nyíl</string>
+  <string name="automation_key_left" tools:machine_translated="true">Balra mutató nyíl</string>
+  <string name="automation_key_right" tools:machine_translated="true">Jobbra mutató nyíl</string>
+  <string name="automation_key_home" tools:machine_translated="true">Home</string>
+  <string name="automation_key_end" tools:machine_translated="true">End</string>
+  <string name="automation_key_insert" tools:machine_translated="true">Beszúrás</string>
+  <string name="automation_key_page_up" tools:machine_translated="true">Lapozzon felfelé</string>
+  <string name="automation_key_page_down" tools:machine_translated="true">Page Down</string>
+  <string name="automation_key_function" tools:machine_translated="true">F%1$s</string>
+  <string name="automation_key_shift" tools:machine_translated="true">Shift billentyű</string>
+  <string name="automation_seconds" tools:machine_translated="true">%1$.3f másodperc</string>
+  <plurals name="automation_count" tools:machine_translated="true">
+    <item quantity="one">%1$d művelet</item>
+    <item quantity="other">%1$d művelet</item>
+  </plurals>
+  <string name="host_status_unread_output" tools:machine_translated="true">Még nem olvasott kimenet</string>
+  <string name="host_status_user_disconnected" tools:machine_translated="true">Lekapcsolta a kapcsolatot erről a szerverről.</string>
+  <string name="host_status_session_exit" tools:machine_translated="true">A távoli munkamenet befejeződött.</string>
+  <string name="host_status_remote_closed" tools:machine_translated="true">A szerver lezárta a kapcsolatot. Újra csatlakozhat.</string>
+  <string name="host_status_connection_lost" tools:machine_translated="true">A kapcsolat megszakadt. Újra csatlakozhat.</string>
+  <string name="host_status_network_lost" tools:machine_translated="true">A hálózati kapcsolat megszakadt. Amikor a hálózat újra elérhetővé válik, próbálja meg újra csatlakozni.</string>
+  <string name="host_status_auth_failed" tools:machine_translated="true">A hitelesítés sikertelen. Ellenőrizze a felhasználónevet, a jelszót vagy a kulcsot, mielőtt újra próbálja a csatlakozást.</string>
+  <string name="host_status_connection_ended" tools:machine_translated="true">A kapcsolat megszakadt.</string>
+  <string name="host_status_action_required" tools:machine_translated="true">A kapcsolat figyelmet igényel.</string>
+  <string name="host_status_unread_explanation" tools:machine_translated="true">%1$s Nyissa meg a konzolt, hogy megtekinthesse a fennmaradó kimenetet.</string>
+  <string name="hostpref_mosh_network_timeout_title" tools:machine_translated="true">Mosh hálózati időtúllépés (másodpercben)</string>
+  <string name="hostpref_mosh_network_timeout_summary" tools:machine_translated="true">Idő, amíg a szerver nem kap frissítéseket az ügyféltől, mielőtt leáll. Ha üresen hagyja, a szerver beállításai vagy egy hét lesz az alapértelmezett érték; a 0 érték letiltja a lejárati időt.</string>
+  <string name="hostpref_mosh_network_timeout_error" tools:machine_translated="true">Adjon meg egy 0 és 2147483647 közötti egész számot, vagy hagyja üresen.</string>
+  <string name="notification_channel_sessions" tools:machine_translated="true">Aktív munkamenetek</string>
+  <string name="notification_channel_attention" tools:machine_translated="true">A felhasználói munkamenetek, amelyekre figyelmet kell fordítani.</string>
+  <string name="notification_channel_bells" tools:machine_translated="true">Háttérben futó terminálok hangjelzései</string>
+  <string name="notification_channel_connections" tools:machine_translated="true">Megszakadt kapcsolatok</string>
+  <string name="pref_notification_channels_title" tools:machine_translated="true">A beállításokban kezelhetők az értesítési csatornák.</string>
+  <string name="notification_summary" tools:machine_translated="true">%1$s · %2$s</string>
+  <string name="notification_connected" tools:machine_translated="true">Csatlakoztatva</string>
+  <string name="notification_connecting" tools:machine_translated="true">A kapcsolat létesítése folyamatban…</string>
+  <string name="notification_disconnected" tools:machine_translated="true">Leválasztva</string>
+  <string name="notification_bell" tools:machine_translated="true">Háttérfeladat hangjelzése</string>
+  <string name="notification_session_detail" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="notification_event_time" tools:machine_translated="true">%1$s · %2$s</string>
+  <string name="notification_mark_seen" tools:machine_translated="true">Jelölje, hogy látta.</string>
+  <string name="notification_mute_bells" tools:machine_translated="true">Némítsa a hangjelzéseket!</string>
+  <string name="pref_connection_lost_notification_title" tools:machine_translated="true">Értesítések a hálózati kapcsolat időleges megszakadásáról</string>
+  <string name="pref_connection_lost_notification_summary" tools:machine_translated="true">Mutasson egy némított felugró ablakot, amikor egy, éppen nem megtekintett munkamenet váratlanul megszakad.</string>
+  <plurals name="notification_connected_sessions" tools:machine_translated="true">
+		<item quantity="one">%d aktív felhasználó csatlakozott</item>
+		<item quantity="other">%d aktív kapcsolat</item>
+	</plurals>
+  <plurals name="notification_attention_sessions" tools:machine_translated="true">
+		<item quantity="one">%d elemre figyelmet kell fordítani.</item>
+		<item quantity="other">%d elemre kell figyelni.</item>
+	</plurals>
+  <plurals name="notification_more_sessions" tools:machine_translated="true">
+		<item quantity="one">Még %d további ülés</item>
+		<item quantity="other">Még %d további ülés van.</item>
+	</plurals>
+  <string name="pref_connection_alerts_title" tools:machine_translated="true">Kapcsolati értesítések</string>
+  <string name="pref_connection_alerts_summary" tools:machine_translated="true">Mutassa a terminál hangjelzését és a kapcsolatvesztés figyelmeztetéseit.</string>
+  <string name="pref_connection_alerts_disabled_summary" tools:machine_translated="true">A kapcsolatértesítések ki vannak kapcsolva. A háttérkapcsolat-támogatás továbbra is engedélyezve van.</string>
+  <string name="pref_service_notification_visibility" tools:machine_translated="true">Az Android a folyamatban lévő kapcsolat értesítésének megjelenítését függetlenül a kapcsolati figyelmeztetésektől szabályozza.</string>
+  <string name="pref_notifications_blocked" tools:machine_translated="true">Az Android letiltotta a ConnectBot értesítéseit. A háttérkapcsolat továbbra is engedélyezve van.</string>
+  <string name="connection_alert_permission_title" tools:machine_translated="true">Csatlakozási értesítések</string>
+  <string name="connection_alert_permission_message" tools:machine_translated="true">Engedélyezze az értesítéseket, hogy láthassa a csatlakoztatott eszközöket, és fogadhassa a hangjelzéseket és a kapcsolatkimaradásra vonatkozó figyelmeztetéseket. A kapcsolatok még ezen engedély nélkül is futhatnak a háttérben.</string>
+  <string name="connection_alert_permission_denied_title" tools:machine_translated="true">Engedélyezze az értesítéseket.</string>
+  <string name="connection_alert_permission_denied_message" tools:machine_translated="true">A ConnectBot alkalmazáshoz kapcsolódó értesítések engedélyezéséhez nyissa meg az Android beállításokat, hogy láthassa a csatlakoztatott eszközöket, és értesítéseket kapjon a terminál hangjelzéseiről és a kapcsolat megszakadásáról. A háttérkapcsolat-támogatás továbbra is engedélyezve marad.</string>
+  <string name="profile_bold_as_bright" tools:machine_translated="true">Élénk színek a félkövér szöveghez</string>
+  <string name="profile_bold_as_bright_summary" tools:machine_translated="true">Használjon élénk ANSI-színeket a félkövér szöveghez. Ez az új terminál-munkamenetekre vonatkozik.</string>
+  <string name="known_hosts_title" tools:machine_translated="true">Megbízható gazdagépek</string>
+  <string name="hostpref_known_hosts_title" tools:machine_translated="true">Ismert hosztkulcsok</string>
+  <string name="hostpref_known_hosts_summary" tools:machine_translated="true">Megtekintheti, importálhatja vagy törölheti az adott hoszthoz tartozó, megbízható SSH-kulcsokat.</string>
+  <string name="known_hosts_empty" tools:machine_translated="true">Nem található ismert hoszt.</string>
+  <string name="known_host_algorithm" tools:machine_translated="true">Algoritmus: %1$s</string>
+  <string name="known_host_delete" tools:machine_translated="true">Törölje a megbízható hosztot</string>
+  <string name="known_host_delete_confirm" tools:machine_translated="true">Törlés</string>
+  <string name="known_host_delete_title" tools:machine_translated="true">Töröljem a megadott hosztot?</string>
+  <string name="known_host_delete_message" tools:machine_translated="true">A(z) %1$s-hez tartozó kulcsot legközelebb, amikor csatlakozik, újra ellen kell majd vizsgálnia.</string>
+  <string name="known_hosts_error" tools:machine_translated="true">Nem sikerült frissíteni az ismert hosztok listáját.</string>
+  <string name="known_host_import" tools:machine_translated="true">Hozzáadás: megbízható SSH-hoszt kulcsa</string>
+  <string name="known_host_import_title" tools:machine_translated="true">Hozzáadás: megbízható SSH-gazdagép nyilvános kulcsa</string>
+  <string name="known_host_import_key_label" tools:machine_translated="true">OpenSSH nyilvános kulcs</string>
+  <string name="known_host_import_help" tools:machine_translated="true">Illessze be a teljes nyilvános kulcsot, például a „ssh-ed25519 AAAA…” formátumban. A kulcs ujjlenyomata önmagában nem importálható.</string>
+  <string name="known_host_import_invalid" tools:machine_translated="true">Adjon meg egy érvényes OpenSSH nyilvános kulcsot. Az algoritmusnak és a kódolt kulcsnak egyeznie kell.</string>
+  <string name="known_host_import_confirm" tools:machine_translated="true">Importálás</string>
+  <string name="logs_exit_history" tools:machine_translated="true">A legutóbbi folyamatok befejezései.</string>
+  <string name="logs_exit_history_empty" tools:machine_translated="true">Nincs elérhető információ a folyamatok lezárásáról.</string>
+  <string name="logs_exit_history_unavailable" tools:machine_translated="true">A folyamat lezárásának előzményei nem érhetők el.</string>
+  <string name="logs_exit_description_unavailable" tools:machine_translated="true">Nincs elérhető leírás.</string>
+  <string name="logs_exit_details" tools:machine_translated="true">Idő: %1$s\nFolyamat: %2$s (PID: %3$d)\nOk: %4$s (%5$d)\nÁllapot/jelzés: %6$d\nLeírás: %7$s\nUtolsó mért memória: PSS: %8$d kB, RSS: %9$d kB</string>
+  <string name="save_tombstone" tools:machine_translated="true">Összeomlási jelentés mentése</string>
+  <string name="tombstone_save_info" tools:machine_translated="true">Mentsd el a legfrissebb elérhető natív hibajelentést egy általad kiválasztott helyre.</string>
+  <string name="tombstone_saved" tools:machine_translated="true">Összeomlási jelentés elmentve.</string>
+  <string name="tombstone_unavailable" tools:machine_translated="true">Nincs elérhető natív hibajelentés. Lehetséges, hogy az Android már törölte.</string>
+  <string name="tombstone_save_failed" tools:machine_translated="true">Nem sikerült menteni a hibajelentést.</string>
+  <string name="pubkey_import_save_failed" tools:machine_translated="true">A kulcs nem menthető. Próbáljon másik nevet, vagy próbálkozzon újra.</string>
+  <string name="shortcut_create_failed" tools:machine_translated="true">Nem sikerült létrehozni a parancsikont. Kérjük, próbálja meg újra.</string>
+  <string name="terminal_jump_cycle" tools:machine_translated="true">A „jump host” láncban ciklus van. Ellenőrizze a „jump host” beállításait.</string>
+  <string name="terminal_jump_too_deep" tools:machine_translated="true">A kapcsolat létrehozásához szükséges átmeneti szerverek száma meghaladja a 32-es limitet.</string>
+  <string name="telnet_echo_title" tools:machine_translated="true">Helyi visszajelzés</string>
+  <string name="telnet_echo_summary" tools:machine_translated="true">Válaszd ki, hogy a beírt szöveg helyileg jelenjen-e meg. Ha mindig be van kapcsolva, előfordulhat, hogy a szöveg megduplázódik, amikor a szerver visszaküldi azt.</string>
+  <string name="telnet_echo_auto" tools:machine_translated="true">Automatikus</string>
+  <string name="telnet_echo_on" tools:machine_translated="true">Mindig bekapcsolva</string>
+  <string name="telnet_echo_off" tools:machine_translated="true">Mindig ki.</string>
+  <string name="telnet_negotiation_title" tools:machine_translated="true">A tárgyalás indítása.</string>
+  <string name="telnet_negotiation_summary" tools:machine_translated="true">A kapcsolat létesítésekor egyeztessük a terminál képességeit, vagy várjunk, amíg a szerver kéri azokat.</string>
+  <string name="telnet_negotiation_interactive" tools:machine_translated="true">A kapcsolat létesítésekor tárgyaljunk.</string>
+  <string name="telnet_negotiation_passive" tools:machine_translated="true">Várjon a szerverre.</string>
+  <string name="telnet_nonbinary_title" tools:machine_translated="true">Nem bináris adatok</string>
+  <string name="telnet_nonbinary_summary" tools:machine_translated="true">Ha a szerver elutasítja a bináris módot, engedélyezze a régebbi, nyolcbites bájtformátumot, vagy kötelezze az ASCII használatát. Mindkét félnek ugyanazt a karakterkódolást kell használnia.</string>
+  <string name="telnet_nonbinary_legacy" tools:machine_translated="true">Engedélyezze a régebbi, nyolcbites karakterkódolást.</string>
+  <string name="telnet_nonbinary_ascii" tools:machine_translated="true">Kötelezővé tenni az ASCII-t.</string>
+  <string name="telnet_newline_title" tools:machine_translated="true">A beillesztett szöveg sorvégei</string>
+  <string name="telnet_newline_summary" tools:machine_translated="true">A bináris üzemmódon kívül a másolt szövegben található sorvégi karaktereket (LF) alakítsa át CRLF-re, vagy hagyja változatlanul. Ez az automatizált szövegekre is vonatkozik.</string>
+  <string name="telnet_newline_crlf" tools:machine_translated="true">Konvertálja az LF-et CRLF-re.</string>
+  <string name="telnet_newline_lf" tools:machine_translated="true">Tartsa meg az LF-et.</string>
+  <string name="telnet_ascii_input_rejected" tools:machine_translated="true">A bemeneti adat nem került elküldésre. Ez a kapcsolat ASCII-formátumú adatokat igényel, amíg a szerver nem engedélyezi a bináris módot.</string>
+  <string name="telnet_input_rejected" tools:machine_translated="true">A bemeneti adat nem küldhető el az adott Telnet-szerverre.</string>
+  <string name="terminal_connection_failed" tools:machine_translated="true">A kapcsolat létrehozása sikertelen.</string>
+  <string name="terminal_connected" tools:machine_translated="true">Sikeresen csatlakozott.</string>
+  <string name="terminal_auth_success" tools:machine_translated="true">A hitelesítés sikeres.</string>
+  <string name="terminal_session_failed" tools:machine_translated="true">Nem sikerült megnyitni egy SSH-munkamenetet.</string>
+  <string name="terminal_pty_rejected" tools:machine_translated="true">Az SSH-szerver elutasította a terminálkérést.</string>
+  <string name="terminal_shell_rejected" tools:machine_translated="true">Az SSH-szerver elutasította a parancssor-indítási kérést.</string>
+  <string name="console_menu_connection_info" tools:machine_translated="true">Kapcsolati információk</string>
+  <string name="connection_info_protocol" tools:machine_translated="true">Protokoll</string>
+  <string name="connection_info_host" tools:machine_translated="true">Szerver</string>
+  <string name="connection_info_port" tools:machine_translated="true">Portszám</string>
+  <string name="connection_info_ssh_port" tools:machine_translated="true">SSH port</string>
+  <string name="connection_info_username" tools:machine_translated="true">Felhasználónév</string>
+  <string name="connection_info_status" tools:machine_translated="true">Állapot</string>
+  <string name="connection_info_connecting" tools:machine_translated="true">Csatlakozás folyamatban…</string>
+  <string name="connection_info_connected" tools:machine_translated="true">Csatlakoztatva</string>
+  <string name="connection_info_disconnected" tools:machine_translated="true">Kapcsolat bontva.</string>
+  <string name="connection_info_local_address" tools:machine_translated="true">Helyi cím</string>
+  <string name="connection_info_ssh_bootstrap" tools:machine_translated="true">Az SSH kezdeti kapcsolatfelvételének részletei.</string>
+  <string name="connection_info_ssh_negotiation" tools:machine_translated="true">Az SSH-kapcsolaton keresztül tárgyalt algoritmusok részletei.</string>
+  <string name="connection_info_unavailable" tools:machine_translated="true">Nincs elérhető információ az SSH-kapcsolat létesítésének részleteiről.</string>
+  <string name="connection_info_key_exchange" tools:machine_translated="true">Kulcs-csere</string>
+  <string name="connection_info_host_key" tools:machine_translated="true">Szerver hosztkulcs</string>
+  <string name="connection_info_cipher_outbound" tools:machine_translated="true">Titkosítás: a kliens és a szerver közötti kommunikáció.</string>
+  <string name="connection_info_cipher_inbound" tools:machine_translated="true">Titkosítás: a szerverről az ügyfél felé.</string>
+  <string name="connection_info_mac_outbound" tools:machine_translated="true">Integritás: a kliens és a szerver közötti kommunikáció.</string>
+  <string name="connection_info_mac_inbound" tools:machine_translated="true">Integritás: a szerverről az ügyfél felé.</string>
+  <string name="connection_info_integrated_mac" tools:machine_translated="true">Integrálva a titkosítással.</string>
+  <string name="connection_info_post_quantum" tools:machine_translated="true">A tárgyalás során alkalmazott SSH-kulcs-csereposzt-kvantum biztonságot nyújt.</string>
+  <string name="connection_info_yes" tools:machine_translated="true">Igen.</string>
+  <string name="connection_info_no" tools:machine_translated="true">Nincs.</string>
+  <string name="connection_info_port_forwards" tools:machine_translated="true">Porttovábbítás</string>
+  <string name="connection_info_configured_source" tools:machine_translated="true">A forrás beállítása megtörtént.</string>
+  <string name="connection_info_bound_port" tools:machine_translated="true">A hozzárendelt port.</string>
+  <string name="connection_info_not_bound" tools:machine_translated="true">Nincs hozzárendelve.</string>
+  <string name="connection_info_forward_status" tools:machine_translated="true">Portátirányítás állapota</string>
+  <string name="connection_info_forward_active" tools:machine_translated="true">Aktív</string>
+  <string name="connection_info_forward_inactive" tools:machine_translated="true">Inaktív</string>
+  <string name="connection_info_forward_destination" tools:machine_translated="true">Célállomás</string>
+  <string name="crypto_policy_title" tools:machine_translated="true">Kriptográfiai szabályzat</string>
+  <string name="crypto_policy_default" tools:machine_translated="true">Alapértelmezett</string>
+  <string name="crypto_policy_future" tools:machine_translated="true">Jövőbeli</string>
+  <string name="crypto_policy_legacy" tools:machine_translated="true">Régebbi verzió</string>
+  <string name="crypto_policy_fips" tools:machine_translated="true">FIPS algoritmusok</string>
+  <string name="crypto_policy_custom" tools:machine_translated="true">Egyéni beállítás</string>
+  <string name="crypto_policy_default_subtitle" tools:machine_translated="true">Ajánlott algoritmusok és kulcsméretek</string>
+  <string name="crypto_policy_future_subtitle" tools:machine_translated="true">Kötelezővé tenni a posztkvantum kulcsbeváltást.</string>
+  <string name="crypto_policy_fips_subtitle" tools:machine_translated="true">Korlátozza az algoritmusokat; nem FIPS-tanúsítvánnyal rendelkezik.</string>
+  <string name="crypto_policy_legacy_subtitle" tools:machine_translated="true">Engedélyezze a régebbi algoritmusok használatát a kompatibilitás érdekében.</string>
+  <string name="crypto_policy_custom_subtitle" tools:machine_translated="true">Válassza ki az algoritmusokat és a minimális kulcsméretet!</string>
+  <string name="crypto_policy_default_summary" tools:machine_translated="true">A modern algoritmusok és a kulcsméretre vonatkozó követelmények, melyeket az SSH-könyvtár biztosít.</string>
+  <string name="crypto_policy_future_summary" tools:machine_translated="true">Szükséglet: posztkvantumos hibrid kulcs-csere, 256 bites titkosítási kulcsok és erősebb RSA kulcsok.</string>
+  <string name="crypto_policy_fips_summary" tools:machine_translated="true">Korlátozza az algoritmusok választékát; nem teszi lehetővé a FIPS-tanúsítást.</string>
+  <string name="crypto_policy_legacy_summary" tools:machine_translated="true">Lehetővé teszi a régebbi algoritmusok és a kisebb RSA- és DH-kulcok használatát a kompatibilitás érdekében. A modern algoritmusok továbbra is a preferáltak.</string>
+  <string name="crypto_policy_custom_summary" tools:machine_translated="true">Személyre szabás: alapértelmezett beállítások. Az algoritmusok kiválasztása és a kulcsméret minimális értéke egymástól független.</string>
+  <string name="crypto_minimum_rsa" tools:machine_translated="true">Minimális RSA bitméret</string>
+  <string name="crypto_minimum_dh" tools:machine_translated="true">Minimális DH-bitek száma</string>
+  <string name="crypto_inherit_bits" tools:machine_translated="true">Alapértelmezett érték használata (%1$d bit)</string>
+  <string name="crypto_minimum_summary" tools:machine_translated="true">Hagyja üresen, ha az alapértelmezett beállításokat szeretné használni. Ez az beállítás a kifejezetten engedélyezett algoritmusokra is érvényes.</string>
+  <string name="crypto_minimum_invalid" tools:machine_translated="true">Adjon meg legalább 1024 bitet. A DH érték nem haladhatja meg a 8192 bitet.</string>
+  <string name="crypto_category_kex" tools:machine_translated="true">Kulcscsere-algoritmusok</string>
+  <string name="crypto_category_cipher" tools:machine_translated="true">Titkosítási algoritmusok</string>
+  <string name="crypto_category_mac" tools:machine_translated="true">Üzenet-hitelesítési algoritmusok</string>
+  <string name="crypto_category_hostkey" tools:machine_translated="true">Házigép-kulcs algoritmusok</string>
+  <string name="crypto_category_pubkey" tools:machine_translated="true">Nyilvános kulcsú hitelesítési algoritmusok</string>
+  <string name="crypto_mode_title" tools:machine_translated="true">Kiválasztási mód</string>
+  <string name="crypto_mode_default" tools:machine_translated="true">Használd az alapértelmezett beállításokat.</string>
+  <string name="crypto_mode_delta" tools:machine_translated="true">Módosítsa az alapértelmezett beállításokat!</string>
+  <string name="crypto_mode_exact" tools:machine_translated="true">Csak ezeket használd.</string>
+  <string name="crypto_apply" tools:machine_translated="true">Alkalmaz</string>
+  <string name="crypto_expression" tools:machine_translated="true">Algoritmus-kifejezés</string>
+  <string name="crypto_expression_help" tools:machine_translated="true">Vesszővel elválasztott nevek. A „Módosítás alapértelmezett beállításokhoz” menüben helyezze a következő előtagot minden név elé: ^ (az első elemhez), + (a következő elemhez), vagy - (az elem kizárásához).</string>
+  <string name="crypto_expression_invalid" tools:machine_translated="true">Használjon egyedi SSH-neveket és egyetlen kiválasztási módot. A pontos listák nem lehetnek üresek.</string>
+  <string name="crypto_effective_order" tools:machine_translated="true">A beállított preferenciák sorrendje.</string>
+  <string name="crypto_algorithm_unavailable" tools:machine_translated="true">Nem érhető el ezen az eszközön; a konfigurációban megtartva.</string>
+  <string name="crypto_algorithm_filtered" tools:machine_translated="true">A minimális kulcsméret miatt ki van zárva.</string>
+  <string name="crypto_algorithm_default" tools:machine_translated="true">Alapértelmezett beállításnál engedélyezve.</string>
+  <string name="crypto_algorithm_optional" tools:machine_translated="true">Elérhető; alapértelmezés szerint nincs bekapcsolva.</string>
+  <string name="crypto_prepend" tools:machine_translated="true">Először ezt részesítsd előnyben.</string>
+  <string name="crypto_append" tools:machine_translated="true">Fűzz hozzá</string>
+  <string name="crypto_exclude" tools:machine_translated="true">Zárja ki</string>
+  <string name="crypto_inherit" tools:machine_translated="true">Kövesse az alapértelmezett beállításokat.</string>
+  <string name="crypto_reason_unsupported" tools:machine_translated="true">ezt a könyvtár nem támogatja.</string>
+  <string name="crypto_reason_unavailable" tools:machine_translated="true">a telepített kriptográfiai szolgáltatókkal nem használható.</string>
+  <string name="crypto_reason_dh_small" tools:machine_translated="true">A DH csoport kisebb, mint a beállított minimális érték.</string>
+  <string name="crypto_reason_rsa_small" tools:machine_translated="true">a kulcs vagy a tanúsítvány nem felel meg az RSA vagy a tanúsítványszabályzat követelményeinek.</string>
+  <string name="crypto_connection_warning" tools:machine_translated="true">Figyelem – %1$s: %2$s: a(z) %3$s átugorva (%4$s).</string>
+  <string name="crypto_no_algorithms" tools:machine_translated="true">A kriptográfiai szabályzat nem hagy felhasználható %1$s-t.</string>
+  <string name="crypto_policy_failed" tools:machine_translated="true">A kriptográfiai szabályzat alkalmazása sikertelen a következő esetben: %1$s: %2$s</string>
+  <string name="crypto_policy_host" tools:machine_translated="true">Kriptográfiai szabályzat – %1$s</string>
+  <string name="crypto_minimums" tools:machine_translated="true">Minimális kulcsméret</string>
+  <string name="crypto_minimum_values" tools:machine_translated="true">RSA: %1$d bit; véges testű DH: %2$d bit</string>
+  <string name="crypto_show_effective_order" tools:machine_translated="true">Mutassa a hatékony preferenciasorrendet.</string>
+  <string name="crypto_hide_effective_order" tools:machine_translated="true">Rejtse el a hatékony preferenciasorrendet.</string>
+  <string name="crypto_change_algorithm_state" tools:machine_translated="true">Változtassa meg az %1$s állapotát.</string>
+  <string name="crypto_states_help" tools:machine_translated="true">^ Elsőként alkalmazza · + Fűzze hozzá · ✓ Kövesse az alapértelmezett beállítást · − Zárja ki</string>
+  <string name="keyboard_key_ctrl" tools:machine_translated="true">Ctrl</string>
+  <string name="keyboard_key_alt" tools:machine_translated="true">Alt billentyű</string>
+  <string name="keyboard_key_shift" tools:machine_translated="true">Shift (billentyű)</string>
+  <string name="keyboard_key_escape" tools:machine_translated="true">Esc</string>
+  <string name="keyboard_key_tab" tools:machine_translated="true">Tabulátor</string>
+  <string name="keyboard_key_enter" tools:machine_translated="true">Enter (billentyű)</string>
+  <string name="keyboard_key_backspace" tools:machine_translated="true">Visszatörlés</string>
+  <string name="keyboard_key_delete" tools:machine_translated="true">Törlés</string>
+  <string name="keyboard_key_insert" tools:machine_translated="true">Beszúrás</string>
+  <string name="keyboard_key_arrow_up" tools:machine_translated="true">↑</string>
+  <string name="keyboard_key_arrow_down" tools:machine_translated="true">↓</string>
+  <string name="keyboard_key_arrow_left" tools:machine_translated="true">←</string>
+  <string name="keyboard_key_arrow_right" tools:machine_translated="true">→</string>
+  <string name="keyboard_key_home" tools:machine_translated="true">Kezdőlap</string>
+  <string name="keyboard_key_end" tools:machine_translated="true">Vége</string>
+  <string name="keyboard_key_page_up" tools:machine_translated="true">Lap fel</string>
+  <string name="keyboard_key_page_down" tools:machine_translated="true">Lap aljára ugrás</string>
+  <string name="keyboard_key_text_input" tools:machine_translated="true">Szöveges bemenet</string>
+  <string name="keyboard_key_toggle_compose" tools:machine_translated="true">Összetevő billentyű</string>
+  <string name="keyboard_key_toggle_ime" tools:machine_translated="true">Billentyűzet</string>
+  <string name="keyboard_key_f1" tools:machine_translated="true">F1</string>
+  <string name="keyboard_key_f2" tools:machine_translated="true">F2</string>
+  <string name="keyboard_key_f3" tools:machine_translated="true">F3</string>
+  <string name="keyboard_key_f4" tools:machine_translated="true">F4</string>
+  <string name="keyboard_key_f5" tools:machine_translated="true">F5</string>
+  <string name="keyboard_key_f6" tools:machine_translated="true">F6</string>
+  <string name="keyboard_key_f7" tools:machine_translated="true">F7</string>
+  <string name="keyboard_key_f8" tools:machine_translated="true">F8</string>
+  <string name="keyboard_key_f9" tools:machine_translated="true">F9</string>
+  <string name="keyboard_key_f10" tools:machine_translated="true">F10</string>
+  <string name="keyboard_key_f11" tools:machine_translated="true">F11</string>
+  <string name="keyboard_key_f12" tools:machine_translated="true">F12</string>
+  <string name="keyboard_settings_title" tools:machine_translated="true">Terminál billentyűzet</string>
+  <string name="keyboard_layouts" tools:machine_translated="true">Billentyűzet-elrendezések</string>
+  <string name="keyboard_macros" tools:machine_translated="true">Megosztott makrók</string>
+  <string name="keyboard_missing_macro" tools:machine_translated="true">Hiányzó makró</string>
+  <string name="keyboard_unsupported" tools:machine_translated="true">A konfiguráció nem támogatott.</string>
+  <string name="keyboard_action_failed" tools:machine_translated="true">A billentyűzet-művelet sikertelen volt.</string>
+  <string name="keyboard_move_up" tools:machine_translated="true">Lépjen fel!</string>
+  <string name="keyboard_move_down" tools:machine_translated="true">Lépj lefelé.</string>
+  <string name="keyboard_move_left" tools:machine_translated="true">Mozogj balra.</string>
+  <string name="keyboard_move_right" tools:machine_translated="true">Mozogj jobbra.</string>
+  <string name="keyboard_off" tools:machine_translated="true">Ki</string>
+  <string name="keyboard_once" tools:machine_translated="true">Következő billentyű</string>
+  <string name="keyboard_locked" tools:machine_translated="true">Zárolva</string>
+  <string name="keyboard_new_layout" tools:machine_translated="true">Új elrendezés</string>
+  <string name="keyboard_new_macro" tools:machine_translated="true">Új makró</string>
+  <string name="keyboard_copy_suffix" tools:machine_translated="true">(másol)</string>
+  <string name="keyboard_back" tools:machine_translated="true">Vissza</string>
+  <string name="keyboard_error" tools:machine_translated="true">A módosítás alkalmazása sikertelen: %1$s</string>
+  <string name="keyboard_add_layout" tools:machine_translated="true">Új elrendezés hozzáadása</string>
+  <string name="keyboard_add_macro" tools:machine_translated="true">Makró hozzáadása</string>
+  <string name="keyboard_edit" tools:machine_translated="true">Szerkesztés</string>
+  <string name="keyboard_duplicate" tools:machine_translated="true">Másolat</string>
+  <string name="keyboard_delete" tools:machine_translated="true">Törlés</string>
+  <string name="keyboard_default" tools:machine_translated="true">Használat az alkalmazás alapértelmezett beállításaként</string>
+  <string name="keyboard_used_by" tools:machine_translated="true">Felhasználva: %1$s</string>
+  <string name="keyboard_confirm" tools:machine_translated="true">Megerősít</string>
+  <string name="keyboard_confirm_message" tools:machine_translated="true">Alkalmazzam ezt a módosítást, amely visszafordíthatatlan? A mentett elrendezés-módosítások elveszhetnek. A megosztott makrók megőrzésre kerülnek az elrendezés alaphelyzetbe állításakor.</string>
+  <string name="keyboard_cancel" tools:machine_translated="true">Mégsem</string>
+  <string name="keyboard_name" tools:machine_translated="true">Név</string>
+  <string name="keyboard_width" tools:machine_translated="true">Gomb szélessége (dp, minden gomb esetén)</string>
+  <string name="keyboard_height" tools:machine_translated="true">Gomb magassága (dp, minden gomb esetén)</string>
+  <string name="keyboard_grid_help" tools:machine_translated="true">Érintse meg a billentyűt a szerkesztéséhez. Érintse meg és tartsa lenyomva, majd húzza, hogy áthelyezze. Húzza a billentyűt a szakaszok között, hogy rögzítse vagy feloldja a rögzítést. A gomb mérete minden billentyűre vonatkozik.</string>
+  <string name="keyboard_drag_button" tools:machine_translated="true">Húzza át a gombot a sorrend megváltoztatásához.</string>
+  <string name="keyboard_add_button" tools:machine_translated="true">Új billentyű hozzáadása</string>
+  <string name="keyboard_visible" tools:machine_translated="true">Látható</string>
+  <string name="keyboard_row" tools:machine_translated="true">Sor (a számlálás 0-val kezdődik)</string>
+  <string name="keyboard_column" tools:machine_translated="true">Oszlop (a számlálás 0-val kezdődik)</string>
+  <string name="keyboard_row_span" tools:machine_translated="true">Sorok átfogása</string>
+  <string name="keyboard_column_span" tools:machine_translated="true">Oszlop szélessége</string>
+  <string name="keyboard_remove_button" tools:machine_translated="true">Eltávolítás gomb</string>
+  <string name="keyboard_save" tools:machine_translated="true">Mentés</string>
+  <string name="keyboard_reset" tools:machine_translated="true">Állítsa vissza az alapértelmezett beállításokat.</string>
+  <string name="keyboard_use_default" tools:machine_translated="true">Használd az alkalmazás alapértelmezett beállításait.</string>
+  <string name="keyboard_visual_editor" tools:machine_translated="true">Vizualis szerkesztő</string>
+  <string name="keyboard_text_editor" tools:machine_translated="true">Szövegszerkesztő</string>
+  <string name="keyboard_macro_help" tools:machine_translated="true">Egy művelet egy sorban: key ctrl+b, text \"hello\", key enter, bytes 1b 5b 41. A szöveg JSON-formátumú karakterlánc-elkerülést használ.</string>
+  <string name="keyboard_steps" tools:machine_translated="true">Makró lépések</string>
+  <string name="keyboard_add_text" tools:machine_translated="true">Szöveg hozzáadása</string>
+  <string name="keyboard_add_key" tools:machine_translated="true">Új billentyű hozzáadása</string>
+  <string name="keyboard_add_bytes" tools:machine_translated="true">Adjon hozzá bájtokat!</string>
+  <string name="keyboard_text" tools:machine_translated="true">A küldendő szöveg</string>
+  <string name="keyboard_bytes" tools:machine_translated="true">Pontos bájtérték (hexadecimális formában)</string>
+  <string name="keyboard_character" tools:machine_translated="true">Karakter</string>
+  <string name="terminal_key_space" tools:machine_translated="true">Szóköz</string>
+  <string name="terminal_key_keypad" tools:machine_translated="true">Billentyűzet %1$s</string>
+  <string name="keyboard_button_label" tools:machine_translated="true">A gomb felirata</string>
+  <string name="keyboard_preset_citrus" tools:machine_translated="true">Citrus</string>
+  <string name="keyboard_preset_citrus_subtitle" tools:machine_translated="true">Kompakt terminálvezérlők</string>
+  <string name="keyboard_preset_last_stop" tools:machine_translated="true">Utolsó megálló</string>
+  <string name="keyboard_preset_last_stop_subtitle" tools:machine_translated="true">Tágas vezérlőfelület.</string>
+  <string name="keyboard_preset_claw" tools:machine_translated="true">Karma</string>
+  <string name="keyboard_preset_claw_subtitle" tools:machine_translated="true">A Claude Code-hoz optimalizálva.</string>
+  <string name="keyboard_preset_scribe" tools:machine_translated="true">Író</string>
+  <string name="keyboard_preset_scribe_subtitle" tools:machine_translated="true">A Codex CLI-hez optimalizálva.</string>
+  <string name="keyboard_choose_preset" tools:machine_translated="true">Válasszon egy billentyűzet-elrendezést.</string>
+  <string name="keyboard_original_layout" tools:machine_translated="true">Klasszikus CB</string>
+  <string name="keyboard_fit_to_width" tools:machine_translated="true">A képernyő szélességéhez igazítás</string>
+  <string name="keyboard_layer" tools:machine_translated="true">Réteg %1$d</string>
+  <string name="keyboard_layer_short" tools:machine_translated="true">Réteg %1$d</string>
+  <string name="keyboard_add_layer_switch" tools:machine_translated="true">Rétegváltás</string>
+  <string name="keyboard_layer_destination" tools:machine_translated="true">Rétegtovábbítás</string>
+  <string name="keyboard_layer_next" tools:machine_translated="true">Következő nem üres réteg</string>
+  <string name="keyboard_fn" tools:machine_translated="true">FN</string>
+  <string name="keyboard_layer_empty" tools:machine_translated="true">A célréteg üres.</string>
+  <string name="keyboard_action_stop" tools:machine_translated="true">Állítsa le</string>
+  <string name="keyboard_action_history" tools:machine_translated="true">Rövid történet</string>
+  <string name="keyboard_action_mode" tools:machine_translated="true">Mód</string>
+  <string name="keyboard_action_newline" tools:machine_translated="true">Új sor</string>
+  <string name="keyboard_action_log" tools:machine_translated="true">Napló</string>
+  <string name="keyboard_action_edit" tools:machine_translated="true">Szerkesztés</string>
+  <string name="keyboard_action_copy" tools:machine_translated="true">Másolás</string>
+  <string name="keyboard_key_paste" tools:machine_translated="true">Beillesztés</string>
+  <string name="keyboard_shortcut_description" tools:machine_translated="true">%1$s (%2$s)</string>
+  <string name="keyboard_action_stop_full" tools:machine_translated="true">Megszakítás</string>
+  <string name="keyboard_action_history_full" tools:machine_translated="true">Keresés a parancselőzményekben</string>
+  <string name="keyboard_action_mode_full" tools:machine_translated="true">Váltakozzon a jogosultsági módok között.</string>
+  <string name="keyboard_action_newline_full" tools:machine_translated="true">Új sor beszúrása</string>
+  <string name="keyboard_action_log_full" tools:machine_translated="true">Beszélgetés átiratának megjelenítése/elrejtése</string>
+  <string name="keyboard_action_edit_full" tools:machine_translated="true">Nyissa meg a külső szerkesztőprogramot.</string>
+  <string name="keyboard_action_copy_full" tools:machine_translated="true">Másold a választ</string>
+  <string name="macro_assign" tools:machine_translated="true">Makró hozzárendelése</string>
+  <string name="macro_import" tools:machine_translated="true">Makró importálása</string>
+  <string name="macro_export" tools:machine_translated="true">Makró exportálása</string>
+  <string name="macro_none" tools:machine_translated="true">Nincs mentett makró.</string>
+  <string name="automation_run_macro" tools:machine_translated="true">Futtasd a makrót!</string>
+  <string name="macro_choose" tools:machine_translated="true">Válasszon makrót!</string>
+  <string name="macro_manage" tools:machine_translated="true">Makrók kezelése</string>
+  <string name="keyboard_selected" tools:machine_translated="true">Kiválasztva</string>
+  <string name="keyboard_app_default" tools:machine_translated="true">Alkalmazás alapértelmezett beállítása</string>
+  <string name="keyboard_select" tools:machine_translated="true">Használd ezt!</string>
+  <string name="keyboard_change" tools:machine_translated="true">Billentyűzet-elrendezés módosítása</string>
+  <string name="keyboard_customize" tools:machine_translated="true">Testre szabás</string>
+  <string name="keyboard_edit_shared" tools:machine_translated="true">Szerkeszd a megosztott elrendezést.</string>
+  <string name="keyboard_make_default" tools:machine_translated="true">Használat az alkalmazás alapértelmezett beállításaként</string>
+  <string name="keyboard_saving" tools:machine_translated="true">Mentés…</string>
+  <string name="keyboard_context_name" tools:machine_translated="true">%1$s – %2$s</string>
+  <string name="keyboard_copy_name" tools:machine_translated="true">Egyedi</string>
+  <string name="keyboard_reset_inherited" tools:machine_translated="true">Használd az örökölt billentyűzetet.</string>
+  <string name="keyboard_inherit_named" tools:machine_translated="true">%1$s – %2$s</string>
+  <string name="keyboard_from_profile" tools:machine_translated="true">A „%1$s” profilból.</string>
+  <string name="keyboard_advanced" tools:machine_translated="true">Haladó</string>
+  <string name="keyboard_usage_layout" tools:machine_translated="true">Billentyűzet: %1$s</string>
+  <string name="keyboard_usage_automation" tools:machine_translated="true">A bejelentkezés utáni automatizálás: %1$s</string>
+  <string name="keyboard_usage_profile" tools:machine_translated="true">Profil: %1$s</string>
+  <string name="keyboard_usage_host" tools:machine_translated="true">Gazdagép: %1$s</string>
+  <string name="keyboard_delete_layout_title" tools:machine_translated="true">Törölni a „%1$s” elrendezést?</string>
+  <string name="keyboard_delete_macro_title" tools:machine_translated="true">Töröljük a „%1$s” makrót?</string>
+  <string name="keyboard_delete_layout_message" tools:machine_translated="true">Az ezen elrendezést használó gazdagépek és profilok az alapértelmezett billentyűzetüket fogják használni. Ha ez az alkalmazás alapértelmezett elrendezése, akkor egy másik elrendezés lesz az alapértelmezett.</string>
+  <string name="keyboard_delete_macro_message" tools:machine_translated="true">Ez eltávolítja a makrót a közös könyvtárból.</string>
+  <string name="keyboard_reset_message" tools:machine_translated="true">Szeretné visszaállítani a jelenlegi elrendezés eredeti billentyűit és méreteit? A módosítások a mentés után lépnek életbe. A megosztott makrók megőrzésre kerülnek.</string>
+  <string name="macro_shared_title" tools:machine_translated="true">Szerkeszthetem a megosztott makrót?</string>
+  <string name="macro_shared_message" tools:machine_translated="true">Ezt a makrót máshol is használják. Készítsen külön másolatot, vagy szerkessze a megosztott verziót, hogy az minden felhasználó számára elérhető legyen.</string>
+  <string name="macro_make_copy" tools:machine_translated="true">Készíts másolatot!</string>
+  <string name="macro_edit_shared" tools:machine_translated="true">A megosztott makró szerkesztése</string>
+  <string name="macro_global_save_notice" tools:machine_translated="true">A frissítések mentésekor a makró mindenhol elmentésre kerül, ahol használják, még akkor is, ha később törli a hozzá tartozó szerkesztőablakot.</string>
+  <string name="macro_remove_uses_first" tools:machine_translated="true">Törölje vagy rendelje át ezeket a felhasználási módokat, mielőtt törölné ezt a makrót.</string>
+  <string name="keyboard_session_only" tools:machine_translated="true">Ez a munkamenet</string>
+  <string name="keyboard_read_only" tools:machine_translated="true">Ez a szerver csak olvasható módban működik. A billentyűzet beállításai nem módosíthatók.</string>
+  <string name="keyboard_manage_layouts" tools:machine_translated="true">Kezelje a billentyűzet-elrendezéseket.</string>
+  <string name="keyboard_done" tools:machine_translated="true">Kész.</string>
+  <string name="automation_draft_host" tools:machine_translated="true">Ezek a lépések az új gazdagépen kerülnek mentésre.</string>
+  <string name="automation_no_forwards_new_host" tools:machine_translated="true">Mentsd el ezt a szervert, és állítsd be a portátirányításokat, mielőtt használnád az átirányítási műveleteket.</string>
+  <string name="keyboard_action_type" tools:machine_translated="true">Művelet</string>
+  <string name="keyboard_action_key" tools:machine_translated="true">Billentyű</string>
+  <string name="keyboard_action_macro" tools:machine_translated="true">Makró</string>
+  <string name="keyboard_action_modifier" tools:machine_translated="true">Módosító</string>
+  <string name="keyboard_action_app" tools:machine_translated="true">Alkalmazás-művelet</string>
+  <string name="keyboard_action_layer" tools:machine_translated="true">Réteg váltása</string>
+  <string name="keyboard_usage_shared_layout" tools:machine_translated="true">Közös elrendezés: a frissítések mentése, így mindenki számára elérhetővé válik.</string>
+  <string name="keyboard_layout_unavailable" tools:machine_translated="true">Ez a billentyűzet-elrendezés jelenleg nem érhető el.</string>
+  <string name="keyboard_grid_advanced_help" tools:machine_translated="true">A sorok és oszlopok minden szekcióban a 0-val kezdődnek. A billentyűk egy sor magasak. Az oszlop szélessége meghatározza, hogy egy billentyű hány cellát foglal el.</string>
+  <string name="keyboard_appearance" tools:machine_translated="true">Megjelenítés</string>
+  <string name="keyboard_background_color" tools:machine_translated="true">Háttérszín</string>
+  <string name="keyboard_text_color" tools:machine_translated="true">Szín</string>
+  <string name="keyboard_outline_color" tools:machine_translated="true">Szegélyszín</string>
+  <string name="keyboard_color_value" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="keyboard_theme_color" tools:machine_translated="true">Alapértelmezett téma</string>
+  <string name="keyboard_background_opacity" tools:machine_translated="true">Háttér fedettsége: %1$d%%</string>
+  <string name="keyboard_outlined" tools:machine_translated="true">Kiemelve</string>
+  <string name="keyboard_outline_thickness" tools:machine_translated="true">A körvonal vastagsága: %1$.1f dp</string>
+  <string name="keyboard_reset_appearance" tools:machine_translated="true">Állítsa vissza az alapértelmezett megjelenést.</string>
+  <string name="keyboard_appearance_state_help" tools:machine_translated="true">Az aktív módosítók és a rétegváltások a témához tartozó kiemelő színt használják.</string>
+  <string name="keyboard_behavior" tools:machine_translated="true">Viselkedés</string>
+  <string name="keyboard_repeat_on_hold" tools:machine_translated="true">Ismétlés a gomb lenyomásának időtartama alatt</string>
+  <string name="keyboard_repeat_default" tools:machine_translated="true">Használd az alapértelmezett ismétlési beállítást.</string>
+  <string name="keyboard_haptics_app_setting" tools:machine_translated="true">Az alkalmazás beállításai</string>
+  <string name="keyboard_haptics_on" tools:machine_translated="true">Bekapcsolva</string>
+  <string name="keyboard_haptics_off" tools:machine_translated="true">Ki</string>
+  <string name="keyboard_haptics_value" tools:machine_translated="true">Érintéses visszajelzés: %1$s</string>
+  <string name="keyboard_pinned_section" tools:machine_translated="true">Rögzített billentyűk</string>
+  <string name="keyboard_scrolling_section" tools:machine_translated="true">Görgethető billentyűk</string>
+  <string name="keyboard_drop_section" tools:machine_translated="true">Húzza ide a billentyűket.</string>
+  <string name="keyboard_pin_to_right" tools:machine_translated="true">Rögzítsd a jobb oldalon.</string>
+  <string name="keyboard_navigation_summary" tools:machine_translated="true">Válasszon elrendezéseket, testreszabja a billentyűket, és kezelje a makrókat.</string>
+  <string name="keyboard_edit_layout_title" tools:machine_translated="true">Elrendezés szerkesztése</string>
+  <string name="keyboard_edit_key_title" tools:machine_translated="true">Billentyű szerkesztése</string>
+  <string name="keyboard_layout_settings" tools:machine_translated="true">Elrendezési beállítások</string>
+  <string name="keyboard_mode_scrollable" tools:machine_translated="true">Görgethető</string>
+  <string name="keyboard_mode_fit" tools:machine_translated="true">Igazítsd a szélességhez.</string>
+  <string name="keyboard_dimensions_summary" tools:machine_translated="true">%1$s · %2$s × %3$s dp</string>
+  <string name="keyboard_canvas_title" tools:machine_translated="true">Billentyűzet</string>
+  <string name="keyboard_canvas_hint" tools:machine_translated="true">Érintse meg a szerkesztéshez · Nyomja le és húzza, hogy áthelyezze.</string>
+  <string name="keyboard_pinned_hint" tools:machine_translated="true">A rögzített gombok a billentyűzet végén maradnak (balra, jobbról balra író felületeken).</string>
+  <string name="keyboard_scrolling_hint" tools:machine_translated="true">Húzza át a billentyűt a „Rögzített billentyűk” területre, hogy a billentyűzet végén maradjon. Húzza vissza a „Görgethető billentyűk” területre, hogy eltávolítsa a rögzítést.</string>
+  <string name="keyboard_group_expanded" tools:machine_translated="true">Kibővítve</string>
+  <string name="keyboard_group_collapsed" tools:machine_translated="true">Összecsukva/Összeomlasztva</string>
+  <string name="keyboard_edit_copy" tools:machine_translated="true">Szerkeszd a másolatot.</string>
+  <string name="keyboard_continue_editing" tools:machine_translated="true">Folytassa a szerkesztést.</string>
+  <string name="keyboard_copy_help" tools:machine_translated="true">Létrehoz egy elrendezést a %1$s számára. A többi felhasználó a jelenlegi elrendezését megtartja.</string>
+  <string name="keyboard_parent_save_hint" tools:machine_translated="true">A módosítások akkor lépnek életbe, amikor ezt a gazdagépet vagy profilt elmenti.</string>
+  <string name="keyboard_key_save_hint" tools:machine_translated="true">Ennek a gombnak az elmentése frissíti a tervezett elrendezést. Mentse el az elrendezést, hogy a módosításai megmaradjanak.</string>
+  <string name="keyboard_placement" tools:machine_translated="true">Elhelyezés</string>
+  <string name="keyboard_show_key" tools:machine_translated="true">Mutassa a billentyűt.</string>
+  <string name="keyboard_pin_choice" tools:machine_translated="true">A végére rögzítve.</string>
+  <string name="keyboard_change_shortcut" tools:machine_translated="true">Módosítsa a gyorsbillentyűt.</string>
+  <string name="keyboard_action_help" tools:machine_translated="true">Válaszd ki, hogy ez a gomb milyen műveletet hajt majd végre, amikor megnyomod.</string>
+  <string name="keyboard_appearance_summary" tools:machine_translated="true">Háttér, szöveg és körvonal.</string>
+  <string name="keyboard_behavior_summary" tools:machine_translated="true">%1$s · Érzékelés: %2$s</string>
+  <string name="keyboard_repeat_off" tools:machine_translated="true">Nyomja meg egyszer.</string>
+  <string name="keyboard_repeat_on" tools:machine_translated="true">Amíg lenyomva tartja, addig ismétli.</string>
+  <string name="keyboard_advanced_summary" tools:machine_translated="true">Sor, oszlop és billentyű szélessége</string>
+  <string name="keyboard_usage_count" tools:machine_translated="true">Használati helyek száma: %1$d</string>
+  <string name="keyboard_remove_key_message" tools:machine_translated="true">Eltávolítsuk ezt a gombot a tervezett elrendezésből?</string>
+  <string name="keyboard_key_discard_title" tools:machine_translated="true">Alkalmazzam a billentyűzet-beállítások módosításait?</string>
+  <string name="keyboard_key_discard_message" tools:machine_translated="true">Alkalmazza ezeket a módosításokat az elrendezésre, vagy hagyja el őket.</string>
+  <string name="keyboard_apply_key" tools:machine_translated="true">Alkalmazd a módosításokat.</string>
+  <string name="keyboard_library_edit" tools:machine_translated="true">Elrendezés szerkesztése</string>
+  <string name="keyboard_key_type" tools:machine_translated="true">Billentyű vagy gyorsbillentyű</string>
+  <string name="keyboard_preview_label" tools:machine_translated="true">Előnézet</string>
+  <string name="keyboard_own_layout" tools:machine_translated="true">Egyéni beállítás</string>
+  <string name="keyboard_inherited_selection" tools:machine_translated="true">Használd az örökölt elrendezést.</string>
+  <string name="keyboard_more_layout_actions" tools:machine_translated="true">Elrendezési műveletek</string>
+  <string name="keyboard_outline_preview" tools:machine_translated="true">Szín előnézete</string>
+  <string name="keyboard_empty_layer" tools:machine_translated="true">Adjunk hozzá egy billentyűt, amellyel aktiválható ez a réteg.</string>
+  <string name="keyboard_immediate_hint" tools:machine_translated="true">A módosítások a jelenlegi terminálra kerülnek alkalmazásra, amikor elmenti az elrendezést.</string>
+  <string name="keyboard_shared_confirm" tools:machine_translated="true">A beállítások mentése frissíti a megosztott billentyűzet-elrendezést minden felhasználó számára. Ehelyett szerkesztheti a másolatot.</string>
+  <string name="keyboard_shared_title" tools:machine_translated="true">Szerkeszteni a megosztott elrendezést?</string>
+  <string name="keyboard_this_configuration" tools:machine_translated="true">ez a konfiguráció</string>
+  <string name="keyboard_builtin_presets" tools:machine_translated="true">Előre beállított sablonok</string>
+  <string name="keyboard_builtin_presets_help" tools:machine_translated="true">A beépített sablonok változatlanok maradnak. A szerkesztés egyéni másolatot hoz létre.</string>
+  <string name="keyboard_builtin_preset" tools:machine_translated="true">Előre beállított érték</string>
+  <string name="pref_zmodem_title" tools:machine_translated="true">Engedélyezze a Z-Modem fájlátvitelt.</string>
+  <string name="pref_zmodem_summary" tools:machine_translated="true">Figyeli a távoli fájlfeltöltési és -letöltési kéréseket SSH és Telnet protokollon keresztül.</string>
+  <string name="zmodem_title" tools:machine_translated="true">Z-Modem fájlátvitel</string>
+  <string name="zmodem_progress" tools:machine_translated="true">%1$s: %2$d bájt</string>
+  <string name="zmodem_cancel" tools:machine_translated="true">Állítsa le a fájlátvitelt.</string>
+  <string name="zmodem_select" tools:machine_translated="true">Válasszon ki fájlokat vagy egy letöltési mappát.</string>
+  <string name="zmodem_failed" tools:machine_translated="true">A fájlátvitel sikertelen volt.</string>
+  <string name="zmodem_dismiss" tools:machine_translated="true">Elvetés</string>
+  <string name="zmodem_progress_total" tools:machine_translated="true">%1$s: %2$d / %3$d bájt</string>
+  <string name="zmodem_cancelling" tools:machine_translated="true">A fájlátvitel megszakítása…</string>
 </resources>

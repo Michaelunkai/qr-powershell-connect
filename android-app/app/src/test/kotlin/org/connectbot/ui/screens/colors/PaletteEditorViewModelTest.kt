@@ -1,6 +1,6 @@
 /*
  * ConnectBot: simple, powerful, open-source SSH client for Android
- * Copyright 2025 Kenny Root
+ * Copyright 2025-2026 Kenny Root
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -29,6 +29,7 @@ import kotlinx.coroutines.test.runTest
 import org.assertj.core.api.Assertions.assertThat
 import org.connectbot.data.ColorSchemePresets
 import org.connectbot.data.ColorSchemeRepository
+import org.connectbot.data.EntityIds
 import org.connectbot.data.entity.ColorScheme
 import org.connectbot.di.CoroutineDispatchers
 import org.connectbot.util.HostConstants
@@ -40,6 +41,7 @@ import org.mockito.kotlin.times
 import org.mockito.kotlin.verify
 import org.mockito.kotlin.whenever
 import org.robolectric.RobolectricTestRunner
+import java.util.UUID
 
 @OptIn(ExperimentalCoroutinesApi::class)
 @RunWith(RobolectricTestRunner::class)
@@ -54,7 +56,7 @@ class PaletteEditorViewModelTest {
         io = testDispatcher,
         main = testDispatcher,
     )
-    private val testSchemeId = -1L
+    private val testSchemeId = EntityIds.preset(0)
 
     private val defaultScheme = ColorScheme(
         id = testSchemeId,
@@ -66,7 +68,7 @@ class PaletteEditorViewModelTest {
     fun setUp() {
         repository = mock()
         savedStateHandle = mock()
-        whenever(savedStateHandle.get<Long>("schemeId")).thenReturn(testSchemeId)
+        whenever(savedStateHandle.get<String>("schemeId")).thenReturn(testSchemeId.toString())
 
         whenever(repository.observeScheme(testSchemeId)).thenReturn(flowOf(defaultScheme))
         whenever(repository.observeSchemeColors(testSchemeId))
@@ -318,9 +320,9 @@ class PaletteEditorViewModelTest {
         val palette2 = intArrayOf(1, 2, 3, 4)
         val palette3 = intArrayOf(1, 2, 3, 5)
 
-        val state1 = PaletteEditorUiState(schemeId = 1, schemeName = "Test", palette = palette1)
-        val state2 = PaletteEditorUiState(schemeId = 1, schemeName = "Test", palette = palette2)
-        val state3 = PaletteEditorUiState(schemeId = 1, schemeName = "Test", palette = palette3)
+        val state1 = PaletteEditorUiState(schemeId = UUID(0, 1), schemeName = "Test", palette = palette1)
+        val state2 = PaletteEditorUiState(schemeId = UUID(0, 1), schemeName = "Test", palette = palette2)
+        val state3 = PaletteEditorUiState(schemeId = UUID(0, 1), schemeName = "Test", palette = palette3)
 
         assertThat(state1).isEqualTo(state2)
         assertThat(state1).isNotEqualTo(state3)
@@ -331,8 +333,8 @@ class PaletteEditorViewModelTest {
         val palette1 = intArrayOf(1, 2, 3, 4)
         val palette2 = intArrayOf(1, 2, 3, 4)
 
-        val state1 = PaletteEditorUiState(schemeId = 1, schemeName = "Test", palette = palette1)
-        val state2 = PaletteEditorUiState(schemeId = 1, schemeName = "Test", palette = palette2)
+        val state1 = PaletteEditorUiState(schemeId = UUID(0, 1), schemeName = "Test", palette = palette1)
+        val state2 = PaletteEditorUiState(schemeId = UUID(0, 1), schemeName = "Test", palette = palette2)
 
         assertThat(state1.hashCode()).isEqualTo(state2.hashCode())
     }
@@ -405,9 +407,9 @@ class PaletteEditorViewModelTest {
         assertThat(viewModel.uiState.value.error).isNotNull()
     }
 
-    private fun setupCustomScheme(customSchemeId: Long): ColorScheme {
+    private fun setupCustomScheme(customSchemeId: UUID): ColorScheme {
         val customScheme = ColorScheme(id = customSchemeId, name = "Custom", isBuiltIn = false)
-        whenever(savedStateHandle.get<Long>("schemeId")).thenReturn(customSchemeId)
+        whenever(savedStateHandle.get<String>("schemeId")).thenReturn(customSchemeId.toString())
         whenever(repository.observeScheme(customSchemeId)).thenReturn(flowOf(customScheme))
         whenever(repository.observeSchemeColors(customSchemeId))
             .thenReturn(MutableStateFlow(ColorSchemePresets.default.colors.clone()))
@@ -418,7 +420,7 @@ class PaletteEditorViewModelTest {
 
     @Test
     fun `updateForegroundColor saves to repository for custom scheme`() = runTest {
-        val customSchemeId = 99L
+        val customSchemeId = UUID(0, 99)
         setupCustomScheme(customSchemeId)
 
         viewModel = PaletteEditorViewModel(savedStateHandle, repository, dispatchers)
@@ -433,7 +435,7 @@ class PaletteEditorViewModelTest {
 
     @Test
     fun `updateBackgroundColor saves to repository for custom scheme`() = runTest {
-        val customSchemeId = 99L
+        val customSchemeId = UUID(0, 99)
         setupCustomScheme(customSchemeId)
 
         viewModel = PaletteEditorViewModel(savedStateHandle, repository, dispatchers)
@@ -467,12 +469,30 @@ class PaletteEditorViewModelTest {
     }
 
     @Test
+    fun `scheme updates do not replace unsaved metadata`() = runTest {
+        val customSchemeId = UUID(0, 99)
+        val scheme = setupCustomScheme(customSchemeId)
+        val schemes = MutableStateFlow(scheme)
+        whenever(repository.observeScheme(customSchemeId)).thenReturn(schemes)
+        viewModel = PaletteEditorViewModel(savedStateHandle, repository, dispatchers)
+        advanceUntilIdle()
+
+        viewModel.updateName("Draft name")
+        viewModel.updateDescription("Draft description")
+        schemes.value = scheme.copy(name = "Remote name", description = "Remote description")
+        advanceUntilIdle()
+
+        assertThat(viewModel.uiState.value.schemeName).isEqualTo("Draft name")
+        assertThat(viewModel.uiState.value.schemeDescription).isEqualTo("Draft description")
+    }
+
+    @Test
     fun `saveNameAndDescription is ignored for built-in schemes`() = runTest {
         viewModel = PaletteEditorViewModel(savedStateHandle, repository, dispatchers)
         advanceUntilIdle()
 
         viewModel.updateName("Attempted rename")
-        viewModel.saveNameAndDescription()
+        viewModel.saveNameAndDescription {}
         advanceUntilIdle()
 
         verify(repository, times(0)).renameScheme(testSchemeId, "Attempted rename", "")
@@ -480,7 +500,7 @@ class PaletteEditorViewModelTest {
 
     @Test
     fun `saveNameAndDescription calls repository for custom scheme`() = runTest {
-        val customSchemeId = 99L
+        val customSchemeId = UUID(0, 99)
         setupCustomScheme(customSchemeId)
         whenever(repository.renameScheme(customSchemeId, "New Name", "Desc")).thenReturn(true)
 
@@ -489,10 +509,12 @@ class PaletteEditorViewModelTest {
 
         viewModel.updateName("New Name")
         viewModel.updateDescription("Desc")
-        viewModel.saveNameAndDescription()
+        var navigated = false
+        viewModel.saveNameAndDescription { navigated = true }
         advanceUntilIdle()
 
         verify(repository).renameScheme(customSchemeId, "New Name", "Desc")
+        assertThat(navigated).isTrue()
     }
 
     @Test
@@ -511,7 +533,7 @@ class PaletteEditorViewModelTest {
 
     @Test
     fun `duplicateScheme calls repository and closes dialog`() = runTest {
-        val newSchemeId = 42L
+        val newSchemeId = UUID(0, 42)
         whenever(repository.duplicateScheme(testSchemeId, "Copy of Default")).thenReturn(newSchemeId)
 
         viewModel = PaletteEditorViewModel(savedStateHandle, repository, dispatchers)

@@ -76,6 +76,9 @@ import org.connectbot.R
 import org.connectbot.ui.PreviewScreen
 import org.connectbot.ui.components.ColorPickerDialog
 import org.connectbot.ui.components.RgbColorPickerDialog
+import org.connectbot.ui.components.SaveEditorFab
+import org.connectbot.ui.components.TextInputAlertDialog
+import java.util.UUID
 
 /**
  * Screen for editing the full 256-color palette of a color scheme.
@@ -85,7 +88,7 @@ import org.connectbot.ui.components.RgbColorPickerDialog
 fun PaletteEditorScreen(
     onNavigateBack: () -> Unit,
     viewModel: PaletteEditorViewModel = hiltViewModel(),
-    onNavigateToDuplicate: (Long) -> Unit,
+    onNavigateToDuplicate: (UUID) -> Unit,
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val snackbarHostState = remember { SnackbarHostState() }
@@ -114,7 +117,7 @@ fun PaletteEditorScreen(
         onUpdateBackgroundColor = viewModel::updateBackgroundColor,
         onUpdateName = viewModel::updateName,
         onUpdateDescription = viewModel::updateDescription,
-        onSaveNameAndDescription = viewModel::saveNameAndDescription,
+        onSaveNameAndDescription = { viewModel.saveNameAndDescription(onNavigateBack) },
         onShowDuplicateDialog = viewModel::showDuplicateDialog,
         onHideDuplicateDialog = viewModel::hideDuplicateDialog,
         onDuplicateScheme = viewModel::duplicateScheme,
@@ -163,6 +166,14 @@ fun PaletteEditorScreenContent(
     Scaffold(
         modifier = modifier,
         snackbarHost = { SnackbarHost(snackbarHostState) },
+        floatingActionButton = {
+            SaveEditorFab(
+                visible = !uiState.isLoading && !uiState.isBuiltIn && uiState.hasUnsavedMetadata && uiState.schemeName.isNotBlank(),
+                isSaving = uiState.isSavingMetadata,
+                contentDescription = stringResource(R.string.portforward_save),
+                onClick = onSaveNameAndDescription,
+            )
+        },
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(R.string.title_palette_editor)) },
@@ -352,7 +363,6 @@ private fun SchemeInfoSection(
                 label = { Text(stringResource(R.string.label_scheme_name)) },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
-                keyboardActions = KeyboardActions(onNext = { onSave() }),
                 modifier = Modifier.fillMaxWidth(),
             )
             OutlinedTextField(
@@ -654,31 +664,16 @@ private fun DuplicateSchemeDialog(
 ) {
     var name by remember { mutableStateOf("Copy of $baseName") }
 
-    AlertDialog(
+    TextInputAlertDialog(
         onDismissRequest = onDismiss,
+        onConfirm = { onConfirm(name) },
+        value = name,
+        onValueChange = { name = it },
+        confirmEnabled = name.isNotBlank(),
+        confirmButtonText = stringResource(R.string.button_confirm),
+        dismissButtonText = stringResource(R.string.button_cancel),
         title = { Text(stringResource(R.string.dialog_title_new_scheme)) },
-        text = {
-            OutlinedTextField(
-                value = name,
-                onValueChange = { name = it },
-                label = { Text(stringResource(R.string.label_scheme_name)) },
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth(),
-            )
-        },
-        confirmButton = {
-            TextButton(
-                onClick = { onConfirm(name) },
-                enabled = name.isNotBlank(),
-            ) {
-                Text(stringResource(R.string.button_confirm))
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text(stringResource(R.string.button_cancel))
-            }
-        },
+        label = { Text(stringResource(R.string.label_scheme_name)) },
     )
 }
 

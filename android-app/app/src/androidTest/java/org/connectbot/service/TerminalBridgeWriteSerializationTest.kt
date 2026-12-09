@@ -21,29 +21,56 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.rule.GrantPermissionRule
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.runCurrent
+import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.withTimeout
+import org.connectbot.data.EntityIds
 import org.connectbot.data.entity.Host
+import org.connectbot.data.entity.TelnetEchoMode
+import org.connectbot.data.entity.TelnetNegotiationMode
+import org.connectbot.data.keyboard.MacroAction
+import org.connectbot.data.keyboard.MacroFormat
 import org.connectbot.di.CoroutineDispatchers
+import org.connectbot.terminal.TerminalEmulatorFactory
+import org.connectbot.terminal.VTermKey
 import org.connectbot.transport.AbsTransport
+import org.connectbot.transport.SSH
 import org.connectbot.ui.MainActivity
+import org.connectbot.util.HostConstants
 import org.connectbot.util.waitUntilServiceBound
+import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TestRule
 import org.junit.runner.RunWith
+import java.io.ByteArrayOutputStream
+import java.net.InetAddress
+import java.net.ServerSocket
+import java.util.UUID
+import java.util.concurrent.CompletableFuture
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.Executor
+import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
 
 /**
@@ -103,7 +130,7 @@ class TerminalBridgeWriteSerializationTest {
      * window so the bug manifests deterministically instead of
      * intermittently.
      */
-    private class LossyNonThreadSafeTransport : AbsTransport() {
+    private open class LossyNonThreadSafeTransport : AbsTransport() {
         val attemptedBytes = AtomicInteger(0)
 
         // Intentionally NOT volatile / NOT synchronized — the whole point is
@@ -112,10 +139,10 @@ class TerminalBridgeWriteSerializationTest {
 
         fun receivedBytes(): Int = data.size
 
-        override fun connect() = Unit
-        override fun read(buffer: ByteArray, offset: Int, length: Int) = 0
+        override suspend fun connect(scope: CoroutineScope, dispatchers: CoroutineDispatchers, encoding: String) = Unit
+        override suspend fun read(buffer: ByteArray, offset: Int, length: Int) = 0
 
-        override fun write(buffer: ByteArray) {
+        override suspend fun write(buffer: ByteArray) {
             attemptedBytes.addAndGet(buffer.size)
             val current = data
             val next = ByteArray(current.size + buffer.size)
@@ -128,13 +155,9 @@ class TerminalBridgeWriteSerializationTest {
             data = next
         }
 
-        override fun write(c: Int) {
-            write(byteArrayOf(c.toByte()))
-        }
-
-        override fun flush() = Unit
-        override fun close() = Unit
-        override fun setDimensions(columns: Int, rows: Int, width: Int, height: Int) = Unit
+        override suspend fun flush() = Unit
+        override suspend fun close() = Unit
+        override suspend fun resize(columns: Int, rows: Int, width: Int, height: Int) = Unit
         override fun isConnected() = true
         override fun isSessionOpen() = true
         override fun getDefaultPort() = 22
@@ -143,6 +166,56 @@ class TerminalBridgeWriteSerializationTest {
         override fun createHost(uri: Uri) = Host()
         override fun usesNetwork() = true
         override fun getLocalIpAddress(): String = "127.0.0.1"
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test
+    fun newSshTransportUsesExistingTerminalDimensions() = runTest {
+        val intent = Intent(context, MainActivity::class.java)
+        ActivityScenario.launch<MainActivity>(intent).use { scenario ->
+            var capturedActivity: MainActivity? = null
+            scenario.onActivity { capturedActivity = it }
+            val manager = runBlocking { requireNotNull(capturedActivity).waitUntilServiceBound() }.terminalManager
+            val host = Host(
+                id = UUID.randomUUID(),
+                nickname = "bridge-resize-test",
+                protocol = "ssh",
+                username = "",
+                hostname = "127.0.0.1",
+                port = 1,
+                profileId = EntityIds.DEFAULT_PROFILE,
+            )
+            val testDispatcher = StandardTestDispatcher(testScheduler)
+            val dispatchers = CoroutineDispatchers(
+                default = testDispatcher,
+                io = testDispatcher,
+                main = Dispatchers.Main,
+            )
+            val bridge = TerminalBridge(manager, host, dispatchers)
+            try {
+                runCurrent()
+                bridge.terminalEmulator.resize(42, 100)
+                // Drain the resize before connecting so only the initial size seed can reach SSH.
+                runCurrent()
+                val dimensions = bridge.terminalEmulator.dimensions
+
+                bridge.startConnection()
+                // startConnection seeds dimensions on the injected IO dispatcher.
+                runCurrent()
+
+                val transport = bridge.transport as SSH
+                fun dimension(name: String): Int = SSH::class.java.getDeclaredField(name).let { field ->
+                    field.isAccessible = true
+                    field.getInt(transport)
+                }
+                assertEquals(dimensions.columns, dimension("columns"))
+                assertEquals(dimensions.rows, dimension("rows"))
+                assertEquals(dimensions.widthPixels, dimension("width"))
+                assertEquals(dimensions.heightPixels, dimension("height"))
+            } finally {
+                bridge.cleanup()
+            }
+        }
     }
 
     @Test
@@ -168,13 +241,13 @@ class TerminalBridgeWriteSerializationTest {
             // id <= 0 makes TerminalBridge take the short-circuit profile-
             // observation path (no host observer needed).
             val host = Host(
-                id = 0L,
+                id = UUID(0, 0),
                 nickname = "bridge-serialization-test",
                 protocol = "local",
                 username = "",
                 hostname = "",
                 port = 0,
-                profileId = 1L,
+                profileId = EntityIds.DEFAULT_PROFILE,
             )
             val dispatchers = CoroutineDispatchers(
                 default = Dispatchers.Default,
@@ -238,6 +311,236 @@ class TerminalBridgeWriteSerializationTest {
                 )
             } finally {
                 bridge.cleanup()
+            }
+        }
+    }
+
+    @Test
+    fun telnetBridgeQueuesEnterAndPasteAndDrainsRemoteOutput() {
+        ActivityScenario.launch<MainActivity>(Intent(context, MainActivity::class.java)).use { scenario ->
+            var activity: MainActivity? = null
+            scenario.onActivity { activity = it }
+            val manager = runBlocking { requireNotNull(activity).waitUntilServiceBound() }.terminalManager
+            ServerSocket(0, 1, InetAddress.getByName("127.0.0.1")).use { server ->
+                val text = "https://local.example/"
+                val expected = (text + "\r\n").toByteArray() + byteArrayOf(13, 0)
+                val wire = CompletableFuture.supplyAsync {
+                    server.accept().use { peer ->
+                        peer.soTimeout = 10000
+                        peer.getOutputStream().write("https://remote.example/\r\n".toByteArray())
+                        peer.getOutputStream().flush()
+                        val received = ByteArray(expected.size)
+                        java.io.DataInputStream(peer.getInputStream()).readFully(received)
+                        peer.getOutputStream().write("https://eof.example/\r\n".toByteArray())
+                        peer.getOutputStream().flush()
+                        received
+                    }
+                }
+                val host = Host(
+                    id = UUID.randomUUID(), nickname = "Telnet bridge test", protocol = "telnet", hostname = "127.0.0.1", port = server.localPort,
+                    telnetEchoMode = TelnetEchoMode.ON, telnetNegotiationMode = TelnetNegotiationMode.PASSIVE,
+                    quickDisconnect = false, stayConnected = false,
+                )
+                val bridge = TerminalBridge(manager, host, CoroutineDispatchers(Dispatchers.Default, Dispatchers.IO, Dispatchers.Main))
+                try {
+                    bridge.startConnection()
+                    runBlocking {
+                        withTimeout(10000) {
+                            while (!bridge.isSessionOpen || "https://remote.example/" !in bridge.scanForURLs()) delay(20)
+                        }
+                    }
+                    bridge.injectString(text + "\n")
+                    // Verify echo before Enter releases the peer's final response and EOF.
+                    runBlocking {
+                        withTimeout(10000) {
+                            while (text !in bridge.scanForURLs()) delay(20)
+                        }
+                    }
+                    bridge.keyHandler.sendPressedKey(VTermKey.ENTER)
+                    assertArrayEquals(expected, wire.get(10, TimeUnit.SECONDS))
+                    runBlocking {
+                        withTimeout(10000) {
+                            while (!bridge.disconnected || "https://eof.example/" !in bridge.scanForURLs()) delay(20)
+                        }
+                    }
+                    assertEquals(DisconnectReason.REMOTE_EOF, bridge.disconnectReason)
+                } finally {
+                    bridge.cleanup()
+                }
+            }
+        }
+    }
+
+    @Test
+    fun queuedInputDoesNotMoveToReplacementTransport() {
+        ActivityScenario.launch<MainActivity>(Intent(context, MainActivity::class.java)).use { scenario ->
+            var activity: MainActivity? = null
+            scenario.onActivity { activity = it }
+            val manager = runBlocking { requireNotNull(activity).waitUntilServiceBound() }.terminalManager
+            val bridge = TerminalBridge(
+                manager,
+                Host(nickname = "Queue test", protocol = "local"),
+                CoroutineDispatchers(Dispatchers.Default, Dispatchers.IO, Dispatchers.Main),
+            )
+            val entered = kotlinx.coroutines.CompletableDeferred<Unit>()
+            val release = kotlinx.coroutines.CompletableDeferred<Unit>()
+            val original = object : LossyNonThreadSafeTransport() {
+                override suspend fun write(buffer: ByteArray) {
+                    entered.complete(Unit)
+                    release.await()
+                    super.write(buffer)
+                }
+            }
+            val replacement = LossyNonThreadSafeTransport()
+            try {
+                bridge.transport = original
+                bridge.sendByte(1)
+                bridge.sendByte(2)
+                runBlocking { withTimeout(5000) { entered.await() } }
+                bridge.transport = replacement
+                bridge.sendByte(3)
+                release.complete(Unit)
+                runBlocking { withTimeout(5000) { while (replacement.receivedBytes() == 0) delay(20) } }
+                assertEquals(1, original.receivedBytes())
+                assertEquals(1, replacement.receivedBytes())
+            } finally {
+                release.complete(Unit)
+                bridge.cleanup()
+            }
+        }
+    }
+    private class RecordingInputTransport(private val beforeWrite: suspend () -> Unit = {}) : LossyNonThreadSafeTransport() {
+        private val bytes = ByteArrayOutputStream()
+        override suspend fun write(buffer: ByteArray) {
+            beforeWrite()
+            synchronized(bytes) { bytes.write(buffer) }
+        }
+        fun text(): String = synchronized(bytes) { bytes.toString("UTF-8") }
+        override fun isSessionOpen() = false
+    }
+
+    private fun withInputBridge(
+        dispatchers: CoroutineDispatchers = CoroutineDispatchers(Dispatchers.Default, Dispatchers.IO, Dispatchers.Main),
+        test: (TerminalBridge) -> Unit,
+    ) {
+        ActivityScenario.launch<MainActivity>(Intent(context, MainActivity::class.java)).use { scenario ->
+            var activity: MainActivity? = null
+            scenario.onActivity { activity = it }
+            val manager = runBlocking { requireNotNull(activity).waitUntilServiceBound() }.terminalManager
+            val bridge = TerminalBridge(manager, Host(nickname = "Configured input test", protocol = "local"), dispatchers)
+            try {
+                test(bridge)
+            } finally {
+                bridge.cleanup()
+            }
+        }
+    }
+
+    private fun macro(vararg text: String): String = MacroFormat.encode(text.map { MacroAction.Text(it) })
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test
+    fun configuredKeysAndMacrosCannotMoveToReplacementTransport() = runTest {
+        val dispatcher = StandardTestDispatcher(testScheduler)
+        // Exercise writes that finish inline as well as the explicitly blocked original write.
+        val ioDispatcher = Executor { it.run() }.asCoroutineDispatcher()
+        withInputBridge(CoroutineDispatchers(default = dispatcher, io = ioDispatcher, main = ioDispatcher)) { bridge ->
+            val entered = kotlinx.coroutines.CompletableDeferred<Unit>()
+            val release = kotlinx.coroutines.CompletableDeferred<Unit>()
+            val original = RecordingInputTransport {
+                entered.complete(Unit)
+                release.await()
+            }
+            val replacement = RecordingInputTransport()
+            try {
+                bridge.transport = original
+                bridge.sendKeyboardMacro(macro("started", "old remainder"))
+                runCurrent()
+                assertTrue(entered.isCompleted)
+                bridge.sendConfiguredKey("enter")
+                bridge.sendKeyboardMacro(macro("queued"))
+                bridge.transport = replacement
+                bridge.sendKeyboardMacro(macro("new"))
+                release.complete(Unit)
+                runCurrent()
+                assertEquals("new", replacement.text())
+                // Also verify a subsequent write completing inline after the queue has drained.
+                bridge.sendKeyboardMacro(macro("!"))
+                runCurrent()
+                assertEquals("started", original.text())
+                assertEquals("new!", replacement.text())
+            } finally {
+                release.complete(Unit)
+            }
+        }
+    }
+
+    @Test
+    fun disconnectInvalidatesQueuedInputEvenWhenTransportObjectIsReused() = withInputBridge { bridge ->
+        val entered = kotlinx.coroutines.CompletableDeferred<Unit>()
+        val release = kotlinx.coroutines.CompletableDeferred<Unit>()
+        val original = RecordingInputTransport {
+            entered.complete(Unit)
+            release.await()
+        }
+        try {
+            bridge.transport = original
+            bridge.sendKeyboardMacro(macro("started", "old remainder"))
+            runBlocking { withTimeout(5000) { entered.await() } }
+            bridge.sendConfiguredKey("enter")
+            bridge.sendKeyboardMacro(macro("queued"))
+            bridge.dispatchDisconnect(DisconnectReason.IO_ERROR)
+            bridge.onConnected()
+            bridge.sendKeyboardMacro(macro("new"))
+            release.complete(Unit)
+            runBlocking { withTimeout(5000) { while (!original.text().endsWith("new")) delay(10) } }
+            assertEquals("startednew", original.text())
+        } finally {
+            release.complete(Unit)
+        }
+    }
+
+    @Test
+    fun delayedSemanticCallbacksStayOnTheirCapturedConnection() {
+        for (character in listOf(false, true)) {
+            withInputBridge { bridge ->
+                val original = RecordingInputTransport()
+                val replacement = RecordingInputTransport()
+                val outputQueued = CountDownLatch(1)
+                val releaseCallback = CountDownLatch(1)
+                val emulator = bridge.terminalEmulator
+
+                @Suppress("UNCHECKED_CAST")
+                val keyboardCallback = emulator.javaClass.getDeclaredField("onKeyboardInput").apply { isAccessible = true }.get(emulator) as (ByteArray) -> Unit
+                val delayedEmulator = TerminalEmulatorFactory.create(onKeyboardInput = { bytes ->
+                    outputQueued.countDown()
+                    assertTrue(releaseCallback.await(10, TimeUnit.SECONDS))
+                    keyboardCallback(bytes)
+                })
+                TerminalBridge::class.java.getDeclaredField("terminalEmulator").apply { isAccessible = true }.set(bridge, delayedEmulator)
+                try {
+                    bridge.transport = original
+                    if (character) {
+                        bridge.sendKeyboardMacro(MacroFormat.encode(listOf(MacroAction.Key(character = "x"), MacroAction.Text("old remainder"))))
+                    } else {
+                        bridge.sendConfiguredKey("enter")
+                    }
+                    assertTrue(outputQueued.await(5, TimeUnit.SECONDS))
+                    // Cover both replacement alone and cancellation while callbacks are pending.
+                    if (character) bridge.dispatchDisconnect(DisconnectReason.IO_ERROR)
+                    bridge.transport = replacement
+                    if (character) bridge.onConnected()
+                    releaseCallback.countDown()
+                    val callbacksDrained = CountDownLatch(1)
+                    Handler(Looper.getMainLooper()).post { callbacksDrained.countDown() }
+                    assertTrue(callbacksDrained.await(5, TimeUnit.SECONDS))
+                    bridge.sendKeyboardMacro(macro("new"))
+                    runBlocking { withTimeout(5000) { while (replacement.text() != "new") delay(10) } }
+                    assertEquals("", original.text())
+                    assertEquals("new", replacement.text())
+                } finally {
+                    releaseCallback.countDown()
+                }
             }
         }
     }

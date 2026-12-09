@@ -19,23 +19,40 @@ package org.connectbot.data.entity
 
 import android.net.Uri
 import androidx.room.ColumnInfo
+import androidx.room.Embedded
 import androidx.room.Entity
+import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
+import org.connectbot.data.EntityIds
+import org.connectbot.data.keyboard.KeyboardLayout
+import org.connectbot.util.HostConstants
+import java.util.UUID
 
 /**
  * SSH/Telnet/Local connection configuration entity.
  */
 @Entity(
     tableName = "hosts",
+    foreignKeys = [ForeignKey(entity = KeyboardLayout::class, parentColumns = ["id"], childColumns = ["keyboard_layout_id"], onDelete = ForeignKey.SET_NULL)],
     indices = [
-        Index(value = ["nickname"], unique = true),
+        Index(value = ["repository_id", "nickname"], unique = true),
+        Index(value = ["keyboard_layout_id"]),
         Index(value = ["protocol", "username", "hostname", "port"]),
     ],
 )
 data class Host(
-    @PrimaryKey(autoGenerate = true)
-    val id: Long = 0,
+    @PrimaryKey
+    val id: UUID = UUID.randomUUID(),
+
+    @ColumnInfo(name = "repository_id", defaultValue = "'" + EntityIds.LOCAL_TEXT + "'")
+    val repositoryId: UUID = EntityIds.LOCAL,
+
+    @ColumnInfo(name = "temporary", defaultValue = "0")
+    val isTemporary: Boolean = false,
+
+    @Embedded
+    val crypto: HostCryptoConfig = HostCryptoConfig(),
 
     val nickname: String = "",
 
@@ -65,7 +82,7 @@ data class Host(
     val postLogin: String? = null,
 
     @ColumnInfo(name = "pubkey_id")
-    val pubkeyId: Long = -1L,
+    val pubkeyId: UUID = HostConstants.PUBKEYID_ANY,
 
     @ColumnInfo(name = "want_session")
     val wantSession: Boolean = true,
@@ -90,14 +107,18 @@ data class Host(
      * A value of null means no jump host (direct connection).
      */
     @ColumnInfo(name = "jump_host_id")
-    val jumpHostId: Long? = null,
+    val jumpHostId: UUID? = null,
 
     /**
      * Profile ID for terminal-specific settings (font, colors, encoding, etc.).
-     * Defaults to 1 (the Default profile).
+     * Defaults to the stable UUID of the Local default profile.
      */
     @ColumnInfo(name = "profile_id")
-    val profileId: Long? = 1L,
+    val profileId: UUID? = EntityIds.DEFAULT_PROFILE,
+
+    /** Null inherits the profile keyboard, then the app default. */
+    @ColumnInfo(name = "keyboard_layout_id")
+    val keyboardLayoutId: UUID? = null,
 
     /**
      * IP version preference for connections.
@@ -105,14 +126,44 @@ data class Host(
      */
     @ColumnInfo(name = "ip_version", defaultValue = "IPV4_AND_IPV6")
     val ipVersion: String = "IPV4_AND_IPV6",
-) {
-    /**
-     * Check if this host is temporary (not saved to database).
-     * Temporary hosts have negative IDs.
-     */
-    val isTemporary: Boolean
-        get() = id < 0L
 
+    /**
+     * Mosh UDP port. 0 means use mosh default (60000-61000 range).
+     * Set to a specific port to use a fixed port for firewall compatibility.
+     */
+    @ColumnInfo(name = "mosh_port", defaultValue = "0")
+    val moshPort: Int = 0,
+
+    /** Network timeout in seconds; null uses the server default, and 0 disables expiry. */
+    @ColumnInfo(name = "mosh_network_timeout")
+    val moshNetworkTimeout: Int? = null,
+
+    /**
+     * Custom mosh-server command. null means use standard "mosh-server".
+     * Can specify full path or custom arguments.
+     */
+    @ColumnInfo(name = "mosh_server")
+    val moshServer: String? = null,
+
+    /**
+     * Locale to use for mosh sessions.
+     * Mosh requires locale to be set properly for UTF-8 support.
+     */
+    @ColumnInfo(name = "locale", defaultValue = "en_US.UTF-8")
+    val locale: String = "en_US.UTF-8",
+
+    @ColumnInfo(name = "telnet_echo_mode", defaultValue = "'AUTO'")
+    val telnetEchoMode: TelnetEchoMode = TelnetEchoMode.AUTO,
+
+    @ColumnInfo(name = "telnet_negotiation_mode", defaultValue = "'INTERACTIVE'")
+    val telnetNegotiationMode: TelnetNegotiationMode = TelnetNegotiationMode.INTERACTIVE,
+
+    @ColumnInfo(name = "telnet_nonbinary_policy", defaultValue = "'EIGHT_BIT_COMPATIBILITY'")
+    val telnetNonBinaryPolicy: TelnetNonBinaryPolicy = TelnetNonBinaryPolicy.EIGHT_BIT_COMPATIBILITY,
+
+    @ColumnInfo(name = "telnet_newline_policy", defaultValue = "'LF_TO_CRLF'")
+    val telnetNewlinePolicy: TelnetNewlinePolicy = TelnetNewlinePolicy.LF_TO_CRLF,
+) {
     /**
      * Get the URI representation of this host (Java interop helper).
      */
@@ -126,10 +177,10 @@ data class Host(
                 builder.fragment(nickname)
             }
 
-            "ssh", "telnet" -> {
+            "ssh", "mosh", "telnet" -> {
                 // Build authority with hostname and port
                 val authority = buildString {
-                    if (username.isNotEmpty() && protocol == "ssh") {
+                    if (username.isNotEmpty() && (protocol == "ssh" || protocol == "mosh")) {
                         append(username)
                         append('@')
                     }
@@ -144,6 +195,7 @@ data class Host(
             }
         }
 
+        if (!isTemporary) builder.appendQueryParameter("hostId", id.toString())
         return builder.build()
     }
 
@@ -153,7 +205,7 @@ data class Host(
          */
         @JvmStatic
         fun createSshHost(nickname: String, hostname: String, port: Int, username: String): Host = Host(
-            id = 0L,
+            id = UUID.randomUUID(),
             nickname = nickname,
             protocol = "ssh",
             username = username,
@@ -166,7 +218,7 @@ data class Host(
          */
         @JvmStatic
         fun createTelnetHost(nickname: String, hostname: String, port: Int): Host = Host(
-            id = 0L,
+            id = UUID.randomUUID(),
             nickname = nickname,
             protocol = "telnet",
             username = "",
@@ -179,12 +231,36 @@ data class Host(
          */
         @JvmStatic
         fun createLocalHost(nickname: String): Host = Host(
-            id = 0L,
+            id = UUID.randomUUID(),
             nickname = nickname,
             protocol = "local",
             username = "",
             hostname = "",
             port = 0,
+        )
+
+        /**
+         * Create a new Mosh host with default values (Java interop helper).
+         */
+        @JvmStatic
+        fun createMoshHost(
+            nickname: String,
+            hostname: String,
+            port: Int,
+            username: String,
+            moshPort: Int = 0,
+            moshServer: String? = null,
+            locale: String = "en_US.UTF-8",
+        ): Host = Host(
+            id = UUID.randomUUID(),
+            nickname = nickname,
+            protocol = "mosh",
+            username = username,
+            hostname = hostname,
+            port = port,
+            moshPort = moshPort,
+            moshServer = moshServer,
+            locale = locale,
         )
     }
 }

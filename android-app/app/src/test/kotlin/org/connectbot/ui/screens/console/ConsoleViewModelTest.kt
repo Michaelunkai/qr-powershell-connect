@@ -17,7 +17,6 @@
 
 package org.connectbot.ui.screens.console
 
-import android.content.SharedPreferences
 import androidx.lifecycle.SavedStateHandle
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -28,13 +27,13 @@ import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
+import org.connectbot.data.EntityIds
 import org.connectbot.data.entity.Host
 import org.connectbot.di.CoroutineDispatchers
 import org.connectbot.service.TerminalBridge
 import org.connectbot.service.TerminalManager
 import org.connectbot.terminal.ProgressState
-import org.connectbot.util.NotificationPermissionHelper
-import org.connectbot.util.PreferenceConstants
+import org.connectbot.util.HostConstants
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -42,11 +41,13 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
+import org.mockito.Mockito.`when`
 import org.mockito.kotlin.any
 import org.mockito.kotlin.eq
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.verify
 import org.mockito.kotlin.whenever
+import java.util.UUID
 
 /**
  * Tests for ConsoleViewModel.
@@ -63,8 +64,6 @@ class ConsoleViewModelTest {
     private lateinit var terminalManager: TerminalManager
     private lateinit var savedStateHandle: SavedStateHandle
     private lateinit var bridgesFlow: MutableStateFlow<List<TerminalBridge>>
-    private lateinit var prefs: SharedPreferences
-    private lateinit var notificationPermissionHelper: NotificationPermissionHelper
 
     @Before
     fun setUp() {
@@ -72,12 +71,9 @@ class ConsoleViewModelTest {
 
         terminalManager = mock()
         savedStateHandle = mock()
-        prefs = mock()
-        notificationPermissionHelper = mock()
         bridgesFlow = MutableStateFlow(emptyList())
         whenever(terminalManager.bridgesFlow).thenReturn(bridgesFlow)
         whenever(terminalManager.hostStatusChangedFlow).thenReturn(MutableSharedFlow())
-        whenever(notificationPermissionHelper.isGranted()).thenReturn(true)
     }
 
     @After
@@ -86,9 +82,27 @@ class ConsoleViewModelTest {
     }
 
     @Test
+    fun savingFontSizeUsesOnlyTheCapturedActiveSession() = runTest {
+        val first = createMockBridge(UUID(0, 1), "first")
+        val second = createMockBridge(UUID(0, 2), "second")
+        val profile = TerminalBridge.ActiveProfile(UUID(0, 3), UUID(0, 3))
+        bridgesFlow.value = listOf(first, second)
+        whenever(savedStateHandle.get<String>("hostId")).thenReturn(EntityIds.NONE.toString())
+        org.mockito.Mockito.`when`(first.saveFontSize(profile, 16)).thenReturn(true)
+        val viewModel = ConsoleViewModel(savedStateHandle, dispatchers)
+        viewModel.setTerminalManager(terminalManager)
+        advanceUntilIdle()
+
+        assertTrue(viewModel.saveFontSize(first, profile, 16))
+        viewModel.selectBridge(1)
+        assertFalse(viewModel.saveFontSize(first, profile, 16))
+        org.mockito.Mockito.verify(first, org.mockito.Mockito.times(1)).saveFontSize(profile, 16)
+    }
+
+    @Test
     fun initialState_IsLoading() {
-        whenever(savedStateHandle.get<Long>("hostId")).thenReturn(1L)
-        val viewModel = ConsoleViewModel(savedStateHandle, dispatchers, prefs, notificationPermissionHelper)
+        whenever(savedStateHandle.get<String>("hostId")).thenReturn(UUID(0, 1).toString())
+        val viewModel = ConsoleViewModel(savedStateHandle, dispatchers)
         viewModel.setTerminalManager(terminalManager)
 
         val state = viewModel.uiState.value
@@ -101,9 +115,9 @@ class ConsoleViewModelTest {
     @Test
     fun loadBridges_WithNoBridges_StopsLoading() = runTest {
         bridgesFlow.value = emptyList()
-        whenever(savedStateHandle.get<Long>("hostId")).thenReturn(-1L)
+        whenever(savedStateHandle.get<String>("hostId")).thenReturn(EntityIds.NONE.toString())
 
-        val viewModel = ConsoleViewModel(savedStateHandle, dispatchers, prefs, notificationPermissionHelper)
+        val viewModel = ConsoleViewModel(savedStateHandle, dispatchers)
         viewModel.setTerminalManager(terminalManager)
 
         advanceUntilIdle()
@@ -115,11 +129,11 @@ class ConsoleViewModelTest {
 
     @Test
     fun loadBridges_WithExistingBridges_LoadsSuccessfully() = runTest {
-        val mockBridge = createMockBridge(1L, "test-host")
+        val mockBridge = createMockBridge(UUID(0, 1), "test-host")
         bridgesFlow.value = listOf(mockBridge)
-        whenever(savedStateHandle.get<Long>("hostId")).thenReturn(-1L)
+        whenever(savedStateHandle.get<String>("hostId")).thenReturn(EntityIds.NONE.toString())
 
-        val viewModel = ConsoleViewModel(savedStateHandle, dispatchers, prefs, notificationPermissionHelper)
+        val viewModel = ConsoleViewModel(savedStateHandle, dispatchers)
         viewModel.setTerminalManager(terminalManager)
 
         advanceUntilIdle()
@@ -132,12 +146,12 @@ class ConsoleViewModelTest {
 
     @Test
     fun loadBridges_WithRequestedHost_ShowsAllBridgesAndSelectsRequestedHost() = runTest {
-        val mockBridge1 = createMockBridge(1L, "host1")
-        val mockBridge2 = createMockBridge(2L, "host2")
+        val mockBridge1 = createMockBridge(UUID(0, 1), "host1")
+        val mockBridge2 = createMockBridge(UUID(0, 2), "host2")
         bridgesFlow.value = listOf(mockBridge1, mockBridge2)
-        whenever(savedStateHandle.get<Long>("hostId")).thenReturn(2L)
+        whenever(savedStateHandle.get<String>("hostId")).thenReturn(UUID(0, 2).toString())
 
-        val viewModel = ConsoleViewModel(savedStateHandle, dispatchers, prefs, notificationPermissionHelper)
+        val viewModel = ConsoleViewModel(savedStateHandle, dispatchers)
         viewModel.setTerminalManager(terminalManager)
 
         advanceUntilIdle()
@@ -146,42 +160,42 @@ class ConsoleViewModelTest {
         assertFalse("Should stop loading once the requested bridge is present", state.isLoading)
         assertEquals("Should keep all active bridges visible", 2, state.bridges.size)
         assertEquals("Requested host should be the selected bridge", 1, state.currentBridgeIndex)
-        assertEquals("Requested bridge should be active", 2L, state.bridges[state.currentBridgeIndex].host.id)
+        assertEquals("Requested bridge should be active", UUID(0, 2), state.bridges[state.currentBridgeIndex].host.id)
     }
 
     @Test
     fun loadBridges_WhenRequestedHostIsOpening_KeepsLoadingUntilItAppears() = runTest {
-        val mockBridge1 = createMockBridge(1L, "host1")
-        val mockBridge2 = createMockBridge(2L, "host2")
+        val mockBridge1 = createMockBridge(UUID(0, 1), "host1")
+        val mockBridge2 = createMockBridge(UUID(0, 2), "host2")
         bridgesFlow.value = listOf(mockBridge1)
-        whenever(savedStateHandle.get<Long>("hostId")).thenReturn(2L)
-        whenever(terminalManager.openConnectionForHostId(2L)).thenReturn(mockBridge2)
+        whenever(savedStateHandle.get<String>("hostId")).thenReturn(UUID(0, 2).toString())
+        whenever(terminalManager.openConnectionForHostId(UUID(0, 2))).thenReturn(mockBridge2)
 
-        val viewModel = ConsoleViewModel(savedStateHandle, dispatchers, prefs, notificationPermissionHelper)
+        val viewModel = ConsoleViewModel(savedStateHandle, dispatchers)
         viewModel.setTerminalManager(terminalManager)
 
         advanceUntilIdle()
 
         assertTrue("Should keep showing loading until the requested bridge is active", viewModel.uiState.value.isLoading)
-        verify(terminalManager).openConnectionForHostId(2L)
+        verify(terminalManager).openConnectionForHostId(UUID(0, 2))
 
         bridgesFlow.value = listOf(mockBridge1, mockBridge2)
         advanceUntilIdle()
 
         val state = viewModel.uiState.value
         assertFalse("Should stop loading once the requested bridge appears", state.isLoading)
-        assertEquals("Requested bridge should become active when it appears", 2L, state.bridges[state.currentBridgeIndex].host.id)
+        assertEquals("Requested bridge should become active when it appears", UUID(0, 2), state.bridges[state.currentBridgeIndex].host.id)
     }
 
     @Test
     fun loadBridges_WithMultipleBridges_LoadsAll() = runTest {
-        val mockBridge1 = createMockBridge(1L, "host1")
-        val mockBridge2 = createMockBridge(2L, "host2")
-        val mockBridge3 = createMockBridge(3L, "host3")
+        val mockBridge1 = createMockBridge(UUID(0, 1), "host1")
+        val mockBridge2 = createMockBridge(UUID(0, 2), "host2")
+        val mockBridge3 = createMockBridge(UUID(0, 3), "host3")
         bridgesFlow.value = listOf(mockBridge1, mockBridge2, mockBridge3)
-        whenever(savedStateHandle.get<Long>("hostId")).thenReturn(-1L)
+        whenever(savedStateHandle.get<String>("hostId")).thenReturn(EntityIds.NONE.toString())
 
-        val viewModel = ConsoleViewModel(savedStateHandle, dispatchers, prefs, notificationPermissionHelper)
+        val viewModel = ConsoleViewModel(savedStateHandle, dispatchers)
         viewModel.setTerminalManager(terminalManager)
 
         advanceUntilIdle()
@@ -195,12 +209,12 @@ class ConsoleViewModelTest {
 
     @Test
     fun selectBridge_ValidIndex_UpdatesCurrentBridge() = runTest {
-        val mockBridge1 = createMockBridge(1L, "host1")
-        val mockBridge2 = createMockBridge(2L, "host2")
+        val mockBridge1 = createMockBridge(UUID(0, 1), "host1")
+        val mockBridge2 = createMockBridge(UUID(0, 2), "host2")
         bridgesFlow.value = listOf(mockBridge1, mockBridge2)
-        whenever(savedStateHandle.get<Long>("hostId")).thenReturn(-1L)
+        whenever(savedStateHandle.get<String>("hostId")).thenReturn(EntityIds.NONE.toString())
 
-        val viewModel = ConsoleViewModel(savedStateHandle, dispatchers, prefs, notificationPermissionHelper)
+        val viewModel = ConsoleViewModel(savedStateHandle, dispatchers)
         viewModel.setTerminalManager(terminalManager)
 
         advanceUntilIdle()
@@ -214,12 +228,12 @@ class ConsoleViewModelTest {
 
     @Test
     fun selectNextBridge_UpdatesCurrentBridge() = runTest {
-        val mockBridge1 = createMockBridge(1L, "host1")
-        val mockBridge2 = createMockBridge(2L, "host2")
+        val mockBridge1 = createMockBridge(UUID(0, 1), "host1")
+        val mockBridge2 = createMockBridge(UUID(0, 2), "host2")
         bridgesFlow.value = listOf(mockBridge1, mockBridge2)
-        whenever(savedStateHandle.get<Long>("hostId")).thenReturn(-1L)
+        whenever(savedStateHandle.get<String>("hostId")).thenReturn(EntityIds.NONE.toString())
 
-        val viewModel = ConsoleViewModel(savedStateHandle, dispatchers, prefs, notificationPermissionHelper)
+        val viewModel = ConsoleViewModel(savedStateHandle, dispatchers)
         viewModel.setTerminalManager(terminalManager)
 
         advanceUntilIdle()
@@ -231,12 +245,12 @@ class ConsoleViewModelTest {
 
     @Test
     fun selectPreviousBridge_UpdatesCurrentBridge() = runTest {
-        val mockBridge1 = createMockBridge(1L, "host1")
-        val mockBridge2 = createMockBridge(2L, "host2")
+        val mockBridge1 = createMockBridge(UUID(0, 1), "host1")
+        val mockBridge2 = createMockBridge(UUID(0, 2), "host2")
         bridgesFlow.value = listOf(mockBridge1, mockBridge2)
-        whenever(savedStateHandle.get<Long>("hostId")).thenReturn(-1L)
+        whenever(savedStateHandle.get<String>("hostId")).thenReturn(EntityIds.NONE.toString())
 
-        val viewModel = ConsoleViewModel(savedStateHandle, dispatchers, prefs, notificationPermissionHelper)
+        val viewModel = ConsoleViewModel(savedStateHandle, dispatchers)
         viewModel.setTerminalManager(terminalManager)
 
         advanceUntilIdle()
@@ -249,11 +263,11 @@ class ConsoleViewModelTest {
 
     @Test
     fun selectBridge_InvalidIndex_DoesNotUpdate() = runTest {
-        val mockBridge = createMockBridge(1L, "test-host")
+        val mockBridge = createMockBridge(UUID(0, 1), "test-host")
         bridgesFlow.value = listOf(mockBridge)
-        whenever(savedStateHandle.get<Long>("hostId")).thenReturn(-1L)
+        whenever(savedStateHandle.get<String>("hostId")).thenReturn(EntityIds.NONE.toString())
 
-        val viewModel = ConsoleViewModel(savedStateHandle, dispatchers, prefs, notificationPermissionHelper)
+        val viewModel = ConsoleViewModel(savedStateHandle, dispatchers)
         viewModel.setTerminalManager(terminalManager)
 
         advanceUntilIdle()
@@ -269,11 +283,11 @@ class ConsoleViewModelTest {
 
     @Test
     fun selectBridge_NegativeIndex_DoesNotUpdate() = runTest {
-        val mockBridge = createMockBridge(1L, "test-host")
+        val mockBridge = createMockBridge(UUID(0, 1), "test-host")
         bridgesFlow.value = listOf(mockBridge)
-        whenever(savedStateHandle.get<Long>("hostId")).thenReturn(-1L)
+        whenever(savedStateHandle.get<String>("hostId")).thenReturn(EntityIds.NONE.toString())
 
-        val viewModel = ConsoleViewModel(savedStateHandle, dispatchers, prefs, notificationPermissionHelper)
+        val viewModel = ConsoleViewModel(savedStateHandle, dispatchers)
         viewModel.setTerminalManager(terminalManager)
 
         advanceUntilIdle()
@@ -289,11 +303,11 @@ class ConsoleViewModelTest {
 
     @Test
     fun refreshMenuState_IncrementsRevision() = runTest {
-        val mockBridge = createMockBridge(1L, "test-host")
+        val mockBridge = createMockBridge(UUID(0, 1), "test-host")
         bridgesFlow.value = listOf(mockBridge)
-        whenever(savedStateHandle.get<Long>("hostId")).thenReturn(-1L)
+        whenever(savedStateHandle.get<String>("hostId")).thenReturn(EntityIds.NONE.toString())
 
-        val viewModel = ConsoleViewModel(savedStateHandle, dispatchers, prefs, notificationPermissionHelper)
+        val viewModel = ConsoleViewModel(savedStateHandle, dispatchers)
         viewModel.setTerminalManager(terminalManager)
 
         advanceUntilIdle()
@@ -308,11 +322,11 @@ class ConsoleViewModelTest {
 
     @Test
     fun refreshMenuState_MultipleRefreshes_IncrementsEachTime() = runTest {
-        val mockBridge = createMockBridge(1L, "test-host")
+        val mockBridge = createMockBridge(UUID(0, 1), "test-host")
         bridgesFlow.value = listOf(mockBridge)
-        whenever(savedStateHandle.get<Long>("hostId")).thenReturn(-1L)
+        whenever(savedStateHandle.get<String>("hostId")).thenReturn(EntityIds.NONE.toString())
 
-        val viewModel = ConsoleViewModel(savedStateHandle, dispatchers, prefs, notificationPermissionHelper)
+        val viewModel = ConsoleViewModel(savedStateHandle, dispatchers)
         viewModel.setTerminalManager(terminalManager)
 
         advanceUntilIdle()
@@ -329,14 +343,14 @@ class ConsoleViewModelTest {
 
     @Test
     fun onDisconnected_RemovesBridge() = runTest {
-        val mockBridge1 = createMockBridge(1L, "host1")
-        val mockBridge2 = createMockBridge(2L, "host2")
-        val mockBridge3 = createMockBridge(3L, "host3")
+        val mockBridge1 = createMockBridge(UUID(0, 1), "host1")
+        val mockBridge2 = createMockBridge(UUID(0, 2), "host2")
+        val mockBridge3 = createMockBridge(UUID(0, 3), "host3")
 
         bridgesFlow.value = listOf(mockBridge1, mockBridge2, mockBridge3)
-        whenever(savedStateHandle.get<Long>("hostId")).thenReturn(-1L)
+        whenever(savedStateHandle.get<String>("hostId")).thenReturn(EntityIds.NONE.toString())
 
-        val viewModel = ConsoleViewModel(savedStateHandle, dispatchers, prefs, notificationPermissionHelper)
+        val viewModel = ConsoleViewModel(savedStateHandle, dispatchers)
         viewModel.setTerminalManager(terminalManager)
 
         advanceUntilIdle()
@@ -354,14 +368,14 @@ class ConsoleViewModelTest {
 
     @Test
     fun onDisconnected_AdjustsCurrentBridgeIndex_WhenCurrentBridgeRemoved() = runTest {
-        val mockBridge1 = createMockBridge(1L, "host1")
-        val mockBridge2 = createMockBridge(2L, "host2")
-        val mockBridge3 = createMockBridge(3L, "host3")
+        val mockBridge1 = createMockBridge(UUID(0, 1), "host1")
+        val mockBridge2 = createMockBridge(UUID(0, 2), "host2")
+        val mockBridge3 = createMockBridge(UUID(0, 3), "host3")
 
         bridgesFlow.value = listOf(mockBridge1, mockBridge2, mockBridge3)
-        whenever(savedStateHandle.get<Long>("hostId")).thenReturn(-1L)
+        whenever(savedStateHandle.get<String>("hostId")).thenReturn(EntityIds.NONE.toString())
 
-        val viewModel = ConsoleViewModel(savedStateHandle, dispatchers, prefs, notificationPermissionHelper)
+        val viewModel = ConsoleViewModel(savedStateHandle, dispatchers)
         viewModel.setTerminalManager(terminalManager)
 
         advanceUntilIdle()
@@ -380,14 +394,14 @@ class ConsoleViewModelTest {
 
     @Test
     fun onDisconnected_PreservesSelectedHost_WhenAnotherBridgeIsRemoved() = runTest {
-        val mockBridge1 = createMockBridge(1L, "host1")
-        val mockBridge2 = createMockBridge(2L, "host2")
-        val mockBridge3 = createMockBridge(3L, "host3")
+        val mockBridge1 = createMockBridge(UUID(0, 1), "host1")
+        val mockBridge2 = createMockBridge(UUID(0, 2), "host2")
+        val mockBridge3 = createMockBridge(UUID(0, 3), "host3")
 
         bridgesFlow.value = listOf(mockBridge1, mockBridge2, mockBridge3)
-        whenever(savedStateHandle.get<Long>("hostId")).thenReturn(-1L)
+        whenever(savedStateHandle.get<String>("hostId")).thenReturn(EntityIds.NONE.toString())
 
-        val viewModel = ConsoleViewModel(savedStateHandle, dispatchers, prefs, notificationPermissionHelper)
+        val viewModel = ConsoleViewModel(savedStateHandle, dispatchers)
         viewModel.setTerminalManager(terminalManager)
 
         advanceUntilIdle()
@@ -398,17 +412,17 @@ class ConsoleViewModelTest {
 
         val state = viewModel.uiState.value
         assertEquals("Should still have 2 bridges", 2, state.bridges.size)
-        assertEquals("Selected host should remain the same after another bridge is removed", 3L, state.bridges[state.currentBridgeIndex].host.id)
+        assertEquals("Selected host should remain the same after another bridge is removed", UUID(0, 3), state.bridges[state.currentBridgeIndex].host.id)
     }
 
     @Test
     fun onDisconnected_LastBridge_KeepsIndexAtZero() = runTest {
-        val mockBridge = createMockBridge(1L, "test-host")
+        val mockBridge = createMockBridge(UUID(0, 1), "test-host")
 
         bridgesFlow.value = listOf(mockBridge)
-        whenever(savedStateHandle.get<Long>("hostId")).thenReturn(-1L)
+        whenever(savedStateHandle.get<String>("hostId")).thenReturn(EntityIds.NONE.toString())
 
-        val viewModel = ConsoleViewModel(savedStateHandle, dispatchers, prefs, notificationPermissionHelper)
+        val viewModel = ConsoleViewModel(savedStateHandle, dispatchers)
         viewModel.setTerminalManager(terminalManager)
 
         advanceUntilIdle()
@@ -427,11 +441,11 @@ class ConsoleViewModelTest {
     @Test
     fun progressState_UpdatesWhenBridgeEmitsProgress() = runTest {
         val progressFlow = MutableStateFlow<TerminalBridge.ProgressInfo?>(null)
-        val mockBridge = createMockBridge(1L, "test-host", progressFlow)
+        val mockBridge = createMockBridge(UUID(0, 1), "test-host", progressFlow)
         bridgesFlow.value = listOf(mockBridge)
-        whenever(savedStateHandle.get<Long>("hostId")).thenReturn(-1L)
+        whenever(savedStateHandle.get<String>("hostId")).thenReturn(EntityIds.NONE.toString())
 
-        val viewModel = ConsoleViewModel(savedStateHandle, dispatchers, prefs, notificationPermissionHelper)
+        val viewModel = ConsoleViewModel(savedStateHandle, dispatchers)
         viewModel.setTerminalManager(terminalManager)
 
         advanceUntilIdle()
@@ -451,11 +465,11 @@ class ConsoleViewModelTest {
     @Test
     fun progressState_ClearsWhenHidden() = runTest {
         val progressFlow = MutableStateFlow<TerminalBridge.ProgressInfo?>(null)
-        val mockBridge = createMockBridge(1L, "test-host", progressFlow)
+        val mockBridge = createMockBridge(UUID(0, 1), "test-host", progressFlow)
         bridgesFlow.value = listOf(mockBridge)
-        whenever(savedStateHandle.get<Long>("hostId")).thenReturn(-1L)
+        whenever(savedStateHandle.get<String>("hostId")).thenReturn(EntityIds.NONE.toString())
 
-        val viewModel = ConsoleViewModel(savedStateHandle, dispatchers, prefs, notificationPermissionHelper)
+        val viewModel = ConsoleViewModel(savedStateHandle, dispatchers)
         viewModel.setTerminalManager(terminalManager)
 
         advanceUntilIdle()
@@ -477,11 +491,11 @@ class ConsoleViewModelTest {
     @Test
     fun progressState_ClearsWhenNull() = runTest {
         val progressFlow = MutableStateFlow<TerminalBridge.ProgressInfo?>(null)
-        val mockBridge = createMockBridge(1L, "test-host", progressFlow)
+        val mockBridge = createMockBridge(UUID(0, 1), "test-host", progressFlow)
         bridgesFlow.value = listOf(mockBridge)
-        whenever(savedStateHandle.get<Long>("hostId")).thenReturn(-1L)
+        whenever(savedStateHandle.get<String>("hostId")).thenReturn(EntityIds.NONE.toString())
 
-        val viewModel = ConsoleViewModel(savedStateHandle, dispatchers, prefs, notificationPermissionHelper)
+        val viewModel = ConsoleViewModel(savedStateHandle, dispatchers)
         viewModel.setTerminalManager(terminalManager)
 
         advanceUntilIdle()
@@ -502,11 +516,11 @@ class ConsoleViewModelTest {
     @Test
     fun progressState_ShowsCorrectStateTypes() = runTest {
         val progressFlow = MutableStateFlow<TerminalBridge.ProgressInfo?>(null)
-        val mockBridge = createMockBridge(1L, "test-host", progressFlow)
+        val mockBridge = createMockBridge(UUID(0, 1), "test-host", progressFlow)
         bridgesFlow.value = listOf(mockBridge)
-        whenever(savedStateHandle.get<Long>("hostId")).thenReturn(-1L)
+        whenever(savedStateHandle.get<String>("hostId")).thenReturn(EntityIds.NONE.toString())
 
-        val viewModel = ConsoleViewModel(savedStateHandle, dispatchers, prefs, notificationPermissionHelper)
+        val viewModel = ConsoleViewModel(savedStateHandle, dispatchers)
         viewModel.setTerminalManager(terminalManager)
 
         advanceUntilIdle()
@@ -531,12 +545,12 @@ class ConsoleViewModelTest {
     fun progressState_OnlyShowsForCurrentBridge() = runTest {
         val progressFlow1 = MutableStateFlow<TerminalBridge.ProgressInfo?>(null)
         val progressFlow2 = MutableStateFlow<TerminalBridge.ProgressInfo?>(null)
-        val mockBridge1 = createMockBridge(1L, "host1", progressFlow1)
-        val mockBridge2 = createMockBridge(2L, "host2", progressFlow2)
+        val mockBridge1 = createMockBridge(UUID(0, 1), "host1", progressFlow1)
+        val mockBridge2 = createMockBridge(UUID(0, 2), "host2", progressFlow2)
         bridgesFlow.value = listOf(mockBridge1, mockBridge2)
-        whenever(savedStateHandle.get<Long>("hostId")).thenReturn(-1L)
+        whenever(savedStateHandle.get<String>("hostId")).thenReturn(EntityIds.NONE.toString())
 
-        val viewModel = ConsoleViewModel(savedStateHandle, dispatchers, prefs, notificationPermissionHelper)
+        val viewModel = ConsoleViewModel(savedStateHandle, dispatchers)
         viewModel.setTerminalManager(terminalManager)
 
         advanceUntilIdle()
@@ -563,63 +577,17 @@ class ConsoleViewModelTest {
     }
 
     @Test
-    fun shouldShowNotificationWarning_PermissionNeverRequested_ReturnsFalse() = runTest {
-        whenever(savedStateHandle.get<Long>("hostId")).thenReturn(-1L)
-        whenever(prefs.contains(eq(PreferenceConstants.NOTIFICATION_PERMISSION_DENIED))).thenReturn(false)
-
-        val viewModel = ConsoleViewModel(savedStateHandle, dispatchers, prefs, notificationPermissionHelper)
-
-        assertFalse("Should not show warning before permission has ever been requested", viewModel.shouldShowNotificationWarning())
-    }
-
-    @Test
-    fun shouldShowNotificationWarning_ConnPersistFalse_ReturnsTrue() = runTest {
-        whenever(savedStateHandle.get<Long>("hostId")).thenReturn(-1L)
-        whenever(prefs.contains(eq(PreferenceConstants.NOTIFICATION_PERMISSION_DENIED))).thenReturn(true)
-        whenever(prefs.getBoolean(eq(PreferenceConstants.CONNECTION_PERSIST), any())).thenReturn(false)
-        whenever(notificationPermissionHelper.isGranted()).thenReturn(true)
-
-        val viewModel = ConsoleViewModel(savedStateHandle, dispatchers, prefs, notificationPermissionHelper)
-
-        assertTrue("Should show warning when connPersist is false", viewModel.shouldShowNotificationWarning())
-    }
-
-    @Test
-    fun shouldShowNotificationWarning_PermissionDenied_ReturnsTrue() = runTest {
-        whenever(savedStateHandle.get<Long>("hostId")).thenReturn(-1L)
-        whenever(prefs.contains(eq(PreferenceConstants.NOTIFICATION_PERMISSION_DENIED))).thenReturn(true)
-        whenever(prefs.getBoolean(eq(PreferenceConstants.CONNECTION_PERSIST), any())).thenReturn(true)
-        whenever(notificationPermissionHelper.isGranted()).thenReturn(false)
-
-        val viewModel = ConsoleViewModel(savedStateHandle, dispatchers, prefs, notificationPermissionHelper)
-
-        assertTrue("Should show warning when permission denied", viewModel.shouldShowNotificationWarning())
-    }
-
-    @Test
-    fun shouldShowNotificationWarning_ConnPersistTrueAndPermissionGranted_ReturnsFalse() = runTest {
-        whenever(savedStateHandle.get<Long>("hostId")).thenReturn(-1L)
-        whenever(prefs.contains(eq(PreferenceConstants.NOTIFICATION_PERMISSION_DENIED))).thenReturn(true)
-        whenever(prefs.getBoolean(eq(PreferenceConstants.CONNECTION_PERSIST), any())).thenReturn(true)
-        whenever(notificationPermissionHelper.isGranted()).thenReturn(true)
-
-        val viewModel = ConsoleViewModel(savedStateHandle, dispatchers, prefs, notificationPermissionHelper)
-
-        assertFalse("Should not show warning when connPersist is true and permission granted", viewModel.shouldShowNotificationWarning())
-    }
-
-    @Test
     fun progressState_SwitchingBridgesShowsExistingProgressImmediately() = runTest {
         val progressFlow1 =
             MutableStateFlow<TerminalBridge.ProgressInfo?>(TerminalBridge.ProgressInfo(ProgressState.DEFAULT, 10))
         val progressFlow2 =
             MutableStateFlow<TerminalBridge.ProgressInfo?>(TerminalBridge.ProgressInfo(ProgressState.WARNING, 90))
-        val mockBridge1 = createMockBridge(1L, "host1", progressFlow1)
-        val mockBridge2 = createMockBridge(2L, "host2", progressFlow2)
+        val mockBridge1 = createMockBridge(UUID(0, 1), "host1", progressFlow1)
+        val mockBridge2 = createMockBridge(UUID(0, 2), "host2", progressFlow2)
         bridgesFlow.value = listOf(mockBridge1, mockBridge2)
-        whenever(savedStateHandle.get<Long>("hostId")).thenReturn(-1L)
+        whenever(savedStateHandle.get<String>("hostId")).thenReturn(EntityIds.NONE.toString())
 
-        val viewModel = ConsoleViewModel(savedStateHandle, dispatchers, prefs, notificationPermissionHelper)
+        val viewModel = ConsoleViewModel(savedStateHandle, dispatchers)
         viewModel.setTerminalManager(terminalManager)
 
         advanceUntilIdle()
@@ -630,7 +598,7 @@ class ConsoleViewModelTest {
     }
 
     private fun createMockBridge(
-        id: Long,
+        id: UUID,
         hostname: String,
         progressFlow: MutableStateFlow<TerminalBridge.ProgressInfo?> = MutableStateFlow(null),
     ): TerminalBridge {

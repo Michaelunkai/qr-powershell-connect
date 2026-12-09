@@ -34,7 +34,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.CheckCircle
@@ -43,6 +42,7 @@ import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Error
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Key
 import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.LinkOff
@@ -61,10 +61,8 @@ import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -75,36 +73,43 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.toColorInt
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.connectbot.R
+import org.connectbot.data.EntityIds
+import org.connectbot.data.JsonImportReader
+import org.connectbot.data.JsonImportTooLargeException
 import org.connectbot.data.entity.Host
 import org.connectbot.data.entity.Pubkey
+import org.connectbot.service.DisconnectReason
+import org.connectbot.service.descriptionResource
 import org.connectbot.ui.LocalTerminalManager
 import org.connectbot.ui.PreviewScreen
 import org.connectbot.ui.components.DisconnectAllDialog
 import org.connectbot.ui.components.ShortcutCustomizationDialog
+import org.connectbot.ui.components.TextInputAlertDialog
 import org.connectbot.ui.theme.ConnectBotTheme
 import org.connectbot.util.IconStyle
+import java.io.IOException
+import java.util.UUID
 
 internal object HostListTestTags {
-    fun itemRow(hostId: Long): String = "host_item_${hostId}_row"
-    fun itemMenuButton(hostId: Long): String = "host_item_${hostId}_menu_button"
+    fun itemRow(hostId: UUID): String = "host_item_${hostId}_row"
+    fun itemMenuButton(hostId: UUID): String = "host_item_${hostId}_menu_button"
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -118,11 +123,8 @@ fun HostListScreen(
     onNavigateToProfiles: () -> Unit,
     onNavigateToHelp: () -> Unit,
     modifier: Modifier = Modifier,
-    onNavigateToSettingsHighlightConnPersist: () -> Unit = {},
     makingShortcut: Boolean = false,
     onSelectShortcut: (Host, String?, IconStyle) -> Unit = { _, _, _ -> },
-    shouldShowNotificationWarning: () -> Boolean = { false },
-    onNotificationSnackbarFinish: () -> Unit = {},
     viewModel: HostListViewModel = hiltViewModel(),
 ) {
     val context = LocalContext.current
@@ -179,12 +181,13 @@ fun HostListScreen(
         if (uri != null) {
             scope.launch {
                 try {
-                    val jsonString = context.contentResolver.openInputStream(uri)?.use { inputStream ->
-                        inputStream.bufferedReader().readText()
+                    val jsonString = withContext(Dispatchers.IO) {
+                        context.contentResolver.openInputStream(uri)?.use(JsonImportReader::read)
+                            ?: throw IOException(resources.getString(R.string.import_file_unavailable))
                     }
-                    if (jsonString != null) {
-                        viewModel.importHosts(jsonString)
-                    }
+                    viewModel.importHosts(jsonString)
+                } catch (e: JsonImportTooLargeException) {
+                    Toast.makeText(context, R.string.import_json_file_too_large, Toast.LENGTH_LONG).show()
                 } catch (e: Exception) {
                     Toast.makeText(
                         context,
@@ -258,7 +261,6 @@ fun HostListScreen(
         onSelectShortcut = { host -> shortcutHost = host },
         onNavigateToEditHost = onNavigateToEditHost,
         onNavigateToSettings = onNavigateToSettings,
-        onNavigateToSettingsHighlightConnPersist = onNavigateToSettingsHighlightConnPersist,
         onNavigateToPubkeys = onNavigateToPubkeys,
         onNavigateToPortForwards = onNavigateToPortForwards,
         onNavigateToProfiles = onNavigateToProfiles,
@@ -270,9 +272,8 @@ fun HostListScreen(
         onDisconnectHost = viewModel::disconnectHost,
         onDisconnectAll = viewModel::disconnectAll,
         onExportHosts = viewModel::exportHosts,
-        onImportHosts = { importLauncher.launch(arrayOf("application/json")) },
-        shouldShowNotificationWarning = shouldShowNotificationWarning,
-        onNotificationSnackbarFinish = onNotificationSnackbarFinish,
+        // Some document providers label JSON exports as text/plain or application/octet-stream.
+        onImportHosts = { importLauncher.launch(arrayOf("*/*")) },
         modifier = modifier,
     )
 }
@@ -297,11 +298,8 @@ fun HostListScreenContent(
     modifier: Modifier = Modifier,
     makingShortcut: Boolean = false,
     onSelectShortcut: (Host) -> Unit = {},
-    onNavigateToSettingsHighlightConnPersist: () -> Unit = {},
     onExportHosts: () -> Unit = {},
     onImportHosts: () -> Unit = {},
-    shouldShowNotificationWarning: () -> Boolean = { false },
-    onNotificationSnackbarFinish: () -> Unit = {},
 ) {
     var showMenu by remember { mutableStateOf(false) }
     var showDisconnectAllDialog by remember { mutableStateOf(false) }
@@ -314,28 +312,6 @@ fun HostListScreenContent(
                 message = error,
                 withDismissAction = true,
             )
-        }
-    }
-
-    val notificationDeniedMessage = stringResource(R.string.notification_permission_denied_snackbar)
-    val settingsLabel = stringResource(R.string.list_menu_settings)
-    val currentShouldShowNotificationWarning by rememberUpdatedState(shouldShowNotificationWarning)
-    val currentOnNavigateToSettingsHighlightConnPersist by rememberUpdatedState(onNavigateToSettingsHighlightConnPersist)
-    val currentOnNotificationSnackbarFinish by rememberUpdatedState(onNotificationSnackbarFinish)
-
-    // Show snackbar once per launch when connections won't persist in the background
-    LaunchedEffect(Unit) {
-        if (currentShouldShowNotificationWarning()) {
-            val result = snackbarHostState.showSnackbar(
-                message = notificationDeniedMessage,
-                actionLabel = settingsLabel,
-                withDismissAction = true,
-                duration = SnackbarDuration.Long,
-            )
-            if (result == SnackbarResult.ActionPerformed) {
-                currentOnNavigateToSettingsHighlightConnPersist()
-            }
-            currentOnNotificationSnackbarFinish()
         }
     }
 
@@ -484,6 +460,7 @@ fun HostListScreenContent(
                             HostListItem(
                                 host = host,
                                 connectionState = uiState.connectionStates[host.id] ?: ConnectionState.UNKNOWN,
+                                disconnectReason = uiState.disconnectReasons[host.id],
                                 onClick = {
                                     if (makingShortcut) {
                                         onSelectShortcut(host)
@@ -530,37 +507,70 @@ private fun HostListItem(
     onDelete: () -> Unit,
     modifier: Modifier = Modifier,
     makingShortcut: Boolean = false,
+    disconnectReason: DisconnectReason? = null,
 ) {
     var showMenu by remember { mutableStateOf(false) }
     var showDeleteDialog by remember { mutableStateOf(false) }
     var showDisconnectDialog by remember { mutableStateOf(false) }
     var showForgetHostKeysDialog by remember { mutableStateOf(false) }
 
-    // Determine border color based on connection state
-    val borderColor = when (connectionState) {
+    var showStatusDialog by remember { mutableStateOf(false) }
+    val statusColor = when (connectionState) {
         ConnectionState.CONNECTED -> colorResource(R.color.host_green)
-
-        // Green
-        ConnectionState.DISCONNECTED -> colorResource(R.color.host_red)
-
-        // Red
+        ConnectionState.DISCONNECTED -> MaterialTheme.colorScheme.onSurfaceVariant
+        ConnectionState.UNREAD_OUTPUT -> colorResource(R.color.host_amber)
+        ConnectionState.ERROR -> MaterialTheme.colorScheme.error
         ConnectionState.UNKNOWN -> Color.Transparent
+    }
+    val statusDescription = when (connectionState) {
+        ConnectionState.CONNECTED -> stringResource(R.string.image_description_connected)
+        ConnectionState.DISCONNECTED -> stringResource(R.string.image_description_disconnected)
+        ConnectionState.UNREAD_OUTPUT -> stringResource(R.string.host_status_unread_output)
+        ConnectionState.ERROR -> stringResource(R.string.host_status_action_required)
+        ConnectionState.UNKNOWN -> ""
+    }
+    val reasonDescription = stringResource(
+        (disconnectReason ?: DisconnectReason.UNKNOWN).descriptionResource(),
+    )
+
+    if (showStatusDialog) {
+        AlertDialog(
+            onDismissRequest = { showStatusDialog = false },
+            title = { Text(statusDescription) },
+            text = {
+                Text(
+                    if (connectionState == ConnectionState.UNREAD_OUTPUT) {
+                        stringResource(R.string.host_status_unread_explanation, reasonDescription)
+                    } else {
+                        reasonDescription
+                    },
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = { showStatusDialog = false }) {
+                    Text(stringResource(R.string.button_ok))
+                }
+            },
+        )
     }
 
     Column(modifier = modifier) {
         ListItem(
-            headlineContent = {
-                Text(
-                    text = host.nickname,
-                    fontWeight = FontWeight.Bold,
-                )
-            },
             supportingContent = {
                 Text("${host.protocol}://${host.hostname}:${host.port}")
             },
             leadingContent = {
                 Box(
-                    modifier = Modifier.size(40.dp),
+                    modifier = Modifier
+                        .size(48.dp)
+                        .then(
+                            if (!makingShortcut && connectionState != ConnectionState.UNKNOWN && connectionState != ConnectionState.CONNECTED) {
+                                Modifier.clickable(onClickLabel = statusDescription) { showStatusDialog = true }
+                            } else {
+                                Modifier
+                            },
+                        ),
+                    contentAlignment = Alignment.Center,
                 ) {
                     // Main host icon with colored background and border
                     Box(
@@ -572,7 +582,7 @@ private fun HostListItem(
                             )
                             .border(
                                 width = 3.dp,
-                                color = borderColor,
+                                color = statusColor,
                                 shape = CircleShape,
                             ),
                         contentAlignment = Alignment.Center,
@@ -583,11 +593,7 @@ private fun HostListItem(
                                 "telnet" -> Icons.Default.Computer
                                 else -> Icons.Default.Link
                             },
-                            contentDescription = when (connectionState) {
-                                ConnectionState.CONNECTED -> stringResource(R.string.image_description_connected)
-                                ConnectionState.DISCONNECTED -> stringResource(R.string.image_description_disconnected)
-                                ConnectionState.UNKNOWN -> null
-                            },
+                            contentDescription = statusDescription.takeIf { it.isNotEmpty() },
                             tint = Color.White,
                             modifier = Modifier.size(24.dp),
                         )
@@ -607,15 +613,13 @@ private fun HostListItem(
                             Icon(
                                 imageVector = when (connectionState) {
                                     ConnectionState.CONNECTED -> Icons.Default.CheckCircle
-                                    ConnectionState.DISCONNECTED -> Icons.Default.Error
+                                    ConnectionState.DISCONNECTED -> Icons.Default.LinkOff
+                                    ConnectionState.UNREAD_OUTPUT -> Icons.Default.Info
+                                    ConnectionState.ERROR -> Icons.Default.Error
                                     ConnectionState.UNKNOWN -> Icons.Default.Computer // Unreachable
                                 },
                                 contentDescription = null,
-                                tint = when (connectionState) {
-                                    ConnectionState.CONNECTED -> colorResource(R.color.host_green)
-                                    ConnectionState.DISCONNECTED -> colorResource(R.color.host_red)
-                                    ConnectionState.UNKNOWN -> Color.Gray // Unreachable
-                                },
+                                tint = statusColor,
                                 modifier = Modifier.size(16.dp),
                             )
                         }
@@ -645,16 +649,18 @@ private fun HostListItem(
                                     Icon(Icons.Default.Edit, null)
                                 },
                             )
-                            DropdownMenuItem(
-                                text = { Text(stringResource(R.string.list_host_portforwards)) },
-                                onClick = {
-                                    showMenu = false
-                                    onPortForwards()
-                                },
-                                leadingIcon = {
-                                    Icon(Icons.Default.Link, null)
-                                },
-                            )
+                            if (host.protocol == "ssh") {
+                                DropdownMenuItem(
+                                    text = { Text(stringResource(R.string.list_host_portforwards)) },
+                                    onClick = {
+                                        showMenu = false
+                                        onPortForwards()
+                                    },
+                                    leadingIcon = {
+                                        Icon(Icons.Default.Link, null)
+                                    },
+                                )
+                            }
                             DropdownMenuItem(
                                 text = { Text(stringResource(R.string.list_host_duplicate)) },
                                 onClick = {
@@ -705,7 +711,12 @@ private fun HostListItem(
             modifier = Modifier
                 .clickable(onClick = onClick)
                 .testTag(HostListTestTags.itemRow(host.id)),
-        )
+        ) {
+            Text(
+                text = host.nickname,
+                fontWeight = FontWeight.Bold,
+            )
+        }
         HorizontalDivider()
 
         if (showDeleteDialog) {
@@ -921,7 +932,7 @@ private fun HostListScreenPopulatedPreview() {
             uiState = HostListUiState(
                 hosts = listOf(
                     Host(
-                        id = 1,
+                        id = UUID(0, 1),
                         nickname = "Production Server",
                         protocol = "ssh",
                         username = "root",
@@ -930,7 +941,7 @@ private fun HostListScreenPopulatedPreview() {
                         color = "#4CAF50",
                     ),
                     Host(
-                        id = 2,
+                        id = UUID(0, 2),
                         nickname = "Development",
                         protocol = "ssh",
                         username = "developer",
@@ -939,7 +950,7 @@ private fun HostListScreenPopulatedPreview() {
                         color = "#2196F3",
                     ),
                     Host(
-                        id = 3,
+                        id = UUID(0, 3),
                         nickname = "Local VM",
                         protocol = "ssh",
                         username = "admin",
@@ -949,9 +960,9 @@ private fun HostListScreenPopulatedPreview() {
                     ),
                 ),
                 connectionStates = mapOf(
-                    1L to ConnectionState.CONNECTED,
-                    2L to ConnectionState.DISCONNECTED,
-                    3L to ConnectionState.UNKNOWN,
+                    UUID(0, 1) to ConnectionState.CONNECTED,
+                    UUID(0, 2) to ConnectionState.DISCONNECTED,
+                    UUID(0, 3) to ConnectionState.UNKNOWN,
                 ),
                 isLoading = false,
             ),
@@ -981,42 +992,27 @@ private fun StartupKeyPasswordDialog(
 ) {
     var password by remember(pubkey.id) { mutableStateOf("") }
 
-    AlertDialog(
+    TextInputAlertDialog(
         onDismissRequest = onDismiss,
+        onConfirm = { onProvidePassword(password) },
+        value = password,
+        onValueChange = { password = it },
+        confirmButtonText = stringResource(R.string.pubkey_unlock),
         icon = { Icon(Icons.Default.Lock, contentDescription = null) },
         title = { Text(stringResource(R.string.pubkey_unlock)) },
-        text = {
-            Column {
-                Text(
-                    text = stringResource(R.string.pubkey_unlock_message, pubkey.nickname),
-                    modifier = Modifier.padding(bottom = 16.dp),
-                )
-                OutlinedTextField(
-                    value = password,
-                    onValueChange = { password = it },
-                    label = { Text(stringResource(R.string.prompt_password)) },
-                    visualTransformation = PasswordVisualTransformation(),
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                    isError = wrongPassword,
-                    supportingText = if (wrongPassword) {
-                        { Text(stringResource(R.string.alert_wrong_password_msg)) }
-                    } else {
-                        null
-                    },
-                    modifier = Modifier.fillMaxWidth(),
-                    singleLine = true,
-                )
-            }
+        message = {
+            Text(
+                text = stringResource(R.string.pubkey_unlock_message, pubkey.nickname),
+                modifier = Modifier.padding(bottom = 16.dp),
+            )
         },
-        confirmButton = {
-            TextButton(onClick = { onProvidePassword(password) }) {
-                Text(stringResource(R.string.pubkey_unlock))
-            }
+        label = { Text(stringResource(R.string.prompt_password)) },
+        supportingText = if (wrongPassword) {
+            { Text(stringResource(R.string.alert_wrong_password_msg)) }
+        } else {
+            null
         },
-        dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text(stringResource(android.R.string.cancel))
-            }
-        },
+        isError = wrongPassword,
+        isPassword = true,
     )
 }

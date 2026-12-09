@@ -1,6 +1,6 @@
 /*
  * ConnectBot: simple, powerful, open-source SSH client for Android
- * Copyright 2025 Kenny Root
+ * Copyright 2025-2026 Kenny Root
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -22,6 +22,8 @@ import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
+import org.connectbot.data.EntityIds
+import java.util.UUID
 
 /**
  * SSH port forwarding rule entity.
@@ -40,11 +42,14 @@ import androidx.room.PrimaryKey
     indices = [Index("host_id")],
 )
 data class PortForward(
-    @PrimaryKey(autoGenerate = true)
-    val id: Long = 0,
+    @PrimaryKey
+    val id: UUID = UUID.randomUUID(),
+
+    @ColumnInfo(name = "repository_id", defaultValue = "'" + EntityIds.LOCAL_TEXT + "'")
+    val repositoryId: UUID = EntityIds.LOCAL,
 
     @ColumnInfo(name = "host_id")
-    val hostId: Long,
+    val hostId: UUID,
 
     val nickname: String,
 
@@ -61,6 +66,8 @@ data class PortForward(
 
     @ColumnInfo(name = "dest_port")
     val destPort: Int,
+    @ColumnInfo(name = "start_enabled", defaultValue = "1")
+    val startEnabled: Boolean = true,
 ) {
     // Transient fields (not stored in database)
     @Transient
@@ -112,6 +119,7 @@ data class PortForward(
         if (sourcePort != other.sourcePort) return false
         if (destAddr != other.destAddr) return false
         if (destPort != other.destPort) return false
+        if (startEnabled != other.startEnabled) return false
         if (enabled != other.enabled) return false
         if (identifier != other.identifier) return false
 
@@ -127,6 +135,7 @@ data class PortForward(
         result = 31 * result + sourcePort
         result = 31 * result + (destAddr?.hashCode() ?: 0)
         result = 31 * result + destPort
+        result = 31 * result + startEnabled.hashCode()
         result = 31 * result + enabled.hashCode()
         result = 31 * result + (identifier?.hashCode() ?: 0)
         return result

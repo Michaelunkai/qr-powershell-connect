@@ -18,12 +18,16 @@
 package org.connectbot.ui.screens.settings
 
 import android.content.Context
+import android.content.Intent
 import android.content.SharedPreferences
 import android.graphics.Typeface
 import android.net.Uri
+import android.os.Build
+import android.provider.Settings
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.biometric.BiometricManager
 import androidx.biometric.BiometricManager.Authenticators
+import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.edit
 import androidx.core.os.LocaleListCompat
 import androidx.lifecycle.ViewModel
@@ -38,9 +42,12 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.connectbot.BuildConfig
+import org.connectbot.data.EntityIds
 import org.connectbot.data.ProfileRepository
 import org.connectbot.data.entity.Profile
 import org.connectbot.di.CoroutineDispatchers
+import org.connectbot.service.ConnectionNotifier
 import org.connectbot.terminal.ImeShortcutInputMode
 import org.connectbot.util.LanguageDownloadState
 import org.connectbot.util.LanguagePackManager
@@ -48,14 +55,19 @@ import org.connectbot.util.LocalFontProvider
 import org.connectbot.util.PreferenceConstants
 import org.connectbot.util.TerminalFontProvider
 import org.connectbot.util.ThemeMode
+import org.connectbot.util.isNotificationPermissionGranted
 import timber.log.Timber
+import java.util.UUID
 import javax.inject.Inject
 
 data class SettingsUiState(
+    val zmodem: Boolean = true,
     val authOnLaunch: Boolean = false,
     val canAuthenticate: Boolean = false,
     val memkeys: Boolean = true,
-    val connPersist: Boolean = true,
+    val pivSessionIdleSeconds: String = PreferenceConstants.PIV_SESSION_IDLE_SECONDS_DEFAULT,
+    val connectionAlerts: Boolean = true,
+    val notificationsAvailable: Boolean = true,
     val wifilock: Boolean = true,
     val backupkeys: Boolean = false,
     val scrollback: String = "140",
@@ -66,7 +78,7 @@ data class SettingsUiState(
     val swipeSessions: Boolean = false,
     val volumefont: Boolean = true,
     val keepalive: Boolean = true,
-    val alwaysvisible: Boolean = false,
+    val alwaysvisible: Boolean = true,
     val imeTogglekey: Boolean = true,
     val imeShortcutInputMode: ImeShortcutInputMode = ImeShortcutInputMode.FORCE_ASCII,
     val shiftfkeys: Boolean = false,
@@ -78,7 +90,8 @@ data class SettingsUiState(
     val bell: Boolean = true,
     val bellVolume: Float = 0.5f,
     val bellVibrate: Boolean = true,
-    val bellNotification: Boolean = false,
+    val bellNotification: Boolean = true,
+    val connectionLostNotification: Boolean = true,
     val fontFamily: String = "SYSTEM_DEFAULT",
     val customFonts: List<String> = emptyList(),
     val customTerminalTypes: List<String> = emptyList(),
@@ -92,7 +105,7 @@ data class SettingsUiState(
     val language: String = "",
     val languageDownloadStates: Map<String, LanguageDownloadState> = emptyMap(),
     val installedLanguages: Set<String> = emptySet(),
-    val defaultProfileId: Long = 0L,
+    val defaultProfileId: UUID = EntityIds.NONE,
     val availableProfiles: List<Profile> = emptyList(),
 )
 
@@ -115,6 +128,9 @@ class SettingsViewModel @Inject constructor(
     private val _showPermissionDeniedDialog = Channel<Unit>(Channel.CONFLATED)
     val showPermissionDeniedDialog = _showPermissionDeniedDialog.receiveAsFlow()
 
+    private val _openNotificationChannelSettings = Channel<Intent>(Channel.CONFLATED)
+    val openNotificationChannelSettings = _openNotificationChannelSettings.receiveAsFlow()
+
     // Persist permission denial state in SharedPreferences
     private var wasPermissionDenied: Boolean
         get() = prefs.getBoolean(PreferenceConstants.NOTIFICATION_PERMISSION_DENIED, false)
@@ -125,6 +141,7 @@ class SettingsViewModel @Inject constructor(
     init {
         loadProfiles()
         refreshInstalledLanguages()
+        refreshNotificationAvailability()
     }
 
     private fun loadProfiles() {
@@ -170,7 +187,7 @@ class SettingsViewModel @Inject constructor(
     }
 
     private fun loadSettings(): SettingsUiState {
-        val customFontsString = prefs.getString("customFonts", "") ?: ""
+        val customFontsString = prefs.getString(PreferenceConstants.CUSTOM_FONTS, "") ?: ""
         val customFonts = if (customFontsString.isBlank()) {
             emptyList()
         } else {
@@ -192,40 +209,44 @@ class SettingsViewModel @Inject constructor(
             BiometricManager.BIOMETRIC_SUCCESS
 
         return SettingsUiState(
+            zmodem = prefs.getBoolean(PreferenceConstants.ZMODEM, true),
             authOnLaunch = prefs.getBoolean(PreferenceConstants.AUTH_ON_LAUNCH, false),
             canAuthenticate = canAuthenticate,
-            memkeys = prefs.getBoolean("memkeys", true),
-            connPersist = prefs.getBoolean(PreferenceConstants.CONNECTION_PERSIST, true),
-            wifilock = prefs.getBoolean("wifilock", true),
-            backupkeys = prefs.getBoolean("backupkeys", false),
-            scrollback = prefs.getString("scrollback", "140") ?: "140",
-            rotation = prefs.getString("rotation", "Default") ?: "Default",
-            titlebarhide = prefs.getBoolean("titlebarhide", false),
-            fullscreen = prefs.getBoolean("fullscreen", false),
-            pgupdngesture = prefs.getBoolean("pgupdngesture", false),
+            memkeys = prefs.getBoolean(PreferenceConstants.MEMKEYS, true),
+            pivSessionIdleSeconds = prefs.getString(PreferenceConstants.PIV_SESSION_IDLE_SECONDS, null)
+                ?: PreferenceConstants.PIV_SESSION_IDLE_SECONDS_DEFAULT,
+            connectionAlerts = prefs.getBoolean(PreferenceConstants.CONNECTION_ALERTS, true),
+            wifilock = prefs.getBoolean(PreferenceConstants.WIFI_LOCK, true),
+            backupkeys = prefs.getBoolean(PreferenceConstants.BACKUP_KEYS, false),
+            scrollback = prefs.getString(PreferenceConstants.SCROLLBACK, "140") ?: "140",
+            rotation = prefs.getString(PreferenceConstants.ROTATION, "Default") ?: "Default",
+            titlebarhide = prefs.getBoolean(PreferenceConstants.TITLEBARHIDE, false),
+            fullscreen = prefs.getBoolean(PreferenceConstants.FULLSCREEN, false),
+            pgupdngesture = prefs.getBoolean(PreferenceConstants.PG_UPDN_GESTURE, false),
             swipeSessions = prefs.getBoolean(PreferenceConstants.SWIPE_SESSIONS, false),
-            volumefont = prefs.getBoolean("volumefont", true),
-            keepalive = prefs.getBoolean("keepalive", true),
-            alwaysvisible = prefs.getBoolean("alwaysvisible", false),
+            volumefont = prefs.getBoolean(PreferenceConstants.VOLUME_FONT, true),
+            keepalive = prefs.getBoolean(PreferenceConstants.KEEP_ALIVE, true),
+            alwaysvisible = prefs.getBoolean(PreferenceConstants.KEY_ALWAYS_VISIBLE, true),
             imeTogglekey = prefs.getBoolean(PreferenceConstants.IME_TOGGLE_KEY, true),
             imeShortcutInputMode = prefs.getImeShortcutInputMode(),
-            shiftfkeys = prefs.getBoolean("shiftfkeys", false),
-            ctrlfkeys = prefs.getBoolean("ctrlfkeys", false),
-            stickymodifiers = prefs.getString("stickymodifiers", "no") ?: "no",
-            keymode = prefs.getString("keymode", "none") ?: "none",
-            camera = prefs.getString("camera", "Ctrl+A then Space") ?: "Ctrl+A then Space",
-            bumpyarrows = prefs.getBoolean("bumpyarrows", true),
-            bell = prefs.getBoolean("bell", true),
-            bellVolume = prefs.getFloat("bellVolume", 0.5f),
-            bellVibrate = prefs.getBoolean("bellVibrate", true),
-            bellNotification = prefs.getBoolean("bellNotification", false),
-            fontFamily = prefs.getString("fontFamily", "SYSTEM_DEFAULT") ?: "SYSTEM_DEFAULT",
+            shiftfkeys = prefs.getBoolean(PreferenceConstants.SHIFT_FKEYS, false),
+            ctrlfkeys = prefs.getBoolean(PreferenceConstants.CTRL_FKEYS, false),
+            stickymodifiers = prefs.getString(PreferenceConstants.STICKY_MODIFIERS, "no") ?: "no",
+            keymode = prefs.getString(PreferenceConstants.KEYMODE, "none") ?: "none",
+            camera = prefs.getString(PreferenceConstants.CAMERA, "Ctrl+A then Space") ?: "Ctrl+A then Space",
+            bumpyarrows = prefs.getBoolean(PreferenceConstants.BUMPY_ARROWS, true),
+            bell = prefs.getBoolean(PreferenceConstants.BELL, true),
+            bellVolume = prefs.getFloat(PreferenceConstants.BELL_VOLUME, 0.5f),
+            bellVibrate = prefs.getBoolean(PreferenceConstants.BELL_VIBRATE, true),
+            bellNotification = prefs.getBoolean(PreferenceConstants.BELL_NOTIFICATION, true),
+            connectionLostNotification = prefs.getBoolean(PreferenceConstants.CONNECTION_LOST_NOTIFICATION, true),
+            fontFamily = prefs.getString(PreferenceConstants.FONT_FAMILY, "SYSTEM_DEFAULT") ?: "SYSTEM_DEFAULT",
             customFonts = customFonts,
             customTerminalTypes = customTerminalTypes,
             localFonts = localFonts,
             themeMode = ThemeMode.fromString(prefs.getString(PreferenceConstants.THEME_MODE, null)),
             language = currentLanguage,
-            defaultProfileId = prefs.getLong("defaultProfileId", 0L),
+            defaultProfileId = EntityIds.parse(prefs.getString("defaultProfileId", null)),
         )
     }
 
@@ -245,44 +266,47 @@ class SettingsViewModel @Inject constructor(
         updateBooleanPref("memkeys", value) { copy(memkeys = value) }
     }
 
-    fun updateConnPersist(value: Boolean) {
-        // If turning ON (from OFF), request notification permission
-        val currentValue = _uiState.value.connPersist
-        if (!currentValue && value) {
-            // Turning ON - check if permission was previously denied
-            if (wasPermissionDenied) {
-                // Permission was denied before, show dialog to go to settings
-                viewModelScope.launch {
-                    _showPermissionDeniedDialog.send(Unit)
-                }
-            } else {
-                // First time or permission not denied yet - optimistically update to ON
-                // and request permission. If denied, onNotificationPermissionResult will revert to OFF.
-                updateBooleanPref(PreferenceConstants.CONNECTION_PERSIST, true) { copy(connPersist = true) }
-                viewModelScope.launch {
-                    _requestNotificationPermission.send(Unit)
+    fun updatePivSessionIdle(seconds: String) {
+        updateStringPref(PreferenceConstants.PIV_SESSION_IDLE_SECONDS, seconds) { copy(pivSessionIdleSeconds = seconds) }
+    }
+
+    fun updateConnectionAlerts(value: Boolean) {
+        val wasEnabled = _uiState.value.connectionAlerts
+        updateBooleanPref(PreferenceConstants.CONNECTION_ALERTS, value) { copy(connectionAlerts = value) }
+        if (!wasEnabled && value && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            viewModelScope.launch {
+                val granted = withContext(dispatchers.io) { isNotificationPermissionGranted(context) }
+                if (!granted) {
+                    if (wasPermissionDenied) {
+                        _showPermissionDeniedDialog.send(Unit)
+                    } else {
+                        prefs.edit { putBoolean(PreferenceConstants.NOTIFICATION_PERMISSION_REQUESTED, true) }
+                        _requestNotificationPermission.send(Unit)
+                    }
                 }
             }
-        } else {
-            // Turning OFF or already ON - just update the preference
-            updateBooleanPref(PreferenceConstants.CONNECTION_PERSIST, value) { copy(connPersist = value) }
         }
     }
 
-    /**
-     * Called with the result of the notification permission request.
-     * If permission is granted, enable connPersist. If denied, keep it OFF.
-     */
+    /** Permission affects notification visibility, never the user's alert preference. */
     fun onNotificationPermissionResult(isGranted: Boolean) {
-        if (isGranted) {
-            Timber.d("Notification permission granted, enabling connPersist")
-            wasPermissionDenied = false
-            updateBooleanPref(PreferenceConstants.CONNECTION_PERSIST, true) { copy(connPersist = true) }
-        } else {
-            // Permission denied - keep it OFF and mark as denied
-            Timber.d("Notification permission denied, keeping connPersist OFF")
-            wasPermissionDenied = true
-            updateBooleanPref(PreferenceConstants.CONNECTION_PERSIST, false) { copy(connPersist = false) }
+        prefs.edit { putBoolean(PreferenceConstants.NOTIFICATION_PERMISSION_REQUESTED, true) }
+        wasPermissionDenied = !isGranted
+        refreshNotificationAvailability()
+    }
+
+    fun onNotificationPermissionChanged(isGranted: Boolean) {
+        // Observing permission on resume is not a permission request or an alert opt-in.
+        refreshNotificationAvailability(isGranted)
+    }
+
+    private fun refreshNotificationAvailability(isGranted: Boolean? = null) {
+        viewModelScope.launch {
+            val available = withContext(dispatchers.io) {
+                (isGranted ?: isNotificationPermissionGranted(context)) &&
+                    NotificationManagerCompat.from(context).areNotificationsEnabled()
+            }
+            _uiState.update { it.copy(notificationsAvailable = available) }
         }
     }
 
@@ -296,6 +320,10 @@ class SettingsViewModel @Inject constructor(
 
     fun updateFullscreen(value: Boolean) {
         updateBooleanPref(PreferenceConstants.FULLSCREEN, value) { copy(fullscreen = value) }
+    }
+
+    fun updateZmodem(value: Boolean) {
+        updateBooleanPref(PreferenceConstants.ZMODEM, value) { copy(zmodem = value) }
     }
 
     fun updateKeepAlive(value: Boolean) {
@@ -312,6 +340,24 @@ class SettingsViewModel @Inject constructor(
 
     fun updateBellNotification(value: Boolean) {
         updateBooleanPref(PreferenceConstants.BELL_NOTIFICATION, value) { copy(bellNotification = value) }
+    }
+
+    fun openNotificationSettings() {
+        viewModelScope.launch {
+            val intent = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                withContext(dispatchers.io) { ConnectionNotifier.createNotificationChannels(context) }
+                Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
+                    putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
+                }
+            } else {
+                Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null))
+            }
+            _openNotificationChannelSettings.send(intent)
+        }
+    }
+
+    fun updateConnectionLostNotification(value: Boolean) {
+        updateBooleanPref(PreferenceConstants.CONNECTION_LOST_NOTIFICATION, value) { copy(connectionLostNotification = value) }
     }
 
     fun updateTitleBarHide(value: Boolean) {
@@ -400,9 +446,9 @@ class SettingsViewModel @Inject constructor(
         preloadFont(value)
     }
 
-    fun updateDefaultProfile(profileId: Long) {
+    fun updateDefaultProfile(profileId: UUID) {
         viewModelScope.launch {
-            prefs.edit { putLong("defaultProfileId", profileId) }
+            prefs.edit { putString("defaultProfileId", profileId.toString()) }
             _uiState.update { it.copy(defaultProfileId = profileId) }
         }
     }

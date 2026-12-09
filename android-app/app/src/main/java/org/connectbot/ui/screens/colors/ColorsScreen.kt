@@ -70,17 +70,26 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.connectbot.R
+import org.connectbot.data.EntityIds
+import org.connectbot.data.JsonImportReader
+import org.connectbot.data.JsonImportTooLargeException
 import org.connectbot.data.entity.ColorScheme
 import org.connectbot.ui.PreviewScreen
 import org.connectbot.ui.common.getLocalizedColorSchemeDescription
+import org.connectbot.ui.components.FocusableAlertDialog
 import org.connectbot.ui.theme.ConnectBotTheme
+import java.io.IOException
+import java.util.UUID
 
 /**
  * Screen for managing color schemes (create, duplicate, delete).
@@ -90,7 +99,7 @@ import org.connectbot.ui.theme.ConnectBotTheme
 fun ColorsScreen(
     onNavigateBack: () -> Unit,
     modifier: Modifier = Modifier,
-    onNavigateToPaletteEditor: (Long) -> Unit = {},
+    onNavigateToPaletteEditor: (UUID) -> Unit = {},
     viewModel: ColorSchemeManagerViewModel = hiltViewModel(),
 ) {
     val context = LocalContext.current
@@ -99,7 +108,7 @@ fun ColorsScreen(
     val repository = viewModel.repository
     val scope = rememberCoroutineScope()
 
-    var exportingSchemeId by remember { mutableLongStateOf(-1L) }
+    var exportingSchemeId by remember { mutableStateOf(EntityIds.NONE) }
 
     val exportLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument("application/json"),
@@ -139,10 +148,10 @@ fun ColorsScreen(
         uri?.let { fileUri ->
             scope.launch {
                 try {
-                    val jsonString =
-                        context.contentResolver.openInputStream(fileUri)?.use { input ->
-                            input.bufferedReader().readText()
-                        } ?: return@launch
+                    val jsonString = withContext(Dispatchers.IO) {
+                        context.contentResolver.openInputStream(fileUri)?.use(JsonImportReader::read)
+                            ?: throw IOException(resources.getString(R.string.import_file_unavailable))
+                    }
 
                     val schemeId =
                         repository.importScheme(jsonString, allowOverwrite = false)
@@ -157,6 +166,8 @@ fun ColorsScreen(
                         ),
                         Toast.LENGTH_SHORT,
                     ).show()
+                } catch (e: JsonImportTooLargeException) {
+                    Toast.makeText(context, R.string.import_json_file_too_large, Toast.LENGTH_LONG).show()
                 } catch (e: org.json.JSONException) {
                     Toast.makeText(
                         context,
@@ -202,7 +213,8 @@ fun ColorsScreen(
             }
         },
         onImportScheme = {
-            importLauncher.launch(arrayOf("application/json", "text/plain"))
+            // Document providers may assign JSON files a generic MIME type.
+            importLauncher.launch(arrayOf("*/*"))
         },
         onShowNewSchemeDialog = viewModel::showNewSchemeDialog,
         onClearError = viewModel::clearError,
@@ -220,16 +232,16 @@ fun ColorsScreen(
 fun ColorsScreenContent(
     uiState: SchemeManagerUiState,
     onNavigateBack: () -> Unit,
-    onNavigateToPaletteEditor: (Long) -> Unit,
-    onExportScheme: (Long) -> Unit,
+    onNavigateToPaletteEditor: (UUID) -> Unit,
+    onExportScheme: (UUID) -> Unit,
     onImportScheme: () -> Unit,
     onShowNewSchemeDialog: () -> Unit,
     onClearError: () -> Unit,
-    onSelectScheme: (Long) -> Unit,
+    onSelectScheme: (UUID) -> Unit,
     onShowDeleteDialog: () -> Unit,
-    onCreateNewScheme: (String, String, Long) -> Unit,
+    onCreateNewScheme: (String, String, UUID) -> Unit,
     onHideNewSchemeDialog: () -> Unit,
-    onDeleteScheme: (Long) -> Unit,
+    onDeleteScheme: (UUID) -> Unit,
     onHideDeleteDialog: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -425,19 +437,19 @@ private fun ColorsScreenPopulatedPreview() {
             uiState = SchemeManagerUiState(
                 schemes = listOf(
                     ColorScheme(
-                        id = 1,
+                        id = UUID(0, 1),
                         name = "Solarized Dark",
                         description = "Popular dark theme",
                         isBuiltIn = true,
                     ),
                     ColorScheme(
-                        id = 2,
+                        id = UUID(0, 2),
                         name = "Monokai",
                         description = "Vibrant color scheme",
                         isBuiltIn = true,
                     ),
                     ColorScheme(
-                        id = 3,
+                        id = UUID(0, 3),
                         name = "My Custom Theme",
                         description = "Personal customization",
                         isBuiltIn = false,
@@ -587,77 +599,19 @@ private fun SchemeItem(
 private fun NewSchemeDialog(
     availableSchemes: List<ColorScheme>,
     error: String?,
-    onConfirm: (name: String, description: String, baseSchemeId: Long) -> Unit,
+    onConfirm: (name: String, description: String, baseSchemeId: UUID) -> Unit,
     onDismiss: () -> Unit,
-    preselectedSchemeId: Long? = null,
+    preselectedSchemeId: UUID? = null,
     suggestedName: String? = null,
 ) {
     var name by remember { mutableStateOf(suggestedName ?: "") }
     var description by remember { mutableStateOf("") }
     var selectedBaseSchemeId by remember {
-        mutableLongStateOf(preselectedSchemeId ?: -1L)
+        mutableStateOf(preselectedSchemeId ?: EntityIds.DEFAULT_SCHEME)
     }
 
-    AlertDialog(
+    FocusableAlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.dialog_title_new_scheme)) },
-        text = {
-            Column(
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                OutlinedTextField(
-                    value = name,
-                    onValueChange = { name = it },
-                    label = { Text(stringResource(R.string.label_scheme_name)) },
-                    singleLine = true,
-                    isError = error != null,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-
-                OutlinedTextField(
-                    value = description,
-                    onValueChange = { description = it },
-                    label = { Text(stringResource(R.string.label_scheme_description)) },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-
-                Text(
-                    text = stringResource(R.string.label_base_scheme),
-                    style = MaterialTheme.typography.labelMedium,
-                    modifier = Modifier.padding(top = 8.dp),
-                )
-
-                Column {
-                    availableSchemes.take(5).forEach { scheme ->
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clickable { selectedBaseSchemeId = scheme.id }
-                                .padding(8.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            RadioButton(
-                                selected = selectedBaseSchemeId == scheme.id,
-                                onClick = { selectedBaseSchemeId = scheme.id },
-                            )
-                            Text(
-                                text = scheme.name,
-                                modifier = Modifier.padding(start = 8.dp),
-                            )
-                        }
-                    }
-                }
-
-                if (error != null) {
-                    Text(
-                        text = error,
-                        color = MaterialTheme.colorScheme.error,
-                        style = MaterialTheme.typography.bodySmall,
-                    )
-                }
-            }
-        },
         confirmButton = {
             TextButton(
                 onClick = { onConfirm(name, description, selectedBaseSchemeId) },
@@ -670,7 +624,66 @@ private fun NewSchemeDialog(
                 Text(stringResource(R.string.button_cancel))
             }
         },
-    )
+        title = { Text(stringResource(R.string.dialog_title_new_scheme)) },
+    ) { focusRequester ->
+        Column(
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            OutlinedTextField(
+                value = name,
+                onValueChange = { name = it },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .focusRequester(focusRequester),
+                label = { Text(stringResource(R.string.label_scheme_name)) },
+                singleLine = true,
+                isError = error != null,
+            )
+
+            OutlinedTextField(
+                value = description,
+                onValueChange = { description = it },
+                modifier = Modifier.fillMaxWidth(),
+                label = { Text(stringResource(R.string.label_scheme_description)) },
+                singleLine = true,
+            )
+
+            Text(
+                text = stringResource(R.string.label_base_scheme),
+                style = MaterialTheme.typography.labelMedium,
+                modifier = Modifier.padding(top = 8.dp),
+            )
+
+            Column {
+                availableSchemes.take(5).forEach { scheme ->
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { selectedBaseSchemeId = scheme.id }
+                            .padding(8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        RadioButton(
+                            selected = selectedBaseSchemeId == scheme.id,
+                            onClick = { selectedBaseSchemeId = scheme.id },
+                        )
+                        Text(
+                            text = scheme.name,
+                            modifier = Modifier.padding(start = 8.dp),
+                        )
+                    }
+                }
+            }
+
+            if (error != null) {
+                Text(
+                    text = error,
+                    color = MaterialTheme.colorScheme.error,
+                    style = MaterialTheme.typography.bodySmall,
+                )
+            }
+        }
+    }
 }
 
 /**

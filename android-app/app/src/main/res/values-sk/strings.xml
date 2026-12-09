@@ -5,7 +5,6 @@
   <string name="title_pubkey_list">Verejné kľúče</string>
   <string name="title_port_forwards_list">Presmerovanie portov</string>
   <string name="title_help">Nápoveda</string>
-  <string name="title_colors">Farby</string>
   <string name="pubkey_generate">Vygenerovať</string>
   <string name="pubkey_delete">Zmazať kľúč</string>
   <string name="pubkey_gather_entropy">Získavanie entropie</string>
@@ -33,7 +32,6 @@
   <string name="prompt_allow_agent_to_use_key">Povoliť vzdialenému hostitelovi\npoužíť kľúč \'%1$s\'?</string>
   <string name="host_verification_failure_warning_header">VAROVANIE! IDENTIFIKÁCIA VZDIALENÉHO HOSTITEĽA SA ZMENILA!</string>
   <string name="host_verification_failure_warning">JE MOŽNÉ, ŽE IDE O NEKALÚ AKTIVITU!\nNiekto vás môže sledovať (man-in-the-middle útok)!\nTiež je možné, že kľúč hostiteľa bol zmenený.</string>
-  <string name="prompt_host_disconnected">Hostiteľ sa odpojil.\nUkončiť sedenie?</string>
   <string name="prompt_continue_connecting">Naozaj chcete\npokračovať v pripájaní?</string>
   <string name="host_authenticity_warning">Autenticita hostiteľa \'%1$s\' nemohla byť overená.</string>
   <string name="host_fingerprint">Odtlačok kľúča hostiteľa %1$s je %2$s</string>
@@ -46,7 +44,6 @@
   <string name="pref_scrollback_title">Veľkosť histórie</string>
   <string name="pref_scrollback_summary">Veľkosť histórie uložená v pamäti pre každú konzolu</string>
   <string name="pref_ui_category">Užívateľské rozhranie</string>
-  <string name="pref_rotation_title">Mód otáčania</string>
   <string name="pref_fullscreen_title">Celá obrazovka</string>
   <string name="pref_fullscreen_summary">Skryť stavový riadok, keď je zobrazená konzola</string>
   <string name="pref_memkeys_title">Zapamätať kľúče v pamäti</string>
@@ -75,7 +72,6 @@
   <string name="hostpref_pubkeyid_title">Použiť verejný kľúč pre autentifikáciu</string>
   <string name="hostpref_authagent_title">Použiť SSH autorizačného agenta</string>
   <string name="hostpref_postlogin_title">Automatizácia po prihlásení</string>
-  <string name="hostpref_postlogin_summary">Príkazy, ktoré sa spustia na vzdialenom serveri po prihlásení</string>
   <string name="hostpref_compression_title">Kompresia</string>
   <string name="hostpref_compression_summary">Môže pomôcť pri pomalých sieťach</string>
   <string name="hostpref_wantsession_title">Spustiť sedenie shellu</string>
@@ -109,10 +105,6 @@
   <string name="list_host_edit">Zmeniť hostiteľa</string>
   <string name="list_host_portforwards">Upraviť presmerovanie portov</string>
   <string name="list_host_delete">Zmazať hostiteľa</string>
-  <string name="list_rotation_default">Predvolené</string>
-  <string name="list_rotation_land">Vynútiť na šírku</string>
-  <string name="list_rotation_port">Vynútiť na výšku</string>
-  <string name="list_rotation_auto">Automaticky</string>
   <string name="list_camera_ctrlaspace">Ctrl+A , potom medzerník</string>
   <string name="list_camera_ctrla">Ctrl+A</string>
   <string name="list_camera_esc">Klávesa Esc</string>
@@ -143,7 +135,6 @@
   <string name="notification_text">%1$s vyžaduje vašu pozornosť.</string>
   <string name="no">Nie</string>
   <string name="yes">Áno</string>
-  <string name="menu_colors_reset">Pôvodné</string>
   <string name="app_is_running">ConnectBot je spustený</string>
   <string name="app_copyright" tools:machine_translated="true">Autorské práva © Kenny Root</string>
   <string name="title_eula" tools:machine_translated="true">Licencia</string>
@@ -177,8 +168,6 @@
   <string name="pubkey_import_reuse_password" tools:machine_translated="true">Použite rovnaké heslo na šifrovanie</string>
   <string name="pubkey_import_new_password" tools:machine_translated="true">Nové heslo</string>
   <string name="pubkey_import_confirm_password" tools:machine_translated="true">Potvrďte heslo</string>
-  <string name="pubkey_list_empty" tools:machine_translated="true">Ťuknite na možnosť „Ponuka“, aby ste vytvorili alebo importovali páry kľúčov.</string>
-  <string name="pubkey_unknown_format" tools:machine_translated="true">Neznámy formát</string>
   <string name="pubkey_unlock_message" tools:machine_translated="true">Zadajte heslo na odomknutie šifrovaného kľúča „%1$s“.</string>
   <string name="pubkey_nickname_exists" tools:machine_translated="true">Kľúč s týmto prezývkou už existuje</string>
   <string name="prompt_username" tools:machine_translated="true">Používateľské meno:</string>
@@ -228,8 +217,6 @@
   <string name="pref_ctrlfkeys_summary" tools:machine_translated="true">Na softvérových klávesniciach tlačidlá čísel posielajú kombinácie kláves F1 až F10 spolu s klávesom Ctrl.</string>
   <string name="pref_volumefont_title" tools:machine_translated="true">Tlačidlá na ovládanie hlasitosti menia veľkosť písma.</string>
   <string name="pref_volumefont_summary" tools:machine_translated="true">Veľkosť písma sa dá zmeniť aj v nastaveniach profilu.</string>
-  <string name="pref_conn_persist_title" tools:machine_translated="true">Zostaňte pripojení aj na pozadí.</string>
-  <string name="pref_conn_persist_summary" tools:machine_translated="true">Udržujte svoje relácie aktívne aj pri prepínaní medzi rôznymi aplikáciami.</string>
   <string name="pref_stickymodifiers_title" tools:machine_translated="true">Trvalé modifikátory</string>
   <string name="only_alt" tools:machine_translated="true">Len kláves Alt</string>
   <string name="pref_bumpyarrows_summary" tools:machine_translated="true">Vibrujte pri odosielaní príkazov pomocou šípkových kláves; užitočné pri pomalom pripojení.</string>
@@ -243,7 +230,7 @@
   <string name="color_blue" tools:machine_translated="true">Modrá</string>
   <string name="color_light_blue" tools:machine_translated="true">Svetlomodrá</string>
   <string name="color_cyan" tools:machine_translated="true">Azúrová</string>
-  <string name="color_teal" tools:machine_translated="true">Námorná modrá</string>
+  <string name="color_teal" tools:machine_translated="true">Modrozelená</string>
   <string name="color_green" tools:machine_translated="true">Zelená</string>
   <string name="color_light_green" tools:machine_translated="true">Svetlozelená</string>
   <string name="color_lime" tools:machine_translated="true">Zelená farba (odtieň limetky)</string>
@@ -253,7 +240,7 @@
   <string name="color_gray" tools:machine_translated="true">Šedá</string>
   <string name="hostpref_fontfamily_title" tools:machine_translated="true">Písmo</string>
   <string name="hostpref_colorscheme_title" tools:machine_translated="true">Farebná schéma terminálu</string>
-  <string name="hostpref_quickdisconnect_title" tools:machine_translated="true">Pri odpojení zobraz notifikáciu o ukončení.</string>
+  <string name="hostpref_quickdisconnect_title" tools:machine_translated="true">Zavrieť pri odpojení</string>
   <string name="hostpref_quickdisconnect_summary" tools:machine_translated="true">Okamžite sa zatvorí po odpojení od vzdialeného systému, bez zobrazovania akýchkoľvek upozornení.</string>
   <string name="hostpref_save_password_summary" tools:machine_translated="true">Bezpečne uložte heslo na prihlásenie, aby sa zabezpečila automatická autentifikácia.</string>
   <string name="hostpref_password_title" tools:machine_translated="true">Heslo</string>
@@ -277,7 +264,7 @@
   <string name="profile_editor_section_terminal" tools:machine_translated="true">Terminál</string>
   <string name="profile_editor_font_family_title" tools:machine_translated="true">Typ písma</string>
   <string name="profile_editor_font_size_title" tools:machine_translated="true">Veľkosť písma: %d</string>
-  <string name="profile_editor_force_size_title" tools:machine_translated="true">Veľkosť sily</string>
+  <string name="profile_editor_force_size_title" tools:machine_translated="true">Pevná veľkosť</string>
   <string name="profile_editor_force_size_summary" tools:machine_translated="true">Nastavte terminálu konkrétnu veľkosť (počet stĺpcov x počet riadkov) namiesto automatického prispôsobovania veľkosti obrazovke.</string>
   <string name="profile_editor_force_size_enable" tools:machine_translated="true">Povoliť vynútenú veľkosť</string>
   <string name="profile_editor_force_size_columns" tools:machine_translated="true">Stĺpce</string>
@@ -315,15 +302,11 @@
   <string name="terminal_auth_saved_password_fail" tools:machine_translated="true">Overenie uloženého hesla zlyhalo</string>
   <string name="terminal_auth_biometric" tools:machine_translated="true">Vyžaduje sa biometrická autentifikácia pre kľúč „%1$s“.</string>
   <string name="terminal_auth_biometric_invalidated" tools:machine_translated="true">Biometrický kľúč „%1$s“ bol deaktivovaný. K tomu môže dôjsť, keď sa do zariadenia pridajú nové otlačky prstov. Vytvorte si, prosím, nový kľúč.</string>
-  <string name="list_color_schemes" tools:machine_translated="true">Farebné schémy</string>
-  <string name="button_manage_schemes" tools:machine_translated="true">Spravovať schémy</string>
   <string name="title_scheme_manager" tools:machine_translated="true">Spravovať farebné schémy</string>
   <string name="button_new_scheme" tools:machine_translated="true">Nová schéma</string>
   <string name="button_duplicate_scheme" tools:machine_translated="true">Duplikovať</string>
-  <string name="button_rename_scheme" tools:machine_translated="true">Premenovať</string>
   <string name="button_delete_scheme" tools:machine_translated="true">Odstrániť</string>
   <string name="dialog_title_new_scheme" tools:machine_translated="true">Nová farebná schéma</string>
-  <string name="dialog_title_rename_scheme" tools:machine_translated="true">Premenovať farebnú schému</string>
   <string name="label_scheme_name" tools:machine_translated="true">Názov schémy</string>
   <string name="label_scheme_description" tools:machine_translated="true">Popis (voliteľné)</string>
   <string name="dialog_title_delete_scheme" tools:machine_translated="true">Vymazať schému?</string>
@@ -333,7 +316,6 @@
   <string name="label_built_in_scheme" tools:machine_translated="true">Integrované</string>
   <string name="label_custom_scheme" tools:machine_translated="true">Vlastné/užívateľské</string>
   <string name="empty_custom_schemes" tools:machine_translated="true">Nenájdené žiadne vlastné schémy. Klepnite na možnosť „Nová schéma“ a vytvorte si ju.</string>
-  <string name="button_edit_palette" tools:machine_translated="true">Upraviť paletu</string>
   <string name="button_export_scheme" tools:machine_translated="true">Exportovať schému</string>
   <string name="button_import_scheme" tools:machine_translated="true">Importovať schému</string>
   <string name="message_export_success" tools:machine_translated="true">Úspešne exportované %1$s</string>
@@ -351,19 +333,16 @@
   <string name="label_green" tools:machine_translated="true">Zelená</string>
   <string name="label_blue" tools:machine_translated="true">Modrá</string>
   <string name="label_hex_color" tools:machine_translated="true">Hexadecimálna farba</string>
-  <string name="colors_fg_label" tools:machine_translated="true">FG: %1$d</string>
-  <string name="color_bg_label" tools:machine_translated="true">BG: %1$d</string>
   <string name="section_fg_bg_colors" tools:machine_translated="true">Farba popredia a pozadia</string>
   <string name="label_foreground_color" tools:machine_translated="true">Popredné farby</string>
   <string name="label_background_color" tools:machine_translated="true">Pozadie</string>
   <string name="label_base_scheme" tools:machine_translated="true">Základná schéma:</string>
   <string name="menu_manage_colors" tools:machine_translated="true">Spravovať farebné schémy</string>
-  <string name="palette_editor_builtin_note" tools:machine_translated="true">Preddefinované schémy sú chránené proti úpravám. Ak chcete schému upraviť, vytvorte jej kópiu.</string>
   <string name="section_color_preview" tools:machine_translated="true">Ukážka</string>
   <string name="image_description_connected" tools:machine_translated="true">Pripojené.</string>
   <string name="image_description_disconnected" tools:machine_translated="true">Odpojené.</string>
   <string name="image_description_toggle_control_character" tools:machine_translated="true">Prepnite ovládací znak.</string>
-  <string name="image_description_send_escape_character" tools:machine_translated="true">Odoslať riadiaci znak.</string>
+  <string name="image_description_send_escape_character" tools:machine_translated="true">Odoslať znak ESC.</string>
   <string name="image_description_send_tab_character" tools:machine_translated="true">Odoslať znak TAB.</string>
   <string name="image_description_hide_keyboard" tools:machine_translated="true">Skryť klávesnicu.</string>
   <string name="image_description_show_keyboard" tools:machine_translated="true">Zobraziť klávesnicu.</string>
@@ -373,7 +352,7 @@
   <string name="image_description_right" tools:machine_translated="true">Šípka smerujúca doprava</string>
   <string name="button_key_esc" tools:machine_translated="true">Esc</string>
   <string name="button_key_ctrl" tools:machine_translated="true">Ctrl</string>
-  <string name="button_key_home" tools:machine_translated="true">Domov</string>
+  <string name="button_key_home" tools:machine_translated="true">Home</string>
   <string name="button_key_end" tools:machine_translated="true">Koniec</string>
   <string name="button_key_pgup" tools:machine_translated="true">Strana nahor</string>
   <string name="button_key_pgdn" tools:machine_translated="true">Strana nadol</string>
@@ -413,9 +392,6 @@
   <string name="empty_port_forwards_message" tools:machine_translated="true">Neboli nakonfigurované žiadne presmerovania portov.</string>
   <string name="empty_urls_message" tools:machine_translated="true">V pamäti terminálu neboli nájdené žiadne URL adresy.</string>
   <string name="console_default_title" tools:machine_translated="true">Konzola</string>
-  <string name="host_editor_quick_connect_label" tools:machine_translated="true">Rýchle pripojenie</string>
-  <string name="host_editor_quick_connect_placeholder" tools:machine_translated="true">používateľ\@názovservera:port</string>
-  <string name="host_editor_quick_connect_example" tools:machine_translated="true">Príklad: root\@192.168.1.1:22</string>
   <string name="host_editor_show_advanced" tools:machine_translated="true">Zobraziť rozšírené možnosti</string>
   <string name="host_editor_hide_advanced" tools:machine_translated="true">Skryť rozšírené možnosti</string>
   <string name="resize_width_label" tools:machine_translated="true">Šírka (počet stĺpcov)</string>
@@ -463,15 +439,9 @@
   <string name="pubkey_import_from_clipboard" tools:machine_translated="true">Importovať z schránky</string>
   <string name="pubkey_import_clipboard_key_label" tools:machine_translated="true">Obsah súkromného kľúča</string>
   <string name="pubkey_paste_from_clipboard" tools:machine_translated="true">Vložiť z schránky</string>
-  <string name="notification_permission_title" tools:machine_translated="true">Zostaňte pripojení na pozadí</string>
-  <string name="notification_permission_message" tools:machine_translated="true">Aplikácia ConnectBot potrebuje povolenie na zobrazovanie upozornení, aby udržala vaše pripojenia aktívne, keď prepínate medzi aplikáciami. Bez tohto povolenia môže systém vaše pripojenia prerušiť, aby šetril batériu.</string>
   <string name="grant_permission" tools:machine_translated="true">Povoliť</string>
   <string name="connect_anyway" tools:machine_translated="true">Pripojte sa aj tak</string>
-  <string name="notification_permission_denied_title" tools:machine_translated="true">Potrebné povolenie pre upozornenia</string>
-  <string name="notification_permission_denied_message" tools:machine_translated="true">Ak chcete, aby vaše pripojenia zostali aktívne aj na pozadí, povoľte prosím upozornenia pre aplikáciu ConnectBot v nastaveniach systému.</string>
   <string name="open_settings" tools:machine_translated="true">Otvoriť nastavenia</string>
-  <string name="notification_permission_denied_snackbar" tools:machine_translated="true">Pripojenia sa môžu prerušiť, ak neudelite povolenie na zobrazovanie upozornení.</string>
-  <string name="notification_permission_console_warning" tools:machine_translated="true">Pripojenie sa môže v pozadí prerušiť.</string>
   <string name="terminal_no_route" tools:machine_translated="true">Pokúšate sa pripojiť k lokálnemu hostiteľovi? Povolenie pre lokálnu sieť musíte udeliť.</string>
   <string name="loading_message" tools:machine_translated="true">Načítava sa…</string>
   <string name="migration_checking" tools:machine_translated="true">Prebieha kontrola databázy…</string>
@@ -494,7 +464,6 @@
   <string name="forget_host_keys_confirm" tools:machine_translated="true">Ste si istý, že chcete odstrániť uložené kľúče hostiteľa pre „%1$s“? Pri ďalšom pripojení budete vyzvaní na overenie kľúča hostiteľa.</string>
   <string name="list_pubkey_edit" tools:machine_translated="true">Upraviť verejný kľúč</string>
   <string name="hostpref_ipversion_title" tools:machine_translated="true">Verzia protokolu IP</string>
-  <string name="hostpref_ipversion_summary" tools:machine_translated="true">Vyberte, ktorú verziu IP adresy použiť pri pripájaní.</string>
   <string name="ipversion_auto" tools:machine_translated="true">Automatický</string>
   <string name="ipversion_ipv4" tools:machine_translated="true">iba IPv4</string>
   <string name="ipversion_ipv6" tools:machine_translated="true">iba IPv6</string>
@@ -539,9 +508,6 @@
   <string name="pref_customterminal_summary" tools:machine_translated="true">Pridajte vlastné hodnoty premennej TERM pre vzdialené servery.</string>
   <string name="dialog_customterminal_title" tools:machine_translated="true">Pridať vlastný typ terminálu</string>
   <string name="dialog_customterminal_hint" tools:machine_translated="true">Typ terminálu (napr. rxvt-unicode)</string>
-  <string name="dialog_manage_customterminal_title" tools:machine_translated="true">Spravujte vlastné typy terminálov</string>
-  <string name="button_add_custom" tools:machine_translated="true">Pridať vlastnú položku…</string>
-  <string name="button_manage_custom" tools:machine_translated="true">Spravovať vlastné…</string>
   <string name="dialog_custom_value_label" tools:machine_translated="true">Zadajte vlastnú hodnotu</string>
   <string name="list_camera_ctrlaspace_description" tools:machine_translated="true">Ctrl+A, potom kláves Space.</string>
   <string name="list_camera_ctrla_description" tools:machine_translated="true">Ctrl+A</string>
@@ -555,7 +521,6 @@
   <string name="import_hosts_success" tools:machine_translated="true">Importovali sa %1$d hostiteľov (%2$d sa preskočilo) a %3$d profilov (%4$d sa preskočilo).</string>
   <string name="export_hosts_failed" tools:machine_translated="true">Export hostov sa nepodaril: %s</string>
   <string name="import_hosts_failed" tools:machine_translated="true">Import hostov sa nepodaril: %s</string>
-  <string name="export_hosts_title" tools:machine_translated="true">Exportovať hostiteľov</string>
   <string name="shortcut_customize_title" tools:machine_translated="true">Prispôsobiť skratku</string>
   <string name="shortcut_icon_color" tools:machine_translated="true">Farba ikony</string>
   <string name="shortcut_icon_style" tools:machine_translated="true">Štýl ikony</string>
@@ -569,9 +534,571 @@
   <string name="pref_auth_on_launch_summary" tools:machine_translated="true">Pri otváraní aplikácie vyžadujte overenie pomocou snímača odtlačkov prstov, rozpoznávania tváre alebo PIN kódu zariadenia.</string>
   <string name="pref_security_category" tools:machine_translated="true">Zabezpečenie</string>
   <string name="auth_screen_title" tools:machine_translated="true">Aplikácia ConnectBot je uzamknutá.</string>
-  <string name="auth_screen_unlock_button" tools:machine_translated="true">Ťuknite na obrazovku, aby ste odomkli zariadenie.</string>
+  <string name="auth_screen_unlock_button" tools:machine_translated="true">Ťuknite na odomknutie</string>
   <string name="auth_prompt_title" tools:machine_translated="true">Odomknite ConnectBot</string>
   <string name="auth_prompt_subtitle" tools:machine_translated="true">Overte svoju identitu, aby ste mohli pokračovať.</string>
   <string name="auth_banner_title" tools:machine_translated="true">Autentifikačná správa od %1$s</string>
   <string name="terminal_auth_banner_header" tools:machine_translated="true">[%1$s] Správa o overovaní:</string>
+  <string name="pref_imetogglekey_title" tools:machine_translated="true">Zobraziť kláves na prepínanie režimu IME</string>
+  <string name="pref_imetogglekey_summary" tools:machine_translated="true">Pridajte tlačidlo IME do riadka so špeciálnymi klávesmi, ktoré prepína režim zadávania pre jazyky vyžadujúce vyrovnávaciu pamäť pre kompozíciu (napr. japončina, čínština, kórejčina).</string>
+  <string name="pref_ime_shortcut_mode_title" tools:machine_translated="true">Klávesové skratky pre plnú verziu IME (Ctrl/Alt)</string>
+  <string name="pref_ime_shortcut_mode_disabled" tools:machine_translated="true">Nepoužívať náhradné riešenie</string>
+  <string name="pref_ime_shortcut_mode_type_null" tools:machine_translated="true">Surové udalosti kláves</string>
+  <string name="pref_ime_shortcut_mode_force_ascii" tools:machine_translated="true">Použiť ASCII (odporúča sa)</string>
+  <string name="pref_swipe_sessions_title" tools:machine_translated="true">Prechádzajte medzi reláciami pomocou gesta potiahnutia prstom.</string>
+  <string name="pref_swipe_sessions_summary" tools:machine_translated="true">Povoliť horizontálne posúvanie prstom na prepínanie medzi reláciami terminálu. Predvolene je táto funkcia vypnutá, aby bola zaistená prístupnosť.</string>
+  <string name="console_switch_session" tools:machine_translated="true">Prepnúť reláciu</string>
+  <string name="console_previous_session" tools:machine_translated="true">Predchádzajúca relácia</string>
+  <string name="console_next_session" tools:machine_translated="true">Ďalšia relácia</string>
+  <string name="button_key_alt" tools:machine_translated="true">Alt</string>
+  <string name="image_description_toggle_alt_key" tools:machine_translated="true">Prepínanie klávesu Alt.</string>
+  <string name="button_key_ime" tools:machine_translated="true">IME</string>
+  <string name="image_description_toggle_compose_mode" tools:machine_translated="true">Prepnite režim zadávania znakov pre IME.</string>
+  <string name="console_menu_compose_mode" tools:machine_translated="true">Režim na zadávanie znakov (IME)</string>
+  <string name="hostpref_profile_edit" tools:machine_translated="true">Upraviť vybratý profil</string>
+  <string name="terminal_mosh_installing" tools:machine_translated="true">Príprava podpory pre Mosh…</string>
+  <string name="terminal_mosh_starting" tools:machine_translated="true">Nadväzujem spojenie Mosh…</string>
+  <string name="terminal_mosh_install_timeout" tools:machine_translated="true">Upozornenie: Inštalácia programu Mosh sa nedokončila včas.</string>
+  <string name="terminal_mosh_launching_server" tools:machine_translated="true">Spúšťam server Mosh na vzdialenom počítači…</string>
+  <string name="terminal_mosh_server_failed" tools:machine_translated="true">Nepodarilo sa spustiť server Mosh na vzdialenom počítači.</string>
+  <string name="terminal_mosh_client_failed" tools:machine_translated="true">Nepodarilo sa spustiť klienta Mosh.</string>
+  <string name="terminal_mosh_connected" tools:machine_translated="true">Spojenie Mosh úspešne nadviazané.</string>
+  <string name="terminal_mosh_error" tools:machine_translated="true">Chyba programu Mosh: %1$s</string>
+  <string name="hostpref_mosh_server_title" tools:machine_translated="true">Príkaz pre server Mosh</string>
+  <string name="hostpref_mosh_server_summary" tools:machine_translated="true">Vlastná cesta alebo príkaz pre server Mosh (ponechajte prázdne, ak chcete použiť predvolené nastavenie).</string>
+  <string name="hostpref_mosh_port_title" tools:machine_translated="true">Port UDP pre Mosh</string>
+  <string name="hostpref_mosh_port_summary" tools:machine_translated="true">Pevne nastavený port UDP pre program Mosh (hodnota 0 znamená automatický výber z rozsahu 60000–61000).</string>
+  <string name="hostpref_locale_title" tools:machine_translated="true">Nastavenie lokality</string>
+  <string name="hostpref_locale_summary" tools:machine_translated="true">Nastavenie lokality pre reláciu Mosh (napr. en_US.UTF-8).</string>
+  <string name="mosh_feature_title" tools:machine_translated="true">Mosh</string>
+  <string name="pref_mosh_release_title" tools:machine_translated="true">Verzia programu Mosh a zdrojový kód.</string>
+  <string name="pref_mosh_installing" tools:machine_translated="true">Pripravuje sa podpora pre Mosh…</string>
+  <string name="editor_discard_changes_title" tools:machine_translated="true">Zrušiť zmeny?</string>
+  <string name="editor_discard_changes_message" tools:machine_translated="true">Vaše úpravy sa stratia, ak odídete bez uloženia zmien.</string>
+  <string name="editor_discard" tools:machine_translated="true">Zrušiť zmeny</string>
+  <string name="editor_save" tools:machine_translated="true">Uložiť</string>
+  <string name="import_json_file_too_large" tools:machine_translated="true">Súbor JSON je príliš veľký na importovanie (maximálna povolená veľkosť je 8 MB).</string>
+  <string name="import_file_unavailable" tools:machine_translated="true">Nie je možné otvoriť vybraný súbor.</string>
+  <string name="profile_inline_images" tools:machine_translated="true">Vnorené obrázky</string>
+  <string name="inline_images_off" tools:machine_translated="true">Vypnúť.</string>
+  <string name="inline_images_ask" tools:machine_translated="true">Opýtajte sa.</string>
+  <string name="inline_images_on" tools:machine_translated="true">Zapnuté</string>
+  <string name="inline_images_prompt_title" tools:machine_translated="true">Zobraziť obrázky priamo v texte?</string>
+  <string name="inline_images_prompt_message" tools:machine_translated="true">Povoliť tomuto počítaču zobrazovať obrázky priamo v texte počas zvyšku tejto relácie?</string>
+  <string name="automation_load_failed" tools:machine_translated="true">Nepodarilo sa načítať automatizáciu.</string>
+  <string name="automation_save_failed" tools:machine_translated="true">Nepodarilo sa uložiť automatizáciu.</string>
+  <string name="automation_invalid_action" tools:machine_translated="true">Skontrolujte text, vzor, trvanie alebo vybrané nastavenie preposielania portov.</string>
+  <string name="automation_action_failed" tools:machine_translated="true">Operácia sa nepodarila.</string>
+  <string name="automation_timed_out" tools:machine_translated="true">Časový limit na čakanie na text bol prekročený.</string>
+  <string name="automation_buffer_overflow" tools:machine_translated="true">Predtým, ako automatizovaný systém stihol spracovať dáta, prišlo príliš veľké množstvo údajov.</string>
+  <string name="automation_no_session" tools:machine_translated="true">Táto operácia vyžaduje otvorené okno terminálu.</string>
+  <string name="automation_forward_missing" tools:machine_translated="true">Prepustenie portu chýba.</string>
+  <string name="automation_forward_unsupported" tools:machine_translated="true">Toto pripojenie nepodporuje automatické presmerovanie portov.</string>
+  <string name="automation_wait_text" tools:machine_translated="true">Počkajte na reťazec znakov.</string>
+  <string name="automation_send_text" tools:machine_translated="true">Odoslať reťazec.</string>
+  <string name="automation_send_key" tools:machine_translated="true">Odoslať špeciálny kláves.</string>
+  <string name="automation_delay" tools:machine_translated="true">Počkaj.</string>
+  <string name="automation_disconnect" tools:machine_translated="true">Odpojiť</string>
+  <string name="automation_enable_forward" tools:machine_translated="true">Povoliť presmerovanie portu.</string>
+  <string name="automation_disable_forward" tools:machine_translated="true">Zakázať presmerovanie portu.</string>
+  <string name="automation_add" tools:machine_translated="true">Pridať akciu</string>
+  <string name="automation_save" tools:machine_translated="true">Uložiť</string>
+  <string name="automation_edit" tools:machine_translated="true">Upraviť</string>
+  <string name="automation_delete" tools:machine_translated="true">Odstrániť</string>
+  <string name="automation_move_up" tools:machine_translated="true">Posuňte nahor.</string>
+  <string name="automation_move_down" tools:machine_translated="true">Posuňte nadol.</string>
+  <string name="automation_drag" tools:machine_translated="true">Potiahnutím zmeňte poradie.</string>
+  <string name="automation_cancel" tools:machine_translated="true">Zrušiť</string>
+  <string name="automation_text" tools:machine_translated="true">Text</string>
+  <string name="automation_regex" tools:machine_translated="true">Pravidelný výraz</string>
+  <string name="automation_regex_help" tools:machine_translated="true">Porovnáva prichádzajúci text bez formátovania ANSI. Regulárne výrazy podporujú syntax RE2; lookaround a spätné odkazy nie sú podporované.</string>
+  <string name="automation_duration" tools:machine_translated="true">Dĺžka trvania (v sekundách)</string>
+  <string name="automation_timeout" tools:machine_translated="true">Časový limit (v sekundách).</string>
+  <string name="automation_key" tools:machine_translated="true">Kláves</string>
+  <string name="automation_forward" tools:machine_translated="true">Prepustenie portu</string>
+  <string name="automation_failure" tools:machine_translated="true">Pri chybe.</string>
+  <string name="automation_stop" tools:machine_translated="true">Zastaviť automatizáciu.</string>
+  <string name="automation_continue" tools:machine_translated="true">Pokračovať</string>
+  <string name="automation_save_host" tools:machine_translated="true">Uložte hosťa, aby ste mohli nakonfigurovať automatizáciu.</string>
+  <string name="automation_progress" tools:machine_translated="true">Automatizácia: %1$d z celkového počtu %2$d.</string>
+  <string name="automation_failure_step" tools:machine_translated="true">Akcia č. %1$d: %2$s</string>
+  <string name="automation_cancel_run" tools:machine_translated="true">Zrušiť automatizáciu</string>
+  <string name="automation_key_enter" tools:machine_translated="true">Enter</string>
+  <string name="automation_key_tab" tools:machine_translated="true">Tab</string>
+  <string name="automation_key_escape" tools:machine_translated="true">Esc</string>
+  <string name="automation_key_backspace" tools:machine_translated="true">Spätná klávesa</string>
+  <string name="automation_key_delete" tools:machine_translated="true">Vymazať</string>
+  <string name="automation_key_up" tools:machine_translated="true">Šípka smerujúca nahor.</string>
+  <string name="automation_key_down" tools:machine_translated="true">Šípka smerujúca nadol.</string>
+  <string name="automation_key_left" tools:machine_translated="true">Šípka doľava</string>
+  <string name="automation_key_right" tools:machine_translated="true">Šípka doprava</string>
+  <string name="automation_key_home" tools:machine_translated="true">Home</string>
+  <string name="automation_key_end" tools:machine_translated="true">Koniec</string>
+  <string name="automation_key_insert" tools:machine_translated="true">Vložiť</string>
+  <string name="automation_key_page_up" tools:machine_translated="true">Strana nahor</string>
+  <string name="automation_key_page_down" tools:machine_translated="true">Strana nadol</string>
+  <string name="automation_key_function" tools:machine_translated="true">F %1$s</string>
+  <string name="automation_key_shift" tools:machine_translated="true">Tlačidlo Shift</string>
+  <string name="automation_seconds" tools:machine_translated="true">%1$.3f sekundy</string>
+  <plurals name="automation_count" tools:machine_translated="true">
+    <item quantity="one">%1$d akcia</item>
+    <item quantity="few">%1$d akcie</item>
+    <item quantity="many">%1$d akcie</item>
+    <item quantity="other">%1$d akcií</item>
+  </plurals>
+  <string name="host_status_unread_output" tools:machine_translated="true">Nezpracovaný výstup</string>
+  <string name="host_status_user_disconnected" tools:machine_translated="true">Odpojili ste sa od tohto zariadenia.</string>
+  <string name="host_status_session_exit" tools:machine_translated="true">Vzdialená relácia sa ukončila.</string>
+  <string name="host_status_remote_closed" tools:machine_translated="true">Server ukončil pripojenie. Môžete sa pripojiť znova.</string>
+  <string name="host_status_connection_lost" tools:machine_translated="true">Spojenie sa prerušilo. Môžete sa opätovne pripojiť.</string>
+  <string name="host_status_network_lost" tools:machine_translated="true">Stratilo sa sieťové pripojenie. Pripojte sa znova, keď bude sieť dostupná.</string>
+  <string name="host_status_auth_failed" tools:machine_translated="true">Overenie zlyhalo. Pred opätovným pripojením skontrolujte svoje používateľské meno, heslo alebo kľúč.</string>
+  <string name="host_status_connection_ended" tools:machine_translated="true">Spojenie sa ukončilo.</string>
+  <string name="host_status_action_required" tools:machine_translated="true">Pripojenie vyžaduje pozornosť.</string>
+  <string name="host_status_unread_explanation" tools:machine_translated="true">%1$s Otvorte konzolu, aby ste si prečítali zvyšok výstupu.</string>
+  <string name="hostpref_mosh_network_timeout_title" tools:machine_translated="true">Časový limit siete Mosh (sekundy)</string>
+  <string name="hostpref_mosh_network_timeout_summary" tools:machine_translated="true">Čas, po ktorý server čaká na aktualizácie od klienta, kým sa ukončí. Ak necháte pole prázdne, použije sa nastavenie servera alebo jeden týždeň; ak zadáte 0, funkcia automatického ukončenia sa vypne.</string>
+  <string name="hostpref_mosh_network_timeout_error" tools:machine_translated="true">Zadajte celé číslo od 0 do 2147483647, alebo nechajte pole prázdne.</string>
+  <string name="notification_channel_sessions" tools:machine_translated="true">Aktívne relácie</string>
+  <string name="notification_channel_attention" tools:machine_translated="true">Aktívne relácie, ktoré vyžadujú pozornosť.</string>
+  <string name="notification_channel_bells" tools:machine_translated="true">Zvukové signály terminálu</string>
+  <string name="notification_channel_connections" tools:machine_translated="true">Stratené pripojenia</string>
+  <string name="pref_notification_channels_title" tools:machine_translated="true">Spravujte kanály upozornení v nastaveniach.</string>
+  <string name="notification_summary" tools:machine_translated="true">%1$s · %2$s</string>
+  <string name="notification_connected" tools:machine_translated="true">Pripojené</string>
+  <string name="notification_connecting" tools:machine_translated="true">Prebieha pripájanie…</string>
+  <string name="notification_disconnected" tools:machine_translated="true">Odpojené</string>
+  <string name="notification_bell" tools:machine_translated="true">Zvukový signál terminálu</string>
+  <string name="notification_session_detail" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="notification_event_time" tools:machine_translated="true">%1$s · %2$s</string>
+  <string name="notification_mark_seen" tools:machine_translated="true">Označte ako prečítané.</string>
+  <string name="notification_mute_bells" tools:machine_translated="true">Vypnúť zvukové upozornenia.</string>
+  <string name="pref_connection_lost_notification_title" tools:machine_translated="true">Upozornenia o prerušení pripojenia</string>
+  <string name="pref_connection_lost_notification_summary" tools:machine_translated="true">Zobrazí sa hlásenie bez zvukového signálu, keď sa neočakávane preruší spojenie so session, ktorú práve nepozorujete.</string>
+  <plurals name="notification_connected_sessions" tools:machine_translated="true">
+    <item quantity="one">%d relácia pripojená</item>
+    <item quantity="few">%d relácie pripojené</item>
+    <item quantity="many">%d relácie pripojených</item>
+    <item quantity="other">%d relácií pripojených</item>
+  </plurals>
+  <plurals name="notification_attention_sessions" tools:machine_translated="true">
+    <item quantity="one">%d vyžaduje pozornosť</item>
+    <item quantity="few">%d vyžadujú pozornosť</item>
+    <item quantity="many">%d vyžaduje pozornosť</item>
+    <item quantity="other">%d vyžaduje pozornosť</item>
+  </plurals>
+  <plurals name="notification_more_sessions" tools:machine_translated="true">
+    <item quantity="one">+%d ďalšia relácia</item>
+    <item quantity="few">+%d ďalšie relácie</item>
+    <item quantity="many">+%d ďalšej relácie</item>
+    <item quantity="other">+%d ďalších relácií</item>
+  </plurals>
+  <string name="pref_connection_alerts_title" tools:machine_translated="true">Upozornenia na stratu pripojenia</string>
+  <string name="pref_connection_alerts_summary" tools:machine_translated="true">Zobraziť zvukové upozornenie a upozornenia na prerušenie pripojenia.</string>
+  <string name="pref_connection_alerts_disabled_summary" tools:machine_translated="true">Upozornenia na pripojenie sú vypnuté. Podpora pripojenia na pozadí zostáva zapnutá.</string>
+  <string name="pref_service_notification_visibility" tools:machine_translated="true">Systém Android samostatne riadi zobrazovanie upozornenia o prebiehajúcom pripojení, bez ohľadu na upozornenia týkajúce sa pripojenia.</string>
+  <string name="pref_notifications_blocked" tools:machine_translated="true">Systém Android zablokoval upozornenia pre aplikáciu ConnectBot. Podpora pripojenia na pozadí zostáva zapnutá.</string>
+  <string name="connection_alert_permission_title" tools:machine_translated="true">Upozornenia pri pripojení</string>
+  <string name="connection_alert_permission_message" tools:machine_translated="true">Povolenie upozornení umožňuje zobraziť pripojené zariadenia a prijímať zvukové signály a upozornenia o prerušení pripojenia. Aj bez tohto povolenia môžu pripojenia fungovať na pozadí.</string>
+  <string name="connection_alert_permission_denied_title" tools:machine_translated="true">Povoliť upozornenia</string>
+  <string name="connection_alert_permission_denied_message" tools:machine_translated="true">Zapnite upozornenia pre ConnectBot v nastaveniach systému Android, aby ste mohli vidieť pripojené zariadenia a dostávať upozornenia na zvukový signál terminálu a na prerušenie pripojenia. Podpora pripojenia na pozadí zostáva zapnutá.</string>
+  <string name="profile_bold_as_bright" tools:machine_translated="true">Tučné ako svetlé</string>
+  <string name="profile_bold_as_bright_summary" tools:machine_translated="true">Používať svetlé farby ANSI pre tučný text. Platí pre nové relácie terminálu.</string>
+  <string name="known_hosts_title" tools:machine_translated="true">Známi hostitelia</string>
+  <string name="hostpref_known_hosts_title" tools:machine_translated="true">Známe kľúče hostiteľa</string>
+  <string name="hostpref_known_hosts_summary" tools:machine_translated="true">Zobraziť, importovať alebo odstrániť dôveryhodné kľúče pre tohto hostiteľa.</string>
+  <string name="known_hosts_empty" tools:machine_translated="true">Neboli nájdení žiadni známi hostitelia.</string>
+  <string name="known_host_algorithm" tools:machine_translated="true">Algoritmus: %1$s</string>
+  <string name="known_host_delete" tools:machine_translated="true">Odstrániť známeho hostiteľa</string>
+  <string name="known_host_delete_confirm" tools:machine_translated="true">Odstrániť</string>
+  <string name="known_host_delete_title" tools:machine_translated="true">Odstrániť známeho hostiteľa?</string>
+  <string name="known_host_delete_message" tools:machine_translated="true">Kľúč pre %1$s bude potrebné znova overiť pri ďalšom pripojení.</string>
+  <string name="known_hosts_error" tools:machine_translated="true">Nepodarilo sa aktualizovať zoznam známych hostiteľov.</string>
+  <string name="known_host_import" tools:machine_translated="true">Importovať kľúč hostiteľa</string>
+  <string name="known_host_import_title" tools:machine_translated="true">Importovať kľúč hostiteľa</string>
+  <string name="known_host_import_key_label" tools:machine_translated="true">Verejný kľúč OpenSSH</string>
+  <string name="known_host_import_help" tools:machine_translated="true">Vložte celý verejný kľúč, napríklad „ssh-ed25519 AAAA…“. Samotná kontrolná suma (otlačok) sa nedá importovať.</string>
+  <string name="known_host_import_invalid" tools:machine_translated="true">Zadajte platný verejný kľúč OpenSSH. Použitý algoritmus a zakódovaný kľúč musia byť zhodné.</string>
+  <string name="known_host_import_confirm" tools:machine_translated="true">Importovať</string>
+  <string name="logs_exit_history" tools:machine_translated="true">Nedávne ukončenia procesov</string>
+  <string name="logs_exit_history_empty" tools:machine_translated="true">Nedostupné žiadne záznamy o ukončení procesov.</string>
+  <string name="logs_exit_history_unavailable" tools:machine_translated="true">História ukončenia procesov nie je dostupná.</string>
+  <string name="logs_exit_description_unavailable" tools:machine_translated="true">Žiadny popis nie je k dispozícii.</string>
+  <string name="logs_exit_details" tools:machine_translated="true">Čas: %1$s\nProces: %2$s (PID %3$d)\nDôvod: %4$s (%5$d)\nStav/signál: %6$d\nPopis: %7$s\nPosledná nameraná pamäť: PSS %8$d kB, RSS %9$d kB</string>
+  <string name="save_tombstone" tools:machine_translated="true">Uložiť záznam o páde systému</string>
+  <string name="tombstone_save_info" tools:machine_translated="true">Uložte najnovší dostupný záznam o páde natívneho kódu na vami zvolené miesto.</string>
+  <string name="tombstone_saved" tools:machine_translated="true">Súbor so záznamom o páde bol uložený.</string>
+  <string name="tombstone_unavailable" tools:machine_translated="true">Žiadny natívny záznam o páde aplikácie nie je k dispozícii. Android ho mohol už odstrániť.</string>
+  <string name="tombstone_save_failed" tools:machine_translated="true">Nepodarilo sa uložiť záznam o páde.</string>
+  <string name="pubkey_import_save_failed" tools:machine_translated="true">Nepodarilo sa uložiť kľúč. Skúste použiť iný názov alebo sa pokúste uložiť znova.</string>
+  <string name="shortcut_create_failed" tools:machine_translated="true">Nepodarilo sa vytvoriť odkaz. Skúste to znova.</string>
+  <string name="terminal_jump_cycle" tools:machine_translated="true">Reťazec prechodových hostiteľov obsahuje cyklus. Skontrolujte nastavenia prechodových hostiteľov.</string>
+  <string name="terminal_jump_too_deep" tools:machine_translated="true">Reťazec prechodových hostiteľov prekročil limit 32 hostiteľov.</string>
+  <string name="telnet_echo_title" tools:machine_translated="true">Lokálne zobrazenie zadaného textu.</string>
+  <string name="telnet_echo_summary" tools:machine_translated="true">Vyberte, či sa zadaný text má zobrazovať lokálne. Ak je táto možnosť trvalo zapnutá, môže dôjsť k duplikácii textu, keď server ho odosiela späť.</string>
+  <string name="telnet_echo_auto" tools:machine_translated="true">Automatický</string>
+  <string name="telnet_echo_on" tools:machine_translated="true">Vždy zapnuté.</string>
+  <string name="telnet_echo_off" tools:machine_translated="true">Vždy vypnuté.</string>
+  <string name="telnet_negotiation_title" tools:machine_translated="true">Spustenie vyjednávania</string>
+  <string name="telnet_negotiation_summary" tools:machine_translated="true">Pri pripojení vyjednávajte o možnostiach terminálu, alebo počkajte, kým ich server nevyžiada.</string>
+  <string name="telnet_negotiation_interactive" tools:machine_translated="true">Vyjednávajte pri pripojení.</string>
+  <string name="telnet_negotiation_passive" tools:machine_translated="true">Počkajte na server.</string>
+  <string name="telnet_nonbinary_title" tools:machine_translated="true">Dáta, ktoré nie sú v binárnom formáte.</string>
+  <string name="telnet_nonbinary_summary" tools:machine_translated="true">Ak server nepodporuje binárny režim, povoľte použitie starších osembitových kódov alebo vyžadujte použitie kódovania ASCII. Obe strany musia používať rovnaké kódovanie.</string>
+  <string name="telnet_nonbinary_legacy" tools:machine_translated="true">Povoliť používanie starších osembitových znakov.</string>
+  <string name="telnet_nonbinary_ascii" tools:machine_translated="true">Vyžaduje sa kódovanie ASCII.</string>
+  <string name="telnet_newline_title" tools:machine_translated="true">Vložené konce riadkov</string>
+  <string name="telnet_newline_summary" tools:machine_translated="true">Mimo binárneho režimu preveďte vložené znaky LF na CRLF alebo ponechajte znaky LF. Toto platí aj pre automatizovaný text.</string>
+  <string name="telnet_newline_crlf" tools:machine_translated="true">Preveďte znak LF na znak CRLF.</string>
+  <string name="telnet_newline_lf" tools:machine_translated="true">Zachovať znak LF.</string>
+  <string name="telnet_ascii_input_rejected" tools:machine_translated="true">Vstup nebol odoslaný. Toto pripojenie vyžaduje používanie formátu ASCII, kým server neaktivuje binárny režim.</string>
+  <string name="telnet_input_rejected" tools:machine_translated="true">Vstup sa nepodarilo odoslať na tento server Telnet.</string>
+  <string name="terminal_connection_failed" tools:machine_translated="true">Pripojenie sa nepodarilo.</string>
+  <string name="terminal_connected" tools:machine_translated="true">Pripojené.</string>
+  <string name="terminal_auth_success" tools:machine_translated="true">Overenie úspešné.</string>
+  <string name="terminal_session_failed" tools:machine_translated="true">Nepodarilo sa otvoriť SSH spojenie.</string>
+  <string name="terminal_pty_rejected" tools:machine_translated="true">SSH server zamietol žiadosť o prístup do terminálu.</string>
+  <string name="terminal_shell_rejected" tools:machine_translated="true">SSH server zamietol žiadosť o spustenie shellu.</string>
+  <string name="console_menu_connection_info" tools:machine_translated="true">Informácie o pripojení</string>
+  <string name="connection_info_protocol" tools:machine_translated="true">Protokol</string>
+  <string name="connection_info_host" tools:machine_translated="true">Hostiteľ</string>
+  <string name="connection_info_port" tools:machine_translated="true">Port</string>
+  <string name="connection_info_ssh_port" tools:machine_translated="true">Port SSH</string>
+  <string name="connection_info_username" tools:machine_translated="true">Používateľské meno</string>
+  <string name="connection_info_status" tools:machine_translated="true">Stav</string>
+  <string name="connection_info_connecting" tools:machine_translated="true">Prebieha pripájanie.</string>
+  <string name="connection_info_connected" tools:machine_translated="true">Pripojené</string>
+  <string name="connection_info_disconnected" tools:machine_translated="true">Odpojené.</string>
+  <string name="connection_info_local_address" tools:machine_translated="true">Lokálna adresa</string>
+  <string name="connection_info_ssh_bootstrap" tools:machine_translated="true">Podrobnosti o počiatočnej fáze SSH, ktorá sa používa na spustenie programu Mosh, a nie o aktuálnom pripojení Mosh.</string>
+  <string name="connection_info_ssh_negotiation" tools:machine_translated="true">Podrobnosti o vyjednávaní algoritmov prostredníctvom pripojenia SSH.</string>
+  <string name="connection_info_unavailable" tools:machine_translated="true">Nie sú dostupné žiadne informácie o prebiehajúcom vyjednávaní pripojenia SSH.</string>
+  <string name="connection_info_key_exchange" tools:machine_translated="true">Výmena kľúčov</string>
+  <string name="connection_info_host_key" tools:machine_translated="true">Kľúč hostiteľa servera</string>
+  <string name="connection_info_cipher_outbound" tools:machine_translated="true">Šifrovanie: od klienta k serveru</string>
+  <string name="connection_info_cipher_inbound" tools:machine_translated="true">Šifrovanie: od servera k klientovi</string>
+  <string name="connection_info_mac_outbound" tools:machine_translated="true">Integrita: od klienta k serveru</string>
+  <string name="connection_info_mac_inbound" tools:machine_translated="true">Integrita: od servera k klientovi</string>
+  <string name="connection_info_integrated_mac" tools:machine_translated="true">Integrované so šifrovaním.</string>
+  <string name="connection_info_post_quantum" tools:machine_translated="true">Výmena kľúčov s postkvantovou bezpečnosťou</string>
+  <string name="connection_info_yes" tools:machine_translated="true">Áno.</string>
+  <string name="connection_info_no" tools:machine_translated="true">Nie.</string>
+  <string name="connection_info_port_forwards" tools:machine_translated="true">Presmerovanie portov</string>
+  <string name="connection_info_configured_source" tools:machine_translated="true">Konfigurovaný zdroj.</string>
+  <string name="connection_info_bound_port" tools:machine_translated="true">Priradený port</string>
+  <string name="connection_info_not_bound" tools:machine_translated="true">Nie je aktivovaný.</string>
+  <string name="connection_info_forward_status" tools:machine_translated="true">Stav preposielania</string>
+  <string name="connection_info_forward_active" tools:machine_translated="true">Aktívne</string>
+  <string name="connection_info_forward_inactive" tools:machine_translated="true">Neaktívny</string>
+  <string name="connection_info_forward_destination" tools:machine_translated="true">Cieľová adresa</string>
+  <string name="crypto_policy_title" tools:machine_translated="true">Kryptografická zásada</string>
+  <string name="crypto_policy_default" tools:machine_translated="true">Predvolené</string>
+  <string name="crypto_policy_future" tools:machine_translated="true">Budúcnosť</string>
+  <string name="crypto_policy_legacy" tools:machine_translated="true">Pôvodné/Staršie</string>
+  <string name="crypto_policy_fips" tools:machine_translated="true">Algoritmy FIPS</string>
+  <string name="crypto_policy_custom" tools:machine_translated="true">Vlastné nastavenie.</string>
+  <string name="crypto_policy_default_subtitle" tools:machine_translated="true">Odporúčané algoritmy a veľkosti kľúčov.</string>
+  <string name="crypto_policy_future_subtitle" tools:machine_translated="true">Vyžadujte výmenu kľúčov odolných voči kvantovým počítačom.</string>
+  <string name="crypto_policy_fips_subtitle" tools:machine_translated="true">Obmedzte používané algoritmy; tieto algoritmy nie sú certifikované podľa štandardu FIPS.</string>
+  <string name="crypto_policy_legacy_subtitle" tools:machine_translated="true">Povoliť používanie starších algoritmov pre zachovanie kompatibility.</string>
+  <string name="crypto_policy_custom_subtitle" tools:machine_translated="true">Vyberte algoritmy a minimálne veľkosti kľúčov.</string>
+  <string name="crypto_policy_default_summary" tools:machine_translated="true">Moderné algoritmy a požiadavky na dĺž kľúčov, ktoré zabezpečuje knižnica SSH.</string>
+  <string name="crypto_policy_future_summary" tools:machine_translated="true">Vyžaduje hybridnú výmenu kľúčov odolnú voči kvantovým útokom, 256-bitové šifrovacie kľúče a silnejšie kľúče RSA.</string>
+  <string name="crypto_policy_fips_summary" tools:machine_translated="true">Obmedzuje výber algoritmov; neposkytuje možnosť overenia podľa štandardu FIPS.</string>
+  <string name="crypto_policy_legacy_summary" tools:machine_translated="true">Umožňuje používať staršie algoritmy a kratšie kľúče RSA a DH pre zachovanie kompatibility. Moderné algoritmy zostávajú preferované.</string>
+  <string name="crypto_policy_custom_summary" tools:machine_translated="true">Prispôsobte predvolené nastavenia. Výber algoritmov a minimálna dĺžka kľúča sú nezávislé.</string>
+  <string name="crypto_minimum_rsa" tools:machine_translated="true">Minimálny počet bitov RSA</string>
+  <string name="crypto_minimum_dh" tools:machine_translated="true">Minimálny počet bitov DH.</string>
+  <string name="crypto_inherit_bits" tools:machine_translated="true">Použiť predvolené nastavenie (%1$d bitov)</string>
+  <string name="crypto_minimum_summary" tools:machine_translated="true">Nechajte prázdne, aby sa použilo predvolené nastavenie. Platí aj pre algoritmy, ktoré boli výslovne povolené.</string>
+  <string name="crypto_minimum_invalid" tools:machine_translated="true">Zadajte minimálne 1024 bitov. Hodnota DH nesmie presiahnuť 8192 bitov.</string>
+  <string name="crypto_category_kex" tools:machine_translated="true">Algoritmy na výmenu kľúčov</string>
+  <string name="crypto_category_cipher" tools:machine_translated="true">Šifrovacie algoritmy</string>
+  <string name="crypto_category_mac" tools:machine_translated="true">Algoritmy na overovanie správy</string>
+  <string name="crypto_category_hostkey" tools:machine_translated="true">Algoritmy pre hostiteľské kľúče</string>
+  <string name="crypto_category_pubkey" tools:machine_translated="true">Algoritmy na overovanie pomocou verejného kľúča</string>
+  <string name="crypto_mode_title" tools:machine_translated="true">Režim výberu</string>
+  <string name="crypto_mode_default" tools:machine_translated="true">Použiť predvolené nastavenie.</string>
+  <string name="crypto_mode_delta" tools:machine_translated="true">Upraviť predvolené nastavenie</string>
+  <string name="crypto_mode_exact" tools:machine_translated="true">Používajte iba tieto.</string>
+  <string name="crypto_apply" tools:machine_translated="true">Použiť</string>
+  <string name="crypto_expression" tools:machine_translated="true">Výraz algoritmu</string>
+  <string name="crypto_expression_help" tools:machine_translated="true">Názvy oddelené čiarkami. V časti Upraviť predvolené nastavenia pridajte pred každý názov jeden z nasledujúcich znakov: ^ (pridajte na začiatok), + (pridajte na koniec) alebo - (vylúčte).</string>
+  <string name="crypto_expression_invalid" tools:machine_translated="true">Používajte jedinečné názvy SSH a jeden režim výberu. Zoznamy musia byť úplné a nesmú byť prázdne.</string>
+  <string name="crypto_effective_order" tools:machine_translated="true">Aktuálne poradie preferencií.</string>
+  <string name="crypto_algorithm_unavailable" tools:machine_translated="true">Nedostupné na tomto zariadení; zachované vo vašej konfigurácii.</string>
+  <string name="crypto_algorithm_filtered" tools:machine_translated="true">Vylúčené z dôvodu minimálnej požadovanej dĺžky kľúča.</string>
+  <string name="crypto_algorithm_default" tools:machine_translated="true">Povolené v predvolenom nastavení.</string>
+  <string name="crypto_algorithm_optional" tools:machine_translated="true">Dostupné; nie je povolené v predvolenom nastavení.</string>
+  <string name="crypto_prepend" tools:machine_translated="true">Uprednostniť ako prvé.</string>
+  <string name="crypto_append" tools:machine_translated="true">Pridať</string>
+  <string name="crypto_exclude" tools:machine_translated="true">Vylúčiť</string>
+  <string name="crypto_inherit" tools:machine_translated="true">Použiť predvolené nastavenie.</string>
+  <string name="crypto_reason_unsupported" tools:machine_translated="true">táto knižnica túto funkciu nepodporuje.</string>
+  <string name="crypto_reason_unavailable" tools:machine_translated="true">nedostupné, pretože sú nainštalované iné kryptografické moduly.</string>
+  <string name="crypto_reason_dh_small" tools:machine_translated="true">Skupina DH je menšia, ako je nakonfigurované minimum.</string>
+  <string name="crypto_reason_rsa_small" tools:machine_translated="true">kľúč alebo certifikát nespĺňa požiadavky politiky RSA alebo politiky certifikátov.</string>
+  <string name="crypto_connection_warning" tools:machine_translated="true">Upozornenie – %1$s: %2$s: %3$s – preskočené (%4$s).</string>
+  <string name="crypto_no_algorithms" tools:machine_translated="true">Kryptografická zásada neumožňuje používať žiadne algoritmy typu %1$s.</string>
+  <string name="crypto_policy_failed" tools:machine_translated="true">Kryptografická zásada pre %1$s zlyhala: %2$s</string>
+  <string name="crypto_policy_host" tools:machine_translated="true">Kryptografická zásada – %1$s</string>
+  <string name="crypto_minimums" tools:machine_translated="true">Minimálne veľkosti kľúčov</string>
+  <string name="crypto_minimum_values" tools:machine_translated="true">RSA: %1$d bitov; DH s konečným poľom: %2$d bitov</string>
+  <string name="crypto_show_effective_order" tools:machine_translated="true">Zobraziť preferované poradie algoritmov.</string>
+  <string name="crypto_hide_effective_order" tools:machine_translated="true">Skryť preferované nastavenia, ktoré už boli aplikované.</string>
+  <string name="crypto_change_algorithm_state" tools:machine_translated="true">Zmeniť stav pre %1$s</string>
+  <string name="crypto_states_help" tools:machine_translated="true">^ Uprednostniť prvý · + Pridať · ✓ Použiť predvolené nastavenie · − Vylúčiť</string>
+  <string name="keyboard_key_ctrl" tools:machine_translated="true">Ctrl</string>
+  <string name="keyboard_key_alt" tools:machine_translated="true">Alt</string>
+  <string name="keyboard_key_shift" tools:machine_translated="true">Shift</string>
+  <string name="keyboard_key_escape" tools:machine_translated="true">Esc</string>
+  <string name="keyboard_key_tab" tools:machine_translated="true">Kláves „Tab“</string>
+  <string name="keyboard_key_enter" tools:machine_translated="true">Stlačiť kláves Enter.</string>
+  <string name="keyboard_key_backspace" tools:machine_translated="true">Kláves „Späť“</string>
+  <string name="keyboard_key_delete" tools:machine_translated="true">Vymazať</string>
+  <string name="keyboard_key_insert" tools:machine_translated="true">Vložiť</string>
+  <string name="keyboard_key_arrow_up" tools:machine_translated="true">Šípka smerujúca nahor.</string>
+  <string name="keyboard_key_arrow_down" tools:machine_translated="true">↓</string>
+  <string name="keyboard_key_arrow_left" tools:machine_translated="true">←</string>
+  <string name="keyboard_key_arrow_right" tools:machine_translated="true">→</string>
+  <string name="keyboard_key_home" tools:machine_translated="true">Domov</string>
+  <string name="keyboard_key_end" tools:machine_translated="true">Koniec</string>
+  <string name="keyboard_key_page_up" tools:machine_translated="true">Strana nahor</string>
+  <string name="keyboard_key_page_down" tools:machine_translated="true">Strana nadol</string>
+  <string name="keyboard_key_text_input" tools:machine_translated="true">Vstup textu</string>
+  <string name="keyboard_key_toggle_compose" tools:machine_translated="true">Prepínanie klávesy pre zadávanie zložených znakov.</string>
+  <string name="keyboard_key_toggle_ime" tools:machine_translated="true">Klávesnica</string>
+  <string name="keyboard_key_f1" tools:machine_translated="true">F1</string>
+  <string name="keyboard_key_f2" tools:machine_translated="true">F2</string>
+  <string name="keyboard_key_f3" tools:machine_translated="true">F3</string>
+  <string name="keyboard_key_f4" tools:machine_translated="true">F4</string>
+  <string name="keyboard_key_f5" tools:machine_translated="true">F5</string>
+  <string name="keyboard_key_f6" tools:machine_translated="true">F6</string>
+  <string name="keyboard_key_f7" tools:machine_translated="true">F7</string>
+  <string name="keyboard_key_f8" tools:machine_translated="true">F8</string>
+  <string name="keyboard_key_f9" tools:machine_translated="true">F9</string>
+  <string name="keyboard_key_f10" tools:machine_translated="true">F10</string>
+  <string name="keyboard_key_f11" tools:machine_translated="true">F11</string>
+  <string name="keyboard_key_f12" tools:machine_translated="true">F12</string>
+  <string name="keyboard_settings_title" tools:machine_translated="true">Klávesnica terminálu</string>
+  <string name="keyboard_layouts" tools:machine_translated="true">Rozloženia klávesnice</string>
+  <string name="keyboard_macros" tools:machine_translated="true">Zdieľané makrá</string>
+  <string name="keyboard_missing_macro" tools:machine_translated="true">Chýba makro.</string>
+  <string name="keyboard_unsupported" tools:machine_translated="true">Nepodporovaná konfigurácia.</string>
+  <string name="keyboard_action_failed" tools:machine_translated="true">Operácia s klávesnicou zlyhala.</string>
+  <string name="keyboard_move_up" tools:machine_translated="true">Posuňte nahor.</string>
+  <string name="keyboard_move_down" tools:machine_translated="true">Posuňte sa nadol.</string>
+  <string name="keyboard_move_left" tools:machine_translated="true">Posuňte sa doľava.</string>
+  <string name="keyboard_move_right" tools:machine_translated="true">Posuňte doprava.</string>
+  <string name="keyboard_off" tools:machine_translated="true">Vypnuté.</string>
+  <string name="keyboard_once" tools:machine_translated="true">Ďalšia klávesa</string>
+  <string name="keyboard_locked" tools:machine_translated="true">Zamknuté.</string>
+  <string name="keyboard_new_layout" tools:machine_translated="true">Nové rozloženie.</string>
+  <string name="keyboard_new_macro" tools:machine_translated="true">Nová makrodefinícia.</string>
+  <string name="keyboard_copy_suffix" tools:machine_translated="true">(kopírovať)</string>
+  <string name="keyboard_back" tools:machine_translated="true">Späť</string>
+  <string name="keyboard_error" tools:machine_translated="true">Nepodarilo sa použiť zmenu: %1$s</string>
+  <string name="keyboard_add_layout" tools:machine_translated="true">Pridať rozloženie.</string>
+  <string name="keyboard_add_macro" tools:machine_translated="true">Pridať makro</string>
+  <string name="keyboard_edit" tools:machine_translated="true">Upraviť</string>
+  <string name="keyboard_duplicate" tools:machine_translated="true">Duplikát</string>
+  <string name="keyboard_delete" tools:machine_translated="true">Vymazať</string>
+  <string name="keyboard_default" tools:machine_translated="true">Použiť ako predvolené nastavenie pre aplikáciu.</string>
+  <string name="keyboard_used_by" tools:machine_translated="true">Používa sa v: %1$s</string>
+  <string name="keyboard_confirm" tools:machine_translated="true">Potvrdiť</string>
+  <string name="keyboard_confirm_message" tools:machine_translated="true">Použiť túto zmenu, ktorá môže spôsobiť stratu dát? Uložené úpravy rozloženia môžu byť stratené. Zdieľané makrá zostanú zachované pri obnovení rozloženia.</string>
+  <string name="keyboard_cancel" tools:machine_translated="true">Zrušiť</string>
+  <string name="keyboard_name" tools:machine_translated="true">Názov</string>
+  <string name="keyboard_width" tools:machine_translated="true">Šírka tlačidla (dp, platí pre všetky tlačidlá)</string>
+  <string name="keyboard_height" tools:machine_translated="true">Výška tlačidla (dp, platí pre všetky tlačidlá)</string>
+  <string name="keyboard_grid_help" tools:machine_translated="true">Ťuknite na kláves, aby ste ho upravili. Dotknite sa a podržte ho, potom ho potiahnite, aby ste ho presunuli. Potiahnite medzi sekciami, aby ste ho pripínili alebo odopínili. Veľkosť tlačidla sa vzťahuje na každú kláves.</string>
+  <string name="keyboard_drag_button" tools:machine_translated="true">Potiahnutím zmeňte poradie tlačidiel.</string>
+  <string name="keyboard_add_button" tools:machine_translated="true">Pridať kláves</string>
+  <string name="keyboard_visible" tools:machine_translated="true">Viditeľné</string>
+  <string name="keyboard_row" tools:machine_translated="true">Riadok (začína indexom 0)</string>
+  <string name="keyboard_column" tools:machine_translated="true">Stĺpec (začína indexom 0)</string>
+  <string name="keyboard_row_span" tools:machine_translated="true">Rozsah riadkov</string>
+  <string name="keyboard_column_span" tools:machine_translated="true">Rozsah stĺpcov</string>
+  <string name="keyboard_remove_button" tools:machine_translated="true">Odstrániť tlačidlo</string>
+  <string name="keyboard_save" tools:machine_translated="true">Uložiť</string>
+  <string name="keyboard_reset" tools:machine_translated="true">Obnoviť predvolené nastavenia.</string>
+  <string name="keyboard_use_default" tools:machine_translated="true">Použite predvolené nastavenie aplikácie.</string>
+  <string name="keyboard_visual_editor" tools:machine_translated="true">Vizualny editor</string>
+  <string name="keyboard_text_editor" tools:machine_translated="true">Textový editor</string>
+  <string name="keyboard_macro_help" tools:machine_translated="true">Jedna akcia na jeden riadok: key ctrl+b, text \"hello\", key enter, bytes 1b 5b 41. Text používa JSON formátovanie reťazcov.</string>
+  <string name="keyboard_steps" tools:machine_translated="true">Postupy pre makro.</string>
+  <string name="keyboard_add_text" tools:machine_translated="true">Pridajte text.</string>
+  <string name="keyboard_add_key" tools:machine_translated="true">Pridať kláves</string>
+  <string name="keyboard_add_bytes" tools:machine_translated="true">Pridajte bajty.</string>
+  <string name="keyboard_text" tools:machine_translated="true">Text, ktorý sa má odoslať.</string>
+  <string name="keyboard_bytes" tools:machine_translated="true">Presné hodnoty bajtov (hexadecimálne)</string>
+  <string name="keyboard_character" tools:machine_translated="true">Znak</string>
+  <string name="terminal_key_space" tools:machine_translated="true">Medzera</string>
+  <string name="terminal_key_keypad" tools:machine_translated="true">Kláves %1$s</string>
+  <string name="keyboard_button_label" tools:machine_translated="true">Popis tlačidla</string>
+  <string name="keyboard_preset_citrus" tools:machine_translated="true">Citrus</string>
+  <string name="keyboard_preset_citrus_subtitle" tools:machine_translated="true">Kompaktné ovládacie prvky terminálu.</string>
+  <string name="keyboard_preset_last_stop" tools:machine_translated="true">Posledná zastávka</string>
+  <string name="keyboard_preset_last_stop_subtitle" tools:machine_translated="true">Priestorné ovládacie prvky terminálu.</string>
+  <string name="keyboard_preset_claw" tools:machine_translated="true">Pazúr</string>
+  <string name="keyboard_preset_claw_subtitle" tools:machine_translated="true">Optimalizované pre Claude Code.</string>
+  <string name="keyboard_preset_scribe" tools:machine_translated="true">Scribe</string>
+  <string name="keyboard_preset_scribe_subtitle" tools:machine_translated="true">Optimalizované pre rozhranie príkazového riadka Codex.</string>
+  <string name="keyboard_choose_preset" tools:machine_translated="true">Vyberte preddefinované nastavenie klávesnice.</string>
+  <string name="keyboard_original_layout" tools:machine_translated="true">Klasické rozloženie klávesnice CB</string>
+  <string name="keyboard_fit_to_width" tools:machine_translated="true">Prispôsobiť šírke.</string>
+  <string name="keyboard_layer" tools:machine_translated="true">Vrstva %1$d</string>
+  <string name="keyboard_layer_short" tools:machine_translated="true">Vrstva %1$d</string>
+  <string name="keyboard_add_layer_switch" tools:machine_translated="true">Prepínanie vrstiev</string>
+  <string name="keyboard_layer_destination" tools:machine_translated="true">Cieľová vrstva</string>
+  <string name="keyboard_layer_next" tools:machine_translated="true">Nasledujúca vrstva, ktorá nie je prázdna.</string>
+  <string name="keyboard_fn" tools:machine_translated="true">FN</string>
+  <string name="keyboard_layer_empty" tools:machine_translated="true">Cieľová vrstva je prázdna.</string>
+  <string name="keyboard_action_stop" tools:machine_translated="true">Zastaviť</string>
+  <string name="keyboard_action_history" tools:machine_translated="true">Hist.</string>
+  <string name="keyboard_action_mode" tools:machine_translated="true">Režim</string>
+  <string name="keyboard_action_newline" tools:machine_translated="true">Nový riadok</string>
+  <string name="keyboard_action_log" tools:machine_translated="true">Záznam</string>
+  <string name="keyboard_action_edit" tools:machine_translated="true">Upraviť</string>
+  <string name="keyboard_action_copy" tools:machine_translated="true">Kopírovať</string>
+  <string name="keyboard_key_paste" tools:machine_translated="true">Vložiť</string>
+  <string name="keyboard_shortcut_description" tools:machine_translated="true">%1$s (%2$s)</string>
+  <string name="keyboard_action_stop_full" tools:machine_translated="true">Prerušiť</string>
+  <string name="keyboard_action_history_full" tools:machine_translated="true">Hľadať v histórii príkazov</string>
+  <string name="keyboard_action_mode_full" tools:machine_translated="true">Prechádzajte medzi režimami povolení.</string>
+  <string name="keyboard_action_newline_full" tools:machine_translated="true">Vložiť nový riadok</string>
+  <string name="keyboard_action_log_full" tools:machine_translated="true">Prepnúť zobrazenie prepisu.</string>
+  <string name="keyboard_action_edit_full" tools:machine_translated="true">Otvoriť externý editor</string>
+  <string name="keyboard_action_copy_full" tools:machine_translated="true">Kopírovať odpoveď</string>
+  <string name="macro_assign" tools:machine_translated="true">Priradiť makro</string>
+  <string name="macro_import" tools:machine_translated="true">Importovať makro</string>
+  <string name="macro_export" tools:machine_translated="true">Exportovať makro</string>
+  <string name="macro_none" tools:machine_translated="true">Nenájdené žiadne uložené makrá.</string>
+  <string name="automation_run_macro" tools:machine_translated="true">Spustiť makro</string>
+  <string name="macro_choose" tools:machine_translated="true">Vyberte makro.</string>
+  <string name="macro_manage" tools:machine_translated="true">Spravujte makrá.</string>
+  <string name="keyboard_selected" tools:machine_translated="true">Vybrané</string>
+  <string name="keyboard_app_default" tools:machine_translated="true">Predvolené nastavenie aplikácie</string>
+  <string name="keyboard_select" tools:machine_translated="true">Použite toto.</string>
+  <string name="keyboard_change" tools:machine_translated="true">Zmeniť rozloženie.</string>
+  <string name="keyboard_customize" tools:machine_translated="true">Prispôsobiť</string>
+  <string name="keyboard_edit_shared" tools:machine_translated="true">Uprav zdieľané rozloženie.</string>
+  <string name="keyboard_make_default" tools:machine_translated="true">Použiť ako predvolené nastavenie pre aplikáciu.</string>
+  <string name="keyboard_saving" tools:machine_translated="true">Ukladám…</string>
+  <string name="keyboard_context_name" tools:machine_translated="true">%1$s – %2$s</string>
+  <string name="keyboard_copy_name" tools:machine_translated="true">Vlastné</string>
+  <string name="keyboard_reset_inherited" tools:machine_translated="true">Použite predvolenú klávesnicu.</string>
+  <string name="keyboard_inherit_named" tools:machine_translated="true">%1$s – %2$s</string>
+  <string name="keyboard_from_profile" tools:machine_translated="true">Z profilu „%1$s“</string>
+  <string name="keyboard_advanced" tools:machine_translated="true">Pokročilé</string>
+  <string name="keyboard_usage_layout" tools:machine_translated="true">Klávesnica: %1$s</string>
+  <string name="keyboard_usage_automation" tools:machine_translated="true">Automatizácia po prihlásení: %1$s</string>
+  <string name="keyboard_usage_profile" tools:machine_translated="true">Profil: %1$s</string>
+  <string name="keyboard_usage_host" tools:machine_translated="true">Hostiteľ: %1$s</string>
+  <string name="keyboard_delete_layout_title" tools:machine_translated="true">Vymazať rozloženie „%1$s“?</string>
+  <string name="keyboard_delete_macro_title" tools:machine_translated="true">Vymazať makro „%1$s“?</string>
+  <string name="keyboard_delete_layout_message" tools:machine_translated="true">Počítače a profily, ktoré používajú toto rozloženie, budú namiesto toho používať predvolené rozloženie klávesnice. Ak je toto predvolené rozloženie aplikácie, iné rozloženie sa stane predvoleným.</string>
+  <string name="keyboard_delete_macro_message" tools:machine_translated="true">Týmto sa makro odstráni zo zdieľanej knižnice.</string>
+  <string name="keyboard_reset_message" tools:machine_translated="true">Obnoviť pôvodné nastavenie kláves a rozloženie? Zmeny sa uplatnia po uložení. Zdieľané makrá zostanú zachované.</string>
+  <string name="macro_shared_title" tools:machine_translated="true">Upraviť zdieľané makro?</string>
+  <string name="macro_shared_message" tools:machine_translated="true">Táto makro je už inde používaná. Vytvorte si jej samostatnú kópiu alebo upravte zdieľanú verziu pre všetkých používateľov.</string>
+  <string name="macro_make_copy" tools:machine_translated="true">Vytvorte kópiu.</string>
+  <string name="macro_edit_shared" tools:machine_translated="true">Uprav zdieľané makro.</string>
+  <string name="macro_global_save_notice" tools:machine_translated="true">Aktualizácie sa ukladajú globálne pre túto makro, všade, kde sa používa, aj keď neskôr editor, v ktorom sa nachádza, zatvoríte.</string>
+  <string name="macro_remove_uses_first" tools:machine_translated="true">Pred vymazaním tohto makra odstráňte alebo predefinujte tieto použitia.</string>
+  <string name="keyboard_session_only" tools:machine_translated="true">Táto relácia</string>
+  <string name="keyboard_read_only" tools:machine_translated="true">Tento systém je v režime iba na čítanie. Jeho klávesnica sa nedá meniť.</string>
+  <string name="keyboard_manage_layouts" tools:machine_translated="true">Spravujte rozloženia.</string>
+  <string name="keyboard_done" tools:machine_translated="true">Hotovo.</string>
+  <string name="automation_draft_host" tools:machine_translated="true">Tieto kroky sa uložia spolu s novým hostiteľom.</string>
+  <string name="automation_no_forwards_new_host" tools:machine_translated="true">Uložte tento host a pridajte presmerovania portov pred použitím akcie presmerovania.</string>
+  <string name="keyboard_action_type" tools:machine_translated="true">Akcia</string>
+  <string name="keyboard_action_key" tools:machine_translated="true">Tlačidlo</string>
+  <string name="keyboard_action_macro" tools:machine_translated="true">Makro</string>
+  <string name="keyboard_action_modifier" tools:machine_translated="true">Modifikátor</string>
+  <string name="keyboard_action_app" tools:machine_translated="true">Akcia aplikácie</string>
+  <string name="keyboard_action_layer" tools:machine_translated="true">Prepni vrstvu.</string>
+  <string name="keyboard_usage_shared_layout" tools:machine_translated="true">Zdieľané rozloženie: ukladanie aktualizácií pre všetkých používateľov.</string>
+  <string name="keyboard_layout_unavailable" tools:machine_translated="true">Táto klávesnica nie je momentálne dostupná.</string>
+  <string name="keyboard_grid_advanced_help" tools:machine_translated="true">Riadky a stĺpce začínajú indexom 0 v každej sekcii. Klávesy majú výšku jedného riadka. Rozsah stĺpcov určuje, koľko buniek kláves zaberá.</string>
+  <string name="keyboard_appearance" tools:machine_translated="true">Vzhľad</string>
+  <string name="keyboard_background_color" tools:machine_translated="true">Farba pozadia</string>
+  <string name="keyboard_text_color" tools:machine_translated="true">Farba textu</string>
+  <string name="keyboard_outline_color" tools:machine_translated="true">Farba obrysu</string>
+  <string name="keyboard_color_value" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="keyboard_theme_color" tools:machine_translated="true">Predvolené nastavenie vzhľadu</string>
+  <string name="keyboard_background_opacity" tools:machine_translated="true">Nepriehľadnosť pozadia: %1$d %%</string>
+  <string name="keyboard_outlined" tools:machine_translated="true">So zvýrazneným okrajom.</string>
+  <string name="keyboard_outline_thickness" tools:machine_translated="true">Hrúbka obrysu: %1$.1f dp</string>
+  <string name="keyboard_reset_appearance" tools:machine_translated="true">Obnoviť vzhľad</string>
+  <string name="keyboard_appearance_state_help" tools:machine_translated="true">Aktívne modifikátory a prepínače vrstiev používajú vizuálne zvýraznenie, ktoré zodpovedá aktuálnemu vzhľadu.</string>
+  <string name="keyboard_behavior" tools:machine_translated="true">Funkcie</string>
+  <string name="keyboard_repeat_on_hold" tools:machine_translated="true">Opakovať, kým je stlačené</string>
+  <string name="keyboard_repeat_default" tools:machine_translated="true">Použite predvolené nastavenie pre opakovanie.</string>
+  <string name="keyboard_haptics_app_setting" tools:machine_translated="true">Nastavenie aplikácie</string>
+  <string name="keyboard_haptics_on" tools:machine_translated="true">Zapnuté</string>
+  <string name="keyboard_haptics_off" tools:machine_translated="true">Vyp.</string>
+  <string name="keyboard_haptics_value" tools:machine_translated="true">Haptická odozva: %1$s</string>
+  <string name="keyboard_pinned_section" tools:machine_translated="true">Pridelené klávesy</string>
+  <string name="keyboard_scrolling_section" tools:machine_translated="true">Klávesy, ktoré sa dajú posúvať.</string>
+  <string name="keyboard_drop_section" tools:machine_translated="true">Preťahujte tu klávesy.</string>
+  <string name="keyboard_pin_to_right" tools:machine_translated="true">Pripevniť vpravo.</string>
+  <string name="keyboard_navigation_summary" tools:machine_translated="true">Vyberte si rozloženie, upravte si klávesy a spravujte makrá.</string>
+  <string name="keyboard_edit_layout_title" tools:machine_translated="true">Upraviť rozloženie</string>
+  <string name="keyboard_edit_key_title" tools:machine_translated="true">Upraviť názov tlačidla</string>
+  <string name="keyboard_layout_settings" tools:machine_translated="true">Nastavenia rozloženia</string>
+  <string name="keyboard_mode_scrollable" tools:machine_translated="true">Posúvateľné</string>
+  <string name="keyboard_mode_fit" tools:machine_translated="true">Prispôsobiť šírke.</string>
+  <string name="keyboard_dimensions_summary" tools:machine_translated="true">%1$s · %2$s × %3$s dp</string>
+  <string name="keyboard_canvas_title" tools:machine_translated="true">Klávesnica</string>
+  <string name="keyboard_canvas_hint" tools:machine_translated="true">Ťuknite na položku, aby ste ju upravili · Podržte a potiahnite, aby ste ju presunuli.</string>
+  <string name="keyboard_pinned_hint" tools:machine_translated="true">Pridružené klávesy zostávajú na konci klávesnice (v rozhraniach, kde sa text číta zprava doľava, sú umiestnené vľavo).</string>
+  <string name="keyboard_scrolling_hint" tools:machine_translated="true">Potiahnite kláves na paneli „Prichytené klávesy“, aby zostala na konci klávesnice. Potiahnite ju späť na panel „Klávesy, ktoré sa dajú posúvať“, aby ste ju odprichytili.</string>
+  <string name="keyboard_group_expanded" tools:machine_translated="true">Rozšírené</string>
+  <string name="keyboard_group_collapsed" tools:machine_translated="true">Zbalené.</string>
+  <string name="keyboard_edit_copy" tools:machine_translated="true">Upravte kópiu.</string>
+  <string name="keyboard_continue_editing" tools:machine_translated="true">Pokračujte v úprave.</string>
+  <string name="keyboard_copy_help" tools:machine_translated="true">Vytvorí rozloženie pre %1$s. Ostatní používatelia si ponechajú svoje aktuálne rozloženie.</string>
+  <string name="keyboard_parent_save_hint" tools:machine_translated="true">Zmeny sa uplatnia, keď uložíte tento hostiteľ alebo profil.</string>
+  <string name="keyboard_key_save_hint" tools:machine_translated="true">Uloženie tohto nastavenia aktualizuje návrh rozloženia. Uložte rozloženie, aby ste si zachovali svoje zmeny.</string>
+  <string name="keyboard_placement" tools:machine_translated="true">Umiestnenie</string>
+  <string name="keyboard_show_key" tools:machine_translated="true">Zobraziť kláves</string>
+  <string name="keyboard_pin_choice" tools:machine_translated="true">Pripevnené na konci.</string>
+  <string name="keyboard_change_shortcut" tools:machine_translated="true">Zmeniť skratku.</string>
+  <string name="keyboard_action_help" tools:machine_translated="true">Vyberte, čo sa má stať, keď stlačíte toto tlačidlo.</string>
+  <string name="keyboard_appearance_summary" tools:machine_translated="true">Pozadie, text a obrys.</string>
+  <string name="keyboard_behavior_summary" tools:machine_translated="true">%1$s · Haptická spätná väzba: %2$s</string>
+  <string name="keyboard_repeat_off" tools:machine_translated="true">Stlačte raz.</string>
+  <string name="keyboard_repeat_on" tools:machine_translated="true">Opakuje sa, pokiaľ je stlačené.</string>
+  <string name="keyboard_advanced_summary" tools:machine_translated="true">Riadok, stĺpec a šírka klávesy.</string>
+  <string name="keyboard_usage_count" tools:machine_translated="true">Používajú %1$d</string>
+  <string name="keyboard_remove_key_message" tools:machine_translated="true">Odstrániť túto klávesu z návrhu rozloženia?</string>
+  <string name="keyboard_key_discard_title" tools:machine_translated="true">Použiť zmeny kláves?</string>
+  <string name="keyboard_key_discard_message" tools:machine_translated="true">Použite tieto zmeny na rozloženie alebo ich zrušte.</string>
+  <string name="keyboard_apply_key" tools:machine_translated="true">Použiť zmeny.</string>
+  <string name="keyboard_library_edit" tools:machine_translated="true">Upraviť rozloženie.</string>
+  <string name="keyboard_key_type" tools:machine_translated="true">Kláves alebo skratka</string>
+  <string name="keyboard_preview_label" tools:machine_translated="true">Ukážka</string>
+  <string name="keyboard_own_layout" tools:machine_translated="true">Vlastné nastavenie.</string>
+  <string name="keyboard_inherited_selection" tools:machine_translated="true">Použite preddefinované rozloženie.</string>
+  <string name="keyboard_more_layout_actions" tools:machine_translated="true">Akcie pre usporiadanie prvkov</string>
+  <string name="keyboard_outline_preview" tools:machine_translated="true">Náhľad farieb</string>
+  <string name="keyboard_empty_layer" tools:machine_translated="true">Pridajte kláves, ktorý spustí túto vrstvu.</string>
+  <string name="keyboard_immediate_hint" tools:machine_translated="true">Zmeny sa uplatnia v tomto termináli po uložení rozloženia.</string>
+  <string name="keyboard_shared_confirm" tools:machine_translated="true">Uložením tohto rozloženia sa aktualizuje pre všetkých používateľov. Namiesto toho môžete upraviť jeho kópiu.</string>
+  <string name="keyboard_shared_title" tools:machine_translated="true">Upraviť zdieľané rozloženie klávesnice?</string>
+  <string name="keyboard_this_configuration" tools:machine_translated="true">toto nastavenie</string>
+  <string name="keyboard_builtin_presets" tools:machine_translated="true">Preddefinované šablóny</string>
+  <string name="keyboard_builtin_presets_help" tools:machine_translated="true">Preddefinované nastavenia zostávajú nezmenené. Úpravou vytvoríte vlastnú kópiu.</string>
+  <string name="keyboard_builtin_preset" tools:machine_translated="true">Preddefinované nastavenie.</string>
+  <string name="pref_zmodem_title" tools:machine_translated="true">Povoliť prenosy pomocou protokolu Z-Modem.</string>
+  <string name="pref_zmodem_summary" tools:machine_translated="true">Zistí požiadavky na nahrávanie a sťahovanie súborov z diaľky prostredníctvom protokolov SSH a Telnet.</string>
+  <string name="zmodem_title" tools:machine_translated="true">Prenos súboru pomocou protokolu Z-Modem.</string>
+  <string name="zmodem_progress" tools:machine_translated="true">%1$s: %2$d bajtov</string>
+  <string name="zmodem_cancel" tools:machine_translated="true">Zrušiť prenos</string>
+  <string name="zmodem_select" tools:machine_translated="true">Vyberte súbory alebo priečinok na uloženie.</string>
+  <string name="zmodem_failed" tools:machine_translated="true">Prenos súboru sa nepodaril.</string>
+  <string name="zmodem_dismiss" tools:machine_translated="true">Zavrieť</string>
+  <string name="zmodem_progress_total" tools:machine_translated="true">%1$s: %2$d / %3$d bajtov</string>
+  <string name="zmodem_cancelling" tools:machine_translated="true">Prenos sa ruší…</string>
 </resources>

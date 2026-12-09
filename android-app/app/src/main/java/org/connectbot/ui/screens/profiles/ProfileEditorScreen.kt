@@ -27,31 +27,28 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExposedDropdownMenu
 import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
-import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.rememberSliderState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -62,18 +59,25 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import org.connectbot.BuildConfig
 import org.connectbot.R
+import org.connectbot.data.EntityIds
 import org.connectbot.data.entity.ColorScheme
 import org.connectbot.ui.common.getIconColors
 import org.connectbot.ui.common.getLocalizedColorSchemeDescription
 import org.connectbot.ui.common.getLocalizedFontDisplayName
+import org.connectbot.ui.common.getLocalizedFontWeightName
+import org.connectbot.ui.components.EditorScaffold
 import org.connectbot.ui.components.FontDownloadProgressDialog
+import org.connectbot.ui.screens.keyboard.KeyboardLayoutSelector
 import org.connectbot.util.LocalFontProvider
 import org.connectbot.util.TerminalFont
+import org.connectbot.util.TerminalFontWeight
+import java.util.UUID
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -84,6 +88,7 @@ fun ProfileEditorScreen(
     viewModel: ProfileEditorViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsState()
+    val keyboardDraft by viewModel.keyboardDraft.collectAsState()
     val snackbarHostState = remember { SnackbarHostState() }
 
     LaunchedEffect(uiState.saveError) {
@@ -96,47 +101,16 @@ fun ProfileEditorScreen(
         FontDownloadProgressDialog()
     }
 
-    Scaffold(
+    EditorScaffold(
         modifier = modifier,
-        topBar = {
-            TopAppBar(
-                title = {
-                    Text(
-                        if (uiState.profileId == -1L) {
-                            stringResource(R.string.profile_editor_title_new)
-                        } else {
-                            stringResource(R.string.profile_editor_title_edit)
-                        },
-                    )
-                },
-                navigationIcon = {
-                    IconButton(onClick = onNavigateBack) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = stringResource(R.string.button_navigate_up),
-                        )
-                    }
-                },
-            )
-        },
-        floatingActionButton = {
-            FloatingActionButton(
-                onClick = { viewModel.save(onNavigateBack) },
-            ) {
-                if (uiState.isSaving) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.padding(12.dp),
-                        color = MaterialTheme.colorScheme.onPrimaryContainer,
-                    )
-                } else {
-                    Icon(
-                        imageVector = Icons.Default.Check,
-                        contentDescription = stringResource(R.string.profile_editor_save),
-                    )
-                }
-            }
-        },
-        snackbarHost = { SnackbarHost(snackbarHostState) },
+        title = stringResource(if (uiState.profileId == EntityIds.NONE) R.string.profile_editor_title_new else R.string.profile_editor_title_edit),
+        saveContentDescription = stringResource(R.string.profile_editor_save),
+        saveVisible = !uiState.isLoading && uiState.hasUnsavedChanges && uiState.name.isNotBlank(),
+        confirmDiscard = uiState.hasUnsavedChanges,
+        isSaving = uiState.isSaving,
+        onNavigateBack = onNavigateBack,
+        onSave = { viewModel.save(onNavigateBack) },
+        snackbarHostState = snackbarHostState,
     ) { paddingValues ->
         if (uiState.isLoading) {
             Box(
@@ -152,8 +126,8 @@ fun ProfileEditorScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(paddingValues)
-                    .padding(16.dp)
-                    .verticalScroll(rememberScrollState()),
+                    .verticalScroll(rememberScrollState())
+                    .padding(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 88.dp),
             ) {
                 // Profile Name
                 OutlinedTextField(
@@ -163,6 +137,16 @@ fun ProfileEditorScreen(
                     singleLine = true,
                     isError = uiState.saveError != null,
                     modifier = Modifier.fillMaxWidth(),
+                )
+
+                Spacer(modifier = Modifier.height(24.dp))
+
+                KeyboardLayoutSelector(
+                    selected = uiState.keyboardLayoutId,
+                    onSelect = viewModel::updateKeyboardLayoutId,
+                    ownerName = uiState.name,
+                    pendingDraft = keyboardDraft,
+                    onDraft = viewModel::updateKeyboardDraft,
                 )
 
                 Spacer(modifier = Modifier.height(24.dp))
@@ -209,6 +193,33 @@ fun ProfileEditorScreen(
 
                 Spacer(modifier = Modifier.height(24.dp))
 
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .toggleable(
+                            value = uiState.boldAsBright,
+                            role = Role.Switch,
+                            onValueChange = viewModel::updateBoldAsBright,
+                        )
+                        .padding(vertical = 8.dp),
+                ) {
+                    Column(modifier = Modifier.weight(1f).padding(end = 16.dp)) {
+                        Text(
+                            text = stringResource(R.string.profile_bold_as_bright),
+                            style = MaterialTheme.typography.titleMedium,
+                        )
+                        Text(
+                            text = stringResource(R.string.profile_bold_as_bright_summary),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Switch(checked = uiState.boldAsBright, onCheckedChange = null)
+                }
+
+                Spacer(modifier = Modifier.height(24.dp))
+
                 // Font Section
                 Text(
                     text = stringResource(R.string.profile_editor_section_font),
@@ -221,6 +232,14 @@ fun ProfileEditorScreen(
                     customFonts = uiState.customFonts,
                     localFonts = uiState.localFonts,
                     onSelectFontFamily = { viewModel.updateFontFamily(it) },
+                    modifier = Modifier.fillMaxWidth(),
+                )
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                FontWeightSelector(
+                    fontWeight = uiState.fontWeight,
+                    onSelectFontWeight = viewModel::updateFontWeight,
                     modifier = Modifier.fillMaxWidth(),
                 )
 
@@ -258,6 +277,14 @@ fun ProfileEditorScreen(
 
                 Spacer(modifier = Modifier.height(16.dp))
 
+                InlineImagesSelector(
+                    inlineImages = uiState.inlineImages,
+                    onSelectInlineImages = viewModel::updateInlineImages,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+
+                Spacer(modifier = Modifier.height(16.dp))
+
                 EncodingSelector(
                     encoding = uiState.encoding,
                     commonEncodings = viewModel.commonEncodings,
@@ -277,8 +304,6 @@ fun ProfileEditorScreen(
                     onColumnsChange = { viewModel.updateForceSizeColumns(it) },
                     modifier = Modifier.fillMaxWidth(),
                 )
-
-                Spacer(modifier = Modifier.height(32.dp))
             }
         }
     }
@@ -315,12 +340,6 @@ private fun FontFamilySelector(
     val allOptions = presetOptions + customOptions + localOptions
 
     Column(modifier = modifier) {
-        Text(
-            text = stringResource(R.string.profile_editor_font_family_title),
-            style = MaterialTheme.typography.titleMedium,
-            modifier = Modifier.padding(bottom = 8.dp),
-        )
-
         ExposedDropdownMenuBox(
             expanded = expanded,
             onExpandedChange = { expanded = it },
@@ -328,6 +347,7 @@ private fun FontFamilySelector(
             OutlinedTextField(
                 value = getLocalizedFontDisplayName(fontFamily),
                 onValueChange = {},
+                label = { Text(stringResource(R.string.profile_editor_font_family_title)) },
                 readOnly = true,
                 singleLine = true,
                 trailingIcon = {
@@ -358,12 +378,58 @@ private fun FontFamilySelector(
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun FontWeightSelector(
+    fontWeight: Int,
+    onSelectFontWeight: (Int) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    var expanded by remember { mutableStateOf(false) }
+    val options = TerminalFontWeight.availableWeights().map { weight ->
+        weight to getLocalizedFontWeightName(weight)
+    }
+    val effectiveWeight = TerminalFontWeight.effectiveWeight(fontWeight)
+    Column(modifier = modifier) {
+        ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = it }) {
+            OutlinedTextField(
+                value = options.firstOrNull { it.first == effectiveWeight }?.second ?: options.first().second,
+                onValueChange = {},
+                label = { Text(stringResource(R.string.profile_font_weight)) },
+                readOnly = true,
+                singleLine = true,
+                trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
+                modifier = Modifier.menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable).fillMaxWidth(),
+            )
+            ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+                options.forEach { (weight, label) ->
+                    DropdownMenuItem(
+                        text = { Text(label) },
+                        onClick = {
+                            onSelectFontWeight(weight)
+                            expanded = false
+                        },
+                    )
+                }
+            }
+        }
+        Text(
+            text = stringResource(R.string.profile_font_weight_summary),
+            style = MaterialTheme.typography.bodySmall,
+            modifier = Modifier.padding(top = 4.dp),
+        )
+    }
+}
+
 @Composable
 private fun FontSizeSelector(
     fontSize: Int,
     onFontSizeChange: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val sliderState = rememberSliderState(value = fontSize.toFloat(), trackRange = 6f..30f, steps = 23)
+    sliderState.value = fontSize.toFloat()
+
     Column(modifier = modifier) {
         Text(
             text = stringResource(R.string.profile_editor_font_size_title, fontSize),
@@ -372,10 +438,8 @@ private fun FontSizeSelector(
         )
 
         Slider(
-            value = fontSize.toFloat(),
+            state = sliderState,
             onValueChange = { onFontSizeChange(it.toInt()) },
-            valueRange = 6f..30f,
-            steps = 23,
             modifier = Modifier.fillMaxWidth(),
         )
     }
@@ -521,6 +585,64 @@ private fun DelKeySelector(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
+private fun InlineImagesSelector(
+    inlineImages: String,
+    onSelectInlineImages: (String) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    var expanded by remember { mutableStateOf(false) }
+    val options = mapOf(
+        "off" to stringResource(R.string.inline_images_off),
+        "ask" to stringResource(R.string.inline_images_ask),
+        "on" to stringResource(R.string.inline_images_on),
+    )
+
+    Column(modifier = modifier) {
+        Text(
+            text = stringResource(R.string.profile_inline_images),
+            style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.padding(bottom = 8.dp),
+        )
+
+        ExposedDropdownMenuBox(
+            expanded = expanded,
+            onExpandedChange = { expanded = it },
+        ) {
+            OutlinedTextField(
+                value = options[inlineImages] ?: options.getValue("ask"),
+                onValueChange = {},
+                readOnly = true,
+                singleLine = true,
+                trailingIcon = {
+                    ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded)
+                },
+                colors = ExposedDropdownMenuDefaults.outlinedTextFieldColors(),
+                modifier = Modifier
+                    .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
+                    .fillMaxWidth(),
+            )
+
+            ExposedDropdownMenu(
+                expanded = expanded,
+                onDismissRequest = { expanded = false },
+            ) {
+                options.forEach { (option, label) ->
+                    DropdownMenuItem(
+                        text = { Text(label) },
+                        onClick = {
+                            onSelectInlineImages(option)
+                            expanded = false
+                        },
+                        contentPadding = ExposedDropdownMenuDefaults.ItemContentPadding,
+                    )
+                }
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
 private fun EncodingSelector(
     encoding: String,
     commonEncodings: List<String>,
@@ -605,9 +727,9 @@ private fun EncodingSelector(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ColorSchemeSelector(
-    colorSchemeId: Long,
+    colorSchemeId: UUID,
     availableSchemes: List<ColorScheme>,
-    onSelectColorScheme: (Long) -> Unit,
+    onSelectColorScheme: (UUID) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var expanded by remember { mutableStateOf(false) }
@@ -755,7 +877,7 @@ private fun ForceSizeSelector(
         )
 
         Row(
-            verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+            verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.fillMaxWidth(),
         ) {
             Text(

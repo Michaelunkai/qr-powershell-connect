@@ -1,6 +1,6 @@
 /*
  * ConnectBot: simple, powerful, open-source SSH client for Android
- * Copyright 2025 Kenny Root
+ * Copyright 2025-2026 Kenny Root
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -34,24 +34,31 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.connectbot.R
+import org.connectbot.data.EntityIds
 import org.connectbot.data.HostRepository
 import org.connectbot.data.entity.Host
 import org.connectbot.data.entity.Pubkey
 import org.connectbot.di.CoroutineDispatchers
+import org.connectbot.service.DisconnectReason
 import org.connectbot.service.ServiceError
+import org.connectbot.service.SessionAttentionState
 import org.connectbot.service.TerminalManager
 import org.connectbot.util.PreferenceConstants
+import java.util.UUID
 import javax.inject.Inject
 
 enum class ConnectionState {
     UNKNOWN,
     CONNECTED,
     DISCONNECTED,
+    UNREAD_OUTPUT,
+    ERROR,
 }
 
 data class HostListUiState(
     val hosts: List<Host> = emptyList(),
-    val connectionStates: Map<Long, ConnectionState> = emptyMap(),
+    val connectionStates: Map<UUID, ConnectionState> = emptyMap(),
+    val disconnectReasons: Map<UUID, DisconnectReason> = emptyMap(),
     val isLoading: Boolean = false,
     val error: String? = null,
     val sortedByColor: Boolean = false,
@@ -186,28 +193,32 @@ class HostListViewModel @Inject constructor(
         val states = hosts.associate { host ->
             host.id to getConnectionState(host)
         }
-        _uiState.update { it.copy(connectionStates = states) }
+        val reasons = hosts.mapNotNull { host ->
+            val bridge = terminalManager?.bridgesFlow?.value?.find { it.host.id == host.id }
+            val reason = if (bridge?.isInGracePeriod() == true) {
+                DisconnectReason.NETWORK_LOST
+            } else {
+                terminalManager?.getSessionAttention(host.id)?.reason
+            }
+            reason?.let { host.id to it }
+        }.toMap()
+        _uiState.update { it.copy(connectionStates = states, disconnectReasons = reasons) }
     }
 
     private fun getConnectionState(host: Host): ConnectionState {
         val manager = terminalManager ?: return ConnectionState.UNKNOWN
 
-        // Check if host has an active bridge
         val bridge = manager.bridgesFlow.value.find { it.host.id == host.id }
+        val attention = manager.getSessionAttention(host.id)
         if (bridge != null) {
-            // Bridge exists but may be disconnected or in grace period
-            return if (bridge.disconnected || bridge.isInGracePeriod()) {
-                ConnectionState.DISCONNECTED
-            } else {
-                ConnectionState.CONNECTED
-            }
+            if (bridge.isInGracePeriod()) return ConnectionState.DISCONNECTED
+            if (!bridge.disconnected) return ConnectionState.CONNECTED
+            return attention?.connectionState() ?: ConnectionState.DISCONNECTED
         }
-
-        // Check if in disconnected list by comparing ID
+        if (attention != null) return attention.connectionState()
         if (manager.disconnectedFlow.value.any { it.id == host.id }) {
             return ConnectionState.DISCONNECTED
         }
-
         return ConnectionState.UNKNOWN
     }
 
@@ -235,18 +246,12 @@ class HostListViewModel @Inject constructor(
             try {
                 // Create new host with reset fields
                 val newHost = host.copy(
-                    id = 0L,
+                    id = UUID.randomUUID(),
                     nickname = context.getString(R.string.host_duplicate_nickname, host.nickname),
                     lastConnect = 0,
                     hostKeyAlgo = null,
                 )
-                val savedHost = repository.saveHost(newHost)
-
-                // Copy port forwards
-                val portForwards = repository.getPortForwardsForHost(host.id)
-                for (pf in portForwards) {
-                    repository.savePortForward(pf.copy(id = 0L, hostId = savedHost.id))
-                }
+                repository.duplicateHostSettings(host.id, newHost)
             } catch (e: Exception) {
                 _uiState.update {
                     it.copy(error = e.message ?: "Failed to duplicate host")
@@ -365,4 +370,13 @@ class HostListViewModel @Inject constructor(
         val pubkey = _uiState.value.startupKeyPrompt ?: return
         manager.dismissPendingStartupKey(pubkey)
     }
+}
+
+internal fun SessionAttentionState.connectionState(): ConnectionState = when {
+    reason == DisconnectReason.AUTH_FAIL -> ConnectionState.ERROR
+    reason == null -> ConnectionState.UNKNOWN
+    reason == DisconnectReason.USER_REQUESTED -> ConnectionState.DISCONNECTED
+    unreadOutput -> ConnectionState.UNREAD_OUTPUT
+    acknowledged -> ConnectionState.UNKNOWN
+    else -> ConnectionState.DISCONNECTED
 }

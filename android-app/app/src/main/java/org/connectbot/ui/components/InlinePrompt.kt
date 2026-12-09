@@ -17,6 +17,7 @@
 
 package org.connectbot.ui.components
 
+import android.content.ClipData
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
@@ -38,6 +39,7 @@ import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material3.Button
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExposedDropdownMenu
 import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
@@ -48,13 +50,16 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldColors
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -62,9 +67,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalClipboard
+import androidx.compose.ui.platform.toClipEntry
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -72,7 +77,9 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.launch
 import org.connectbot.R
+import org.connectbot.piv.YubiKeyPiv
 import org.connectbot.service.PromptRequest
 import org.connectbot.service.PromptResponse
 import org.connectbot.ui.theme.terminal
@@ -135,11 +142,40 @@ fun InlinePrompt(
                 )
             }
 
+            is PromptRequest.YubiKeyPivPrompt -> key(promptRequest) {
+                YubiKeyPivDialog(
+                    onDismiss = { onResponse(PromptResponse.YubiKeyPivResponse(promptRequest, null)) },
+                    onComplete = { _, signature ->
+                        onResponse(PromptResponse.YubiKeyPivResponse(promptRequest, signature))
+                    },
+                    operation = { activity, slot, pin ->
+                        YubiKeyPiv.sign(activity, slot, promptRequest.publicKey, pin, promptRequest.dataToSign, promptRequest.signatureAlgorithm)
+                    },
+                    signingPrompt = promptRequest,
+                )
+            }
+
             is PromptRequest.HostKeyFingerprintPrompt -> {
                 HostKeyFingerprintPromptContent(
                     prompt = promptRequest,
                     onAccept = { onResponse(PromptResponse.BooleanResponse(true)) },
                     onReject = { onResponse(PromptResponse.BooleanResponse(false)) },
+                )
+            }
+
+            is PromptRequest.Fido2ConnectPrompt -> {
+                Fido2ConnectPromptContent(
+                    keyNickname = promptRequest.keyNickname,
+                    onCancel = onCancel,
+                )
+            }
+
+            is PromptRequest.Fido2PinPrompt -> {
+                Fido2PinPromptContent(
+                    keyNickname = promptRequest.keyNickname,
+                    attemptsRemaining = promptRequest.attemptsRemaining,
+                    onSubmit = { pin -> onResponse(PromptResponse.Fido2PinResponse(pin)) },
+                    onCancel = onCancel,
                 )
             }
 
@@ -244,15 +280,7 @@ private fun StringPromptContent(
                 },
             ),
             singleLine = true,
-            colors = TextFieldDefaults.colors(
-                focusedTextColor = terminalColors.overlayText,
-                unfocusedTextColor = terminalColors.overlayText,
-                focusedContainerColor = Color.Transparent,
-                unfocusedContainerColor = Color.Transparent,
-                cursorColor = terminalColors.overlayText,
-                focusedIndicatorColor = terminalColors.overlayTextSecondary,
-                unfocusedIndicatorColor = terminalColors.overlayTextSecondary.copy(alpha = 0.5f),
-            ),
+            colors = terminalPromptTextFieldColors(),
             modifier = Modifier
                 .fillMaxWidth()
                 .focusRequester(focusRequester),
@@ -285,7 +313,8 @@ private fun HostKeyFingerprintPromptContent(
     onReject: () -> Unit,
 ) {
     val terminalColors = MaterialTheme.colorScheme.terminal
-    val clipboardManager = LocalClipboardManager.current
+    val clipboard = LocalClipboard.current
+    val scope = rememberCoroutineScope()
 
     // Fingerprint format options
     val formats = listOf(
@@ -349,7 +378,10 @@ private fun HostKeyFingerprintPromptContent(
 
             IconButton(
                 onClick = {
-                    clipboardManager.setText(AnnotatedString(formats[selectedFormatIndex].second))
+                    val (label, fingerprint) = formats[selectedFormatIndex]
+                    scope.launch {
+                        clipboard.setClipEntry(ClipData.newPlainText(label, fingerprint).toClipEntry())
+                    }
                 },
             ) {
                 Icon(
@@ -449,5 +481,19 @@ private fun HostKeyFingerprintPromptPreview() {
         ),
         onAccept = { },
         onReject = { },
+    )
+}
+
+@Composable
+internal fun terminalPromptTextFieldColors(): TextFieldColors {
+    val terminalColors = MaterialTheme.colorScheme.terminal
+    return TextFieldDefaults.colors(
+        focusedTextColor = terminalColors.overlayText,
+        unfocusedTextColor = terminalColors.overlayText,
+        focusedContainerColor = Color.Transparent,
+        unfocusedContainerColor = Color.Transparent,
+        cursorColor = terminalColors.overlayText,
+        focusedIndicatorColor = terminalColors.overlayTextSecondary,
+        unfocusedIndicatorColor = terminalColors.overlayTextSecondary.copy(alpha = 0.5f),
     )
 }

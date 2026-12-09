@@ -5,7 +5,6 @@
   <string name="title_pubkey_list">מפתחות ציבוריים</string>
   <string name="title_port_forwards_list">הפניית פתחות</string>
   <string name="title_help">עזרה</string>
-  <string name="title_colors">צבעים</string>
   <string name="title_color_picker">בחירת צבע</string>
   <string name="pubkey_generate">יצירה</string>
   <string name="pubkey_delete">מחיקת מפתח</string>
@@ -34,7 +33,6 @@
   <string name="prompt_allow_agent_to_use_key">האם לאפשר למארח המרוחק\nלהשתמש במפתח \'%1$s\'?</string>
   <string name="host_verification_failure_warning_header">אזהרה: זיהוי המארח המרוחק השתנה!</string>
   <string name="host_verification_failure_warning">יתכן שמישהו עושה טריק מלוכלך!\nיכול להיות שמישהו מנסה לצוטט לך ברגעים אלה (מתקפת סוכן אמצע)!\nיכול גם להיות שמפתח המארח הוחלף.</string>
-  <string name="prompt_host_disconnected">המארח התנתק.\nלסגור את החלון?</string>
   <string name="prompt_continue_connecting">האם אכן\nלהמשיך בהליך החיבור?</string>
   <string name="host_authenticity_warning">לא ניתן לאמת את אותנטיות המארח\'%1$s\'.</string>
   <string name="host_fingerprint">טביעת האצבע של המפתח שלהמארח %1$s היא %2$s</string>
@@ -47,7 +45,6 @@
   <string name="pref_scrollback_title">גודל גלילה אחורה</string>
   <string name="pref_scrollback_summary">גודל מטמון הגלילה שיישאר בזיכרון בכל מסוף</string>
   <string name="pref_ui_category">מנשק משתמש</string>
-  <string name="pref_rotation_title">מצב סיבוב</string>
   <string name="pref_fullscreen_title">מסך מלא</string>
   <string name="pref_fullscreen_summary">להסתיר את שורת המצב בעת השימוש במסוף</string>
   <string name="pref_memkeys_title">לשמור את המפתחות בזיכרון</string>
@@ -76,7 +73,6 @@
   <string name="hostpref_pubkeyid_title">שימוש באימות מפתח ציבורי</string>
   <string name="hostpref_authagent_title">שימוש בסוכן אימות SSH</string>
   <string name="hostpref_postlogin_title">אוטומציה שלאחר הכניסה</string>
-  <string name="hostpref_postlogin_summary">פקודות להפעלה בשרת המרוחק לאחר האימות</string>
   <string name="hostpref_compression_title">דחיסה</string>
   <string name="hostpref_compression_summary">אפשרות זו עשויה להועיל במקרה של רשתות אטיות</string>
   <string name="hostpref_wantsession_title">הפעלת חלון מעטפת</string>
@@ -110,10 +106,6 @@
   <string name="list_host_edit">עריכת מארח</string>
   <string name="list_host_portforwards">עריכת הפניית פתחות</string>
   <string name="list_host_delete">מחיקת מארח</string>
-  <string name="list_rotation_default">בררת מחדל</string>
-  <string name="list_rotation_land">אילוץ מצב אופקי</string>
-  <string name="list_rotation_port">אילוץ מצב אנכי</string>
-  <string name="list_rotation_auto">אוטומטי</string>
   <string name="list_camera_ctrlaspace">Ctrl+A ואז רווח</string>
   <string name="list_camera_ctrla">Ctrl+A</string>
   <string name="list_camera_esc">Esc</string>
@@ -144,10 +136,7 @@
   <string name="notification_text">ל־%1$s נדרשת תשומת הלב שלך.</string>
   <string name="no">לא</string>
   <string name="yes">כן</string>
-  <string name="menu_colors_reset">איפוס</string>
   <string name="app_is_running">ConnectBot פעיל</string>
-  <string name="colors_fg_label">קדמה:%1$d</string>
-  <string name="color_bg_label">רקע:%1$d</string>
   <string name="image_description_connected">יש חיבור.</string>
   <string name="image_description_toggle_control_character">החלפת מצב תווי בקרה.</string>
   <string name="image_description_send_escape_character">שליחת תו סליקה.</string>
@@ -183,8 +172,6 @@
   <string name="pubkey_import_reuse_password" tools:machine_translated="true">השתמש באותה סיסמה להצפנה</string>
   <string name="pubkey_import_new_password" tools:machine_translated="true">סיסמה חדשה</string>
   <string name="pubkey_import_confirm_password" tools:machine_translated="true">אמת את הסיסמה</string>
-  <string name="pubkey_list_empty" tools:machine_translated="true">הקישו על \"תפריט\" כדי ליצור או לייבא צמדי מפתחות.</string>
-  <string name="pubkey_unknown_format" tools:machine_translated="true">פורמט לא ידוע</string>
   <string name="pubkey_unlock_message" tools:machine_translated="true">הזן את הסיסמה כדי לפתוח את המפתח \'%1$s\'</string>
   <string name="pubkey_nickname_exists" tools:machine_translated="true">מפתח עם הכינוי הזה כבר קיים</string>
   <string name="prompt_username" tools:machine_translated="true">שם משתמש:</string>
@@ -234,8 +221,6 @@
   <string name="pref_ctrlfkeys_summary" tools:machine_translated="true">במקלדות תוכנה, לחיצה על מקשי המספרים בשילוב עם מקש Ctrl שולחת את הפקודות F1 עד F10.</string>
   <string name="pref_volumefont_title" tools:machine_translated="true">לחצני עוצמת הקול משנים את גודל הגופן.</string>
   <string name="pref_volumefont_summary" tools:machine_translated="true">ניתן לשנות גם את גודל הגופן בהגדרות הפרופיל.</string>
-  <string name="pref_conn_persist_title" tools:machine_translated="true">הישאר מחובר ברקע</string>
-  <string name="pref_conn_persist_summary" tools:machine_translated="true">שמרו על החיבורים שלכם פעילים גם כשאתם עוברים לאפליקציות אחרות.</string>
   <string name="pref_stickymodifiers_title" tools:machine_translated="true">שינויים קבועים</string>
   <string name="only_alt" tools:machine_translated="true">רק Alt</string>
   <string name="pref_bumpyarrows_summary" tools:machine_translated="true">הפעל רטט בעת שליחת פקודות באמצעות מקשי החצים; שימושי במיוחד במקרים של חיבור איטי.</string>
@@ -283,7 +268,7 @@
   <string name="profile_editor_section_terminal" tools:machine_translated="true">מסוף</string>
   <string name="profile_editor_font_family_title" tools:machine_translated="true">משפחת גופנים</string>
   <string name="profile_editor_font_size_title" tools:machine_translated="true">גודל גופן: %d</string>
-  <string name="profile_editor_force_size_title" tools:machine_translated="true">גודל כוח</string>
+  <string name="profile_editor_force_size_title" tools:machine_translated="true">גודל קבוע</string>
   <string name="profile_editor_force_size_summary" tools:machine_translated="true">הגדר גודל ספציפי לחלון הטרמינל (מספר עמודות כפול מספר שורות) במקום לאפשר לו להתאים את גודלו באופן אוטומטי לגודל המסך.</string>
   <string name="profile_editor_force_size_enable" tools:machine_translated="true">הפעל הגדרת גודל קבוע.</string>
   <string name="profile_editor_force_size_columns" tools:machine_translated="true">עמודות</string>
@@ -321,15 +306,11 @@
   <string name="terminal_auth_saved_password_fail" tools:machine_translated="true">אימות הסיסמה השמורה נכשל</string>
   <string name="terminal_auth_biometric" tools:machine_translated="true">מבוקשת אימות ביומטרי עבור המפתח \'%1$s\'</string>
   <string name="terminal_auth_biometric_invalidated" tools:machine_translated="true">המפתח הביומטרי \'%1$s\' בוטל. הדבר עלול לקרות כאשר טביעות אצבע חדשות נרשמות במכשיר. אנא צרו מפתח חדש.</string>
-  <string name="list_color_schemes" tools:machine_translated="true">ערכות צבעים</string>
-  <string name="button_manage_schemes" tools:machine_translated="true">ניהול ערכות צבעים</string>
   <string name="title_scheme_manager" tools:machine_translated="true">ניהול ערכות צבעים</string>
   <string name="button_new_scheme" tools:machine_translated="true">ערכת צבעים חדשה</string>
   <string name="button_duplicate_scheme" tools:machine_translated="true">שכפל</string>
-  <string name="button_rename_scheme" tools:machine_translated="true">שנה שם</string>
   <string name="button_delete_scheme" tools:machine_translated="true">מחק</string>
   <string name="dialog_title_new_scheme" tools:machine_translated="true">ערכת צבעים חדשה</string>
-  <string name="dialog_title_rename_scheme" tools:machine_translated="true">שנה שם של ערכת צבעים</string>
   <string name="label_scheme_name" tools:machine_translated="true">שם התוכנית</string>
   <string name="label_scheme_description" tools:machine_translated="true">תיאור (אופציונלי)</string>
   <string name="dialog_title_delete_scheme" tools:machine_translated="true">למחוק תבנית?</string>
@@ -339,7 +320,6 @@
   <string name="label_built_in_scheme" tools:machine_translated="true">מובנה</string>
   <string name="label_custom_scheme" tools:machine_translated="true">מותאם אישית</string>
   <string name="empty_custom_schemes" tools:machine_translated="true">לא קיימות תוכניות מותאמות אישית. לחצו על \"תוכנית חדשה\" כדי ליצור אחת.</string>
-  <string name="button_edit_palette" tools:machine_translated="true">ערוך את הפלטה</string>
   <string name="button_export_scheme" tools:machine_translated="true">ייצא ערכת צבעים</string>
   <string name="button_import_scheme" tools:machine_translated="true">ייבא ערכת צבעים</string>
   <string name="message_export_success" tools:machine_translated="true">יוצא ל-%1$s</string>
@@ -358,11 +338,10 @@
   <string name="label_blue" tools:machine_translated="true">כחול</string>
   <string name="label_hex_color" tools:machine_translated="true">צבע הקסדצימלי</string>
   <string name="section_fg_bg_colors" tools:machine_translated="true">צבע רקע וצבע אובייקט</string>
-  <string name="label_foreground_color" tools:machine_translated="true">צבע רקע ראשי</string>
+  <string name="label_foreground_color" tools:machine_translated="true">צבע קדמה</string>
   <string name="label_background_color" tools:machine_translated="true">צבע רקע</string>
   <string name="label_base_scheme" tools:machine_translated="true">ערכת צבעים בסיסית:</string>
   <string name="menu_manage_colors" tools:machine_translated="true">ניהול ערכות צבעים</string>
-  <string name="palette_editor_builtin_note" tools:machine_translated="true">ערכות צבעים מובנות ניתנות לצפייה בלבד. צרו עותק כדי להתאים אישית.</string>
   <string name="section_color_preview" tools:machine_translated="true">תצוגה מקדימה</string>
   <string name="image_description_disconnected" tools:machine_translated="true">מנותק.</string>
   <string name="image_description_send_tab_character" tools:machine_translated="true">שלח את תו הטאב.</string>
@@ -373,8 +352,8 @@
   <string name="image_description_right" tools:machine_translated="true">חץ ימינה</string>
   <string name="button_key_esc" tools:machine_translated="true">Esc (מקש בריחה)</string>
   <string name="button_key_ctrl" tools:machine_translated="true">Ctrl</string>
-  <string name="button_key_home" tools:machine_translated="true">בית</string>
-  <string name="button_key_end" tools:machine_translated="true">סיום</string>
+  <string name="button_key_home" tools:machine_translated="true">Home</string>
+  <string name="button_key_end" tools:machine_translated="true">End</string>
   <string name="button_key_pgup" tools:machine_translated="true">עמוד קודם</string>
   <string name="button_key_pgdn" tools:machine_translated="true">דף למטה</string>
   <string name="button_key_f1" tools:machine_translated="true">F1</string>
@@ -413,9 +392,6 @@
   <string name="empty_port_forwards_message" tools:machine_translated="true">לא הוגדרו העברות פורטים.</string>
   <string name="empty_urls_message" tools:machine_translated="true">לא נמצאו כתובות URL בחיץ הטרמינל.</string>
   <string name="console_default_title" tools:machine_translated="true">מסוף</string>
-  <string name="host_editor_quick_connect_label" tools:machine_translated="true">חיבור מהיר</string>
-  <string name="host_editor_quick_connect_placeholder" tools:machine_translated="true">משתמש\@שם-מארח:פורט</string>
-  <string name="host_editor_quick_connect_example" tools:machine_translated="true">דוגמה: root\@192.168.1.1:22</string>
   <string name="host_editor_show_advanced" tools:machine_translated="true">הצג אפשרויות מתקדמות</string>
   <string name="host_editor_hide_advanced" tools:machine_translated="true">הסתר אפשרויות מתקדמות</string>
   <string name="resize_width_label" tools:machine_translated="true">רוחב (עמודות)</string>
@@ -463,15 +439,9 @@
   <string name="pubkey_import_from_clipboard" tools:machine_translated="true">ייבא מלוח הגזירים</string>
   <string name="pubkey_import_clipboard_key_label" tools:machine_translated="true">תוכן המפתח הפרטי</string>
   <string name="pubkey_paste_from_clipboard" tools:machine_translated="true">הדבק מלוח הגזירים</string>
-  <string name="notification_permission_title" tools:machine_translated="true">הישארו מחוברים ברקע</string>
-  <string name="notification_permission_message" tools:machine_translated="true">ConnectBot זקוק לאישור הודעות כדי לשמור על חיבורי הרשת שלך פעילים כשאתה עובר בין אפליקציות. בלעדיו, ייתכן שהמערכת תנתק את החיבורים שלך כדי לחסוך בסוללה.</string>
   <string name="grant_permission" tools:machine_translated="true">אפשר</string>
   <string name="connect_anyway" tools:machine_translated="true">התחבר בכל מקרה</string>
-  <string name="notification_permission_denied_title" tools:machine_translated="true">יש צורך באישור להצגת התראות.</string>
-  <string name="notification_permission_denied_message" tools:machine_translated="true">כדי לשמור על חיבורי הרשת שלך פעילים ברקע, אנא הפעל התראות עבור ConnectBot בהגדרות המערכת.</string>
   <string name="open_settings" tools:machine_translated="true">פתח הגדרות</string>
-  <string name="notification_permission_denied_snackbar" tools:machine_translated="true">ייתכן שהחיבורים ינותקו ללא אישור להצגת התראות.</string>
-  <string name="notification_permission_console_warning" tools:machine_translated="true">ייתכן שהחיבור ינותק בזמן שהאפליקציה פועלת ברקע.</string>
   <string name="terminal_no_route" tools:machine_translated="true">האם אתם מנסים להתחבר למחשב ברשת המקומית? אנא העניקו הרשאות לרשת המקומית.</string>
   <string name="loading_message" tools:machine_translated="true">טוען…</string>
   <string name="migration_checking" tools:machine_translated="true">בדיקת מסד הנתונים…</string>
@@ -494,7 +464,6 @@
   <string name="forget_host_keys_confirm" tools:machine_translated="true">האם אתה בטוח שברצונך למחוק את מפתחות המארח השמורים עבור \'%1$s\'? תתבקש לאמת את מפתח המארח בחיבור הבא.</string>
   <string name="list_pubkey_edit" tools:machine_translated="true">ערוך מפתח ציבורי</string>
   <string name="hostpref_ipversion_title" tools:machine_translated="true">גרסת IP</string>
-  <string name="hostpref_ipversion_summary" tools:machine_translated="true">בחרו באיזו גרסה של כתובת IP להשתמש בעת ההתחברות.</string>
   <string name="ipversion_auto" tools:machine_translated="true">אוטומטי</string>
   <string name="ipversion_ipv4" tools:machine_translated="true">רק IPv4</string>
   <string name="ipversion_ipv6" tools:machine_translated="true">רק IPv6</string>
@@ -539,9 +508,6 @@
   <string name="pref_customterminal_summary" tools:machine_translated="true">הוסף ערכי TERM מותאמים אישית עבור שרתים מרוחקים.</string>
   <string name="dialog_customterminal_title" tools:machine_translated="true">הוסף סוג מסוף מותאם אישית</string>
   <string name="dialog_customterminal_hint" tools:machine_translated="true">סוג מסוף (לדוגמה, rxvt-unicode)</string>
-  <string name="dialog_manage_customterminal_title" tools:machine_translated="true">ניהול סוגי מסופים מותאמים אישית</string>
-  <string name="button_add_custom" tools:machine_translated="true">הוסף פריט מותאם אישית…</string>
-  <string name="button_manage_custom" tools:machine_translated="true">נהל פריטים מותאמים אישית…</string>
   <string name="dialog_custom_value_label" tools:machine_translated="true">הזן ערך מותאם אישית</string>
   <string name="list_camera_ctrlaspace_description" tools:machine_translated="true">Ctrl+A, ואז מקש הרווח</string>
   <string name="list_camera_ctrla_description" tools:machine_translated="true">Ctrl+A</string>
@@ -555,7 +521,6 @@
   <string name="import_hosts_success" tools:machine_translated="true">יובאו %1$d מארחים (%2$d נדחו) ו-%3$d פרופילים (%4$d נדחו)</string>
   <string name="export_hosts_failed" tools:machine_translated="true">הייצוא של המארחים נכשל: %s</string>
   <string name="import_hosts_failed" tools:machine_translated="true">היבוא של רשימת המארחים נכשל: %s</string>
-  <string name="export_hosts_title" tools:machine_translated="true">ייצוא רשימת מארחים</string>
   <string name="shortcut_customize_title" tools:machine_translated="true">התאמה אישית של קיצור דרך</string>
   <string name="shortcut_icon_color" tools:machine_translated="true">צבע הסמל</string>
   <string name="shortcut_icon_style" tools:machine_translated="true">סגנון אייקון</string>
@@ -574,4 +539,562 @@
   <string name="auth_prompt_subtitle" tools:machine_translated="true">אמת את זהותך כדי להמשיך</string>
   <string name="auth_banner_title" tools:machine_translated="true">הודעת אימות ממקור: %1$s</string>
   <string name="terminal_auth_banner_header" tools:machine_translated="true">[%1$s] הודעת אימות:</string>
+  <string name="pref_imetogglekey_title" tools:machine_translated="true">הצג את מקש ההחלפה של ה-IME.</string>
+  <string name="pref_imetogglekey_summary" tools:machine_translated="true">הוסף כפתור IME לשורה של מקשי הקיצור, שיאפשר מעבר למצב הרכב עבור שפות הדורשות מאגר הרכב (יפנית, סינית, קוריאנית וכו\').</string>
+  <string name="pref_ime_shortcut_mode_title" tools:machine_translated="true">קיצורי דרך של IME מלא באמצעות מקשי Ctrl/Alt</string>
+  <string name="pref_ime_shortcut_mode_disabled" tools:machine_translated="true">ללא מעקף</string>
+  <string name="pref_ime_shortcut_mode_type_null" tools:machine_translated="true">אירועי מקלדת גולמיים</string>
+  <string name="pref_ime_shortcut_mode_force_ascii" tools:machine_translated="true">הפעל ASCII (מומלץ)</string>
+  <string name="pref_swipe_sessions_title" tools:machine_translated="true">החלק כדי לעבור בין הפעלות</string>
+  <string name="pref_swipe_sessions_summary" tools:machine_translated="true">אפשר החלקה אופקית כדי לעבור בין סשנים במסוף. אפשרות זו כבויה כברירת מחדל לצורך שיפור הנגישות.</string>
+  <string name="console_switch_session" tools:machine_translated="true">החלף סשן</string>
+  <string name="console_previous_session" tools:machine_translated="true">הפעלת סשן קודם</string>
+  <string name="console_next_session" tools:machine_translated="true">המשך לפגישה הבאה</string>
+  <string name="button_key_alt" tools:machine_translated="true">Alt</string>
+  <string name="image_description_toggle_alt_key" tools:machine_translated="true">הפעל/כבה את מקש Alt.</string>
+  <string name="button_key_ime" tools:machine_translated="true">IME</string>
+  <string name="image_description_toggle_compose_mode" tools:machine_translated="true">הפעל/כבה את מצב ההרכבה עבור קלט IME.</string>
+  <string name="console_menu_compose_mode" tools:machine_translated="true">מצב הרכבה (עבור שיטות קלט כמו IME)</string>
+  <string name="hostpref_profile_edit" tools:machine_translated="true">ערוך את הפרופיל שנבחר</string>
+  <string name="terminal_mosh_installing" tools:machine_translated="true">מתבצעת הכנה לתמיכה ב-Mosh…</string>
+  <string name="terminal_mosh_starting" tools:machine_translated="true">מתחבר ל-Mosh…</string>
+  <string name="terminal_mosh_install_timeout" tools:machine_translated="true">אזהרה: התהליך להתקנת Mosh הסתיים לפני זמן.</string>
+  <string name="terminal_mosh_launching_server" tools:machine_translated="true">הפעלת mosh-server במחשב מרוחק…</string>
+  <string name="terminal_mosh_server_failed" tools:machine_translated="true">לא ניתן היה להפעיל את mosh-server במחשב המרוחק.</string>
+  <string name="terminal_mosh_client_failed" tools:machine_translated="true">לא ניתן היה להפעיל את תוכנת mosh-client.</string>
+  <string name="terminal_mosh_connected" tools:machine_translated="true">התקיים חיבור Mosh.</string>
+  <string name="terminal_mosh_error" tools:machine_translated="true">שגיאה ב-Mosh: %1$s</string>
+  <string name="hostpref_mosh_server_title" tools:machine_translated="true">פקודה להגדרת שרת Mosh</string>
+  <string name="hostpref_mosh_server_summary" tools:machine_translated="true">נתיב או פקודה מותאמת אישית עבור שרת Mosh (השאירו ריק כדי להשתמש בהגדרות ברירת המחדל).</string>
+  <string name="hostpref_mosh_port_title" tools:machine_translated="true">יציאת UDP של Mosh</string>
+  <string name="hostpref_mosh_port_summary" tools:machine_translated="true">יציאת UDP קבועה עבור mosh (0 מציין שימוש בטווח אוטומטי של 60000–61000).</string>
+  <string name="hostpref_locale_title" tools:machine_translated="true">אזור תרבותי/שפה</string>
+  <string name="hostpref_locale_summary" tools:machine_translated="true">הגדרת אזור עבור סשן Mosh (לדוגמה, en_US.UTF-8).</string>
+  <string name="mosh_feature_title" tools:machine_translated="true">Mosh</string>
+  <string name="pref_mosh_release_title" tools:machine_translated="true">גרסת Mosh וקוד המקור שלה</string>
+  <string name="pref_mosh_installing" tools:machine_translated="true">מתבצעת הכנה לתמיכה ב-Mosh…</string>
+  <string name="editor_discard_changes_title" tools:machine_translated="true">לזנוח את השינויים?</string>
+  <string name="editor_discard_changes_message" tools:machine_translated="true">השינויים שביצעת יימחקו אם תצא בלי לשמור.</string>
+  <string name="editor_discard" tools:machine_translated="true">בטל</string>
+  <string name="editor_save" tools:machine_translated="true">שמור</string>
+  <string name="import_json_file_too_large" tools:machine_translated="true">קובץ ה-JSON גדול מדי מכדי לייבא אותו (הגודל המקסימלי הוא 8 מגה-בייט).</string>
+  <string name="import_file_unavailable" tools:machine_translated="true">לא ניתן לפתוח את הקובץ שנבחר.</string>
+  <string name="profile_inline_images" tools:machine_translated="true">תמונות מוטמעות</string>
+  <string name="inline_images_off" tools:machine_translated="true">כבוי</string>
+  <string name="inline_images_ask" tools:machine_translated="true">שאל</string>
+  <string name="inline_images_on" tools:machine_translated="true">מופעל</string>
+  <string name="inline_images_prompt_title" tools:machine_translated="true">הצג תמונות מוטמעות?</string>
+  <string name="inline_images_prompt_message" tools:machine_translated="true">האם לאפשר למחשב זה להציג תמונות מוטמעות במהלך יתר הסשן הנוכחי?</string>
+  <string name="automation_load_failed" tools:machine_translated="true">לא ניתן לטעון את תוכנית האוטומציה.</string>
+  <string name="automation_save_failed" tools:machine_translated="true">לא ניתן לשמור את האוטומציה.</string>
+  <string name="automation_invalid_action" tools:machine_translated="true">בדוק את הטקסט, התבנית, משך הפעולה או יציאת ההעברה שנבחרה.</string>
+  <string name="automation_action_failed" tools:machine_translated="true">הפעולה נכשלה.</string>
+  <string name="automation_timed_out" tools:machine_translated="true">פג תוקף ההמתנה לקבלת הטקסט.</string>
+  <string name="automation_buffer_overflow" tools:machine_translated="true">נפח גדול מדי של נתונים הגיע לפני שהמערכת האוטומטית הספיקה לעבד אותם.</string>
+  <string name="automation_no_session" tools:machine_translated="true">פעולה זו דורשת פתיחת סשן טרמינל.</string>
+  <string name="automation_forward_missing" tools:machine_translated="true">הגדרת העברת הפורט חסרה.</string>
+  <string name="automation_forward_unsupported" tools:machine_translated="true">חיבור זה אינו תומך בהעברת פורטים.</string>
+  <string name="automation_wait_text" tools:machine_translated="true">המתן עד להופעת המחרוזת.</string>
+  <string name="automation_send_text" tools:machine_translated="true">שלח מחרוזת.</string>
+  <string name="automation_send_key" tools:machine_translated="true">שלח מקש מיוחד.</string>
+  <string name="automation_delay" tools:machine_translated="true">המתן</string>
+  <string name="automation_disconnect" tools:machine_translated="true">נתק</string>
+  <string name="automation_enable_forward" tools:machine_translated="true">אפשר העברת פורטים.</string>
+  <string name="automation_disable_forward" tools:machine_translated="true">בטל העברת פורטים</string>
+  <string name="automation_add" tools:machine_translated="true">הוסף פעולה</string>
+  <string name="automation_save" tools:machine_translated="true">שמור</string>
+  <string name="automation_edit" tools:machine_translated="true">ערוך</string>
+  <string name="automation_delete" tools:machine_translated="true">מחק</string>
+  <string name="automation_move_up" tools:machine_translated="true">העלה למעלה</string>
+  <string name="automation_move_down" tools:machine_translated="true">הזז למטה</string>
+  <string name="automation_drag" tools:machine_translated="true">גרור כדי לשנות את הסדר.</string>
+  <string name="automation_cancel" tools:machine_translated="true">בטל</string>
+  <string name="automation_text" tools:machine_translated="true">טקסט</string>
+  <string name="automation_regex" tools:machine_translated="true">ביטוי רגולרי</string>
+  <string name="automation_regex_help" tools:machine_translated="true">מתאים את הטקסט הנכנס ללא עיצוב ANSI. ביטויים רגולריים תומכים בתחביר RE2; אין תמיכה ב־lookaround ובהפניות אחוריות.</string>
+  <string name="automation_duration" tools:machine_translated="true">משך זמן (בשניות)</string>
+  <string name="automation_timeout" tools:machine_translated="true">זמן המתנה (בשניות)</string>
+  <string name="automation_key" tools:machine_translated="true">מקש</string>
+  <string name="automation_forward" tools:machine_translated="true">העברת פורטים</string>
+  <string name="automation_failure" tools:machine_translated="true">במקרה של כשל.</string>
+  <string name="automation_stop" tools:machine_translated="true">הפסק את האוטומציה.</string>
+  <string name="automation_continue" tools:machine_translated="true">המשך</string>
+  <string name="automation_save_host" tools:machine_translated="true">שמרו את המארח כדי להגדיר אוטומציה.</string>
+  <string name="automation_progress" tools:machine_translated="true">אוטומציה: שלב נוכחי %1$d מתוך סך %2$d.</string>
+  <string name="automation_failure_step" tools:machine_translated="true">פעולה מספר %1$d: %2$s</string>
+  <string name="automation_cancel_run" tools:machine_translated="true">בטל אוטומציה</string>
+  <string name="automation_key_enter" tools:machine_translated="true">Enter</string>
+  <string name="automation_key_tab" tools:machine_translated="true">Tab</string>
+  <string name="automation_key_escape" tools:machine_translated="true">Esc</string>
+  <string name="automation_key_backspace" tools:machine_translated="true">מחק אחורה</string>
+  <string name="automation_key_delete" tools:machine_translated="true">מחק</string>
+  <string name="automation_key_up" tools:machine_translated="true">חץ למעלה</string>
+  <string name="automation_key_down" tools:machine_translated="true">חץ כלפי מטה</string>
+  <string name="automation_key_left" tools:machine_translated="true">חץ שמאלה</string>
+  <string name="automation_key_right" tools:machine_translated="true">חץ ימינה</string>
+  <string name="automation_key_home" tools:machine_translated="true">Home</string>
+  <string name="automation_key_end" tools:machine_translated="true">סוף</string>
+  <string name="automation_key_insert" tools:machine_translated="true">הוסף</string>
+  <string name="automation_key_page_up" tools:machine_translated="true">Page Up</string>
+  <string name="automation_key_page_down" tools:machine_translated="true">דף למטה</string>
+  <string name="automation_key_function" tools:machine_translated="true">F%1$s</string>
+  <string name="automation_key_shift" tools:machine_translated="true">Shift</string>
+  <string name="automation_seconds" tools:machine_translated="true">%1$.3f שניות</string>
+  <plurals name="automation_count" tools:machine_translated="true">
+    <item quantity="one">%1$d פעולה</item>
+    <item quantity="two">%1$d פעולות</item>
+    <item quantity="other">%1$d פעולות</item>
+  </plurals>
+  <string name="host_status_unread_output" tools:machine_translated="true">פלט לא נקרא</string>
+  <string name="host_status_user_disconnected" tools:machine_translated="true">ניתקת את החיבור ממכשיר זה.</string>
+  <string name="host_status_session_exit" tools:machine_translated="true">החיבור למערכת המרוחקת הסתיים.</string>
+  <string name="host_status_remote_closed" tools:machine_translated="true">השרת ניתק את החיבור. ניתן להתחבר מחדש.</string>
+  <string name="host_status_connection_lost" tools:machine_translated="true">החיבור אבד. ניתן להתחבר מחדש.</string>
+  <string name="host_status_network_lost" tools:machine_translated="true">התנתקה התקשרות הרשת. התחברו מחדש כאשר הרשת תהיה זמינה.</string>
+  <string name="host_status_auth_failed" tools:machine_translated="true">האימות נכשל. בדוק את שם המשתמש, הסיסמה או המפתח שלך לפני שתנסה להתחבר שוב.</string>
+  <string name="host_status_connection_ended" tools:machine_translated="true">החיבור הסתיים.</string>
+  <string name="host_status_action_required" tools:machine_translated="true">יש צורך לבדוק את החיבור.</string>
+  <string name="host_status_unread_explanation" tools:machine_translated="true">%1$s פתחו את המסוף כדי לראות את הפלט הנותר.</string>
+  <string name="hostpref_mosh_network_timeout_title" tools:machine_translated="true">זמן קצוב לרשת של Mosh (בשניות)</string>
+  <string name="hostpref_mosh_network_timeout_summary" tools:machine_translated="true">משך הזמן שבו השרת ממתין ללא עדכונים מהלקוח לפני שהוא מפסיק לפעול. השאירו את השדה ריק כדי להשתמש בהגדרת השרת או בפרק זמן של שבוע; השתמשו ב-0 כדי לבטל את הגדרת התפוגה.</string>
+  <string name="hostpref_mosh_network_timeout_error" tools:machine_translated="true">הזן מספר שלם בין 0 ל-2147483647, או השאר את השדה ריק.</string>
+  <string name="notification_channel_sessions" tools:machine_translated="true">חיבורים פעילים</string>
+  <string name="notification_channel_attention" tools:machine_translated="true">מפגשים הדורשים טיפול</string>
+  <string name="notification_channel_bells" tools:machine_translated="true">צלצולי התראה של הטרמינל.</string>
+  <string name="notification_channel_connections" tools:machine_translated="true">חיבורים שנקטעו.</string>
+  <string name="pref_notification_channels_title" tools:machine_translated="true">נהל את ערוצי ההתראות בהגדרות.</string>
+  <string name="notification_summary" tools:machine_translated="true">%1$s · %2$s</string>
+  <string name="notification_connected" tools:machine_translated="true">מחובר</string>
+  <string name="notification_connecting" tools:machine_translated="true">מתחבר…</string>
+  <string name="notification_disconnected" tools:machine_translated="true">מנותק</string>
+  <string name="notification_bell" tools:machine_translated="true">צליל התראה של הטרמינל</string>
+  <string name="notification_session_detail" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="notification_event_time" tools:machine_translated="true">%1$s · %2$s</string>
+  <string name="notification_mark_seen" tools:machine_translated="true">סמן כ\"נראה\"</string>
+  <string name="notification_mute_bells" tools:machine_translated="true">השתק את הצלצולים.</string>
+  <string name="pref_connection_lost_notification_title" tools:machine_translated="true">התראות על ניתוק לא צפוי מהרשת</string>
+  <string name="pref_connection_lost_notification_summary" tools:machine_translated="true">הצג חלון קופץ ללא קול כאשר חיבור לסשן שאתם לא צופים בו מנותק באופן לא צפוי.</string>
+  <plurals name="notification_connected_sessions" tools:machine_translated="true">
+    <item quantity="one">%d חיבור פעיל</item>
+    <item quantity="two">%d חיבורים פעילים</item>
+    <item quantity="other">%d חיבורים פעילים</item>
+  </plurals>
+  <plurals name="notification_attention_sessions" tools:machine_translated="true">
+    <item quantity="one">%d דורש תשומת לב</item>
+    <item quantity="two">%d דורשים תשומת לב</item>
+    <item quantity="other">%d דורשים תשומת לב</item>
+  </plurals>
+  <plurals name="notification_more_sessions" tools:machine_translated="true">
+    <item quantity="one">עוד %d חיבור</item>
+    <item quantity="two">עוד %d חיבורים</item>
+    <item quantity="other">עוד %d חיבורים</item>
+  </plurals>
+  <string name="pref_connection_alerts_title" tools:machine_translated="true">התראות על ניתוק חיבור</string>
+  <string name="pref_connection_alerts_summary" tools:machine_translated="true">הצג התראות על צליל התראה וניתוק חיבור.</string>
+  <string name="pref_connection_alerts_disabled_summary" tools:machine_translated="true">התראות על חיבורים כבויות. תמיכה בחיבורים ברקע נשארת פעילה.</string>
+  <string name="pref_service_notification_visibility" tools:machine_translated="true">מערכת Android שולטת בנראות של ההתראה על החיבור הפעיל, באופן עצמאי מהתראות החיבור האופציונליות.</string>
+  <string name="pref_notifications_blocked" tools:machine_translated="true">מערכת Android חסמה את ההתראות עבור ConnectBot. תמיכה בחיבורים ברקע עדיין מופעלת.</string>
+  <string name="connection_alert_permission_title" tools:machine_translated="true">התראות חיבור</string>
+  <string name="connection_alert_permission_message" tools:machine_translated="true">אפשר הודעות כדי לראות את המכשירים המחוברים ולקבל התראות על צליל התראה ואובדן חיבור. גם בלי הרשאה זו, חיבורים עדיין יכולים לפעול ברקע.</string>
+  <string name="connection_alert_permission_denied_title" tools:machine_translated="true">אפשר התראות</string>
+  <string name="connection_alert_permission_denied_message" tools:machine_translated="true">הפעל התראות עבור ConnectBot בהגדרות האנדרואיד כדי לראות את המכשירים המחוברים ולקבל התראות על צליל התראה וניתוק חיבור. תמיכה בחיבור ברקע נשארת פעילה.</string>
+  <string name="profile_bold_as_bright" tools:machine_translated="true">צבעים בהירים לטקסט מודגש</string>
+  <string name="profile_bold_as_bright_summary" tools:machine_translated="true">השתמשו בצבעי ANSI בהירים עבור טקסט מודגש. החל על סשנים חדשים של הטרמינל.</string>
+  <string name="known_hosts_title" tools:machine_translated="true">מארחים מוכרים</string>
+  <string name="hostpref_known_hosts_title" tools:machine_translated="true">מפתחות מארח מוכרים.</string>
+  <string name="hostpref_known_hosts_summary" tools:machine_translated="true">צפה, ייבא או הסר מפתחות שאושרו עבור המארח הזה.</string>
+  <string name="known_hosts_empty" tools:machine_translated="true">לא נמצאו מארחים מוכרים.</string>
+  <string name="known_host_algorithm" tools:machine_translated="true">אלגוריתם: %1$s</string>
+  <string name="known_host_delete" tools:machine_translated="true">מחק מארח מוכר</string>
+  <string name="known_host_delete_confirm" tools:machine_translated="true">מחק</string>
+  <string name="known_host_delete_title" tools:machine_translated="true">למחוק את המארח המוכר?</string>
+  <string name="known_host_delete_message" tools:machine_translated="true">יהיה צורך לאמת שוב את המפתח עבור %1$s בפעם הבאה שתתחבר.</string>
+  <string name="known_hosts_error" tools:machine_translated="true">לא ניתן לעדכן את רשימת המארחים המוכרים.</string>
+  <string name="known_host_import" tools:machine_translated="true">ייבא מפתח מארח</string>
+  <string name="known_host_import_title" tools:machine_translated="true">ייבא מפתח מארח</string>
+  <string name="known_host_import_key_label" tools:machine_translated="true">מפתח ציבורי של OpenSSH</string>
+  <string name="known_host_import_help" tools:machine_translated="true">הדבק את המפתח הציבורי המלא, לדוגמה: \"ssh-ed25519 AAAA…\". לא ניתן לייבא רק את טביעת האצבע.</string>
+  <string name="known_host_import_invalid" tools:machine_translated="true">הזן מפתח ציבורי חוקי של OpenSSH. האלגוריתם והמפתח המקודד חייבים להיות תואמים.</string>
+  <string name="known_host_import_confirm" tools:machine_translated="true">ייבא</string>
+  <string name="logs_exit_history" tools:machine_translated="true">יציאות תהליך אחרונות</string>
+  <string name="logs_exit_history_empty" tools:machine_translated="true">אין רשומות זמינות על סיום תהליכים.</string>
+  <string name="logs_exit_history_unavailable" tools:machine_translated="true">לא ניתן לגשת להיסטוריית סיום התהליך.</string>
+  <string name="logs_exit_description_unavailable" tools:machine_translated="true">תיאור לא זמין.</string>
+  <string name="logs_exit_details" tools:machine_translated="true">שעה: %1$s\nתהליך: %2$s (מזהה תהליך %3$d)\nסיבה: %4$s (%5$d)\nסטטוס/אות: %6$d\nתיאור: %7$s\nזיכרון אחרון שנמדד: PSS %8$d ק\"ב, RSS %9$d ק\"ב</string>
+  <string name="save_tombstone" tools:machine_translated="true">שמור את קובץ הדיווח על התקלה</string>
+  <string name="tombstone_save_info" tools:machine_translated="true">שמרו את דוח התקלה המקומי העדכני ביותר במיקום שתבחרו.</string>
+  <string name="tombstone_saved" tools:machine_translated="true">המידע על התקלה נשמר.</string>
+  <string name="tombstone_unavailable" tools:machine_translated="true">אין דוח קריסה מקומי זמין. ייתכן שאנדרואיד כבר מחק אותו.</string>
+  <string name="tombstone_save_failed" tools:machine_translated="true">לא ניתן לשמור את קובץ הדיווח על התקלה.</string>
+  <string name="pubkey_import_save_failed" tools:machine_translated="true">לא ניתן לשמור את המפתח. נסו כינוי אחר או נסו שוב.</string>
+  <string name="shortcut_create_failed" tools:machine_translated="true">לא ניתן ליצור את קיצור הדרך. אנא נסה שוב.</string>
+  <string name="terminal_jump_cycle" tools:machine_translated="true">שרשרת שרתי ביניים מכילה לולאה. בדוק את הגדרות שרתי הביניים.</string>
+  <string name="terminal_jump_too_deep" tools:machine_translated="true">שרשרת שרתי ביניים חורגת מהמגבלה של 32 שרתים.</string>
+  <string name="telnet_echo_title" tools:machine_translated="true">הצגת התווים המוקלדים באופן מקומי.</string>
+  <string name="telnet_echo_summary" tools:machine_translated="true">בחרו אם התוכן המוזן באמצעות המקלדת יוצג באופן מקומי. אם האפשרות מופעלת תמיד, ייתכן שהטקסט יוצג פעמיים כאשר השרת מחזיר אותו.</string>
+  <string name="telnet_echo_auto" tools:machine_translated="true">אוטומטי</string>
+  <string name="telnet_echo_on" tools:machine_translated="true">תמיד פעיל</string>
+  <string name="telnet_echo_off" tools:machine_translated="true">תמיד כבוי.</string>
+  <string name="telnet_negotiation_title" tools:machine_translated="true">התחלת משא ומתן</string>
+  <string name="telnet_negotiation_summary" tools:machine_translated="true">תבצע משא ומתן על יכולות הטרמינל בעת ההתחברות, או המתן שהשרת יבקש אותן.</string>
+  <string name="telnet_negotiation_interactive" tools:machine_translated="true">נהל משא ומתן בעת ההתחברות.</string>
+  <string name="telnet_negotiation_passive" tools:machine_translated="true">המתן לשרת.</string>
+  <string name="telnet_nonbinary_title" tools:machine_translated="true">נתונים שאינם בינאריים.</string>
+  <string name="telnet_nonbinary_summary" tools:machine_translated="true">אם השרת מסרב למצב בינארי, אפשרו שימוש בפורמט ישן של שמונה ביטים או דרשו שימוש ב-ASCII. שני הצדדים חייבים להשתמש באותו קידוד.</string>
+  <string name="telnet_nonbinary_legacy" tools:machine_translated="true">אפשר שימוש בבתים ישנים של שמונה ביטים.</string>
+  <string name="telnet_nonbinary_ascii" tools:machine_translated="true">חייב להיות בפורמט ASCII.</string>
+  <string name="telnet_newline_title" tools:machine_translated="true">סיומות שורות שהועתקו</string>
+  <string name="telnet_newline_summary" tools:machine_translated="true">מחוץ למצב בינארי, המירו את תווי המעבר לשורה שהועתקו (LF) ל-CRLF, או שמרו על תווי LF. כלל זה חל גם על טקסט אוטומטי.</string>
+  <string name="telnet_newline_crlf" tools:machine_translated="true">המר את תו ה-LF ל-CRLF.</string>
+  <string name="telnet_newline_lf" tools:machine_translated="true">שמור על תו ה-LF.</string>
+  <string name="telnet_ascii_input_rejected" tools:machine_translated="true">הקלט לא נשלח. חיבור זה דורש שימוש בקידוד ASCII עד שהשרת יאפשר מצב בינארי.</string>
+  <string name="telnet_input_rejected" tools:machine_translated="true">לא ניתן לשלוח את הקלט לשרת Telnet זה.</string>
+  <string name="terminal_connection_failed" tools:machine_translated="true">החיבור נכשל.</string>
+  <string name="terminal_connected" tools:machine_translated="true">התחברות בוצעה בהצלחה.</string>
+  <string name="terminal_auth_success" tools:machine_translated="true">האימות הצליח.</string>
+  <string name="terminal_session_failed" tools:machine_translated="true">לא ניתן לפתוח סשן SSH.</string>
+  <string name="terminal_pty_rejected" tools:machine_translated="true">שרת ה-SSH דחה את הבקשה לפתיחת הטרמינל.</string>
+  <string name="terminal_shell_rejected" tools:machine_translated="true">שרת ה-SSH דחה את הבקשה לפתיחת מעטפת.</string>
+  <string name="console_menu_connection_info" tools:machine_translated="true">פרטי החיבור</string>
+  <string name="connection_info_protocol" tools:machine_translated="true">פרוטוקול</string>
+  <string name="connection_info_host" tools:machine_translated="true">מארח</string>
+  <string name="connection_info_port" tools:machine_translated="true">פורט</string>
+  <string name="connection_info_ssh_port" tools:machine_translated="true">יציאת SSH</string>
+  <string name="connection_info_username" tools:machine_translated="true">שם משתמש</string>
+  <string name="connection_info_status" tools:machine_translated="true">מצב</string>
+  <string name="connection_info_connecting" tools:machine_translated="true">מתחבר</string>
+  <string name="connection_info_connected" tools:machine_translated="true">מחובר</string>
+  <string name="connection_info_disconnected" tools:machine_translated="true">התחברות נותקה.</string>
+  <string name="connection_info_local_address" tools:machine_translated="true">כתובת מקומית</string>
+  <string name="connection_info_ssh_bootstrap" tools:machine_translated="true">פרטי אתחול SSH.</string>
+  <string name="connection_info_ssh_negotiation" tools:machine_translated="true">פרטי המשא ומתן של פרוטוקול SSH</string>
+  <string name="connection_info_unavailable" tools:machine_translated="true">פרטי המשא ומתן של SSH אינם זמינים.</string>
+  <string name="connection_info_key_exchange" tools:machine_translated="true">חילופי מפתחות</string>
+  <string name="connection_info_host_key" tools:machine_translated="true">מפתח מארח השרת</string>
+  <string name="connection_info_cipher_outbound" tools:machine_translated="true">הצפנה: מהלקוח לשרת.</string>
+  <string name="connection_info_cipher_inbound" tools:machine_translated="true">הצפנה: מהשרת ללקוח</string>
+  <string name="connection_info_mac_outbound" tools:machine_translated="true">שלמות: מהלקוח לשרת.</string>
+  <string name="connection_info_mac_inbound" tools:machine_translated="true">שלמות: מהשרת ללקוח.</string>
+  <string name="connection_info_integrated_mac" tools:machine_translated="true">משולב עם הצפנה.</string>
+  <string name="connection_info_post_quantum" tools:machine_translated="true">חילופי מפתחות עמידים בפני התקפות מחשוב קוונטי</string>
+  <string name="connection_info_yes" tools:machine_translated="true">כן</string>
+  <string name="connection_info_no" tools:machine_translated="true">לא</string>
+  <string name="connection_info_port_forwards" tools:machine_translated="true">העברת פורטים</string>
+  <string name="connection_info_configured_source" tools:machine_translated="true">מקור מוגדר.</string>
+  <string name="connection_info_bound_port" tools:machine_translated="true">יציאה מוגדרת</string>
+  <string name="connection_info_not_bound" tools:machine_translated="true">לא מוגדר.</string>
+  <string name="connection_info_forward_status" tools:machine_translated="true">סטטוס העברת הפורט</string>
+  <string name="connection_info_forward_active" tools:machine_translated="true">פעיל</string>
+  <string name="connection_info_forward_inactive" tools:machine_translated="true">לא פעיל.</string>
+  <string name="connection_info_forward_destination" tools:machine_translated="true">כתובת יעד</string>
+  <string name="crypto_policy_title" tools:machine_translated="true">מדיניות הצפנה</string>
+  <string name="crypto_policy_default" tools:machine_translated="true">ברירת מחדל</string>
+  <string name="crypto_policy_future" tools:machine_translated="true">עתידי</string>
+  <string name="crypto_policy_legacy" tools:machine_translated="true">ישן</string>
+  <string name="crypto_policy_fips" tools:machine_translated="true">אלגוריתמים של תקן FIPS</string>
+  <string name="crypto_policy_custom" tools:machine_translated="true">מותאם אישית</string>
+  <string name="crypto_policy_default_subtitle" tools:machine_translated="true">אלגוריתמים וגדלי מפתח מומלצים.</string>
+  <string name="crypto_policy_future_subtitle" tools:machine_translated="true">חייב להשתמש במנגנון החלפת מפתחות עמיד בפני מחשבים קוונטיים.</string>
+  <string name="crypto_policy_fips_subtitle" tools:machine_translated="true">הגבלת אלגוריתמים; לא עבר אימות FIPS.</string>
+  <string name="crypto_policy_legacy_subtitle" tools:machine_translated="true">אפשר שימוש באלגוריתמים ישנים יותר לצורך תאימות.</string>
+  <string name="crypto_policy_custom_subtitle" tools:machine_translated="true">בחרו אלגוריתמים וגדלי מפתח מינימליים.</string>
+  <string name="crypto_policy_default_summary" tools:machine_translated="true">אלגוריתמים מודרניים ודרישות לגודל מפתח, כפי שמוגדרים בספריית SSH.</string>
+  <string name="crypto_policy_future_summary" tools:machine_translated="true">דורש החלפת מפתחות היברידית פוסט-קוונטית, מפתחות הצפנה של 256 ביט ומפתחות RSA חזקים יותר.</string>
+  <string name="crypto_policy_fips_summary" tools:machine_translated="true">מגביל את אפשרויות בחירת האלגוריתמים; אינו מבצע אימות בהתאם לתקן FIPS.</string>
+  <string name="crypto_policy_legacy_summary" tools:machine_translated="true">מאפשר שימוש באלגוריתמים ישנים ובמפתחות RSA ו-DH קצרים יותר לצורך תאימות. אלגוריתמים מודרניים עדיין מועדפים.</string>
+  <string name="crypto_policy_custom_summary" tools:machine_translated="true">התאמה אישית של הגדרות ברירת המחדל. בחירת אלגוריתמים וגדלי מפתח מינימליים הם פרמטרים בלתי תלויים.</string>
+  <string name="crypto_minimum_rsa" tools:machine_translated="true">מספר הביטים המינימלי עבור RSA.</string>
+  <string name="crypto_minimum_dh" tools:machine_translated="true">מספר הביטים המינימלי של DH.</string>
+  <string name="crypto_inherit_bits" tools:machine_translated="true">השתמש בהגדרות ברירת המחדל (%1$d ביטים).</string>
+  <string name="crypto_minimum_summary" tools:machine_translated="true">השאירו את השדה ריק כדי להשתמש בהגדרות ברירת המחדל. החלת ההגדרה גם על אלגוריתמים שהופעלו במפורש.</string>
+  <string name="crypto_minimum_invalid" tools:machine_translated="true">הזן לפחות 1024 ביטים. גודל DH לא יכול לעלות על 8192 ביטים.</string>
+  <string name="crypto_category_kex" tools:machine_translated="true">אלגוריתמים להחלפת מפתחות</string>
+  <string name="crypto_category_cipher" tools:machine_translated="true">אלגוריתמי הצפנה</string>
+  <string name="crypto_category_mac" tools:machine_translated="true">אלגוריתמים לאימות הודעות</string>
+  <string name="crypto_category_hostkey" tools:machine_translated="true">אלגוריתמים למפתח מארח</string>
+  <string name="crypto_category_pubkey" tools:machine_translated="true">אלגוריתמים לאימות באמצעות מפתח ציבורי.</string>
+  <string name="crypto_mode_title" tools:machine_translated="true">מצב בחירה</string>
+  <string name="crypto_mode_default" tools:machine_translated="true">השתמש בהגדרות ברירת המחדל</string>
+  <string name="crypto_mode_delta" tools:machine_translated="true">שנה את הגדרות ברירת המחדל</string>
+  <string name="crypto_mode_exact" tools:machine_translated="true">השתמשו רק באלה.</string>
+  <string name="crypto_apply" tools:machine_translated="true">החל</string>
+  <string name="crypto_expression" tools:machine_translated="true">ביטוי אלגוריתמי</string>
+  <string name="crypto_expression_help" tools:machine_translated="true">שמות המופרדים בפסיקים. באפשרות \"שנה הגדרות ברירת מחדל\", הוסף לפני כל שם אחד מהסימנים: ^ (העדף בראש הרשימה), + (הוסף לסוף הרשימה) או - (הסר מהרשימה).</string>
+  <string name="crypto_expression_invalid" tools:machine_translated="true">השתמשו בשמות SSH ייחודיים ובאופן בחירה אחד. רשימות מדויקות לא יכולות להיות ריקות.</string>
+  <string name="crypto_effective_order" tools:machine_translated="true">סדר העדפות בתוקף</string>
+  <string name="crypto_algorithm_unavailable" tools:machine_translated="true">לא זמין במכשיר זה; נשמר בהגדרות שלך.</string>
+  <string name="crypto_algorithm_filtered" tools:machine_translated="true">נשלל עקב גודל המפתח המינימלי.</string>
+  <string name="crypto_algorithm_default" tools:machine_translated="true">מופעל כברירת מחדל.</string>
+  <string name="crypto_algorithm_optional" tools:machine_translated="true">זמין; לא מופעל כברירת מחדל.</string>
+  <string name="crypto_prepend" tools:machine_translated="true">העדף את האפשרות הראשונה.</string>
+  <string name="crypto_append" tools:machine_translated="true">הוסף</string>
+  <string name="crypto_exclude" tools:machine_translated="true">החרה</string>
+  <string name="crypto_inherit" tools:machine_translated="true">השתמש בהגדרות ברירת המחדל.</string>
+  <string name="crypto_reason_unsupported" tools:machine_translated="true">לא מיושם בספרייה זו.</string>
+  <string name="crypto_reason_unavailable" tools:machine_translated="true">לא זמין עם ספקי הצפנה מותקנים.</string>
+  <string name="crypto_reason_dh_small" tools:machine_translated="true">קבוצת DH קטנה מהגודל המינימלי שהוגדר.</string>
+  <string name="crypto_reason_rsa_small" tools:machine_translated="true">המפתח או האישור אינם עומדים בדרישות מדיניות RSA או מדיניות האישורים.</string>
+  <string name="crypto_connection_warning" tools:machine_translated="true">אזהרה – %1$s: %2$s: %3$s – הושמט (%4$s).</string>
+  <string name="crypto_no_algorithms" tools:machine_translated="true">מדיניות הצפנה אינה מאפשרת שימוש באלגוריתמים מסוג %1$s.</string>
+  <string name="crypto_policy_failed" tools:machine_translated="true">הגדרת המדיניות הקריפטוגרפית עבור %1$s נכשלה: %2$s</string>
+  <string name="crypto_policy_host" tools:machine_translated="true">מדיניות הצפנה — %1$s</string>
+  <string name="crypto_minimums" tools:machine_translated="true">גדלי מפתח מינימליים</string>
+  <string name="crypto_minimum_values" tools:machine_translated="true">RSA: %1$d ביטים; DH בשדה סופי: %2$d ביטים.</string>
+  <string name="crypto_show_effective_order" tools:machine_translated="true">הצג את סדר העדפות האלגוריתמים היעיל.</string>
+  <string name="crypto_hide_effective_order" tools:machine_translated="true">הסתר את סדר העדפות האלגוריתמים הפעיל.</string>
+  <string name="crypto_change_algorithm_state" tools:machine_translated="true">שנה מצב עבור %1$s.</string>
+  <string name="crypto_states_help" tools:machine_translated="true">^ העדף ראשון · + הוסף · ✓ עקוב אחר ברירת המחדל · − בטל</string>
+  <string name="keyboard_key_ctrl" tools:machine_translated="true">Ctrl</string>
+  <string name="keyboard_key_alt" tools:machine_translated="true">Alt</string>
+  <string name="keyboard_key_shift" tools:machine_translated="true">Shift (מקש)</string>
+  <string name="keyboard_key_escape" tools:machine_translated="true">Esc</string>
+  <string name="keyboard_key_tab" tools:machine_translated="true">טאב</string>
+  <string name="keyboard_key_enter" tools:machine_translated="true">הזן</string>
+  <string name="keyboard_key_backspace" tools:machine_translated="true">מחק אחורה</string>
+  <string name="keyboard_key_delete" tools:machine_translated="true">מחק</string>
+  <string name="keyboard_key_insert" tools:machine_translated="true">הוסף</string>
+  <string name="keyboard_key_arrow_up" tools:machine_translated="true">חץ למעלה</string>
+  <string name="keyboard_key_arrow_down" tools:machine_translated="true">חץ מטה</string>
+  <string name="keyboard_key_arrow_left" tools:machine_translated="true">←</string>
+  <string name="keyboard_key_arrow_right" tools:machine_translated="true">→</string>
+  <string name="keyboard_key_home" tools:machine_translated="true">בית</string>
+  <string name="keyboard_key_end" tools:machine_translated="true">סוף</string>
+  <string name="keyboard_key_page_up" tools:machine_translated="true">דף למעלה</string>
+  <string name="keyboard_key_page_down" tools:machine_translated="true">דף למטה</string>
+  <string name="keyboard_key_text_input" tools:machine_translated="true">הזנת טקסט</string>
+  <string name="keyboard_key_toggle_compose" tools:machine_translated="true">הפעל/כבה מצב הרכבה.</string>
+  <string name="keyboard_key_toggle_ime" tools:machine_translated="true">מקלדת</string>
+  <string name="keyboard_key_f1" tools:machine_translated="true">F1</string>
+  <string name="keyboard_key_f2" tools:machine_translated="true">F2</string>
+  <string name="keyboard_key_f3" tools:machine_translated="true">F3</string>
+  <string name="keyboard_key_f4" tools:machine_translated="true">F4</string>
+  <string name="keyboard_key_f5" tools:machine_translated="true">F5</string>
+  <string name="keyboard_key_f6" tools:machine_translated="true">F6</string>
+  <string name="keyboard_key_f7" tools:machine_translated="true">F7</string>
+  <string name="keyboard_key_f8" tools:machine_translated="true">F8</string>
+  <string name="keyboard_key_f9" tools:machine_translated="true">F9</string>
+  <string name="keyboard_key_f10" tools:machine_translated="true">F10</string>
+  <string name="keyboard_key_f11" tools:machine_translated="true">F11</string>
+  <string name="keyboard_key_f12" tools:machine_translated="true">F12</string>
+  <string name="keyboard_settings_title" tools:machine_translated="true">מקלדת טרמינל</string>
+  <string name="keyboard_layouts" tools:machine_translated="true">תצורות מקלדת</string>
+  <string name="keyboard_macros" tools:machine_translated="true">מאקרואים משותפים</string>
+  <string name="keyboard_missing_macro" tools:machine_translated="true">חסר מאקרו.</string>
+  <string name="keyboard_unsupported" tools:machine_translated="true">תצורה לא נתמכת.</string>
+  <string name="keyboard_action_failed" tools:machine_translated="true">הפעולה במקלדת נכשלה.</string>
+  <string name="keyboard_move_up" tools:machine_translated="true">העבר למעלה.</string>
+  <string name="keyboard_move_down" tools:machine_translated="true">הזז למטה.</string>
+  <string name="keyboard_move_left" tools:machine_translated="true">הזז שמאלה.</string>
+  <string name="keyboard_move_right" tools:machine_translated="true">הזז ימינה.</string>
+  <string name="keyboard_off" tools:machine_translated="true">כבוי</string>
+  <string name="keyboard_once" tools:machine_translated="true">המקש הבא</string>
+  <string name="keyboard_locked" tools:machine_translated="true">נעול.</string>
+  <string name="keyboard_new_layout" tools:machine_translated="true">פריסה חדשה</string>
+  <string name="keyboard_new_macro" tools:machine_translated="true">מאקרו חדש</string>
+  <string name="keyboard_copy_suffix" tools:machine_translated="true">(העתק)</string>
+  <string name="keyboard_back" tools:machine_translated="true">חזור אחורה</string>
+  <string name="keyboard_error" tools:machine_translated="true">לא ניתן היה להחיל את השינוי: %1$s</string>
+  <string name="keyboard_add_layout" tools:machine_translated="true">הוסף פריסה.</string>
+  <string name="keyboard_add_macro" tools:machine_translated="true">הוסף מאקרו</string>
+  <string name="keyboard_edit" tools:machine_translated="true">ערוך</string>
+  <string name="keyboard_duplicate" tools:machine_translated="true">כפול</string>
+  <string name="keyboard_delete" tools:machine_translated="true">מחק</string>
+  <string name="keyboard_default" tools:machine_translated="true">השתמש כברירת מחדל של האפליקציה.</string>
+  <string name="keyboard_used_by" tools:machine_translated="true">בשימוש ב: %1$s</string>
+  <string name="keyboard_confirm" tools:machine_translated="true">אשר</string>
+  <string name="keyboard_confirm_message" tools:machine_translated="true">האם להחיל את השינוי ההרסני הזה? ייתכן ששינויים ששמרתם בתצורה הנוכחית יאבדו. מאקרואים משותפים נשמרים בעת איפוס התצורה.</string>
+  <string name="keyboard_cancel" tools:machine_translated="true">בטל</string>
+  <string name="keyboard_name" tools:machine_translated="true">שם</string>
+  <string name="keyboard_width" tools:machine_translated="true">רוחב הכפתור (בפיקסלים, לכל הכפתורים)</string>
+  <string name="keyboard_height" tools:machine_translated="true">גובה הכפתור (בפיקסלים, לכל הכפתורים)</string>
+  <string name="keyboard_grid_help" tools:machine_translated="true">הקש על מקש כדי לערוך אותו. גע בו והחזק, ואז גרור כדי להזיז אותו. גרור בין החלקים כדי לקבע או לשחרר. גודל הכפתור חל על כל המקשים.</string>
+  <string name="keyboard_drag_button" tools:machine_translated="true">גרור כדי לשנות את סדר הכפתורים.</string>
+  <string name="keyboard_add_button" tools:machine_translated="true">הוסף מקש</string>
+  <string name="keyboard_visible" tools:machine_translated="true">גלוי</string>
+  <string name="keyboard_row" tools:machine_translated="true">שורה (מתחילה מ-0)</string>
+  <string name="keyboard_column" tools:machine_translated="true">עמודה (מתחיל מ-0)</string>
+  <string name="keyboard_row_span" tools:machine_translated="true">טווח שורות</string>
+  <string name="keyboard_column_span" tools:machine_translated="true">רוחב עמודה</string>
+  <string name="keyboard_remove_button" tools:machine_translated="true">הסר מקש</string>
+  <string name="keyboard_save" tools:machine_translated="true">שמור</string>
+  <string name="keyboard_reset" tools:machine_translated="true">שחזר את הגדרות ברירת המחדל.</string>
+  <string name="keyboard_use_default" tools:machine_translated="true">השתמש בהגדרות ברירת המחדל של האפליקציה.</string>
+  <string name="keyboard_visual_editor" tools:machine_translated="true">עורך ויזואלי</string>
+  <string name="keyboard_text_editor" tools:machine_translated="true">עורך טקסט</string>
+  <string name="keyboard_macro_help" tools:machine_translated="true">פעולה אחת בכל שורה: key ctrl+b, text \"hello\", key enter, bytes 1b 5b 41. הטקסט משתמש בשיטת בריחה של מחרוזות JSON.</string>
+  <string name="keyboard_steps" tools:machine_translated="true">שלבים במאקרו</string>
+  <string name="keyboard_add_text" tools:machine_translated="true">הוסף טקסט</string>
+  <string name="keyboard_add_key" tools:machine_translated="true">הוסף מקש</string>
+  <string name="keyboard_add_bytes" tools:machine_translated="true">הוסף בתים.</string>
+  <string name="keyboard_text" tools:machine_translated="true">טקסט לשליחה</string>
+  <string name="keyboard_bytes" tools:machine_translated="true">ערכי הבתים המדויקים (הקסדצימליים)</string>
+  <string name="keyboard_character" tools:machine_translated="true">תו</string>
+  <string name="terminal_key_space" tools:machine_translated="true">רווח</string>
+  <string name="terminal_key_keypad" tools:machine_translated="true">מקלדת מספרית %1$s</string>
+  <string name="keyboard_button_label" tools:machine_translated="true">תווית הכפתור</string>
+  <string name="keyboard_preset_citrus" tools:machine_translated="true">פרי הדר</string>
+  <string name="keyboard_preset_citrus_subtitle" tools:machine_translated="true">פקדים קומפקטיים למסוף</string>
+  <string name="keyboard_preset_last_stop" tools:machine_translated="true">התחנה האחרונה</string>
+  <string name="keyboard_preset_last_stop_subtitle" tools:machine_translated="true">פקדים נוחים ונגישים בממשק המשתמש</string>
+  <string name="keyboard_preset_claw" tools:machine_translated="true">טופר</string>
+  <string name="keyboard_preset_claw_subtitle" tools:machine_translated="true">מותאם ל-Claude Code.</string>
+  <string name="keyboard_preset_scribe" tools:machine_translated="true">כותב</string>
+  <string name="keyboard_preset_scribe_subtitle" tools:machine_translated="true">מותאם לשימוש עם ממשק שורת הפקודה של Codex.</string>
+  <string name="keyboard_choose_preset" tools:machine_translated="true">בחר תבנית מקלדת</string>
+  <string name="keyboard_original_layout" tools:machine_translated="true">פריסת המקלדת הקלאסית של ConnectBot.</string>
+  <string name="keyboard_fit_to_width" tools:machine_translated="true">התאם לרוחב המסך</string>
+  <string name="keyboard_layer" tools:machine_translated="true">שכבה %1$d</string>
+  <string name="keyboard_layer_short" tools:machine_translated="true">שכבה %1$d</string>
+  <string name="keyboard_add_layer_switch" tools:machine_translated="true">החלפת שכבה</string>
+  <string name="keyboard_layer_destination" tools:machine_translated="true">יעד השכבה</string>
+  <string name="keyboard_layer_next" tools:machine_translated="true">השכבה הבאה שאינה ריקה.</string>
+  <string name="keyboard_fn" tools:machine_translated="true">FN</string>
+  <string name="keyboard_layer_empty" tools:machine_translated="true">שכבת היעד ריקה.</string>
+  <string name="keyboard_action_stop" tools:machine_translated="true">עצור</string>
+  <string name="keyboard_action_history" tools:machine_translated="true">היסטוריה (גרסה מקוצרת)</string>
+  <string name="keyboard_action_mode" tools:machine_translated="true">מצב</string>
+  <string name="keyboard_action_newline" tools:machine_translated="true">שורת טקסט חדשה (קיצור)</string>
+  <string name="keyboard_action_log" tools:machine_translated="true">יומן</string>
+  <string name="keyboard_action_edit" tools:machine_translated="true">ערוך</string>
+  <string name="keyboard_action_copy" tools:machine_translated="true">העתק</string>
+  <string name="keyboard_key_paste" tools:machine_translated="true">הדבק</string>
+  <string name="keyboard_shortcut_description" tools:machine_translated="true">%1$s (%2$s)</string>
+  <string name="keyboard_action_stop_full" tools:machine_translated="true">להפסיק</string>
+  <string name="keyboard_action_history_full" tools:machine_translated="true">חיפוש בהיסטוריית הפקודות</string>
+  <string name="keyboard_action_mode_full" tools:machine_translated="true">החלף בין מצבי ההרשאות.</string>
+  <string name="keyboard_action_newline_full" tools:machine_translated="true">הוסף שורה חדשה</string>
+  <string name="keyboard_action_log_full" tools:machine_translated="true">הצג/הסתר תמלול</string>
+  <string name="keyboard_action_edit_full" tools:machine_translated="true">פתח את עורך הטקסט החיצוני.</string>
+  <string name="keyboard_action_copy_full" tools:machine_translated="true">העתק תגובה</string>
+  <string name="macro_assign" tools:machine_translated="true">הקצה מאקרו</string>
+  <string name="macro_import" tools:machine_translated="true">ייבא מאקרו</string>
+  <string name="macro_export" tools:machine_translated="true">ייצא מאקרו</string>
+  <string name="macro_none" tools:machine_translated="true">לא שמורים מאקרואים.</string>
+  <string name="automation_run_macro" tools:machine_translated="true">הפעל מאקרו</string>
+  <string name="macro_choose" tools:machine_translated="true">בחר מאקרו</string>
+  <string name="macro_manage" tools:machine_translated="true">נהל מאקרואים</string>
+  <string name="keyboard_selected" tools:machine_translated="true">נבחר</string>
+  <string name="keyboard_app_default" tools:machine_translated="true">הגדרות ברירת מחדל של האפליקציה</string>
+  <string name="keyboard_select" tools:machine_translated="true">השתמש בזה.</string>
+  <string name="keyboard_change" tools:machine_translated="true">שנה פריסה</string>
+  <string name="keyboard_customize" tools:machine_translated="true">התאמה אישית</string>
+  <string name="keyboard_edit_shared" tools:machine_translated="true">ערוך את הפריסה המשותפת.</string>
+  <string name="keyboard_make_default" tools:machine_translated="true">השתמש כברירת מחדל של האפליקציה.</string>
+  <string name="keyboard_saving" tools:machine_translated="true">שמירה…</string>
+  <string name="keyboard_context_name" tools:machine_translated="true">%1$s — %2$s</string>
+  <string name="keyboard_copy_name" tools:machine_translated="true">מותאם אישית</string>
+  <string name="keyboard_reset_inherited" tools:machine_translated="true">השתמש במקלדת שהוגדרה כברירת מחדל.</string>
+  <string name="keyboard_inherit_named" tools:machine_translated="true">%1$s — %2$s</string>
+  <string name="keyboard_from_profile" tools:machine_translated="true">מהפרופיל \"%1$s\"</string>
+  <string name="keyboard_advanced" tools:machine_translated="true">מתקדם</string>
+  <string name="keyboard_usage_layout" tools:machine_translated="true">מקלדת: %1$s</string>
+  <string name="keyboard_usage_automation" tools:machine_translated="true">אוטומציה לאחר הכניסה: %1$s</string>
+  <string name="keyboard_usage_profile" tools:machine_translated="true">פרופיל: %1$s</string>
+  <string name="keyboard_usage_host" tools:machine_translated="true">מארח: %1$s</string>
+  <string name="keyboard_delete_layout_title" tools:machine_translated="true">למחוק את הפריסה \"%1$s\"?</string>
+  <string name="keyboard_delete_macro_title" tools:machine_translated="true">למחוק את המאקרו \"%1$s\"?</string>
+  <string name="keyboard_delete_layout_message" tools:machine_translated="true">מארחים ופרופילים המשתמשים בתצורה זו ישתמשו במערך המקשים הקיים שלהם. אם זוהי התצורה המוגדרת כברירת מחדל באפליקציה, תצורה אחרת תהפוך לערך ברירת המחדל.</string>
+  <string name="keyboard_delete_macro_message" tools:machine_translated="true">פעולה זו מסירה את המאקרו מהספרייה המשותפת.</string>
+  <string name="keyboard_reset_message" tools:machine_translated="true">לשחזר את המיקום והגודל המקוריים של המקשים בתצורה זו? השינויים ייושמו בעת השמירה. מאקרואים משותפים יישמרו.</string>
+  <string name="macro_shared_title" tools:machine_translated="true">לערוך מאקרו משותף?</string>
+  <string name="macro_shared_message" tools:machine_translated="true">מאקרו זה נמצא בשימוש במקומות אחרים. צרו עותק נפרד, או ערכו את הגרסה המשותפת עבור כל המשתמשים שלה.</string>
+  <string name="macro_make_copy" tools:machine_translated="true">צור עותק.</string>
+  <string name="macro_edit_shared" tools:machine_translated="true">ערוך מאקרו משותף</string>
+  <string name="macro_global_save_notice" tools:machine_translated="true">שמירת העדכונים תשמור את המאקרו הזה בכל המקומות שבהם הוא נמצא, גם אם בהמשך תמחקו את העורך שמסביב.</string>
+  <string name="macro_remove_uses_first" tools:machine_translated="true">הסר או שנה את השימושים הללו לפני מחיקת המאקרו.</string>
+  <string name="keyboard_session_only" tools:machine_translated="true">בסשן זה.</string>
+  <string name="keyboard_read_only" tools:machine_translated="true">מכשיר זה מוגדר למצב קריאה בלבד. לא ניתן לשנות את הגדרות המקלדת שלו.</string>
+  <string name="keyboard_manage_layouts" tools:machine_translated="true">נהל פריסות</string>
+  <string name="keyboard_done" tools:machine_translated="true">הושלם.</string>
+  <string name="automation_draft_host" tools:machine_translated="true">השלבים האלה יישמרו יחד עם המארח החדש.</string>
+  <string name="automation_no_forwards_new_host" tools:machine_translated="true">שמרו את המארח הזה והוסיפו העברת פורטים לפני השימוש בפעולות העברה.</string>
+  <string name="keyboard_action_type" tools:machine_translated="true">פעולה</string>
+  <string name="keyboard_action_key" tools:machine_translated="true">מפתח</string>
+  <string name="keyboard_action_macro" tools:machine_translated="true">מאקרו</string>
+  <string name="keyboard_action_modifier" tools:machine_translated="true">משנה פעולה</string>
+  <string name="keyboard_action_app" tools:machine_translated="true">פעולה באפליקציה</string>
+  <string name="keyboard_action_layer" tools:machine_translated="true">החלף שכבה</string>
+  <string name="keyboard_usage_shared_layout" tools:machine_translated="true">פריסת מסך משותפת: שמירת עדכונים לכל המשתמשים.</string>
+  <string name="keyboard_layout_unavailable" tools:machine_translated="true">פריסת המקלדת הזו אינה זמינה.</string>
+  <string name="keyboard_grid_advanced_help" tools:machine_translated="true">שורות ועמודות מתחילות ב-0 בכל חלק. גובה כל מקש הוא שורה אחת. טווח העמודות קובע כמה תאים תופס מקש.</string>
+  <string name="keyboard_appearance" tools:machine_translated="true">מראה חיצוני</string>
+  <string name="keyboard_background_color" tools:machine_translated="true">צבע רקע</string>
+  <string name="keyboard_text_color" tools:machine_translated="true">צבע הטקסט</string>
+  <string name="keyboard_outline_color" tools:machine_translated="true">צבע קו המתאר</string>
+  <string name="keyboard_color_value" tools:machine_translated="true">%1$s: %2$s</string>
+  <string name="keyboard_theme_color" tools:machine_translated="true">ערך ברירת מחדל לנושא</string>
+  <string name="keyboard_background_opacity" tools:machine_translated="true">אטימות הרקע: %1$d%%</string>
+  <string name="keyboard_outlined" tools:machine_translated="true">מסומן</string>
+  <string name="keyboard_outline_thickness" tools:machine_translated="true">עובי המסגרת: %1$.1f יחידות עצמאיות לצפיפות.</string>
+  <string name="keyboard_reset_appearance" tools:machine_translated="true">אפס הגדרות מראה</string>
+  <string name="keyboard_appearance_state_help" tools:machine_translated="true">שינויים פעילים ומעברי שכבות משתמשים בעיצוב הויזואלי של הנושא.</string>
+  <string name="keyboard_behavior" tools:machine_translated="true">התנהגות</string>
+  <string name="keyboard_repeat_on_hold" tools:machine_translated="true">חזור על הפעולה כל עוד המקש לחוץ.</string>
+  <string name="keyboard_repeat_default" tools:machine_translated="true">השתמש בהגדרות ברירת המחדל של חזרה על פעולה.</string>
+  <string name="keyboard_haptics_app_setting" tools:machine_translated="true">הגדרות האפליקציה</string>
+  <string name="keyboard_haptics_on" tools:machine_translated="true">מופעל</string>
+  <string name="keyboard_haptics_off" tools:machine_translated="true">כבוי</string>
+  <string name="keyboard_haptics_value" tools:machine_translated="true">משוב מגע: %1$s</string>
+  <string name="keyboard_pinned_section" tools:machine_translated="true">מקשים נעוצים</string>
+  <string name="keyboard_scrolling_section" tools:machine_translated="true">מפתחות ניתנים לגלילה</string>
+  <string name="keyboard_drop_section" tools:machine_translated="true">גררו את המקשים לכאן.</string>
+  <string name="keyboard_pin_to_right" tools:machine_translated="true">הצמד לימין.</string>
+  <string name="keyboard_navigation_summary" tools:machine_translated="true">בחרו פריסות, התאימו אישית את המקשים ונהלו מאקרואים.</string>
+  <string name="keyboard_edit_layout_title" tools:machine_translated="true">ערוך פריסה</string>
+  <string name="keyboard_edit_key_title" tools:machine_translated="true">ערוך כותרת מקש</string>
+  <string name="keyboard_layout_settings" tools:machine_translated="true">הגדרות פריסת המקלדת</string>
+  <string name="keyboard_mode_scrollable" tools:machine_translated="true">ניתן לגלול</string>
+  <string name="keyboard_mode_fit" tools:machine_translated="true">התאמה לרוחב</string>
+  <string name="keyboard_dimensions_summary" tools:machine_translated="true">%1$s · %2$s × %3$s dp</string>
+  <string name="keyboard_canvas_title" tools:machine_translated="true">מקלדת</string>
+  <string name="keyboard_canvas_hint" tools:machine_translated="true">הקש כדי לערוך · לחץ והחזק תוך כדי גרירה כדי להזיז</string>
+  <string name="keyboard_pinned_hint" tools:machine_translated="true">הלחצנים המקובעים נשארים בקצה המקלדת (בצד שמאל בממשקים מימין לשמאל).</string>
+  <string name="keyboard_scrolling_hint" tools:machine_translated="true">גררו מקש לאזור \"מקשים מועדפים\" כדי לשמור עליו בסוף המקלדת. גררו אותו בחזרה לאזור \"מקשים ניתנים לגלילה\" כדי להסיר אותו מרשימת המועדפים.</string>
+  <string name="keyboard_group_expanded" tools:machine_translated="true">הורחב</string>
+  <string name="keyboard_group_collapsed" tools:machine_translated="true">מצומצם</string>
+  <string name="keyboard_edit_copy" tools:machine_translated="true">ערוך עותק</string>
+  <string name="keyboard_continue_editing" tools:machine_translated="true">המשך בעריכה.</string>
+  <string name="keyboard_copy_help" tools:machine_translated="true">יוצר תבנית פריסה עבור %1$s. משתמשים אחרים ישמרו את תבנית הפריסה הנוכחית שלהם.</string>
+  <string name="keyboard_parent_save_hint" tools:machine_translated="true">השינויים ייכנסו לתוקף כאשר תשמור את המארח או הפרופיל הזה.</string>
+  <string name="keyboard_key_save_hint" tools:machine_translated="true">שמירת הגדרת המקש הזו תעדכן את הטיוטה של הפריסה. שמרו את הפריסה כדי לשמור על השינויים שלכם.</string>
+  <string name="keyboard_placement" tools:machine_translated="true">מיקום</string>
+  <string name="keyboard_show_key" tools:machine_translated="true">הצג מקש</string>
+  <string name="keyboard_pin_choice" tools:machine_translated="true">מוצמד בסוף.</string>
+  <string name="keyboard_change_shortcut" tools:machine_translated="true">שנה קיצור דרך</string>
+  <string name="keyboard_action_help" tools:machine_translated="true">בחרו איזו פעולה יבצע המקש כאשר הוא נלחץ.</string>
+  <string name="keyboard_appearance_summary" tools:machine_translated="true">רקע, טקסט וקו מתאר.</string>
+  <string name="keyboard_behavior_summary" tools:machine_translated="true">%1$s · משוב מגע: %2$s</string>
+  <string name="keyboard_repeat_off" tools:machine_translated="true">לחץ פעם אחת.</string>
+  <string name="keyboard_repeat_on" tools:machine_translated="true">חוזר על עצמו כל עוד המשתמש לוחץ.</string>
+  <string name="keyboard_advanced_summary" tools:machine_translated="true">שורה, עמודה ורוחב מקש</string>
+  <string name="keyboard_usage_count" tools:machine_translated="true">בשימוש על ידי %1$d</string>
+  <string name="keyboard_remove_key_message" tools:machine_translated="true">האם להסיר את המקש הזה מטיוטת הפריסה?</string>
+  <string name="keyboard_key_discard_title" tools:machine_translated="true">האם ליישם את השינויים במקשים?</string>
+  <string name="keyboard_key_discard_message" tools:machine_translated="true">החל את השינויים האלה על הפריסה, או בטל אותם.</string>
+  <string name="keyboard_apply_key" tools:machine_translated="true">החל את השינויים.</string>
+  <string name="keyboard_library_edit" tools:machine_translated="true">ערוך את הפריסה</string>
+  <string name="keyboard_key_type" tools:machine_translated="true">מקלדת או קיצור מקלדת</string>
+  <string name="keyboard_preview_label" tools:machine_translated="true">תצוגה מקדימה</string>
+  <string name="keyboard_own_layout" tools:machine_translated="true">בחירה מותאמת אישית</string>
+  <string name="keyboard_inherited_selection" tools:machine_translated="true">השתמש בתבנית ברירת המחדל</string>
+  <string name="keyboard_more_layout_actions" tools:machine_translated="true">פעולות פריסה</string>
+  <string name="keyboard_outline_preview" tools:machine_translated="true">תצוגה מקדימה של הצבע</string>
+  <string name="keyboard_empty_layer" tools:machine_translated="true">הוסף מקש כדי להתחיל את השכבה הזו.</string>
+  <string name="keyboard_immediate_hint" tools:machine_translated="true">השינויים יחולו על הטרמינל הנוכחי כאשר תשמורו את הפריסה.</string>
+  <string name="keyboard_shared_confirm" tools:machine_translated="true">שמירת תבנית המקלדת הזו תעדכן את כל המשתמשים בה. אפשר לערוך עותק במקום זאת.</string>
+  <string name="keyboard_shared_title" tools:machine_translated="true">לערוך את הפריסה המשותפת?</string>
+  <string name="keyboard_this_configuration" tools:machine_translated="true">הגדרות אלה</string>
+  <string name="keyboard_builtin_presets" tools:machine_translated="true">תבניות מובנות</string>
+  <string name="keyboard_builtin_presets_help" tools:machine_translated="true">הגדרות ברירת המחדל המובנות נשארות ללא שינוי. עריכה יוצרת עותק אישי משלך.</string>
+  <string name="keyboard_builtin_preset" tools:machine_translated="true">הגדרת ברירת מחדל מובנית</string>
+  <string name="pref_zmodem_title" tools:machine_translated="true">אפשר העברת קבצים באמצעות פרוטוקול Z-Modem.</string>
+  <string name="pref_zmodem_summary" tools:machine_translated="true">זהה בקשות להעלאה והורדה של קבצים מרחוק באמצעות פרוטוקולי SSH ו-Telnet.</string>
+  <string name="zmodem_title" tools:machine_translated="true">העברת קבצים באמצעות פרוטוקול Z-Modem</string>
+  <string name="zmodem_progress" tools:machine_translated="true">%1$s: %2$d בתים</string>
+  <string name="zmodem_cancel" tools:machine_translated="true">בטל העברה</string>
+  <string name="zmodem_select" tools:machine_translated="true">בחרו קבצים או תיקיית הורדה.</string>
+  <string name="zmodem_failed" tools:machine_translated="true">העברת הקובץ נכשלה.</string>
+  <string name="zmodem_dismiss" tools:machine_translated="true">סגור</string>
+  <string name="zmodem_progress_total" tools:machine_translated="true">%1$s: %2$d / %3$d בתים</string>
+  <string name="zmodem_cancelling" tools:machine_translated="true">ביטול ההעברה…</string>
 </resources>
