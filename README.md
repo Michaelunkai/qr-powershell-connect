@@ -9,13 +9,13 @@
 A native Android terminal that opens straight into Windows PowerShell 5.1 on your PC, with your own profile loaded, from any network in the world, and reconnects by itself.
 
 [![Latest release](https://img.shields.io/github/v/release/Michaelunkai/qr-powershell-connect?label=release&color=1f6feb)](https://github.com/Michaelunkai/qr-powershell-connect/releases/latest)
-[![Download APK](https://img.shields.io/badge/download-APK-2ea043?logo=android&logoColor=white)](https://github.com/Michaelunkai/qr-powershell-connect/releases/latest/download/PowerShell-Connect-2.1.0.apk)
+[![Download APK](https://img.shields.io/badge/download-APK-2ea043?logo=android&logoColor=white)](https://github.com/Michaelunkai/qr-powershell-connect/releases/latest/download/PowerShell-Connect-2.2.0.apk)
 [![Windows 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078d4?logo=windows&logoColor=white)](#1-set-up-the-pc)
 [![Android 7+](https://img.shields.io/badge/Android-7.0%2B-3ddc84?logo=android&logoColor=white)](#3-set-up-the-phone)
 [![CI](https://github.com/Michaelunkai/qr-powershell-connect/actions/workflows/ci.yml/badge.svg)](https://github.com/Michaelunkai/qr-powershell-connect/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-MIT%20%2B%20Apache--2.0-blue)](#license)
 
-[Download](#download) · [What's new in 2.1.0](#whats-new-in-210) · [Quick start](#quick-start) · [Using it](#using-it) · [Troubleshooting](#troubleshooting) · [How it works](#how-it-works)
+[Download](#download) · [What's new in 2.2.0](#whats-new-in-220) · [What's new in 2.1.0](#whats-new-in-210) · [Quick start](#quick-start) · [Using it](#using-it) · [Troubleshooting](#troubleshooting) · [How it works](#how-it-works)
 
 </div>
 
@@ -29,9 +29,21 @@ A native Android terminal that opens straight into Windows PowerShell 5.1 on you
 </tr>
 </table>
 
+## What's new in 2.2.0
+
+**Version 2.2.0** (versionCode 20200) is the current release. It keeps everything from 2.1.0 and adds five independent terminals - five sessions inside the one app, not five apps:
+
+| | |
+|---|---|
+| **Five terminals** | The app now has **five terminals** - "Windows" (your original, terminal #1) plus "Windows 2", "Windows 3", "Windows 4", "Windows 5" - all connected to the same PC. Tap any of the five in the host list to use it. Each one is a fully independent SSH session (its own connection, screen, and scrollback), so you can use them separately or all at once without them overlapping. Switch between them by going back to the host list and tapping another - the ones you left stay connected in the background. |
+| **Works from anywhere** | All five terminals connect over Tailscale to the same PC, so they work from any country, on any network, as long as Tailscale is connected on both the PC and the phone. No extra setup - they use the same connection your first terminal already uses. |
+| **Light on resources** | The four extra terminals are just four small host records created once when the app opens (plus their saved server keys). No extra keys, no background work, no polling. A terminal only uses resources when you open and use it. |
+
+The four extra terminals are created automatically the first time 2.2.0 opens - only if they are not already there - by duplicating your "Windows" host. Your original "Windows" terminal is untouched, and nothing about how you connect changes. The Copy All button and the custom keyboard work in every terminal, exactly as before.
+
 ## What's new in 2.1.0
 
-**Version 2.1.0** (versionCode 20100) is the current release. It keeps everything from 2.0.11 and adds three things:
+**Version 2.1.0** (versionCode 20100) was the previous release. It kept everything from 2.0.11 and added three things:
 
 | | |
 |---|---|
@@ -56,8 +68,8 @@ Remote desktop apps are heavy, and generic SSH clients need setup, port forwardi
 
 | Component | Get it |
 |---|---|
-| 📱 **Android app** (signed APK, 2.1.0) | [`PowerShell-Connect-2.1.0.apk`](https://github.com/Michaelunkai/qr-powershell-connect/releases/latest/download/PowerShell-Connect-2.1.0.apk) |
-| 🔎 **APK SHA-256** | `67DE08C79DE147C02FCE156F69D81875E1AAC0C8556C12E97E6C633A40E4F8D7` |
+| 📱 **Android app** (signed APK, 2.2.0) | [`PowerShell-Connect-2.2.0.apk`](https://github.com/Michaelunkai/qr-powershell-connect/releases/latest/download/PowerShell-Connect-2.2.0.apk) |
+| 🔎 **APK SHA-256** | `1F1D93BDCEF4C44AEC853B3390665003C957D5AEE012D293371200D887E11C21` |
 | 🖥️ **PC setup** (scripts) | In this repo: [`Setup.ps1`](Setup.ps1) and [`windows/`](windows/) |
 
 All versions are on the [releases page](https://github.com/Michaelunkai/qr-powershell-connect/releases).
@@ -96,7 +108,7 @@ These two settings are what keep it working after months away. Only you can chan
 ### 3. Set up the phone
 
 1. Install **Tailscale** from Google Play and sign in with the **same account** as the PC.
-2. Download and install [`PowerShell-Connect-2.1.0.apk`](https://github.com/Michaelunkai/qr-powershell-connect/releases/latest/download/PowerShell-Connect-2.1.0.apk). Allow the install from your browser if Android asks.
+2. Download and install [`PowerShell-Connect-2.2.0.apk`](https://github.com/Michaelunkai/qr-powershell-connect/releases/latest/download/PowerShell-Connect-2.2.0.apk). Allow the install from your browser if Android asks.
 3. Allow notifications when the app first opens. A small notification keeps your session alive in the background.
 
 ### 4. Pair once
@@ -109,7 +121,7 @@ On the PC (elevated):
 
 In the app, tap **Scan QR** and point it at the code. That's it. From now on, the home-screen icon opens your PowerShell directly.
 
-> **Updating?** Just install the new APK over the old one (`adb install -r`, or tap the downloaded APK). It is signed with the same key, so Android updates it in place and keeps your app data and pairing. Since 2.1.0, the app also recovers its saved connection on its own — you do **not** need to pair again after an update.
+> **Updating?** Just install the new APK over the old one (`adb install -r`, or tap the downloaded APK). It is signed with the same key, so Android updates it in place and keeps your app data and pairing. Since 2.1.0, the app also recovers its saved connection on its own — you do **not** need to pair again after an update. Since 2.2.0, the update also creates your five terminals (Windows + Windows 2-5) automatically the first time the app opens.
 
 ## Using it
 
@@ -142,6 +154,17 @@ In the app, tap **Scan QR** and point it at the code. That's it. From now on, th
 - Pair once with **Scan QR**, or paste a pairing link if the camera isn't handy.
 - Leave the app whenever you like. The session keeps running in the background with a notification, and you come back to the same prompt.
 - Run anything you would run at your desk: `nano`, `winget`, `git`, `Get-Service`, `Restart-Computer`, your own profile functions.
+
+### Five terminals
+
+The host list has five terminals, all connected to the same PC - five sessions inside the one app, not five apps:
+
+- **Windows** - your original terminal (terminal #1).
+- **Windows 2**, **Windows 3**, **Windows 4**, **Windows 5** - created automatically by 2.2.0.
+
+Tap any one to open it. Each terminal is independent - its own connection, prompt, and scrollback - so a command you run in one never appears in another. To switch, go back to the host list and tap a different terminal; the ones you left stay connected in the background (with the usual notification) and you come back to exactly where you left them. You can have all five connected at once.
+
+They all use the same connection your first terminal already uses (SSH over Tailscale to the same PC), so they work from anywhere - another country, another Wi-Fi network, mobile data - as long as Tailscale is connected on both devices. They are cheap: the extra terminals are just saved host records, created once, and a terminal only uses resources while you have it open. The Copy All button and the custom key bar work in every terminal.
 
 ## Reliability by design
 
@@ -184,6 +207,7 @@ flowchart LR
 | Need to remove a phone | `.\windows\Revoke-Key.ps1 -PublicKey '<the phone key>'` |
 | Uninstall everything from the PC | `.\windows\Uninstall-Bridge.ps1` rolls back exactly what setup changed. |
 
+| Only one terminal in the host list | Make sure you are on 2.2.0 - the extra terminals (Windows 2-5) are created automatically the first time 2.2.0 opens. If they are still missing, reinstall the 2.2.0 APK from the releases page. |
 Logs are in `%ProgramData%\QrPowerShellConnect\` (`operations.log`, `recovery.log`, `sshd.log`) and in `%ProgramData%\ssh\logs\`.
 
 ## How it works
@@ -270,7 +294,7 @@ All of the connection and signing material lives in one folder on the PC:
 | `authorized_keys` | `authorized_keys` in the state root | Which phone keys the bridge sshd accepts. The sshd is `C:\Program Files\QrPowerShellConnect\OpenSSH-Win64\sshd.exe`, port **2222**, user `Admin`. Pairing (qrbridge.py) appends the phone's key here automatically. |
 | Connection metadata | `native-connection.json` in the state root | Host/port/user the phone connects with. Also pushed onto the phone by `windows\Configure-NativeApp.ps1`. |
 | App signing key | `android-release.p12` + `android-signing.json` (its password) in the state root | Signs every release APK. **Back these two files up somewhere off this PC.** Without them, Android refuses updates over the installed app; every phone must uninstall (losing its key) and re-pair. Never regenerate this key. |
-| Last known-good APK | `PowerShell-Connect-2.1.0.apk` in the state root | The build that is installed and working. |
+| Last known-good APK | `PowerShell-Connect-2.2.0.apk` in the state root | The build that is installed and working. |
 | Bridge install state | `installation.json` in the state root | Port 2222, user Admin, Tailscale mesh IP, ingress policy. |
 | Active pairing QR | `pairing.txt` + `pairing.png` in the state root | Exists only while a pairing window is open. |
 | Source code | `github.com/Michaelunkai/qr-powershell-connect` | Active work branch: `upgrade/2.1.0`. |
@@ -282,7 +306,7 @@ All of the connection and signing material lives in one folder on the PC:
 3. Pairing generates a fresh key on the phone, sends its public half to the PC, and the bridge adds it to `authorized_keys` by itself. No manual key copying is ever needed.
 4. If pairing fails, check `enrollment.log` and `pairing-error.log` in the state root.
 
-> **Note:** you only need this flow for a **new** phone or if the saved host is genuinely gone. After an ordinary update (2.1.0+), the app recovers its saved connection on its own — see [What's new in 2.1.0](#whats-new-in-210).
+> **Note:** you only need this flow for a **new** phone or if the saved host is genuinely gone. After an ordinary update (2.1.0+), the app recovers its saved connection on its own — see [What's new in 2.2.0](#whats-new-in-220) · [What's new in 2.1.0](#whats-new-in-210).
 
 ### Build an update APK
 

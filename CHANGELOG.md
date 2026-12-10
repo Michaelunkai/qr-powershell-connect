@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.2.0 - 2026-12-10
+
+- **Five terminals:** the app now has five independent terminals - "Windows" (the original) plus "Windows 2", "Windows 3", "Windows 4", "Windows 5" - all connected to the same PC over Tailscale. Each is a fully independent SSH session (own connection, screen, scrollback), so they can be used separately or all at once without overlapping. Switch between them from the host list; the ones left open stay connected in the background. Five sessions inside the one app, not five apps - the Copy All button and the custom keyboard work in every terminal.
+- **Created automatically:** the four extra terminals are created once, the first time 2.2.0 opens, by duplicating the "Windows" host (`HostRepository.duplicateHostSettings`) and copying its saved server key, so no host-key prompt appears. Idempotent - existing terminals are never duplicated again, and the original "Windows" host is untouched.
+- **Works from anywhere:** all five terminals use the same SSH-over-Tailscale connection as the first terminal, so they work from any country as long as Tailscale is connected on both the PC and the phone. No extra setup.
+- **Resource-efficient:** at most four small host records (plus their saved server keys) created once; no extra keys, no background work, no polling. A terminal only uses resources when it is opened and used.
+- Signed with the original release key (SHA-256 `c58d3d58...`), versionCode 20200, versionName 2.2.0-oss. Same-signature in-place update preserves app data and pairing.
+
 ## 2.1.0 - 2026-12-10
 
 - **Copy All button:** one tap in the terminal top bar copies the entire terminal — beginning to end of the scrollback — to the Android clipboard, with a "Terminal copied to clipboard" confirmation. (`ConsoleScreen.kt`: `copyAllTerminalContent` via `selectAll()` + `copySelection()`.)

@@ -1,5 +1,7 @@
 # PowerShell Connect 2.1.0 upgrade - working plan and state
 
+> **2.2.0:** the five-terminals work is documented in [UPGRADE-2.2.0.md](UPGRADE-2.2.0.md).
+
 Branch: `upgrade/2.1.0` (pushed, verified). This document is the continuity record for the upgrade lane. For the day-to-day maintainer guide, see [AGENTS.md](AGENTS.md).
 
 ## Current state (2026-12-10)
