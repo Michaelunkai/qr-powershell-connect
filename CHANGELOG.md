@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.1.0 - 2026-12-10
+
+- **Copy All button:** one tap in the terminal top bar copies the entire terminal — beginning to end of the scrollback — to the Android clipboard, with a "Terminal copied to clipboard" confirmation. (`ConsoleScreen.kt`: `copyAllTerminalContent` via `selectAll()` + `copySelection()`.)
+- **Already connected after updating:** the app recovers its saved connection automatically. If the `host` preference is missing or unparseable, it looks up the existing Host in the Room database (prefers a host nicknamed "Windows"), saves the ID back, and opens it. The pairing screen only appears if the phone genuinely has no saved host — no re-pairing after an in-place update.
+- **Full custom keyboard restored:** `TerminalKeyboard` calls `BridgeKeyboard` again (2.0.11 behavior) instead of the upstream configurable keyboard grid, so the two-row key bar (Esc, Tab, Ctrl, Alt, Shift, ^C/^S/^X, arrows, Home/End, PgUp/PgDn, more-keys sheet with nano, PowerShell, F1–F12 and symbols) is back.
+- Signed with the original release key (SHA-256 `c58d3d58...`), versionCode 20100, versionName 2.1.0-oss. Same-signature in-place update preserves app data and pairing.
+
 ## 2.0.2 - 2026-10-30
 
 - SSH liveness probe: on open, on return to the app and every 45 s while visible, a request that gets no reply within 10 s drops a frozen or half-open link and redials automatically.
