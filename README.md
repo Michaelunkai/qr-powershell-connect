@@ -236,3 +236,41 @@ See [SECURITY.md](SECURITY.md) for the full boundary and how to report issues.
 Host tools: [MIT](LICENSE). Android app: Apache-2.0 (ConnectBot-derived). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 <div align="center"><sub>Made for people who want their own PC's shell, everywhere.</sub></div>
+
+---
+
+## Key material map (where everything lives and how to restore)
+
+All of the connection and signing material lives in one folder on the PC:
+**`C:\ProgramData\QrPowerShellConnect`** (the "state root"). Nothing here is in the git repo, by design - the repo documents locations, never secret contents.
+
+| What | Where | Notes |
+|---|---|---|
+| Phone's public key (copy) | `native-device-public-key.txt` in the state root | Public half of the phone's Ed25519 key. The private half never leaves the phone: it is wrapped by Android Keystore alias `powershell-connect-wrapping-v1` inside the app. |
+| `authorized_keys` | `authorized_keys` in the state root | Which phone keys the bridge sshd accepts. The sshd is `C:\Program Files\QrPowerShellConnect\OpenSSH-Win64\sshd.exe`, port **2222**, user `Admin`. Pairing (qrbridge.py) appends the phone's key here automatically. |
+| Connection metadata | `native-connection.json` in the state root | Host/port/user the phone connects with. Also pushed onto the phone by `windows\Configure-NativeApp.ps1`. |
+| App signing key | `android-release.p12` + `android-signing.json` (its password) in the state root | Signs every release APK. **Back these two files up somewhere off this PC.** Without them, Android refuses updates over the installed app; every phone must uninstall (losing its key) and re-pair. Never regenerate this key. |
+| Last known-good APK | `PowerShell-Connect-2.0.11.apk` in the state root | The build that is installed and working. |
+| Bridge install state | `installation.json` in the state root | Port 2222, user Admin, Tailscale mesh IP, ingress policy. |
+| Active pairing QR | `pairing.txt` + `pairing.png` in the state root | Exists only while a pairing window is open. |
+| Source code | `github.com/Michaelunkai/qr-powershell-connect` (private) | Active work branch: `upgrade/2.1.0`. |
+
+### Reconnect a phone (the whole recovery, start to finish)
+
+1. On the PC, run `windows\Start-Pairing.ps1` as Administrator from this repo. It prints a QR (PNG at `C:\ProgramData\QrPowerShellConnect\pairing.png`). If port 8443 is busy (for example tailscaled holds it), the script automatically falls back to a free port in 9443-9452, or pass `-Port <port>`.
+2. On the phone, install the APK from the state root if needed, open PowerShell Connect, and scan the QR.
+3. Pairing generates a fresh key on the phone, sends its public half to the PC, and the bridge adds it to `authorized_keys` by itself. No manual key copying is ever needed.
+4. If pairing fails, check `enrollment.log` and `pairing-error.log` in the state root.
+
+### Build an update APK
+
+Android Studio is no longer installed; the working toolchain is the portable one:
+
+```powershell
+windows\Build-NativeApp.ps1 -Action Release `
+  -JavaHome  F:\backup\windowsapps\installed\scoop\apps\temurin17-jdk\current `
+  -SdkRoot   F:\backup\windowsapps\installed\scoop\apps\android-clt\current `
+  -GradleHome C:\Users\Admin\.gradle
+```
+
+The script signs with `android-release.p12` from the state root automatically. A release must keep `versionCode` strictly increasing (2.0.11 = 20011) or Android wipes the app's data on update.
