@@ -214,7 +214,7 @@ More detail: [architecture](docs/architecture.md) · [native Android guide](docs
 
 ```powershell
 # Android APK (JDK 17 + Android SDK). Signing key is read from %ProgramData%, never from the repo.
-.\windows\Build-NativeApp.ps1 -Action Release   # -> dist\PowerShell-Connect-2.0.2.apk
+.\windows\Build-NativeApp.ps1 -Action Release   # -> dist\PowerShell-Connect-<version>.apk
 .\windows\Build-NativeApp.ps1 -Action Test
 
 # Python pairing tools
@@ -273,4 +273,4 @@ windows\Build-NativeApp.ps1 -Action Release `
   -GradleHome C:\Users\Admin\.gradle
 ```
 
-The script signs with `android-release.p12` from the state root automatically. A release must keep `versionCode` strictly increasing (2.0.11 = 20011) or Android wipes the app's data on update.
+The script uses the existing `android-release.p12` from the state root. If the key or its password file is missing, restore them from the protected backup. The script does not generate replacements. Keep `versionCode` increasing (2.0.11 = 20011); Android rejects a lower version as an ordinary in-place update. Do not uninstall to work around an update failure, since uninstalling removes the app data and its Keystore key.

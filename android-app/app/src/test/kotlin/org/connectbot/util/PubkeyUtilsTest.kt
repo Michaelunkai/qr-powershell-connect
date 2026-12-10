@@ -25,6 +25,11 @@ import java.security.KeyPairGenerator
 import java.security.spec.ECGenParameterSpec
 
 class PubkeyUtilsTest {
+    @Test(expected = IllegalArgumentException::class)
+    fun decodePrivate_rejectsTruncatedBridgeBlobBeforeKeystoreAccess() {
+        PubkeyUtils.decodePrivate("PSKEY1".toByteArray(Charsets.US_ASCII), "Ed25519")
+    }
+
     @Test
     fun decodePublic_ecStoredType_returnsEcKey() {
         val keyPair = KeyPairGenerator.getInstance("EC").apply {

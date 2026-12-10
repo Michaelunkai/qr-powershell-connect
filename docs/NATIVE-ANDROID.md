@@ -16,9 +16,9 @@ For a different existing toolchain, pass `-JavaHome`, `-SdkRoot`, and `-GradleHo
 
 The default contained Android Studio directory is `F:\backup\windowsapps\installed\AndroidStudio`. Use `-StudioRoot` to select another directory with `android-studio\jbr` and `android-sdk` children. The wrapper pins Gradle and all direct library versions. Android SDK licenses must be accepted. This reproduces the build process; byte-identical APK output across different machines is not claimed.
 
-The release APK and SHA-256 are written under `dist`. Signing material remains in the host installer's administrator-only `%ProgramData%\QrPowerShellConnect` directory, outside source control. Keep that signing identity to install future updates without losing app data. Never commit or distribute the signing password or private keystore. The Windows host setup must be completed before a signed release is built.
+The release APK and SHA-256 are written under `dist`. Signing material remains in the host installer's administrator-only `%ProgramData%\QrPowerShellConnect` directory, outside source control. Keep that signing identity to install future updates without losing app data. Never commit or distribute the signing password or private keystore. The Windows host setup and original signing files must be present before a signed release is built. For an update, restore missing signing files from the protected backup; the build script does not generate replacement signing files.
 
-Install `dist\PowerShell-Connect-2.0.2.apk` using Android's package installer. Approve the notification permission so the active session is visible. Join the same Tailscale network as Windows and allow the VPN. For boot availability, enable Tailscale's Android Always-on VPN option where supported; this is independent of PowerShell Connect's launch-only lifecycle.
+Install the matching `dist\PowerShell-Connect-<version>.apk` using Android's package installer. Approve the notification permission so the active session is visible. Join the same Tailscale network as Windows and allow the VPN. For boot availability, enable Tailscale's Android Always-on VPN option where supported; this is independent of PowerShell Connect's launch-only lifecycle.
 
 ## Pair once
 
@@ -45,7 +45,7 @@ The script verifies the handset model, reads only its newly generated public key
 - Tap a modifier for one key; hold it to lock; tap again to release. Ctrl+C interrupts a foreground PowerShell command. Text input supports composing longer commands before sending them; Paste uses the Android clipboard.
 - Home, Back and dismissing the app from Recents leave active sessions running. The foreground-service notification reads **Terminal active in background · Tap to return**. Tapping it returns to the saved Windows session.
 - The notification's Disconnect action deliberately closes sessions. Android Force stop and Android's Active apps Stop control stop the app. These controls are respected, not bypassed.
-- There is no Android boot receiver, scheduled job or alarm to launch the terminal. After phone reboot, open the icon to reconnect. Tailscale must be available independently.
+- Automatic reconnect after a reboot is not verified. After a phone reboot, open the PowerShell icon to reconnect. Tailscale must be available independently.
 - While connected, network callbacks, a Wi-Fi lock and SSH keepalives maintain the session; the terminal is not continuously redrawn while its UI is absent. Foreground-service memory and network costs are nonzero. There is no claim of zero battery use.
 
 If the network disappears, reconnect retries use bounded backoff. A new SSH connection starts a new shell if the old session has died; it cannot restore a terminated command's memory. Windows sleep, shutdown, Android process termination, VPN expiry and blocked networks can interrupt access. For jobs that must survive loss of the SSH session, run them through Windows Task Scheduler or another durable job runner.

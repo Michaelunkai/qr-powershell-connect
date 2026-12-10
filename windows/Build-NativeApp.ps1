@@ -25,18 +25,16 @@ try {
         if(-not(Test-Path -LiteralPath (Join-Path $state 'installation.json'))){throw 'Install the Windows bridge first so signing material uses its protected state directory.'}
         $secrets=Join-Path $state 'android-signing.json'
         $keystore=Join-Path $state 'android-release.p12'
-        if(-not(Test-Path $secrets)) {
-            $bytes=New-Object byte[] 32
-            $rng=[Security.Cryptography.RandomNumberGenerator]::Create()
-            try{$rng.GetBytes($bytes)}finally{$rng.Dispose()}
-            @{password=[Convert]::ToBase64String($bytes)} | ConvertTo-Json | Set-Content -LiteralPath $secrets -Encoding UTF8
+        if(-not(Test-Path -LiteralPath $secrets -PathType Leaf) -or -not(Test-Path -LiteralPath $keystore -PathType Leaf)) {
+            throw 'Original release signing files are missing. Restore android-release.p12 and android-signing.json from the protected backup. Do not generate replacements for an update.'
         }
         $signing=Get-Content -LiteralPath $secrets -Raw | ConvertFrom-Json
+        if([string]::IsNullOrWhiteSpace($signing.password)) { throw 'Original signing password is missing. Restore android-signing.json from backup.' }
         $env:QRBRIDGE_STOREPASS=$signing.password
-        if(-not(Test-Path $keystore)) {
-            & "$env:JAVA_HOME\bin\keytool.exe" -genkeypair -keystore $keystore -storetype PKCS12 -alias powershell-connect -keyalg RSA -keysize 3072 -validity 10000 -dname 'CN=PowerShell Connect, OU=Local Open Source Build' -storepass:env QRBRIDGE_STOREPASS -keypass:env QRBRIDGE_STOREPASS
-            if($LASTEXITCODE -ne 0){throw 'Release signing key generation failed'}
-        }
+        $versionPattern='(?m)^\s*versionName\s*=\s*"(\d+\.\d+\.\d+)"\s*$'
+        $versions=[regex]::Matches((Get-Content -LiteralPath (Join-Path $app 'app\build.gradle.kts') -Raw),$versionPattern)
+        if($versions.Count -ne 1) { throw 'Could not determine the release version from app/build.gradle.kts.' }
+        $versionName=$versions[0].Groups[1].Value
         $env:ORG_GRADLE_PROJECT_keystoreFile=$keystore
         $env:ORG_GRADLE_PROJECT_keystoreAlias='powershell-connect'
         $env:ORG_GRADLE_PROJECT_keystorePassword=$signing.password
@@ -50,7 +48,7 @@ try {
     & "$app\gradlew.bat" -p $app @tasks --console=plain --no-configuration-cache
     if($LASTEXITCODE -ne 0){throw "Android $Action failed"}
     if($Action -eq 'Release') {
-        $destination=Join-Path $project 'dist\PowerShell-Connect-2.0.2.apk'
+        $destination=Join-Path $project "dist\PowerShell-Connect-$versionName.apk"
         New-Item -ItemType Directory -Force (Split-Path $destination) | Out-Null
         Copy-Item -LiteralPath "$app\app\build\outputs\apk\oss\release\app-oss-release.apk" -Destination $destination -Force
         (Get-FileHash -LiteralPath $destination -Algorithm SHA256).Hash | Set-Content "$destination.sha256"
