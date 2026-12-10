@@ -20,6 +20,7 @@ package org.connectbot.ui.components
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import org.connectbot.bridge.BridgeKeyboard
 import org.connectbot.data.keyboard.KeyboardDefaults
 import org.connectbot.data.keyboard.KeyboardLayout
 import org.connectbot.service.TerminalBridge
@@ -43,13 +44,16 @@ fun TerminalKeyboard(
     onToggleComposeMode: () -> Unit = {},
     onShortcutModifierChange: () -> Unit = {},
 ) {
-    ConfigurableTerminalKeyboard(
-        bridge = bridge, onInteraction = onInteraction, modifier = modifier,
-        onHideIme = onHideIme, onShowIme = onShowIme, onOpenTextInput = onOpenTextInput, onPasteRequest = onPasteRequest,
-        onScrollInProgressChange = onScrollInProgressChange, imeVisible = imeVisible,
-        playAnimation = playAnimation, showImeToggleKey = showImeToggleKey,
-        isComposeModeActive = isComposeModeActive, onToggleComposeMode = onToggleComposeMode,
-        onShortcutModifierChange = onShortcutModifierChange,
+    // 2.0.11 behavior: the terminal keyboard IS the BridgeKeyboard custom key bar
+    // (Esc, Tab, Ctrl, Alt, Shift, ^C, ^S, ^X, arrows, Home/End/PgUp/PgDn, more-keys sheet).
+    BridgeKeyboard(
+        bridge = bridge,
+        imeVisible = imeVisible,
+        showIme = onShowIme,
+        hideIme = onHideIme,
+        interaction = onInteraction,
+        shortcutChanged = onShortcutModifierChange,
+        modifier = modifier,
     )
 }
 
