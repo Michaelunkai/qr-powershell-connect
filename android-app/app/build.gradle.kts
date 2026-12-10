@@ -31,8 +31,8 @@ android {
 
     defaultConfig {
         applicationId = "org.qrbridge.powershell"
-        versionCode = 20011
-        versionName = "2.0.11"
+        versionCode = 20100
+        versionName = "2.1.0"
 
         vectorDrawables.useSupportLibrary = true
 

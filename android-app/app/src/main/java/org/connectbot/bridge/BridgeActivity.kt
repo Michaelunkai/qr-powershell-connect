@@ -117,10 +117,17 @@ class BridgeActivity : AppCompatActivity() {
                 val savedId = try {
                     prefs.getString("host", null)?.let { UUID.fromString(it) }
                 } catch (e: Exception) {
-                    prefs.edit().remove("host").apply()
                     null
                 }
-                val host = savedId?.let { hosts.findHostById(it) }
+                var host = savedId?.let { hosts.findHostById(it) }
+                if (host == null) {
+                    val all = hosts.getHosts()
+                    val recovered = all.firstOrNull { it.nickname == "Windows" } ?: all.firstOrNull()
+                    if (recovered != null) {
+                        prefs.edit().putString("host", recovered.id.toString()).apply()
+                        host = recovered
+                    }
+                }
                 if (host != null) { migrateLayout(host); open(host) } else { busy = false; checkProvisioning() }
             } catch (e: Exception) { fail(e) }
         }
