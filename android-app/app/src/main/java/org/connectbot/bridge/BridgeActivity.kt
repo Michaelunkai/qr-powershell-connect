@@ -128,7 +128,7 @@ class BridgeActivity : AppCompatActivity() {
                         host = recovered
                     }
                 }
-                if (host != null) { migrateLayout(host); open(host) } else { busy = false; checkProvisioning() }
+                if (host != null) { ensureFiveTerminals(); migrateLayout(host); open(host) } else { busy = false; checkProvisioning() }
             } catch (e: Exception) { fail(e) }
         }
     }
@@ -230,6 +230,29 @@ class BridgeActivity : AppCompatActivity() {
         withContext(dispatchers.io) { prefs.edit().putInt("layoutVersion", LAYOUT_VERSION).commit() }
     }
 
+    /**
+     * Five terminals: ensure "Windows 2".."Windows 5" exist as independent
+     * copies of "Windows" (same PC, same key, same profile). Idempotent:
+     * only creates a host if that nickname does not already exist. The
+     * saved server key is copied too, so a new terminal opens straight
+     * into the terminal with no host-key prompt. Runs once; on later
+     * launches all five already exist so nothing is created. The original
+     * "Windows" host is never modified.
+     */
+    private suspend fun ensureFiveTerminals() {
+        val all = hosts.getHosts()
+        val source = all.firstOrNull { it.nickname == "Windows" } ?: return
+        val knownHosts = hosts.getKnownHostsForHost(source.id)
+        for (n in 2..5) {
+            val nickname = "Windows $n"
+            if (all.none { it.nickname == nickname }) {
+                val created = hosts.duplicateHostSettings(source.id, source.copy(nickname = nickname))
+                for (known in knownHosts) {
+                    hosts.saveKnownHost(created, known.hostname, known.port, known.hostKeyAlgo, known.hostKey)
+                }
+            }
+        }
+    }
     private fun open(host: Host) {
         startActivity(Intent(this, MainActivity::class.java).setAction(Intent.ACTION_VIEW).setData(host.getUri()))
         if (!prefs.getBoolean("shortcutRequested", false) && ShortcutManagerCompat.isRequestPinShortcutSupported(this)) {
