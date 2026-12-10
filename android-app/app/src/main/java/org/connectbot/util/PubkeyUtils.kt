@@ -17,6 +17,7 @@
 
 package org.connectbot.util
 
+import org.connectbot.bridge.BridgeKeyVault
 import org.connectbot.data.entity.Pubkey
 import org.connectbot.sshlib.SshKeys
 import timber.log.Timber
@@ -88,7 +89,9 @@ object PubkeyUtils {
 
     @Throws(NoSuchAlgorithmException::class, InvalidKeySpecException::class)
     fun decodePrivate(encoded: ByteArray?, keyType: String?): PrivateKey? {
-        val privateKeyBytes = encoded ?: throw InvalidKeySpecException("Missing private key data")
+        val privateKeyBytes = BridgeKeyVault.unwrapIfNeeded(
+            encoded ?: throw InvalidKeySpecException("Missing private key data"),
+        )
         val sshKeyType = SshKeyType.fromStoredType(keyType)
             ?: throw NoSuchAlgorithmException("Unsupported key type: $keyType")
         val algorithm = sshKeyType.keyFactoryAlgorithm
@@ -150,3 +153,4 @@ object PubkeyUtils {
 
     class BadPasswordException : Exception()
 }
+

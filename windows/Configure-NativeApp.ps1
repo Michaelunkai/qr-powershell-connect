@@ -3,12 +3,13 @@
 param(
     [Parameter(Mandatory=$true)][string]$Serial,
     [string]$Package='org.qrbridge.powershell',
-    [string]$Adb='F:\backup\windowsapps\installed\AndroidStudio\android-sdk\platform-tools\adb.exe',
+    [string]$Adb='F:\backup\windowsapps\installed\adb\adb.exe',
     [string]$ExpectedModel='SM-S938B'
 )
 $ErrorActionPreference='Stop'
 . "$PSScriptRoot\Common.ps1"
 Assert-Administrator
+if(-not (Test-Path $Adb)){throw "adb not found at $Adb. Pass -Adb with the live adb.exe path."}
 if($Package -notmatch '^org\.qrbridge\.powershell(?:\.debug)?$'){throw 'Unexpected application package'}
 $model=(& $Adb -s $Serial shell getprop ro.product.model | Out-String).Trim()
 if($LASTEXITCODE -ne 0 -or $model -ne $ExpectedModel){throw 'Target device model does not match the intended phone'}
@@ -51,3 +52,4 @@ if($LASTEXITCODE -ne 0){throw 'Connection metadata transfer failed; public key r
 if($LASTEXITCODE -ne 0){throw 'Native app launch failed'}
 Write-Log 'Configured native Android application using its locally generated public key.'
 Write-Host 'Native connection configured. Verify the PowerShell session on the phone.'
+
