@@ -24,8 +24,10 @@
 	<uses-permission android:name="android.permission.NEARBY_WIFI_DEVICES" />
 	<uses-permission android:name="android.permission.VIBRATE" />
 	<uses-permission android:name="android.permission.WAKE_LOCK" />
+	<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
 	<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 	<uses-permission android:name="android.permission.FOREGROUND_SERVICE_REMOTE_MESSAGING" />
+	<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
 	<!-- FIDO2 security key support -->
 	<uses-permission android:name="android.permission.NFC" />
@@ -58,16 +60,18 @@
 		android:supportsRtl="true"
 		android:theme="@style/AppTheme">
 
+		<activity android:name=".bridge.BridgeActivity" android:exported="true" android:launchMode="singleTop" android:windowSoftInputMode="adjustResize">
+			<intent-filter>
+				<action android:name="android.intent.action.MAIN" />
+				<category android:name="android.intent.category.LAUNCHER" />
+			</intent-filter>
+		</activity>
 		<activity
 			android:name=".ui.MainActivity"
 			android:exported="true"
 			android:launchMode="singleTop"
 			android:resizeableActivity="true"
 			android:windowSoftInputMode="adjustResize">
-			<intent-filter>
-				<action android:name="android.intent.action.MAIN"/>
-				<category android:name="android.intent.category.LAUNCHER"/>
-			</intent-filter>
 			<intent-filter>
 				<action android:name="android.intent.action.CREATE_SHORTCUT"/>
 				<category android:name="android.intent.category.DEFAULT"/>
@@ -101,9 +105,21 @@
 		<receiver
 			android:name=".service.NotificationActionReceiver"
 			android:exported="false" />
+		<receiver
+			android:name=".bridge.BootReceiver"
+			android:enabled="true"
+			android:exported="true">
+			<intent-filter>
+				<action android:name="android.intent.action.BOOT_COMPLETED" />
+				<action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+				<category android:name="android.intent.category.DEFAULT" />
+			</intent-filter>
+		</receiver>
 
 		<service
 			android:name="org.connectbot.service.TerminalManager"
+			android:exported="false"
+			android:stopWithTask="false"
 			android:configChanges="keyboardHidden|orientation|screenSize|screenLayout"
 			android:description="@string/service_desc"
 			android:foregroundServiceType="remoteMessaging"/>

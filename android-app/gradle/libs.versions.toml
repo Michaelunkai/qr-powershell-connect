@@ -31,6 +31,8 @@ zmodemlib = "0.1.1"
 telnetlib = "0.1.1"
 sshlib = "0.6.11"
 termlib = "0.3.15"
+zxing = "4.3.0"
+trileadSsh2 = "2.2.48"
 
 yubikit = "3.3.0"
 
@@ -71,6 +73,8 @@ biometric = "1.4.0-alpha02"
 core = "1.19.1"
 
 [libraries]
+trilead-ssh2 = { module = "org.connectbot:sshlib", version.ref = "trileadSsh2" }
+zxing-embedded = { module = "com.journeyapps:zxing-android-embedded", version.ref = "zxing" }
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
 gradle-download = { module = "de.undercouch:gradle-download-task", version.ref = "gradleDownload" }
 zmodemlib = { module = "org.connectbot.zmodemlib:zmodemlib", version.ref = "zmodemlib" }

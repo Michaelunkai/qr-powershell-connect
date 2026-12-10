@@ -674,6 +674,10 @@
 	<string name="console_menu_close">"Close"</string>
 	<!-- Button to paste from the clipboard to the terminal. -->
 	<string name="console_menu_paste">"Paste"</string>
+	<!-- Button to copy the entire terminal content (including scrollback) to the clipboard. -->
+	<string name="console_menu_copy_all">"Copy all"</string>
+	<!-- Confirmation message shown when the entire terminal content is copied to the clipboard. -->
+	<string name="console_terminal_copied">Terminal copied to clipboard</string>
 	<!-- Button that brings user to the Port Forwards List. -->
 	<string name="console_menu_portforwards">"Port forwards"</string>
 	<!-- Button that brings user to the terminal resizing dialog where they can force a size. -->

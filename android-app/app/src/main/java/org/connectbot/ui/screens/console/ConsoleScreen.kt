@@ -19,6 +19,7 @@ package org.connectbot.ui.screens.console
 
 import android.app.Activity
 import android.content.ActivityNotFoundException
+import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.res.Configuration
@@ -58,6 +59,7 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.ContentPaste
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Info
@@ -1135,6 +1137,8 @@ fun ConsoleScreen(
 
     val urlNotSupportedMessage = stringResource(R.string.console_url_not_supported)
 
+    val terminalCopiedMessage = stringResource(R.string.console_terminal_copied)
+
     fun openUrl(url: String) {
         UrlUtils.openUrl(context, url).onFailure { e ->
             coroutineScope.launch {
@@ -1162,6 +1166,20 @@ fun ConsoleScreen(
 
             if (!clip.isNullOrBlank()) {
                 bridge.injectString(clip)
+            }
+        }
+    }
+
+    fun copyAllTerminalContent() {
+        val controller = selectionController ?: return
+        controller.selectAll()
+        val text = controller.copySelection()
+        if (text.isNotEmpty()) {
+            val clipboard =
+                context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+            clipboard.setPrimaryClip(ClipData.newPlainText("terminal", text))
+            coroutineScope.launch {
+                snackbarHostState.showSnackbar(terminalCopiedMessage)
             }
         }
     }
@@ -1498,6 +1516,19 @@ fun ConsoleScreen(
                         Icon(
                             Icons.Default.ContentPaste,
                             contentDescription = stringResource(R.string.console_menu_paste),
+                        )
+                    }
+
+                    // Copy All button - copies the entire terminal content to the clipboard
+                    IconButton(
+                        onClick = {
+                            copyAllTerminalContent()
+                        },
+                        enabled = currentBridge != null,
+                    ) {
+                        Icon(
+                            Icons.Default.ContentCopy,
+                            contentDescription = stringResource(R.string.console_menu_copy_all),
                         )
                     }
 

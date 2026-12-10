@@ -479,6 +479,11 @@ tasks
     }
 
 dependencies {
+    implementation(libs.zxing.embedded)
+    implementation(libs.trilead.ssh2) {
+        exclude(group = "org.connectbot", module = "simplesocks")
+        exclude(group = "org.connectbot", module = "jbcrypt")
+    }
     implementation(libs.zmodemlib)
     coreLibraryDesugaring(libs.desugar)
     implementation(libs.json5)
